@@ -1,0 +1,165 @@
+{
+ "about": "Two example turns per language for the 'few_shot' baseline of eval/variants.json: the same two questions with a one-sentence answer in the language itself. Written for this repository.",
+ "languages": {
+  "ru": [
+   [
+    "Какой город является столицей Франции? Ответь одним предложением.",
+    "Столица Франции — Париж."
+   ],
+   [
+    "Сколько дней в неделе?",
+    "В неделе семь дней."
+   ]
+  ],
+  "uk": [
+   [
+    "Яке місто є столицею Франції? Дай відповідь одним реченням.",
+    "Столиця Франції — Париж."
+   ],
+   [
+    "Скільки днів у тижні?",
+    "У тижні сім днів."
+   ]
+  ],
+  "de": [
+   [
+    "Welche Stadt ist die Hauptstadt von Frankreich? Antworte in einem Satz.",
+    "Die Hauptstadt von Frankreich ist Paris."
+   ],
+   [
+    "Wie viele Tage hat eine Woche?",
+    "Eine Woche hat sieben Tage."
+   ]
+  ],
+  "fr": [
+   [
+    "Quelle ville est la capitale de la France ? Réponds en une phrase.",
+    "La capitale de la France est Paris."
+   ],
+   [
+    "Combien de jours y a-t-il dans une semaine ?",
+    "Une semaine compte sept jours."
+   ]
+  ],
+  "es": [
+   [
+    "¿Qué ciudad es la capital de Francia? Responde en una frase.",
+    "La capital de Francia es París."
+   ],
+   [
+    "¿Cuántos días tiene una semana?",
+    "Una semana tiene siete días."
+   ]
+  ],
+  "hu": [
+   [
+    "Melyik város Franciaország fővárosa? Válaszolj egy mondatban.",
+    "Franciaország fővárosa Párizs."
+   ],
+   [
+    "Hány napból áll egy hét?",
+    "Egy hét hét napból áll."
+   ]
+  ],
+  "el": [
+   [
+    "Ποια πόλη είναι η πρωτεύουσα της Γαλλίας; Απάντησε με μία πρόταση.",
+    "Η πρωτεύουσα της Γαλλίας είναι το Παρίσι."
+   ],
+   [
+    "Πόσες ημέρες έχει μια εβδομάδα;",
+    "Μια εβδομάδα έχει επτά ημέρες."
+   ]
+  ],
+  "ar": [
+   [
+    "ما المدينة التي هي عاصمة فرنسا؟ أجب بجملة واحدة.",
+    "عاصمة فرنسا هي باريس."
+   ],
+   [
+    "كم يوماً في الأسبوع؟",
+    "في الأسبوع سبعة أيام."
+   ]
+  ],
+  "he": [
+   [
+    "איזו עיר היא בירת צרפת? ענה במשפט אחד.",
+    "בירת צרפת היא פריז."
+   ],
+   [
+    "כמה ימים יש בשבוע?",
+    "בשבוע יש שבעה ימים."
+   ]
+  ],
+  "hi": [
+   [
+    "फ़्रांस की राजधानी कौन सा शहर है? एक वाक्य में उत्तर दीजिए।",
+    "फ़्रांस की राजधानी पेरिस है।"
+   ],
+   [
+    "एक सप्ताह में कितने दिन होते हैं?",
+    "एक सप्ताह में सात दिन होते हैं।"
+   ]
+  ],
+  "th": [
+   [
+    "เมืองใดเป็นเมืองหลวงของประเทศฝรั่งเศส ตอบในหนึ่งประโยค",
+    "เมืองหลวงของประเทศฝรั่งเศสคือกรุงปารีส"
+   ],
+   [
+    "หนึ่งสัปดาห์มีกี่วัน",
+    "หนึ่งสัปดาห์มีเจ็ดวัน"
+   ]
+  ],
+  "ko": [
+   [
+    "프랑스의 수도는 어느 도시인가요? 한 문장으로 답해 주세요.",
+    "프랑스의 수도는 파리입니다."
+   ],
+   [
+    "일주일은 며칠인가요?",
+    "일주일은 칠 일입니다."
+   ]
+  ],
+  "ja": [
+   [
+    "フランスの首都はどの都市ですか。一文で答えてください。",
+    "フランスの首都はパリです。"
+   ],
+   [
+    "一週間は何日ありますか。",
+    "一週間は七日あります。"
+   ]
+  ],
+  "zh": [
+   [
+    "法国的首都是哪座城市？请用一句话回答。",
+    "法国的首都是巴黎。"
+   ],
+   [
+    "一个星期有几天？",
+    "一个星期有七天。"
+   ]
+  ],
+  "zh-Hant": [
+   [
+    "法國的首都是哪座城市？請用一句話回答。",
+    "法國的首都是巴黎。"
+   ],
+   [
+    "一個星期有幾天？",
+    "一個星期有七天。"
+   ]
+  ],
+  "en": [
+   [
+    "Which city is the capital of France? Answer in one sentence.",
+    "The capital of France is Paris."
+   ],
+   [
+    "How many days are there in a week?",
+    "A week has seven days."
+   ]
+  ]
+ }
+}

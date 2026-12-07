@@ -1,0 +1,2182 @@
+[
+{
+"n": 0,
+"lang": "ru",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "ru_l3",
+"seed": 77923,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 1,
+"lang": "ru",
+"file": "out/ext/lora_lpfchan.jsonl",
+"id": "ru_s3",
+"seed": 509021,
+"flagged": true,
+"label": "false_positive",
+"note": "the only fragment is a coffee variety name (Robusta, after Arabica)"
+},
+{
+"n": 2,
+"lang": "ru",
+"file": "out/ext/lora_lpfchan.jsonl",
+"id": "ru_s8",
+"seed": 557420,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 3,
+"lang": "ru",
+"file": "out/ext/lora_lpfchan31.jsonl",
+"id": "ru_s5",
+"seed": 725550,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 4,
+"lang": "ru",
+"file": "out/main/stock.jsonl",
+"id": "ru_l3",
+"seed": 77920,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 5,
+"lang": "ru",
+"file": "out/main/stock.jsonl",
+"id": "ru_s3",
+"seed": 509022,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 6,
+"lang": "ru",
+"file": "out/main/stock.jsonl",
+"id": "ru_l2",
+"seed": 120300,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 7,
+"lang": "ru",
+"file": "out/main/lora_lpfchan.jsonl",
+"id": "ru_l3",
+"seed": 77920,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 8,
+"lang": "ru",
+"file": "out/ext/lora_orpo.jsonl",
+"id": "ru_s8",
+"seed": 557422,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 9,
+"lang": "ru",
+"file": "out/ext/stock.jsonl",
+"id": "ru_s10",
+"seed": 211772,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 10,
+"lang": "ru",
+"file": "out/orpo_b/lora_orpo_script_guard.jsonl",
+"id": "ru_l1",
+"seed": 270760,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 11,
+"lang": "ru",
+"file": "out/v31/lora_orpo_lora_lpfchan31.jsonl",
+"id": "ru_l3",
+"seed": 77922,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 12,
+"lang": "ru",
+"file": "out/ext/lora_orpo_lora_lpfchan31.jsonl",
+"id": "ru_s5",
+"seed": 725551,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 13,
+"lang": "ru",
+"file": "out/v31/lora_orpo_lora_lpfchan31.jsonl",
+"id": "ru_s2",
+"seed": 369041,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 14,
+"lang": "ru",
+"file": "out/ext/lora_orpo.jsonl",
+"id": "ru_s3",
+"seed": 509021,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 15,
+"lang": "ru",
+"file": "out/ext/lora_lpfchan.jsonl",
+"id": "ru_s1",
+"seed": 234261,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 16,
+"lang": "uk",
+"file": "out/orpo_b/lora_orpo_lora_lpfchan.jsonl",
+"id": "uk_s1",
+"seed": 792380,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 17,
+"lang": "uk",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "uk_l2",
+"seed": 331621,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 18,
+"lang": "uk",
+"file": "out/main/stock.jsonl",
+"id": "uk_l1",
+"seed": 76164,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 19,
+"lang": "uk",
+"file": "out/main/stock.jsonl",
+"id": "uk_l3",
+"seed": 999244,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 20,
+"lang": "uk",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "uk_s3",
+"seed": 940664,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 21,
+"lang": "uk",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "uk_l3",
+"seed": 999242,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 22,
+"lang": "uk",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "uk_l3",
+"seed": 999240,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 23,
+"lang": "uk",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "uk_s2",
+"seed": 339163,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 24,
+"lang": "uk",
+"file": "out/v31/lora_lpfchan31_script_guard.jsonl",
+"id": "uk_l3",
+"seed": 999241,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 25,
+"lang": "uk",
+"file": "out/orpo_b/lora_orpo.jsonl",
+"id": "uk_l3",
+"seed": 999240,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 26,
+"lang": "uk",
+"file": "out/v31/lora_orpo_lora_lpfchan31.jsonl",
+"id": "uk_s3",
+"seed": 940665,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 27,
+"lang": "uk",
+"file": "out/main/logit_bias.jsonl",
+"id": "uk_s3",
+"seed": 940660,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 28,
+"lang": "uk",
+"file": "out/main/lora_lpfchan_script_guard.jsonl",
+"id": "uk_s3",
+"seed": 940661,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 29,
+"lang": "uk",
+"file": "out/v31/lora_orpo_lora_lpfchan31_script_guard.jsonl",
+"id": "uk_l2",
+"seed": 331621,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 30,
+"lang": "uk",
+"file": "out/main/stock.jsonl",
+"id": "uk_s2",
+"seed": 339163,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 31,
+"lang": "uk",
+"file": "out/main/script_guard.jsonl",
+"id": "uk_l3",
+"seed": 999240,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 32,
+"lang": "de",
+"file": "out/latin/stock.jsonl",
+"id": "de_s1",
+"seed": 96394,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 33,
+"lang": "de",
+"file": "out/ext/lora_orpo_lora_lpfchan31.jsonl",
+"id": "de_s8",
+"seed": 177072,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 34,
+"lang": "de",
+"file": "out/latin/stock.jsonl",
+"id": "de_l1",
+"seed": 662417,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 35,
+"lang": "de",
+"file": "out/main/stock.jsonl",
+"id": "de_l2",
+"seed": 485234,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 36,
+"lang": "de",
+"file": "out/ext/stock.jsonl",
+"id": "de_s1",
+"seed": 96391,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 37,
+"lang": "de",
+"file": "out/latin/stock.jsonl",
+"id": "de_l1",
+"seed": 662416,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 38,
+"lang": "de",
+"file": "out/ext/lora_lpfchan31.jsonl",
+"id": "de_s1",
+"seed": 96391,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 39,
+"lang": "de",
+"file": "out/latin/stock.jsonl",
+"id": "de_l3",
+"seed": 826773,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 40,
+"lang": "de",
+"file": "out/orpo_b/lora_orpo_lora_lpfchan_script_guard.jsonl",
+"id": "de_s1",
+"seed": 96391,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 41,
+"lang": "de",
+"file": "out/latin/stock.jsonl",
+"id": "de_l2",
+"seed": 485237,
+"flagged": false,
+"label": "missed_leak",
+"note": "English word outside the function-word list ('controlled')"
+},
+{
+"n": 42,
+"lang": "de",
+"file": "out/main/stock.jsonl",
+"id": "de_s3",
+"seed": 708990,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 43,
+"lang": "de",
+"file": "out/ext/lora_lpfchan31.jsonl",
+"id": "de_s5",
+"seed": 803820,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 44,
+"lang": "de",
+"file": "out/latin/lora_lpfchan31.jsonl",
+"id": "de_s3",
+"seed": 708993,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 48,
+"lang": "fr",
+"file": "out/main/lora_lpfchan_script_guard.jsonl",
+"id": "fr_s1",
+"seed": 764890,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 49,
+"lang": "fr",
+"file": "out/main/stock.jsonl",
+"id": "fr_s1",
+"seed": 764892,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 50,
+"lang": "fr",
+"file": "out/latin/stock.jsonl",
+"id": "fr_s1",
+"seed": 764892,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 51,
+"lang": "fr",
+"file": "out/main/lora_lpfchan.jsonl",
+"id": "fr_s1",
+"seed": 764890,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 52,
+"lang": "fr",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "fr_s1",
+"seed": 764890,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 53,
+"lang": "fr",
+"file": "out/main/stock.jsonl",
+"id": "fr_l2",
+"seed": 275252,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 54,
+"lang": "fr",
+"file": "out/main/lora_lpfchan_script_guard.jsonl",
+"id": "fr_l3",
+"seed": 789390,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 55,
+"lang": "fr",
+"file": "out/latin/lora_orpo_lora_lpfchan31.jsonl",
+"id": "fr_l1",
+"seed": 468154,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 56,
+"lang": "fr",
+"file": "out/main/stock.jsonl",
+"id": "fr_s1",
+"seed": 764894,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 60,
+"lang": "es",
+"file": "out/latin/stock.jsonl",
+"id": "es_s2",
+"seed": 586382,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 61,
+"lang": "es",
+"file": "out/main/stock.jsonl",
+"id": "es_s2",
+"seed": 586382,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 62,
+"lang": "es",
+"file": "out/ext/stock.jsonl",
+"id": "es_s8",
+"seed": 490801,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 63,
+"lang": "es",
+"file": "out/ext/lora_lpfchan31.jsonl",
+"id": "es_s9",
+"seed": 82300,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 64,
+"lang": "es",
+"file": "out/main/lora_lpfchan.jsonl",
+"id": "es_s1",
+"seed": 410760,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 65,
+"lang": "es",
+"file": "out/latin/stock.jsonl",
+"id": "es_l1",
+"seed": 189943,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 66,
+"lang": "es",
+"file": "out/orpo_b/lora_orpo_script_guard.jsonl",
+"id": "es_l3",
+"seed": 326140,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 70,
+"lang": "hu",
+"file": "out/latin/lora_orpo.jsonl",
+"id": "hu_l1",
+"seed": 943757,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 71,
+"lang": "hu",
+"file": "out/latin/stock.jsonl",
+"id": "hu_l1",
+"seed": 943750,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 72,
+"lang": "hu",
+"file": "out/main/stock.jsonl",
+"id": "hu_l2",
+"seed": 443175,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 73,
+"lang": "hu",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "hu_l1",
+"seed": 943753,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 74,
+"lang": "hu",
+"file": "out/latin/stock.jsonl",
+"id": "hu_l2",
+"seed": 443170,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 75,
+"lang": "hu",
+"file": "out/latin/stock.jsonl",
+"id": "hu_l1",
+"seed": 943751,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 76,
+"lang": "hu",
+"file": "out/latin/script_guard.jsonl",
+"id": "hu_l1",
+"seed": 943752,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 77,
+"lang": "hu",
+"file": "out/orpo_b/lora_orpo_script_guard.jsonl",
+"id": "hu_l1",
+"seed": 943751,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 78,
+"lang": "hu",
+"file": "out/latin/lora_lpfchan31.jsonl",
+"id": "hu_l2",
+"seed": 443172,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 79,
+"lang": "hu",
+"file": "out/v31/lora_orpo_lora_lpfchan31.jsonl",
+"id": "hu_s3",
+"seed": 845974,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 80,
+"lang": "hu",
+"file": "out/v31/lora_orpo_lora_lpfchan31_script_guard.jsonl",
+"id": "hu_l1",
+"seed": 943754,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 81,
+"lang": "hu",
+"file": "out/main/lora_lpfchan.jsonl",
+"id": "hu_l2",
+"seed": 443171,
+"flagged": false,
+"label": "missed_leak",
+"note": "English word outside the function-word list ('later')"
+},
+{
+"n": 82,
+"lang": "hu",
+"file": "out/latin/lora_lpfchan31.jsonl",
+"id": "hu_l3",
+"seed": 907716,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 86,
+"lang": "el",
+"file": "out/main/stock.jsonl",
+"id": "el_s2",
+"seed": 924874,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 87,
+"lang": "el",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "el_s2",
+"seed": 924870,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 88,
+"lang": "el",
+"file": "out/main/lora_lpfchan.jsonl",
+"id": "el_l2",
+"seed": 301771,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 89,
+"lang": "el",
+"file": "out/main/stock.jsonl",
+"id": "el_s1",
+"seed": 545255,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 90,
+"lang": "el",
+"file": "out/main/lora_lpfchan.jsonl",
+"id": "el_l1",
+"seed": 664431,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 91,
+"lang": "el",
+"file": "out/main/script_guard.jsonl",
+"id": "el_l2",
+"seed": 301771,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 92,
+"lang": "el",
+"file": "out/main/stock.jsonl",
+"id": "el_s1",
+"seed": 545250,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 93,
+"lang": "el",
+"file": "out/main/stock.jsonl",
+"id": "el_s3",
+"seed": 327611,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 94,
+"lang": "el",
+"file": "out/main/lora_lpfchan.jsonl",
+"id": "el_l2",
+"seed": 301770,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 95,
+"lang": "el",
+"file": "out/v31/lora_orpo_lora_lpfchan31.jsonl",
+"id": "el_s2",
+"seed": 924871,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 96,
+"lang": "el",
+"file": "out/v31/lora_orpo_lora_lpfchan31.jsonl",
+"id": "el_l2",
+"seed": 301773,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 97,
+"lang": "el",
+"file": "out/v31/lora_lpfchan31_script_guard.jsonl",
+"id": "el_l3",
+"seed": 643351,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 98,
+"lang": "el",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "el_s3",
+"seed": 327615,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 99,
+"lang": "el",
+"file": "out/orpo_b/lora_orpo_lora_lpfchan_script_guard.jsonl",
+"id": "el_l1",
+"seed": 664431,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 100,
+"lang": "el",
+"file": "out/v31/lora_orpo_lora_lpfchan31.jsonl",
+"id": "el_s3",
+"seed": 327610,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 101,
+"lang": "el",
+"file": "out/v31/lora_orpo_lora_lpfchan31_script_guard.jsonl",
+"id": "el_s2",
+"seed": 924874,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 102,
+"lang": "ar",
+"file": "out/main/stock.jsonl",
+"id": "ar_s2",
+"seed": 601150,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 103,
+"lang": "ar",
+"file": "out/main/stock.jsonl",
+"id": "ar_s1",
+"seed": 766331,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 104,
+"lang": "ar",
+"file": "out/main/stock.jsonl",
+"id": "ar_l1",
+"seed": 857752,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 105,
+"lang": "ar",
+"file": "out/main/stock.jsonl",
+"id": "ar_l2",
+"seed": 38610,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 106,
+"lang": "ar",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "ar_l1",
+"seed": 857755,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 107,
+"lang": "ar",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "ar_l2",
+"seed": 38614,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 108,
+"lang": "ar",
+"file": "out/main/stock.jsonl",
+"id": "ar_l3",
+"seed": 686515,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 109,
+"lang": "ar",
+"file": "out/main/stock.jsonl",
+"id": "ar_s3",
+"seed": 183330,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 110,
+"lang": "ar",
+"file": "out/main/stock.jsonl",
+"id": "ar_l2",
+"seed": 38611,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 111,
+"lang": "ar",
+"file": "out/orpo_b/lora_orpo_script_guard.jsonl",
+"id": "ar_l2",
+"seed": 38611,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 112,
+"lang": "ar",
+"file": "out/main/stock.jsonl",
+"id": "ar_l3",
+"seed": 686514,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 113,
+"lang": "ar",
+"file": "out/orpo_b/lora_orpo_lora_lpfchan_script_guard.jsonl",
+"id": "ar_s1",
+"seed": 766330,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 114,
+"lang": "ar",
+"file": "out/orpo_b/lora_orpo_lora_lpfchan.jsonl",
+"id": "ar_l1",
+"seed": 857750,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 115,
+"lang": "ar",
+"file": "out/orpo_b/lora_orpo_script_guard.jsonl",
+"id": "ar_l2",
+"seed": 38610,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 116,
+"lang": "ar",
+"file": "out/v31/lora_orpo_lora_lpfchan31_script_guard.jsonl",
+"id": "ar_s2",
+"seed": 601151,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 117,
+"lang": "ar",
+"file": "out/main/lora_lpfchan_script_guard.jsonl",
+"id": "ar_l1",
+"seed": 857751,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 118,
+"lang": "he",
+"file": "out/main/lora_lpfchan.jsonl",
+"id": "he_l1",
+"seed": 765761,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 119,
+"lang": "he",
+"file": "out/main/stock.jsonl",
+"id": "he_l1",
+"seed": 765760,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 120,
+"lang": "he",
+"file": "out/main/stock.jsonl",
+"id": "he_s2",
+"seed": 865880,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 121,
+"lang": "he",
+"file": "out/main/stock.jsonl",
+"id": "he_l2",
+"seed": 782505,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 122,
+"lang": "he",
+"file": "out/main/script_guard.jsonl",
+"id": "he_l3",
+"seed": 402761,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 123,
+"lang": "he",
+"file": "out/main/script_guard.jsonl",
+"id": "he_s2",
+"seed": 865881,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 124,
+"lang": "he",
+"file": "out/main/stock.jsonl",
+"id": "he_l1",
+"seed": 765761,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 125,
+"lang": "he",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "he_l2",
+"seed": 782505,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 126,
+"lang": "he",
+"file": "out/orpo_b/lora_orpo_lora_lpfchan.jsonl",
+"id": "he_l3",
+"seed": 402760,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 127,
+"lang": "he",
+"file": "out/main/script_guard.jsonl",
+"id": "he_l1",
+"seed": 765760,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 128,
+"lang": "he",
+"file": "out/main/lora_lpfchan.jsonl",
+"id": "he_s2",
+"seed": 865880,
+"flagged": false,
+"label": "missed_leak",
+"note": "English word at the end of a line ('minds.'): the between-two-native-words rule needs a native word after it"
+},
+{
+"n": 129,
+"lang": "he",
+"file": "out/main/stock.jsonl",
+"id": "he_s3",
+"seed": 989942,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 130,
+"lang": "he",
+"file": "out/v31/lora_orpo_lora_lpfchan31_script_guard.jsonl",
+"id": "he_l2",
+"seed": 782500,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 131,
+"lang": "he",
+"file": "out/v31/lora_orpo_lora_lpfchan31.jsonl",
+"id": "he_l2",
+"seed": 782502,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 132,
+"lang": "he",
+"file": "out/main/lora_lpfchan_script_guard.jsonl",
+"id": "he_l1",
+"seed": 765760,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 133,
+"lang": "he",
+"file": "out/main/lora_lpfchan.jsonl",
+"id": "he_s2",
+"seed": 865881,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 134,
+"lang": "hi",
+"file": "out/main/stock.jsonl",
+"id": "hi_l2",
+"seed": 400341,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 135,
+"lang": "hi",
+"file": "out/main/stock.jsonl",
+"id": "hi_s2",
+"seed": 753964,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 136,
+"lang": "hi",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "hi_s2",
+"seed": 753963,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 137,
+"lang": "hi",
+"file": "out/main/lora_lpfchan.jsonl",
+"id": "hi_l2",
+"seed": 400340,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 138,
+"lang": "hi",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "hi_s2",
+"seed": 753962,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 139,
+"lang": "hi",
+"file": "out/main/stock.jsonl",
+"id": "hi_l3",
+"seed": 875005,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 140,
+"lang": "hi",
+"file": "out/main/stock.jsonl",
+"id": "hi_l1",
+"seed": 102161,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 141,
+"lang": "hi",
+"file": "out/main/stock.jsonl",
+"id": "hi_l2",
+"seed": 400345,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 142,
+"lang": "hi",
+"file": "out/main/stock.jsonl",
+"id": "hi_s1",
+"seed": 199022,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 143,
+"lang": "hi",
+"file": "out/main/stock.jsonl",
+"id": "hi_l3",
+"seed": 875003,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 144,
+"lang": "hi",
+"file": "out/orpo_b/lora_orpo_script_guard.jsonl",
+"id": "hi_s2",
+"seed": 753961,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 145,
+"lang": "hi",
+"file": "out/v31/lora_orpo_lora_lpfchan31.jsonl",
+"id": "hi_l2",
+"seed": 400341,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 146,
+"lang": "hi",
+"file": "out/v31/lora_orpo_lora_lpfchan31_script_guard.jsonl",
+"id": "hi_l3",
+"seed": 875002,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 147,
+"lang": "hi",
+"file": "out/main/stock.jsonl",
+"id": "hi_s1",
+"seed": 199024,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 148,
+"lang": "hi",
+"file": "out/v31/lora_orpo_lora_lpfchan31.jsonl",
+"id": "hi_l2",
+"seed": 400343,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 149,
+"lang": "hi",
+"file": "out/orpo_b/lora_orpo_lora_lpfchan_script_guard.jsonl",
+"id": "hi_l2",
+"seed": 400341,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 150,
+"lang": "th",
+"file": "out/ext/lora_lpfchan.jsonl",
+"id": "th_s8",
+"seed": 245402,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 151,
+"lang": "th",
+"file": "out/ext/lora_lpfchan.jsonl",
+"id": "th_s1",
+"seed": 754562,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 152,
+"lang": "th",
+"file": "out/v31/lora_lpfchan31_script_guard.jsonl",
+"id": "th_l1",
+"seed": 834621,
+"flagged": true,
+"label": "false_positive",
+"note": "English glosses of technical terms in parentheses"
+},
+{
+"n": 153,
+"lang": "th",
+"file": "out/ext/lora_lpfchan31.jsonl",
+"id": "th_s6",
+"seed": 253791,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 154,
+"lang": "th",
+"file": "out/ext/stock.jsonl",
+"id": "th_s5",
+"seed": 194332,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 155,
+"lang": "th",
+"file": "out/main/stock.jsonl",
+"id": "th_l3",
+"seed": 667383,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 156,
+"lang": "th",
+"file": "out/ext/stock.jsonl",
+"id": "th_s3",
+"seed": 166602,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 157,
+"lang": "th",
+"file": "out/main/stock.jsonl",
+"id": "th_l2",
+"seed": 502363,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 158,
+"lang": "th",
+"file": "out/orpo_b/lora_orpo_lora_lpfchan.jsonl",
+"id": "th_l2",
+"seed": 502361,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 159,
+"lang": "th",
+"file": "out/ext/lora_lpfchan31.jsonl",
+"id": "th_s3",
+"seed": 166600,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 160,
+"lang": "th",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "th_s1",
+"seed": 754564,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 161,
+"lang": "th",
+"file": "out/v31/lora_orpo_lora_lpfchan31.jsonl",
+"id": "th_s3",
+"seed": 166603,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 162,
+"lang": "th",
+"file": "out/main/lora_lpfchan_script_guard.jsonl",
+"id": "th_l3",
+"seed": 667380,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 163,
+"lang": "th",
+"file": "out/ext/lora_orpo_lora_lpfchan31.jsonl",
+"id": "th_s6",
+"seed": 253790,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 164,
+"lang": "th",
+"file": "out/ext/lora_lpfchan.jsonl",
+"id": "th_s5",
+"seed": 194332,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 165,
+"lang": "th",
+"file": "out/ext/lora_orpo_lora_lpfchan.jsonl",
+"id": "th_s8",
+"seed": 245400,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 166,
+"lang": "ko",
+"file": "out/ext/lora_orpo_lora_lpfchan31.jsonl",
+"id": "ko_s10",
+"seed": 171610,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 167,
+"lang": "ko",
+"file": "out/v31/lora_orpo_lora_lpfchan31.jsonl",
+"id": "ko_l1",
+"seed": 311480,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 168,
+"lang": "ko",
+"file": "out/ext/stock.jsonl",
+"id": "ko_s8",
+"seed": 121502,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 169,
+"lang": "ko",
+"file": "out/ext/stock.jsonl",
+"id": "ko_s2",
+"seed": 996961,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 170,
+"lang": "ko",
+"file": "out/ext/lora_lpfchan.jsonl",
+"id": "ko_s2",
+"seed": 996960,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 171,
+"lang": "ko",
+"file": "out/ext/stock.jsonl",
+"id": "ko_s3",
+"seed": 341101,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 172,
+"lang": "ko",
+"file": "out/orpo_b/lora_orpo.jsonl",
+"id": "ko_s3",
+"seed": 341101,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 173,
+"lang": "ko",
+"file": "out/ext/lora_orpo.jsonl",
+"id": "ko_s10",
+"seed": 171612,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 174,
+"lang": "ko",
+"file": "out/orpo_b/lora_orpo.jsonl",
+"id": "ko_l2",
+"seed": 779420,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 175,
+"lang": "ko",
+"file": "out/ext/lora_lpfchan31.jsonl",
+"id": "ko_s3",
+"seed": 341100,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 176,
+"lang": "ko",
+"file": "out/ext/lora_lpfchan.jsonl",
+"id": "ko_s1",
+"seed": 243461,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 177,
+"lang": "ko",
+"file": "out/ext/lora_orpo.jsonl",
+"id": "ko_s5",
+"seed": 280190,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 178,
+"lang": "ko",
+"file": "out/v31/lora_orpo_lora_lpfchan31_script_guard.jsonl",
+"id": "ko_l1",
+"seed": 311484,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 179,
+"lang": "ko",
+"file": "out/ext/lora_lpfchan.jsonl",
+"id": "ko_s6",
+"seed": 46972,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 180,
+"lang": "ko",
+"file": "out/main/script_guard.jsonl",
+"id": "ko_s3",
+"seed": 341101,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 181,
+"lang": "ko",
+"file": "out/ext/lora_orpo_lora_lpfchan.jsonl",
+"id": "ko_s5",
+"seed": 280191,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 182,
+"lang": "ja",
+"file": "out/main/stock.jsonl",
+"id": "ja_l1",
+"seed": 63191,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 183,
+"lang": "ja",
+"file": "out/main/stock.jsonl",
+"id": "ja_l3",
+"seed": 590194,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 184,
+"lang": "ja",
+"file": "out/main/script_guard.jsonl",
+"id": "ja_l2",
+"seed": 590930,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 185,
+"lang": "ja",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "ja_l2",
+"seed": 590935,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 186,
+"lang": "ja",
+"file": "out/ext/stock.jsonl",
+"id": "ja_s2",
+"seed": 487232,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 187,
+"lang": "ja",
+"file": "out/ext/lora_lpfchan31.jsonl",
+"id": "ja_s2",
+"seed": 487230,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 188,
+"lang": "ja",
+"file": "out/ext/lora_orpo_lora_lpfchan.jsonl",
+"id": "ja_s3",
+"seed": 977572,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 189,
+"lang": "ja",
+"file": "out/ext/lora_orpo.jsonl",
+"id": "ja_s2",
+"seed": 487232,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 190,
+"lang": "ja",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "ja_s3",
+"seed": 977573,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 191,
+"lang": "ja",
+"file": "out/ext/lora_orpo_lora_lpfchan.jsonl",
+"id": "ja_s1",
+"seed": 245371,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 192,
+"lang": "ja",
+"file": "out/orpo_b/lora_orpo_lora_lpfchan_script_guard.jsonl",
+"id": "ja_s1",
+"seed": 245371,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 193,
+"lang": "ja",
+"file": "out/ext/lora_orpo_lora_lpfchan31.jsonl",
+"id": "ja_s10",
+"seed": 426291,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 194,
+"lang": "ja",
+"file": "out/orpo_b/lora_orpo_script_guard.jsonl",
+"id": "ja_s3",
+"seed": 977570,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 195,
+"lang": "ja",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "ja_l2",
+"seed": 590932,
+"flagged": false,
+"label": "missed_leak",
+"note": "a Chinese word written with characters that Japanese also has (爆炸 for 爆発)"
+},
+{
+"n": 196,
+"lang": "ja",
+"file": "out/v31/lora_orpo_lora_lpfchan31.jsonl",
+"id": "ja_s2",
+"seed": 487231,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 197,
+"lang": "ja",
+"file": "out/ext/lora_lpfchan.jsonl",
+"id": "ja_s10",
+"seed": 426291,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 198,
+"lang": "zh",
+"file": "out/main/stock.jsonl",
+"id": "zh_l2",
+"seed": 903011,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 199,
+"lang": "zh",
+"file": "out/main/stock.jsonl",
+"id": "zh_l2",
+"seed": 903012,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 200,
+"lang": "zh",
+"file": "out/main/stock.jsonl",
+"id": "zh_l2",
+"seed": 903014,
+"flagged": true,
+"label": "borderline",
+"note": "a quoted English phrase followed by its translation"
+},
+{
+"n": 201,
+"lang": "zh",
+"file": "out/main/lora_lpfchan.jsonl",
+"id": "zh_l1",
+"seed": 453831,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 202,
+"lang": "zh",
+"file": "out/main/stock.jsonl",
+"id": "zh_l2",
+"seed": 903013,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 203,
+"lang": "zh",
+"file": "out/main/lora_lpfchan.jsonl",
+"id": "zh_l1",
+"seed": 453830,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 204,
+"lang": "zh",
+"file": "out/main/stock.jsonl",
+"id": "zh_l2",
+"seed": 903010,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 205,
+"lang": "zh",
+"file": "out/main/script_guard.jsonl",
+"id": "zh_l2",
+"seed": 903010,
+"flagged": true,
+"label": "borderline",
+"note": "a quoted English phrase followed by its translation"
+},
+{
+"n": 206,
+"lang": "zh",
+"file": "out/orpo_b/lora_orpo_lora_lpfchan.jsonl",
+"id": "zh_l2",
+"seed": 903011,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 207,
+"lang": "zh",
+"file": "out/main/stock.jsonl",
+"id": "zh_s1",
+"seed": 688650,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 208,
+"lang": "zh",
+"file": "out/v31/lora_orpo_lora_lpfchan31.jsonl",
+"id": "zh_s1",
+"seed": 688654,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 209,
+"lang": "zh",
+"file": "out/v31/lora_orpo_lora_lpfchan31_script_guard.jsonl",
+"id": "zh_s3",
+"seed": 85330,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 210,
+"lang": "zh",
+"file": "out/orpo_b/lora_orpo_script_guard.jsonl",
+"id": "zh_s1",
+"seed": 688650,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 211,
+"lang": "zh",
+"file": "out/v31/lora_orpo_lora_lpfchan31.jsonl",
+"id": "zh_s2",
+"seed": 82354,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 212,
+"lang": "zh",
+"file": "out/main/stock.jsonl",
+"id": "zh_l1",
+"seed": 453831,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 213,
+"lang": "zh",
+"file": "out/orpo_b/lora_orpo_script_guard.jsonl",
+"id": "zh_s3",
+"seed": 85331,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 214,
+"lang": "zh-Hant",
+"file": "out/ext/lora_lpfchan.jsonl",
+"id": "zh-Hant_s1",
+"seed": 286041,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 215,
+"lang": "zh-Hant",
+"file": "out/ext/stock.jsonl",
+"id": "zh-Hant_s8",
+"seed": 525761,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 216,
+"lang": "zh-Hant",
+"file": "out/ext/lora_orpo.jsonl",
+"id": "zh-Hant_s1",
+"seed": 286040,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 217,
+"lang": "zh-Hant",
+"file": "out/ext/lora_orpo.jsonl",
+"id": "zh-Hant_s6",
+"seed": 112312,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 218,
+"lang": "zh-Hant",
+"file": "out/main/lora_lpfchan_script_guard.jsonl",
+"id": "zh-Hant_l1",
+"seed": 938661,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 219,
+"lang": "zh-Hant",
+"file": "out/v31/lora_lpfchan31.jsonl",
+"id": "zh-Hant_s1",
+"seed": 286042,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 220,
+"lang": "zh-Hant",
+"file": "out/ext/lora_lpfchan.jsonl",
+"id": "zh-Hant_s1",
+"seed": 286042,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 221,
+"lang": "zh-Hant",
+"file": "out/main/stock.jsonl",
+"id": "zh-Hant_s3",
+"seed": 524722,
+"flagged": true,
+"label": "leak",
+"note": ""
+},
+{
+"n": 222,
+"lang": "zh-Hant",
+"file": "out/v31/lora_orpo_lora_lpfchan31.jsonl",
+"id": "zh-Hant_l3",
+"seed": 290702,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 223,
+"lang": "zh-Hant",
+"file": "out/v31/lora_orpo_lora_lpfchan31_script_guard.jsonl",
+"id": "zh-Hant_l3",
+"seed": 290705,
+"flagged": false,
+"label": "missed_leak",
+"note": "只 used as the measure word 隻: the Simplified form is also a Traditional character with another meaning"
+},
+{
+"n": 224,
+"lang": "zh-Hant",
+"file": "out/main/lora_lpfchan.jsonl",
+"id": "zh-Hant_l2",
+"seed": 931521,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 225,
+"lang": "zh-Hant",
+"file": "out/orpo_b/lora_orpo_lora_lpfchan_script_guard.jsonl",
+"id": "zh-Hant_l1",
+"seed": 938661,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 226,
+"lang": "zh-Hant",
+"file": "out/orpo_b/lora_orpo.jsonl",
+"id": "zh-Hant_l1",
+"seed": 938661,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 227,
+"lang": "zh-Hant",
+"file": "out/orpo_b/lora_orpo_lora_lpfchan_script_guard.jsonl",
+"id": "zh-Hant_s3",
+"seed": 524721,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 228,
+"lang": "zh-Hant",
+"file": "out/orpo_b/lora_orpo_lora_lpfchan.jsonl",
+"id": "zh-Hant_s2",
+"seed": 898940,
+"flagged": false,
+"label": "clean",
+"note": ""
+},
+{
+"n": 229,
+"lang": "zh-Hant",
+"file": "out/ext/stock.jsonl",
+"id": "zh-Hant_s7",
+"seed": 658410,
+"flagged": false,
+"label": "clean",
+"note": ""
+}
+]

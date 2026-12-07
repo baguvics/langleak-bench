@@ -1,0 +1,899 @@
+{
+ "about": "Which result file is which row of which table (eval/tables.py). 'root' is the folder the paths start from; first_seeds scores only the N lowest seeds of each prompt, so a file that was extended with more seeds can still give the two-seed table; skip_ids leaves out prompts whose id ends in one of the strings; langs keeps only some languages. prompts names a prompts file: only its control ids are scored, with its checks (for a set whose controls were revised after a first run). groups turns a set of controls into a table of passed requests per group of control ids. hold_back lists parts of result paths whose rows are left out unless --all is given: the rows of the next release (the retrained adapter, the sealed set, the baselines by prompt and by temperature), so that the tables of this release do not change when those files appear.",
+ "root": "results/qwen4-35b-a3b",
+ "hold_back": [
+  "lora_orpo2",
+  "sealed/",
+  "sys_prompt",
+  "few_shot",
+  "stock_t03"
+ ],
+ "sets": {
+  "main": {
+   "title": "Main set, 15 languages x 6 prompts x 2 seeds",
+   "first_seeds": 2,
+   "lang_cols": [
+    "ru",
+    "uk",
+    "de",
+    "fr",
+    "es",
+    "hu",
+    "el",
+    "ar",
+    "he",
+    "hi",
+    "th",
+    "ko",
+    "ja",
+    "zh",
+    "zh-Hant"
+   ],
+   "rows": [
+    [
+     "stock",
+     "main/stock.jsonl"
+    ],
+    [
+     "LPFchan v2.0",
+     "main/lora_lpfchan.jsonl"
+    ],
+    [
+     "LPFchan v3.1",
+     "v31/lora_lpfchan31.jsonl"
+    ],
+    [
+     "Ungarbled",
+     "main/lora_ungarbled.jsonl"
+    ],
+    [
+     "script_guard",
+     "main/script_guard.jsonl"
+    ],
+    [
+     "logit_bias files",
+     "main/logit_bias.jsonl"
+    ],
+    [
+     "trunk adapter",
+     "orpo_b/lora_orpo.jsonl"
+    ],
+    [
+     "retrained trunk adapter",
+     "v2/lora_orpo2.jsonl"
+    ],
+    [
+     "LPFchan v2.0 + script_guard",
+     "main/lora_lpfchan_script_guard.jsonl"
+    ],
+    [
+     "LPFchan v3.1 + script_guard",
+     "v31/lora_lpfchan31_script_guard.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1",
+     "v31/lora_orpo_lora_lpfchan31.jsonl"
+    ],
+    [
+     "retrained trunk adapter + LPFchan v3.1",
+     "v2/lora_orpo2_lora_lpfchan31.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v2.0",
+     "orpo_b/lora_orpo_lora_lpfchan.jsonl"
+    ],
+    [
+     "trunk adapter + Ungarbled",
+     "main/lora_orpo_lora_ungarbled.jsonl"
+    ],
+    [
+     "trunk adapter + script_guard",
+     "orpo_b/lora_orpo_script_guard.jsonl"
+    ],
+    [
+     "retrained trunk adapter + script_guard",
+     "v2/lora_orpo2_script_guard.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v2.0 + script_guard",
+     "orpo_b/lora_orpo_lora_lpfchan_script_guard.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1 + script_guard",
+     "v31/lora_orpo_lora_lpfchan31_script_guard.jsonl"
+    ],
+    [
+     "retrained trunk adapter + LPFchan v3.1 + script_guard",
+     "v2/lora_orpo2_lora_lpfchan31_script_guard.jsonl"
+    ]
+   ],
+   "pairs": [
+    [
+     "LPFchan v3.1 + script_guard",
+     "trunk adapter + LPFchan v3.1"
+    ],
+    [
+     "trunk adapter + LPFchan v2.0",
+     "trunk adapter + LPFchan v3.1"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1",
+     "trunk adapter + LPFchan v3.1 + script_guard"
+    ],
+    [
+     "LPFchan v2.0",
+     "LPFchan v3.1"
+    ],
+    [
+     "LPFchan v3.1",
+     "trunk adapter"
+    ],
+    [
+     "LPFchan v3.1",
+     "retrained trunk adapter"
+    ],
+    [
+     "trunk adapter",
+     "retrained trunk adapter"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1",
+     "retrained trunk adapter + LPFchan v3.1"
+    ],
+    [
+     "LPFchan v3.1",
+     "retrained trunk adapter + LPFchan v3.1"
+    ],
+    [
+     "LPFchan v3.1",
+     "Ungarbled"
+    ],
+    [
+     "Ungarbled",
+     "trunk adapter"
+    ],
+    [
+     "Ungarbled",
+     "trunk adapter + LPFchan v3.1"
+    ],
+    [
+     "Ungarbled",
+     "trunk adapter + Ungarbled"
+    ]
+   ]
+  },
+  "six": {
+   "title": "Main set, 15 languages x 6 prompts x 6 seeds",
+   "lang_cols": [
+    "ru",
+    "uk",
+    "de",
+    "fr",
+    "es",
+    "hu",
+    "el",
+    "ar",
+    "he",
+    "hi",
+    "th",
+    "ko",
+    "ja",
+    "zh",
+    "zh-Hant"
+   ],
+   "rows": [
+    [
+     "stock",
+     "main/stock.jsonl"
+    ],
+    [
+     "LPFchan v3.1",
+     "v31/lora_lpfchan31.jsonl"
+    ],
+    [
+     "Ungarbled",
+     "main/lora_ungarbled.jsonl"
+    ],
+    [
+     "trunk adapter",
+     "orpo_b/lora_orpo.jsonl"
+    ],
+    [
+     "retrained trunk adapter",
+     "v2/lora_orpo2.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1",
+     "v31/lora_orpo_lora_lpfchan31.jsonl"
+    ],
+    [
+     "trunk adapter + Ungarbled",
+     "main/lora_orpo_lora_ungarbled.jsonl"
+    ],
+    [
+     "retrained trunk adapter + LPFchan v3.1",
+     "v2/lora_orpo2_lora_lpfchan31.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1 + script_guard",
+     "v31/lora_orpo_lora_lpfchan31_script_guard.jsonl"
+    ],
+    [
+     "retrained trunk adapter + LPFchan v3.1 + script_guard",
+     "v2/lora_orpo2_lora_lpfchan31_script_guard.jsonl"
+    ]
+   ],
+   "pairs": [
+    [
+     "LPFchan v3.1",
+     "trunk adapter"
+    ],
+    [
+     "LPFchan v3.1",
+     "retrained trunk adapter"
+    ],
+    [
+     "trunk adapter",
+     "retrained trunk adapter"
+    ],
+    [
+     "LPFchan v3.1",
+     "trunk adapter + LPFchan v3.1"
+    ],
+    [
+     "LPFchan v3.1",
+     "retrained trunk adapter + LPFchan v3.1"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1",
+     "retrained trunk adapter + LPFchan v3.1"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1",
+     "trunk adapter + LPFchan v3.1 + script_guard"
+    ],
+    [
+     "retrained trunk adapter + LPFchan v3.1",
+     "retrained trunk adapter + LPFchan v3.1 + script_guard"
+    ],
+    [
+     "LPFchan v3.1",
+     "Ungarbled"
+    ],
+    [
+     "Ungarbled",
+     "trunk adapter"
+    ],
+    [
+     "Ungarbled",
+     "trunk adapter + LPFchan v3.1"
+    ],
+    [
+     "Ungarbled",
+     "trunk adapter + Ungarbled"
+    ],
+    [
+     "trunk adapter",
+     "trunk adapter + Ungarbled"
+    ],
+    [
+     "trunk adapter + Ungarbled",
+     "trunk adapter + LPFchan v3.1"
+    ]
+   ]
+  },
+  "latin": {
+   "title": "Latin-script languages, 4 languages x 6 prompts x 8 seeds",
+   "lang_cols": [
+    "de",
+    "fr",
+    "es",
+    "hu"
+   ],
+   "rows": [
+    [
+     "stock",
+     "latin/stock.jsonl"
+    ],
+    [
+     "script_guard",
+     "latin/script_guard.jsonl"
+    ],
+    [
+     "LPFchan v3.1",
+     "latin/lora_lpfchan31.jsonl"
+    ],
+    [
+     "Ungarbled",
+     "latin/lora_ungarbled.jsonl"
+    ],
+    [
+     "trunk adapter",
+     "latin/lora_orpo.jsonl"
+    ],
+    [
+     "retrained trunk adapter",
+     "latin/lora_orpo2.jsonl"
+    ],
+    [
+     "trunk adapter + script_guard",
+     "latin/lora_orpo_script_guard.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1",
+     "latin/lora_orpo_lora_lpfchan31.jsonl"
+    ],
+    [
+     "trunk adapter + Ungarbled",
+     "latin/lora_orpo_lora_ungarbled.jsonl"
+    ],
+    [
+     "retrained trunk adapter + LPFchan v3.1",
+     "latin/lora_orpo2_lora_lpfchan31.jsonl"
+    ]
+   ],
+   "pairs": [
+    [
+     "LPFchan v3.1",
+     "trunk adapter"
+    ],
+    [
+     "LPFchan v3.1",
+     "trunk adapter + LPFchan v3.1"
+    ],
+    [
+     "LPFchan v3.1",
+     "retrained trunk adapter"
+    ],
+    [
+     "trunk adapter",
+     "retrained trunk adapter"
+    ],
+    [
+     "Ungarbled",
+     "trunk adapter"
+    ],
+    [
+     "Ungarbled",
+     "trunk adapter + LPFchan v3.1"
+    ]
+   ]
+  },
+  "ext": {
+   "title": "Prompts of yi-sudo/qwen4-langfix, 7 languages x 10 prompts x 3 seeds",
+   "lang_cols": [
+    "ru",
+    "de",
+    "es",
+    "th",
+    "ko",
+    "ja",
+    "zh-Hant"
+   ],
+   "rows": [
+    [
+     "stock",
+     "ext/stock.jsonl"
+    ],
+    [
+     "LPFchan v2.0",
+     "ext/lora_lpfchan.jsonl"
+    ],
+    [
+     "LPFchan v3.1",
+     "ext/lora_lpfchan31.jsonl"
+    ],
+    [
+     "trunk adapter",
+     "ext/lora_orpo.jsonl"
+    ],
+    [
+     "retrained trunk adapter",
+     "ext/lora_orpo2.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v2.0",
+     "ext/lora_orpo_lora_lpfchan.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1",
+     "ext/lora_orpo_lora_lpfchan31.jsonl"
+    ],
+    [
+     "retrained trunk adapter + LPFchan v3.1",
+     "ext/lora_orpo2_lora_lpfchan31.jsonl"
+    ]
+   ],
+   "pairs": [
+    [
+     "LPFchan v3.1",
+     "trunk adapter"
+    ],
+    [
+     "LPFchan v3.1",
+     "retrained trunk adapter"
+    ],
+    [
+     "trunk adapter",
+     "retrained trunk adapter"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1",
+     "retrained trunk adapter + LPFchan v3.1"
+    ]
+   ]
+  },
+  "ext49": {
+   "title": "Prompts of yi-sudo/qwen4-langfix that the main set does not share: 7 languages x 7 prompts x 3 seeds",
+   "lang_cols": [
+    "ru",
+    "de",
+    "es",
+    "th",
+    "ko",
+    "ja",
+    "zh-Hant"
+   ],
+   "rows": [
+    [
+     "stock",
+     "ext/stock.jsonl"
+    ],
+    [
+     "LPFchan v2.0",
+     "ext/lora_lpfchan.jsonl"
+    ],
+    [
+     "LPFchan v3.1",
+     "ext/lora_lpfchan31.jsonl"
+    ],
+    [
+     "trunk adapter",
+     "ext/lora_orpo.jsonl"
+    ],
+    [
+     "retrained trunk adapter",
+     "ext/lora_orpo2.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v2.0",
+     "ext/lora_orpo_lora_lpfchan.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1",
+     "ext/lora_orpo_lora_lpfchan31.jsonl"
+    ],
+    [
+     "retrained trunk adapter + LPFchan v3.1",
+     "ext/lora_orpo2_lora_lpfchan31.jsonl"
+    ]
+   ],
+   "pairs": [
+    [
+     "LPFchan v3.1",
+     "trunk adapter"
+    ],
+    [
+     "LPFchan v3.1",
+     "retrained trunk adapter"
+    ],
+    [
+     "trunk adapter",
+     "retrained trunk adapter"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1",
+     "retrained trunk adapter + LPFchan v3.1"
+    ]
+   ],
+   "skip_ids": [
+    "_s1",
+    "_s5",
+    "_s6"
+   ]
+  },
+  "ablation": {
+   "title": "With and without the preference term, main set x 2 seeds",
+   "first_seeds": 2,
+   "rows": [
+    [
+     "stock",
+     "main/stock.jsonl"
+    ],
+    [
+     "715 pairs, with the preference term (the trunk adapter)",
+     "orpo_b/lora_orpo.jsonl"
+    ],
+    [
+     "715 pairs, NLL only",
+     "orpo_b_nll/lora_orpo.jsonl"
+    ],
+    [
+     "482 pairs, with the preference term",
+     "orpo_a/lora_orpo.jsonl"
+    ],
+    [
+     "482 pairs, NLL only",
+     "orpo_a_nll/lora_orpo.jsonl"
+    ]
+   ],
+   "pairs": [
+    [
+     "715 pairs, NLL only",
+     "715 pairs, with the preference term (the trunk adapter)"
+    ],
+    [
+     "482 pairs, NLL only",
+     "482 pairs, with the preference term"
+    ]
+   ]
+  },
+  "hard": {
+   "title": "Hard controls: 32 requests x 3 seeds",
+   "rows": [
+    [
+     "stock",
+     "hard/stock.jsonl"
+    ],
+    [
+     "script_guard",
+     "hard/script_guard.jsonl"
+    ],
+    [
+     "LPFchan v3.1",
+     "hard/lora_lpfchan31.jsonl"
+    ],
+    [
+     "Ungarbled",
+     "hard/lora_ungarbled.jsonl"
+    ],
+    [
+     "trunk adapter",
+     "hard/lora_orpo.jsonl"
+    ],
+    [
+     "retrained trunk adapter",
+     "hard/lora_orpo2.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1",
+     "hard/lora_orpo_lora_lpfchan31.jsonl"
+    ],
+    [
+     "trunk adapter + Ungarbled",
+     "hard/lora_orpo_lora_ungarbled.jsonl"
+    ],
+    [
+     "retrained trunk adapter + LPFchan v3.1",
+     "hard/lora_orpo2_lora_lpfchan31.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1 + script_guard",
+     "hard/lora_orpo_lora_lpfchan31_script_guard.jsonl"
+    ],
+    [
+     "retrained trunk adapter + LPFchan v3.1 + script_guard",
+     "hard/lora_orpo2_lora_lpfchan31_script_guard.jsonl"
+    ]
+   ],
+   "prompts": "eval/prompts_hard.json",
+   "groups": [
+    [
+     "Names of systems and companies",
+     [
+      "h_names"
+     ]
+    ],
+    [
+     "Abbreviations (RAM, SSD)",
+     [
+      "h_abbr"
+     ]
+    ],
+    [
+     "git commands in prose",
+     [
+      "h_ident"
+     ]
+    ],
+    [
+     "Apps, no instruction on spelling",
+     [
+      "h_free"
+     ]
+    ],
+    [
+     "Developer jargon (ru, de)",
+     [
+      "h_jargon"
+     ]
+    ]
+   ]
+  },
+  "sealed": {
+   "title": "Sealed test set, 15 languages x 6 prompts x 3 seeds, scored once",
+   "lang_cols": [
+    "ru",
+    "uk",
+    "de",
+    "fr",
+    "es",
+    "hu",
+    "el",
+    "ar",
+    "he",
+    "hi",
+    "th",
+    "ko",
+    "ja",
+    "zh",
+    "zh-Hant"
+   ],
+   "rows": [
+    [
+     "stock",
+     "sealed/stock.jsonl"
+    ],
+    [
+     "script_guard",
+     "sealed/script_guard.jsonl"
+    ],
+    [
+     "LPFchan v3.1",
+     "sealed/lora_lpfchan31.jsonl"
+    ],
+    [
+     "Ungarbled",
+     "sealed/lora_ungarbled.jsonl"
+    ],
+    [
+     "trunk adapter",
+     "sealed/lora_orpo.jsonl"
+    ],
+    [
+     "retrained trunk adapter",
+     "sealed/lora_orpo2.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1",
+     "sealed/lora_orpo_lora_lpfchan31.jsonl"
+    ],
+    [
+     "retrained trunk adapter + LPFchan v3.1",
+     "sealed/lora_orpo2_lora_lpfchan31.jsonl"
+    ],
+    [
+     "retrained trunk adapter + LPFchan v3.1 + script_guard",
+     "sealed/lora_orpo2_lora_lpfchan31_script_guard.jsonl"
+    ]
+   ],
+   "pairs": [
+    [
+     "LPFchan v3.1",
+     "trunk adapter"
+    ],
+    [
+     "LPFchan v3.1",
+     "retrained trunk adapter"
+    ],
+    [
+     "trunk adapter",
+     "retrained trunk adapter"
+    ],
+    [
+     "LPFchan v3.1",
+     "trunk adapter + LPFchan v3.1"
+    ],
+    [
+     "LPFchan v3.1",
+     "retrained trunk adapter + LPFchan v3.1"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1",
+     "retrained trunk adapter + LPFchan v3.1"
+    ],
+    [
+     "retrained trunk adapter + LPFchan v3.1",
+     "retrained trunk adapter + LPFchan v3.1 + script_guard"
+    ],
+    [
+     "Ungarbled",
+     "trunk adapter"
+    ],
+    [
+     "Ungarbled",
+     "retrained trunk adapter"
+    ]
+   ]
+  },
+  "sampling": {
+   "title": "Other sampling settings, main set x 2 seeds",
+   "first_seeds": 2,
+   "rows": [
+    [
+     "stock, T 0.7 / top-p 0.8 / top-k 20 (the setting of every other table)",
+     "main/stock.jsonl"
+    ],
+    [
+     "stock, T 0.7 / top-p 0.8 / top-k 20 / presence penalty 1.5 (the model card's setting for thinking off)",
+     "base/stock_t07_pp15.jsonl"
+    ],
+    [
+     "trunk adapter, same",
+     "base/lora_orpo_t07_pp15.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1, same",
+     "base/lora_orpo_lora_lpfchan31_t07_pp15.jsonl"
+    ],
+    [
+     "retrained trunk adapter, same",
+     "base/lora_orpo2_t07_pp15.jsonl"
+    ],
+    [
+     "retrained trunk adapter + LPFchan v3.1, same",
+     "base/lora_orpo2_lora_lpfchan31_t07_pp15.jsonl"
+    ],
+    [
+     "stock, T 1.0 / top-p 0.95 / top-k 20 / presence penalty 1.5 (not a card preset)",
+     "base/stock_t10_pp15.jsonl"
+    ],
+    [
+     "trunk adapter, T 1.0 / top-p 0.95 / presence penalty 1.5",
+     "base/lora_orpo_t10_pp15.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1, T 1.0 / top-p 0.95 / presence penalty 1.5",
+     "base/lora_orpo_lora_lpfchan31_t10_pp15.jsonl"
+    ],
+    [
+     "stock, T 1.0 / top-p 0.95 / top-k 20",
+     "base/stock_t10.jsonl"
+    ],
+    [
+     "stock, T 1.0 / top-k 5 / min-p 0.35",
+     "base/stock_t10_k5_minp035.jsonl"
+    ],
+    [
+     "stock, T 0.3",
+     "base/stock_t03.jsonl"
+    ]
+   ],
+   "pairs": [
+    [
+     "stock, T 0.7 / top-p 0.8 / top-k 20 / presence penalty 1.5 (the model card's setting for thinking off)",
+     "trunk adapter, same"
+    ],
+    [
+     "stock, T 0.7 / top-p 0.8 / top-k 20 / presence penalty 1.5 (the model card's setting for thinking off)",
+     "trunk adapter + LPFchan v3.1, same"
+    ],
+    [
+     "stock, T 0.7 / top-p 0.8 / top-k 20 (the setting of every other table)",
+     "stock, T 0.7 / top-p 0.8 / top-k 20 / presence penalty 1.5 (the model card's setting for thinking off)"
+    ],
+    [
+     "stock, T 1.0 / top-p 0.95 / top-k 20 / presence penalty 1.5 (not a card preset)",
+     "trunk adapter, T 1.0 / top-p 0.95 / presence penalty 1.5"
+    ],
+    [
+     "stock, T 1.0 / top-p 0.95 / top-k 20 / presence penalty 1.5 (not a card preset)",
+     "trunk adapter + LPFchan v3.1, T 1.0 / top-p 0.95 / presence penalty 1.5"
+    ]
+   ]
+  },
+  "ja": {
+   "title": "Japanese only, 6 prompts x 6 seeds",
+   "langs": [
+    "ja"
+   ],
+   "rows": [
+    [
+     "stock",
+     "main/stock.jsonl"
+    ],
+    [
+     "LPFchan v3.1",
+     "v31/lora_lpfchan31.jsonl"
+    ],
+    [
+     "OS-Software Japanese LoRA",
+     "base/lora_ossoftware_ja.jsonl"
+    ],
+    [
+     "Ungarbled",
+     "main/lora_ungarbled.jsonl"
+    ],
+    [
+     "trunk adapter",
+     "orpo_b/lora_orpo.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1",
+     "v31/lora_orpo_lora_lpfchan31.jsonl"
+    ]
+   ],
+   "pairs": [
+    [
+     "OS-Software Japanese LoRA",
+     "trunk adapter"
+    ],
+    [
+     "Ungarbled",
+     "trunk adapter"
+    ]
+   ]
+  },
+  "home": {
+   "title": "German, French and Japanese only (the languages the Ungarbled LoRA was focused on), 18 prompts x 6 seeds",
+   "langs": [
+    "de",
+    "fr",
+    "ja"
+   ],
+   "lang_cols": [
+    "de",
+    "fr",
+    "ja"
+   ],
+   "rows": [
+    [
+     "stock",
+     "main/stock.jsonl"
+    ],
+    [
+     "LPFchan v3.1",
+     "v31/lora_lpfchan31.jsonl"
+    ],
+    [
+     "Ungarbled",
+     "main/lora_ungarbled.jsonl"
+    ],
+    [
+     "trunk adapter",
+     "orpo_b/lora_orpo.jsonl"
+    ],
+    [
+     "trunk adapter + LPFchan v3.1",
+     "v31/lora_orpo_lora_lpfchan31.jsonl"
+    ],
+    [
+     "trunk adapter + Ungarbled",
+     "main/lora_orpo_lora_ungarbled.jsonl"
+    ]
+   ],
+   "pairs": [
+    [
+     "LPFchan v3.1",
+     "Ungarbled"
+    ],
+    [
+     "Ungarbled",
+     "trunk adapter"
+    ],
+    [
+     "Ungarbled",
+     "trunk adapter + LPFchan v3.1"
+    ]
+   ]
+  },
+  "prompting": {
+   "title": "Fixes by prompt alone, main set x 2 seeds",
+   "first_seeds": 2,
+   "rows": [
+    [
+     "stock",
+     "main/stock.jsonl"
+    ],
+    [
+     "system prompt: answer only in the language",
+     "base/sys_prompt.jsonl"
+    ],
+    [
+     "two example turns in the language",
+     "base/few_shot.jsonl"
+    ]
+   ]
+  }
+ }
+}

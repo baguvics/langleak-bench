@@ -1,0 +1,8 @@
+# local paths, downloads and run outputs never go into the repo
+local.json
+local/
+third_party/
+data/
+out/
+__pycache__/
+*.pyc

@@ -1,0 +1,16 @@
+EvalPlus 0.3.1, evalplus/eval/__init__.py, function unsafe_execute: the special check for HumanEval/32
+(entry point find_zero) skips the two lines that mark a test as passed, so the task is reported as failed
+for every answer, the reference solution included. The copy used for the "patched" results differs from the
+release in these two added lines only:
+
+                     if dataset == "humaneval":
+                         if "find_zero" == entry_point:
+                             assert abs(_poly(*inp, out)) <= atol
++                            details[i] = True
++                            progress.value += 1
+                             continue
+
+Files here:
+  canonical-sanitized.jsonl, canonical-sanitized_eval_results.json   reference solutions, release as installed: 163 of 164
+  patched/*_eval_results.json                                        reference solutions, stock and trunk adapter with the patched copy
+  freeze.txt                                                         the packages of the scoring environment (Python 3.10.12)

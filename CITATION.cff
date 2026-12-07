@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use the benchmark, the detector or the published answers, please cite this repository."
+title: "langleak-bench: a benchmark for language leaks in the answers of multilingual language models"
+type: software
+authors:
+  - name: "baguvics"
+license: Apache-2.0
+repository-code: "https://github.com/baguvics/langleak-bench"

@@ -1,0 +1,26 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "One line of a result file (JSON lines), as written by eval/run_eval.py and eval/run_any.py",
+ "type": "object",
+ "required": ["variant", "lang", "id", "kind", "seed", "sampling", "prompt", "text"],
+ "properties": {
+  "variant": {"type": "string", "description": "label of the model or fix; one per file"},
+  "lang": {"type": "string", "description": "language code of the request, a key of LANGS in lfcore.py"},
+  "id": {"type": "string", "description": "prompt id: <lang>_<s1..s3|l1..l3> for answers, the control's id for controls"},
+  "kind": {"enum": ["short", "long", "control"]},
+  "seed": {"type": "integer", "description": "derived from id and repeat (run_eval.seed_of); the same for every variant, which is what makes the comparisons paired"},
+  "sampling": {"type": "string", "description": "name of a preset in eval/variants.json"},
+  "prompt": {"type": "string", "description": "the request text, unchanged from the prompt file"},
+  "check": {"type": ["object", "null"], "description": "for controls: what the answer must contain, copied from the prompt file"},
+  "text": {"type": "string", "description": "the answer; empty when the model only called a tool"},
+  "reasoning": {"type": "string", "description": "reasoning text when the server returns it separately; not scored"},
+  "tool_calls": {"type": "array", "description": "tool calls of the answer in the OpenAI format"},
+  "finish_reason": {"type": ["string", "null"]},
+  "n_tokens": {"type": ["integer", "null"], "description": "generated tokens, when the server reports them"},
+  "tok_s": {"type": ["number", "null"], "description": "generation speed, when the server reports it"},
+  "secs": {"type": "number", "description": "wall time of the request"},
+  "bench": {"type": "object", "description": "stamp of eval/benchver.py: version of the benchmark, sha256 of the prompts file, sha256 of eval/detect.py and lfcore.py. Written by the runners since version 0.1.0; the answer files published with 0.1.0 itself predate the field and get their version from results/MANIFEST.json. eval/check_submission.py requires it.",
+            "required": ["version", "prompts", "detector"],
+            "properties": {"version": {"type": "string"}, "prompts": {"type": "string"}, "detector": {"type": "object"}}}
+ }
+}

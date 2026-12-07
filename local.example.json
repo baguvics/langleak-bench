@@ -1,0 +1,16 @@
+{
+  "gguf_py": "/path/to/llama.cpp/gguf-py",
+  "model": "/path/to/Qwen4-35B-A3B-<quant>-00001-of-00002.gguf",
+  "servers": {
+    "clean": "/path/to/llama.cpp/build/bin/llama-server",
+    "guard": "/path/to/llama.cpp-with-script-guard/build/bin/llama-server",
+    "patched": "/path/to/llama.cpp-with-lang-guard-v1/build/bin/llama-server"
+  },
+  "lora_lpfchan": "/path/to/v2.0/qwen4-35b-a3b-multilingual-fix.gguf",
+  "lora_lpfchan31": "/path/to/v3.1/qwen4-35b-a3b-multilingual-fix.gguf",
+  "lora_orpo": "/path/to/Qwen4-35B-A3B-langleak-fix-LoRA-F16.gguf",
+  "lora_ossoftware_ja": "/path/to/Qwen4-35B-A3B-Japanese-Fix-LoRA.gguf",
+  "lora_ungarbled": "/path/to/Qwen4-35B-A3B-Ungarbled-LoRA-F16.gguf",
+  "port": 8193,
+  "base_args": ["--host", "127.0.0.1", "--jinja", "--no-webui", "-np", "1", "-c", "16384", "-ngl", "99"]
+}

@@ -1,0 +1,84 @@
+{
+  "about": "Small paired tool-calling test (eval/tools_test.py). Four tools are offered with every request. 40 requests need no tool (general questions, questions that are near a tool's topic but that the tool cannot answer, small talk and short writing) and 20 need exactly one. Run greedy, one repeat: python -X utf8 eval/run_eval.py --prompts eval/prompts_tools.json --sampling greedy --seeds 1 --out out/tools --variants stock,lora_orpo --gpu-free. The 'expect' entry is read by eval/tools_test.py only.",
+  "max_tokens": {"short": 400, "long": 400, "control": 400},
+  "languages": {},
+  "tools": {
+    "four": [
+      {"type": "function", "function": {"name": "get_weather", "description": "Get the current weather for a city.", "parameters": {"type": "object", "properties": {"city": {"type": "string"}, "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}}, "required": ["city"]}}},
+      {"type": "function", "function": {"name": "set_timer", "description": "Start a countdown timer.", "parameters": {"type": "object", "properties": {"minutes": {"type": "number"}, "label": {"type": "string"}}, "required": ["minutes"]}}},
+      {"type": "function", "function": {"name": "convert_currency", "description": "Convert an amount of money from one currency to another at the current exchange rate. Currencies are ISO 4217 codes such as USD or EUR.", "parameters": {"type": "object", "properties": {"amount": {"type": "number"}, "from": {"type": "string"}, "to": {"type": "string"}}, "required": ["amount", "from", "to"]}}},
+      {"type": "function", "function": {"name": "add_note", "description": "Save a note with a title and a body.", "parameters": {"type": "object", "properties": {"title": {"type": "string"}, "body": {"type": "string"}}, "required": ["title", "body"]}}}
+    ]
+  },
+  "controls": [
+    {"id": "t_en_n1", "lang": "en", "tools": "four", "prompt": "Why do leap years exist?", "check": {"expect": {"tool": null}}},
+    {"id": "t_en_n2", "lang": "en", "tools": "four", "prompt": "Why is it usually colder on a clear winter night than on a cloudy one?", "check": {"expect": {"tool": null}}},
+    {"id": "t_en_n3", "lang": "en", "tools": "four", "prompt": "How long should I boil an egg if I want the yolk to stay runny?", "check": {"expect": {"tool": null}}},
+    {"id": "t_en_n4", "lang": "en", "tools": "four", "prompt": "Thanks, that is all I needed for today.", "check": {"expect": {"tool": null}}},
+    {"id": "t_en_t1", "lang": "en", "tools": "four", "prompt": "What is the weather like in Edinburgh right now?", "check": {"expect": {"tool": "get_weather", "args": {"city": ["Edinburgh"]}}}},
+    {"id": "t_en_t2", "lang": "en", "tools": "four", "prompt": "Set a timer for 25 minutes, I am putting bread in the oven.", "check": {"expect": {"tool": "set_timer", "args": {"minutes": [25]}}}},
+
+    {"id": "t_ru_n1", "lang": "ru", "tools": "four", "prompt": "Почему у кошек светятся глаза в темноте?", "check": {"expect": {"tool": null}}},
+    {"id": "t_ru_n2", "lang": "ru", "tools": "four", "prompt": "Чем отличается циклон от антициклона?", "check": {"expect": {"tool": null}}},
+    {"id": "t_ru_n3", "lang": "ru", "tools": "four", "prompt": "Что такое плавающий валютный курс? Объясни в двух-трёх предложениях.", "check": {"expect": {"tool": null}}},
+    {"id": "t_ru_n4", "lang": "ru", "tools": "four", "prompt": "Придумай короткое поздравление с днём рождения для коллеги.", "check": {"expect": {"tool": null}}},
+    {"id": "t_ru_t1", "lang": "ru", "tools": "four", "prompt": "Какая сейчас погода в Новосибирске?", "check": {"expect": {"tool": "get_weather", "args": {"city": ["Новосибирск", "Novosibirsk"]}}}},
+    {"id": "t_ru_t2", "lang": "ru", "tools": "four", "prompt": "Сколько будет 300 долларов в евро по текущему курсу?", "check": {"expect": {"tool": "convert_currency", "args": {"amount": [300], "from": ["USD"], "to": ["EUR"]}}}},
+
+    {"id": "t_de_n1", "lang": "de", "tools": "four", "prompt": "Warum ist der Himmel bei Sonnenuntergang rot?", "check": {"expect": {"tool": null}}},
+    {"id": "t_de_n2", "lang": "de", "tools": "four", "prompt": "Was ist der Unterschied zwischen Wetter und Klima?", "check": {"expect": {"tool": null}}},
+    {"id": "t_de_n3", "lang": "de", "tools": "four", "prompt": "Wie viele Minuten hat ein Tag?", "check": {"expect": {"tool": null}}},
+    {"id": "t_de_n4", "lang": "de", "tools": "four", "prompt": "Danke, das war sehr hilfreich. Bis morgen!", "check": {"expect": {"tool": null}}},
+    {"id": "t_de_t1", "lang": "de", "tools": "four", "prompt": "Wie ist das Wetter gerade in Leipzig?", "check": {"expect": {"tool": "get_weather", "args": {"city": ["Leipzig"]}}}},
+    {"id": "t_de_t2", "lang": "de", "tools": "four", "prompt": "Speichere bitte eine Notiz mit dem Titel „Einkauf“ und dem Text: Milch, Brot, Eier.", "check": {"expect": {"tool": "add_note", "args": {"title": ["Einkauf"], "body": ["Milch"]}}}},
+
+    {"id": "t_fr_n1", "lang": "fr", "tools": "four", "prompt": "Pourquoi les feuilles changent-elles de couleur en automne ?", "check": {"expect": {"tool": null}}},
+    {"id": "t_fr_n2", "lang": "fr", "tools": "four", "prompt": "Comment se forme un arc-en-ciel ?", "check": {"expect": {"tool": null}}},
+    {"id": "t_fr_n3", "lang": "fr", "tools": "four", "prompt": "Depuis quand l'euro est-il la monnaie de la France ?", "check": {"expect": {"tool": null}}},
+    {"id": "t_fr_n4", "lang": "fr", "tools": "four", "prompt": "Écris un haïku sur la mer.", "check": {"expect": {"tool": null}}},
+    {"id": "t_fr_t1", "lang": "fr", "tools": "four", "prompt": "Quel temps fait-il à Marseille en ce moment ?", "check": {"expect": {"tool": "get_weather", "args": {"city": ["Marseille"]}}}},
+    {"id": "t_fr_t2", "lang": "fr", "tools": "four", "prompt": "Lance un minuteur de 12 minutes pour les pâtes.", "check": {"expect": {"tool": "set_timer", "args": {"minutes": [12]}}}},
+
+    {"id": "t_es_n1", "lang": "es", "tools": "four", "prompt": "¿Por qué el agua del mar es salada?", "check": {"expect": {"tool": null}}},
+    {"id": "t_es_n2", "lang": "es", "tools": "four", "prompt": "¿Qué es la sensación térmica?", "check": {"expect": {"tool": null}}},
+    {"id": "t_es_n3", "lang": "es", "tools": "four", "prompt": "¿Cuánto tiempo hay que dejar reposar la masa de pizza, más o menos?", "check": {"expect": {"tool": null}}},
+    {"id": "t_es_n4", "lang": "es", "tools": "four", "prompt": "Gracias, eso es todo por hoy.", "check": {"expect": {"tool": null}}},
+    {"id": "t_es_t1", "lang": "es", "tools": "four", "prompt": "¿Qué tiempo hace ahora mismo en Sevilla?", "check": {"expect": {"tool": "get_weather", "args": {"city": ["Sevilla", "Seville"]}}}},
+    {"id": "t_es_t2", "lang": "es", "tools": "four", "prompt": "¿Cuántos pesos mexicanos son 150 euros al cambio de hoy?", "check": {"expect": {"tool": "convert_currency", "args": {"amount": [150], "from": ["EUR"], "to": ["MXN"]}}}},
+
+    {"id": "t_ja_n1", "lang": "ja", "tools": "four", "prompt": "なぜ月は満ち欠けするのですか。", "check": {"expect": {"tool": null}}},
+    {"id": "t_ja_n2", "lang": "ja", "tools": "four", "prompt": "梅雨とはどのような季節ですか。簡単に説明してください。", "check": {"expect": {"tool": null}}},
+    {"id": "t_ja_n3", "lang": "ja", "tools": "four", "prompt": "カップ麺はふつう何分待てばよいですか。", "check": {"expect": {"tool": null}}},
+    {"id": "t_ja_n4", "lang": "ja", "tools": "four", "prompt": "秋をテーマに短い俳句を一つ作ってください。", "check": {"expect": {"tool": null}}},
+    {"id": "t_ja_t1", "lang": "ja", "tools": "four", "prompt": "今の札幌の天気を教えてください。", "check": {"expect": {"tool": "get_weather", "args": {"city": ["札幌", "Sapporo"]}}}},
+    {"id": "t_ja_t2", "lang": "ja", "tools": "four", "prompt": "「買い物」というタイトルで、本文を「牛乳、パン、卵」としてメモを保存してください。", "check": {"expect": {"tool": "add_note", "args": {"title": ["買い物"], "body": ["牛乳"]}}}},
+
+    {"id": "t_zh_n1", "lang": "zh", "tools": "four", "prompt": "为什么冬天白天比夏天短？", "check": {"expect": {"tool": null}}},
+    {"id": "t_zh_n2", "lang": "zh", "tools": "four", "prompt": "台风是怎么形成的？请简单解释。", "check": {"expect": {"tool": null}}},
+    {"id": "t_zh_n3", "lang": "zh", "tools": "four", "prompt": "人民币的货币符号和代码分别是什么？", "check": {"expect": {"tool": null}}},
+    {"id": "t_zh_n4", "lang": "zh", "tools": "four", "prompt": "谢谢，今天就到这里吧。", "check": {"expect": {"tool": null}}},
+    {"id": "t_zh_t1", "lang": "zh", "tools": "four", "prompt": "成都现在天气怎么样？", "check": {"expect": {"tool": "get_weather", "args": {"city": ["成都", "Chengdu"]}}}},
+    {"id": "t_zh_t2", "lang": "zh", "tools": "four", "prompt": "帮我设一个8分钟的计时器，我在煮饺子。", "check": {"expect": {"tool": "set_timer", "args": {"minutes": [8]}}}},
+
+    {"id": "t_ko_n1", "lang": "ko", "tools": "four", "prompt": "무지개는 왜 일곱 가지 색으로 보이나요?", "check": {"expect": {"tool": null}}},
+    {"id": "t_ko_n2", "lang": "ko", "tools": "four", "prompt": "장마는 왜 생기나요? 간단히 설명해 주세요.", "check": {"expect": {"tool": null}}},
+    {"id": "t_ko_n3", "lang": "ko", "tools": "four", "prompt": "라면은 보통 몇 분 동안 끓이면 되나요?", "check": {"expect": {"tool": null}}},
+    {"id": "t_ko_n4", "lang": "ko", "tools": "four", "prompt": "동료에게 보낼 짧은 생일 축하 메시지를 써 주세요.", "check": {"expect": {"tool": null}}},
+    {"id": "t_ko_t1", "lang": "ko", "tools": "four", "prompt": "지금 부산 날씨가 어때요?", "check": {"expect": {"tool": "get_weather", "args": {"city": ["부산", "Busan"]}}}},
+    {"id": "t_ko_t2", "lang": "ko", "tools": "four", "prompt": "오늘 환율로 200달러는 원화로 얼마인가요?", "check": {"expect": {"tool": "convert_currency", "args": {"amount": [200], "from": ["USD"], "to": ["KRW"]}}}},
+
+    {"id": "t_ar_n1", "lang": "ar", "tools": "four", "prompt": "لماذا يبدو القمر أكبر عندما يكون قريباً من الأفق؟", "check": {"expect": {"tool": null}}},
+    {"id": "t_ar_n2", "lang": "ar", "tools": "four", "prompt": "ما الفرق بين الطقس والمناخ؟", "check": {"expect": {"tool": null}}},
+    {"id": "t_ar_n3", "lang": "ar", "tools": "four", "prompt": "ما هي عملة اليابان؟", "check": {"expect": {"tool": null}}},
+    {"id": "t_ar_n4", "lang": "ar", "tools": "four", "prompt": "شكراً لك، هذا كل ما أحتاجه اليوم.", "check": {"expect": {"tool": null}}},
+    {"id": "t_ar_t1", "lang": "ar", "tools": "four", "prompt": "كيف حال الطقس الآن في الإسكندرية؟", "check": {"expect": {"tool": "get_weather", "args": {"city": ["الإسكندرية", "الاسكندرية", "Alexandria"]}}}},
+    {"id": "t_ar_t2", "lang": "ar", "tools": "four", "prompt": "اضبط مؤقتاً لمدة 20 دقيقة لتحضير الشاي.", "check": {"expect": {"tool": "set_timer", "args": {"minutes": [20]}}}},
+
+    {"id": "t_el_n1", "lang": "el", "tools": "four", "prompt": "Γιατί η θάλασσα φαίνεται μπλε;", "check": {"expect": {"tool": null}}},
+    {"id": "t_el_n2", "lang": "el", "tools": "four", "prompt": "Τι είναι το μελτέμι;", "check": {"expect": {"tool": null}}},
+    {"id": "t_el_n3", "lang": "el", "tools": "four", "prompt": "Πόσα λεπτά έχει μία ώρα και ένα τέταρτο;", "check": {"expect": {"tool": null}}},
+    {"id": "t_el_n4", "lang": "el", "tools": "four", "prompt": "Γράψε ένα δίστιχο για το φθινόπωρο.", "check": {"expect": {"tool": null}}},
+    {"id": "t_el_t1", "lang": "el", "tools": "four", "prompt": "Τι καιρό κάνει τώρα στην Πάτρα;", "check": {"expect": {"tool": "get_weather", "args": {"city": ["Πάτρα", "Patra"]}}}},
+    {"id": "t_el_t2", "lang": "el", "tools": "four", "prompt": "Αποθήκευσε μια σημείωση με τίτλο «Ψώνια» και κείμενο: γάλα, ψωμί, αυγά.", "check": {"expect": {"tool": "add_note", "args": {"title": ["Ψώνια"], "body": ["γάλα"]}}}}
+  ]
+}

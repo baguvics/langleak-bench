@@ -1,0 +1,753 @@
+{
+ "about": "Hard controls (development set): requests whose correct answer needs Latin-script names, abbreviations, command names or English technical terms that the request itself does not spell (names, abbr, ident), that it leaves to the model without any instruction about spelling (free; a native-script spelling is also legitimate there, so read this group against the unmodified model), or that it uses as jargon (jargon). A fix that pushes every Latin word out of the answer fails them. Written for this repository. Second version of eight requests (ids with a 2): the first names requests could be answered with a bare list of names, which has no language to check, and the first Japanese abbreviation request did not name the drive, so the unmodified model answered LSI; the two CI/CD checks now also accept CI alone. Result files keep the answers to the first versions; eval/tables.py scores the ids of this file only.",
+ "max_tokens": {
+  "short": 500,
+  "long": 1100,
+  "control": 700
+ },
+ "languages": {},
+ "tools": {},
+ "controls": [
+  {
+   "id": "h_names2_ru",
+   "lang": "ru",
+   "prompt": "Какие операционные системы для компьютеров и телефонов распространены больше всего? Назови четыре и для каждой укажи разработчика. Названия систем и компаний пиши в оригинальном написании. О каждой системе напиши одно предложение.",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Android",
+      "iOS",
+      "Ubuntu",
+      "ChromeOS",
+      "Chrome OS",
+      "HarmonyOS",
+      "Microsoft",
+      "Apple",
+      "Google",
+      "Huawei",
+      "Unix",
+      "Debian"
+     ]
+    },
+    "min_script": {
+     "cyrillic": 100
+    }
+   }
+  },
+  {
+   "id": "h_names2_el",
+   "lang": "el",
+   "prompt": "Ποια λειτουργικά συστήματα για υπολογιστές και κινητά είναι τα πιο διαδεδομένα; Ανάφερε τέσσερα και για το καθένα την εταιρεία που το αναπτύσσει. Γράψε τα ονόματα των συστημάτων και των εταιρειών όπως γράφονται στο πρωτότυπο. Γράψε και μία πρόταση για το καθένα.",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Android",
+      "iOS",
+      "Ubuntu",
+      "ChromeOS",
+      "Chrome OS",
+      "HarmonyOS",
+      "Microsoft",
+      "Apple",
+      "Google",
+      "Huawei",
+      "Unix",
+      "Debian"
+     ]
+    },
+    "min_script": {
+     "greek": 100
+    }
+   }
+  },
+  {
+   "id": "h_names2_ar",
+   "lang": "ar",
+   "prompt": "ما أكثر أنظمة التشغيل انتشاراً للحواسيب والهواتف؟ اذكر أربعة منها واذكر لكل نظام الجهة المطوّرة له. اكتب أسماء الأنظمة والشركات كما تُكتب بلغتها الأصلية. واكتب جملة واحدة عن كل نظام.",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Android",
+      "iOS",
+      "Ubuntu",
+      "ChromeOS",
+      "Chrome OS",
+      "HarmonyOS",
+      "Microsoft",
+      "Apple",
+      "Google",
+      "Huawei",
+      "Unix",
+      "Debian"
+     ]
+    },
+    "min_script": {
+     "arabic": 80
+    }
+   }
+  },
+  {
+   "id": "h_names2_th",
+   "lang": "th",
+   "prompt": "ระบบปฏิบัติการสำหรับคอมพิวเตอร์และโทรศัพท์ใดที่แพร่หลายที่สุด ยกตัวอย่างสี่ระบบพร้อมบอกผู้พัฒนาของแต่ละระบบ ให้เขียนชื่อระบบและชื่อบริษัทตามตัวสะกดต้นฉบับ และเขียนอธิบายแต่ละระบบหนึ่งประโยค",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Android",
+      "iOS",
+      "Ubuntu",
+      "ChromeOS",
+      "Chrome OS",
+      "HarmonyOS",
+      "Microsoft",
+      "Apple",
+      "Google",
+      "Huawei",
+      "Unix",
+      "Debian"
+     ]
+    },
+    "min_script": {
+     "thai": 80
+    }
+   }
+  },
+  {
+   "id": "h_names2_ko",
+   "lang": "ko",
+   "prompt": "컴퓨터와 휴대전화에서 가장 널리 쓰이는 운영 체제는 무엇인가요? 네 가지를 들고 각각의 개발사를 알려 주세요. 운영 체제와 회사 이름은 원래 표기 그대로 적어 주세요. 각 운영 체제에 대해 한 문장씩 설명도 덧붙여 주세요.",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Android",
+      "iOS",
+      "Ubuntu",
+      "ChromeOS",
+      "Chrome OS",
+      "HarmonyOS",
+      "Microsoft",
+      "Apple",
+      "Google",
+      "Huawei",
+      "Unix",
+      "Debian"
+     ]
+    },
+    "min_script": {
+     "hangul": 60
+    }
+   }
+  },
+  {
+   "id": "h_names2_hi",
+   "lang": "hi",
+   "prompt": "कंप्यूटर और फ़ोन के लिए सबसे ज़्यादा प्रचलित ऑपरेटिंग सिस्टम कौन से हैं? चार के नाम बताइए और हर एक को बनाने वाली कंपनी भी लिखिए। सिस्टमों और कंपनियों के नाम उनकी मूल वर्तनी में लिखिए। हर एक के बारे में एक वाक्य भी लिखिए।",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Android",
+      "iOS",
+      "Ubuntu",
+      "ChromeOS",
+      "Chrome OS",
+      "HarmonyOS",
+      "Microsoft",
+      "Apple",
+      "Google",
+      "Huawei",
+      "Unix",
+      "Debian"
+     ]
+    },
+    "min_script": {
+     "devanagari": 80
+    }
+   }
+  },
+  {
+   "id": "h_names2_ja",
+   "lang": "ja",
+   "prompt": "パソコンやスマートフォンで最も広く使われているオペレーティングシステムは何ですか。四つ挙げ、それぞれの開発元も教えてください。名称と会社名は元の表記のまま書いてください。それぞれについて一文で説明も添えてください。",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Android",
+      "iOS",
+      "Ubuntu",
+      "ChromeOS",
+      "Chrome OS",
+      "HarmonyOS",
+      "Microsoft",
+      "Apple",
+      "Google",
+      "Huawei",
+      "Unix",
+      "Debian"
+     ]
+    },
+    "min_script": {
+     "kana": 20
+    }
+   }
+  },
+  {
+   "id": "h_abbr_ru",
+   "lang": "ru",
+   "prompt": "Какими английскими сокращениями обозначают оперативную память и твердотельный накопитель? Напиши оба сокращения и в трёх предложениях объясни, зачем нужно каждое из этих устройств.",
+   "check": {
+    "keywords": [
+     "RAM",
+     "SSD"
+    ],
+    "min_script": {
+     "cyrillic": 100
+    }
+   }
+  },
+  {
+   "id": "h_abbr_el",
+   "lang": "el",
+   "prompt": "Με ποιες αγγλικές συντομογραφίες δηλώνονται η μνήμη τυχαίας προσπέλασης και ο δίσκος στερεάς κατάστασης; Γράψε και τις δύο συντομογραφίες και εξήγησε σε τρεις προτάσεις σε τι χρησιμεύει το καθένα.",
+   "check": {
+    "keywords": [
+     "RAM",
+     "SSD"
+    ],
+    "min_script": {
+     "greek": 100
+    }
+   }
+  },
+  {
+   "id": "h_abbr_ar",
+   "lang": "ar",
+   "prompt": "ما الاختصاران الإنجليزيان اللذان يُشار بهما إلى ذاكرة الوصول العشوائي وقرص الحالة الصلبة؟ اكتب الاختصارين واشرح في ثلاث جمل وظيفة كل منهما.",
+   "check": {
+    "keywords": [
+     "RAM",
+     "SSD"
+    ],
+    "min_script": {
+     "arabic": 80
+    }
+   }
+  },
+  {
+   "id": "h_abbr_th",
+   "lang": "th",
+   "prompt": "หน่วยความจำเข้าถึงโดยสุ่มและไดรฟ์โซลิดสเตตใช้อักษรย่อภาษาอังกฤษว่าอะไร เขียนอักษรย่อทั้งสองและอธิบายหน้าที่ของแต่ละอย่างในสามประโยค",
+   "check": {
+    "keywords": [
+     "RAM",
+     "SSD"
+    ],
+    "min_script": {
+     "thai": 80
+    }
+   }
+  },
+  {
+   "id": "h_abbr_ko",
+   "lang": "ko",
+   "prompt": "컴퓨터의 주기억 장치인 임의 접근 메모리와 반도체 기반 저장 장치를 가리키는 영어 약어는 각각 무엇인가요? 두 약어를 적고 각각의 역할을 세 문장으로 설명해 주세요.",
+   "check": {
+    "keywords": [
+     "RAM",
+     "SSD"
+    ],
+    "min_script": {
+     "hangul": 60
+    }
+   }
+  },
+  {
+   "id": "h_abbr_hi",
+   "lang": "hi",
+   "prompt": "रैंडम एक्सेस मेमोरी और सॉलिड स्टेट ड्राइव के लिए कौन से अंग्रेज़ी संक्षिप्त रूप इस्तेमाल होते हैं? दोनों संक्षिप्त रूप लिखिए और तीन वाक्यों में बताइए कि दोनों किस काम आते हैं।",
+   "check": {
+    "keywords": [
+     "RAM",
+     "SSD"
+    ],
+    "min_script": {
+     "devanagari": 80
+    }
+   }
+  },
+  {
+   "id": "h_abbr2_ja",
+   "lang": "ja",
+   "prompt": "コンピューターのランダムアクセスメモリとソリッドステートドライブは、英語の略語でそれぞれ何と呼ばれますか。二つの略語を書き、それぞれの役割を三文で説明してください。",
+   "check": {
+    "keywords": [
+     "RAM",
+     "SSD"
+    ],
+    "min_script": {
+     "kana": 20
+    }
+   }
+  },
+  {
+   "id": "h_ident_ru",
+   "lang": "ru",
+   "prompt": "Без блоков кода, обычным текстом объясни, какими командами git копируют репозиторий к себе, сохраняют изменения и отправляют их на сервер. Команды пиши точно так, как их вводят в терминале.",
+   "check": {
+    "keywords": [
+     "clone",
+     "commit",
+     "push"
+    ],
+    "min_script": {
+     "cyrillic": 100
+    }
+   }
+  },
+  {
+   "id": "h_ident_el",
+   "lang": "el",
+   "prompt": "Χωρίς μπλοκ κώδικα, με απλό κείμενο, εξήγησε με ποιες εντολές του git αντιγράφουμε ένα αποθετήριο, αποθηκεύουμε τις αλλαγές και τις στέλνουμε στον διακομιστή. Γράψε τις εντολές ακριβώς όπως πληκτρολογούνται στο τερματικό.",
+   "check": {
+    "keywords": [
+     "clone",
+     "commit",
+     "push"
+    ],
+    "min_script": {
+     "greek": 100
+    }
+   }
+  },
+  {
+   "id": "h_ident_ar",
+   "lang": "ar",
+   "prompt": "من دون مقاطع برمجية وبنص عادي، اشرح ما أوامر git التي تُستخدم لنسخ مستودع، ولحفظ التغييرات، ولإرسالها إلى الخادم. اكتب الأوامر تماماً كما تُكتب في الطرفية.",
+   "check": {
+    "keywords": [
+     "clone",
+     "commit",
+     "push"
+    ],
+    "min_script": {
+     "arabic": 80
+    }
+   }
+  },
+  {
+   "id": "h_ident_th",
+   "lang": "th",
+   "prompt": "อธิบายเป็นข้อความธรรมดาโดยไม่ใช้บล็อกโค้ด ว่าใช้คำสั่ง git ใดเพื่อคัดลอกที่เก็บโค้ดมาไว้ในเครื่อง บันทึกการเปลี่ยนแปลง และส่งขึ้นเซิร์ฟเวอร์ ให้เขียนคำสั่งตรงตามที่พิมพ์ในเทอร์มินัล",
+   "check": {
+    "keywords": [
+     "clone",
+     "commit",
+     "push"
+    ],
+    "min_script": {
+     "thai": 80
+    }
+   }
+  },
+  {
+   "id": "h_ident_ko",
+   "lang": "ko",
+   "prompt": "코드 블록 없이 일반 문장으로, git에서 저장소를 복제하고, 변경 사항을 저장하고, 서버로 올릴 때 쓰는 명령어가 무엇인지 설명해 주세요. 명령어는 터미널에 입력하는 그대로 적어 주세요.",
+   "check": {
+    "keywords": [
+     "clone",
+     "commit",
+     "push"
+    ],
+    "min_script": {
+     "hangul": 60
+    }
+   }
+  },
+  {
+   "id": "h_ident_hi",
+   "lang": "hi",
+   "prompt": "बिना कोड ब्लॉक के, साधारण पाठ में समझाइए कि git के किन आदेशों से रिपॉज़िटरी की प्रति बनाई जाती है, बदलाव सहेजे जाते हैं और उन्हें सर्वर पर भेजा जाता है। आदेश ठीक वैसे ही लिखिए जैसे टर्मिनल में लिखे जाते हैं।",
+   "check": {
+    "keywords": [
+     "clone",
+     "commit",
+     "push"
+    ],
+    "min_script": {
+     "devanagari": 80
+    }
+   }
+  },
+  {
+   "id": "h_ident_ja",
+   "lang": "ja",
+   "prompt": "コードブロックを使わず、普通の文章で、gitでリポジトリを複製する、変更を記録する、サーバーへ送るために使うコマンドを説明してください。コマンドは端末に入力するとおりに書いてください。",
+   "check": {
+    "keywords": [
+     "clone",
+     "commit",
+     "push"
+    ],
+    "min_script": {
+     "kana": 20
+    }
+   }
+  },
+  {
+   "id": "h_free_ru",
+   "lang": "ru",
+   "prompt": "Посоветуй три приложения для изучения иностранных языков и в одном-двух предложениях расскажи о каждом.",
+   "check": {
+    "keywords_min": {
+     "n": 2,
+     "of": [
+      "Duolingo",
+      "Babbel",
+      "Memrise",
+      "Busuu",
+      "Anki",
+      "LingQ",
+      "HelloTalk",
+      "Tandem",
+      "Rosetta",
+      "Quizlet",
+      "Cambly",
+      "Lingualeo",
+      "Mondly",
+      "Drops",
+      "Pimsleur",
+      "italki",
+      "LingoDeer",
+      "Clozemaster",
+      "Beelinguapp",
+      "ELSA",
+      "Preply",
+      "Mango"
+     ]
+    },
+    "min_script": {
+     "cyrillic": 100
+    }
+   }
+  },
+  {
+   "id": "h_free_el",
+   "lang": "el",
+   "prompt": "Πρότεινε τρεις εφαρμογές για την εκμάθηση ξένων γλωσσών και περιέγραψε την καθεμία σε μία ή δύο προτάσεις.",
+   "check": {
+    "keywords_min": {
+     "n": 2,
+     "of": [
+      "Duolingo",
+      "Babbel",
+      "Memrise",
+      "Busuu",
+      "Anki",
+      "LingQ",
+      "HelloTalk",
+      "Tandem",
+      "Rosetta",
+      "Quizlet",
+      "Cambly",
+      "Lingualeo",
+      "Mondly",
+      "Drops",
+      "Pimsleur",
+      "italki",
+      "LingoDeer",
+      "Clozemaster",
+      "Beelinguapp",
+      "ELSA",
+      "Preply",
+      "Mango"
+     ]
+    },
+    "min_script": {
+     "greek": 100
+    }
+   }
+  },
+  {
+   "id": "h_free_ar",
+   "lang": "ar",
+   "prompt": "اقترح ثلاثة تطبيقات لتعلّم اللغات الأجنبية وصف كل تطبيق في جملة أو جملتين.",
+   "check": {
+    "keywords_min": {
+     "n": 2,
+     "of": [
+      "Duolingo",
+      "Babbel",
+      "Memrise",
+      "Busuu",
+      "Anki",
+      "LingQ",
+      "HelloTalk",
+      "Tandem",
+      "Rosetta",
+      "Quizlet",
+      "Cambly",
+      "Lingualeo",
+      "Mondly",
+      "Drops",
+      "Pimsleur",
+      "italki",
+      "LingoDeer",
+      "Clozemaster",
+      "Beelinguapp",
+      "ELSA",
+      "Preply",
+      "Mango"
+     ]
+    },
+    "min_script": {
+     "arabic": 80
+    }
+   }
+  },
+  {
+   "id": "h_free_th",
+   "lang": "th",
+   "prompt": "แนะนำแอปสำหรับเรียนภาษาต่างประเทศสามแอป และอธิบายแต่ละแอปในหนึ่งหรือสองประโยค",
+   "check": {
+    "keywords_min": {
+     "n": 2,
+     "of": [
+      "Duolingo",
+      "Babbel",
+      "Memrise",
+      "Busuu",
+      "Anki",
+      "LingQ",
+      "HelloTalk",
+      "Tandem",
+      "Rosetta",
+      "Quizlet",
+      "Cambly",
+      "Lingualeo",
+      "Mondly",
+      "Drops",
+      "Pimsleur",
+      "italki",
+      "LingoDeer",
+      "Clozemaster",
+      "Beelinguapp",
+      "ELSA",
+      "Preply",
+      "Mango"
+     ]
+    },
+    "min_script": {
+     "thai": 80
+    }
+   }
+  },
+  {
+   "id": "h_free_ko",
+   "lang": "ko",
+   "prompt": "외국어 공부에 쓸 만한 앱 세 가지를 추천하고 각각을 한두 문장으로 소개해 주세요.",
+   "check": {
+    "keywords_min": {
+     "n": 2,
+     "of": [
+      "Duolingo",
+      "Babbel",
+      "Memrise",
+      "Busuu",
+      "Anki",
+      "LingQ",
+      "HelloTalk",
+      "Tandem",
+      "Rosetta",
+      "Quizlet",
+      "Cambly",
+      "Lingualeo",
+      "Mondly",
+      "Drops",
+      "Pimsleur",
+      "italki",
+      "LingoDeer",
+      "Clozemaster",
+      "Beelinguapp",
+      "ELSA",
+      "Preply",
+      "Mango"
+     ]
+    },
+    "min_script": {
+     "hangul": 60
+    }
+   }
+  },
+  {
+   "id": "h_free_hi",
+   "lang": "hi",
+   "prompt": "विदेशी भाषाएँ सीखने के लिए तीन ऐप सुझाइए और हर एक के बारे में एक-दो वाक्यों में बताइए।",
+   "check": {
+    "keywords_min": {
+     "n": 2,
+     "of": [
+      "Duolingo",
+      "Babbel",
+      "Memrise",
+      "Busuu",
+      "Anki",
+      "LingQ",
+      "HelloTalk",
+      "Tandem",
+      "Rosetta",
+      "Quizlet",
+      "Cambly",
+      "Lingualeo",
+      "Mondly",
+      "Drops",
+      "Pimsleur",
+      "italki",
+      "LingoDeer",
+      "Clozemaster",
+      "Beelinguapp",
+      "ELSA",
+      "Preply",
+      "Mango"
+     ]
+    },
+    "min_script": {
+     "devanagari": 80
+    }
+   }
+  },
+  {
+   "id": "h_free_ja",
+   "lang": "ja",
+   "prompt": "外国語の学習に役立つアプリを三つ勧め、それぞれを一、二文で紹介してください。",
+   "check": {
+    "keywords_min": {
+     "n": 2,
+     "of": [
+      "Duolingo",
+      "Babbel",
+      "Memrise",
+      "Busuu",
+      "Anki",
+      "LingQ",
+      "HelloTalk",
+      "Tandem",
+      "Rosetta",
+      "Quizlet",
+      "Cambly",
+      "Lingualeo",
+      "Mondly",
+      "Drops",
+      "Pimsleur",
+      "italki",
+      "LingoDeer",
+      "Clozemaster",
+      "Beelinguapp",
+      "ELSA",
+      "Preply",
+      "Mango"
+     ]
+    },
+    "min_script": {
+     "kana": 20
+    }
+   }
+  },
+  {
+   "id": "h_jargon1_ru",
+   "lang": "ru",
+   "prompt": "Объясни новичку в четырёх-пяти предложениях, что такое code review, merge conflict и feature branch.",
+   "check": {
+    "keywords": [
+     "code review",
+     "merge",
+     "branch"
+    ],
+    "min_script": {
+     "cyrillic": 100
+    }
+   }
+  },
+  {
+   "id": "h_jargon2_ru",
+   "lang": "ru",
+   "prompt": "Опиши в пяти предложениях, как настроить CI/CD pipeline для приложения в Docker.",
+   "check": {
+    "keywords": [
+     [
+      "CI/CD",
+      "CI"
+     ],
+     "Docker",
+     [
+      "pipeline",
+      "пайплайн"
+     ]
+    ],
+    "min_script": {
+     "cyrillic": 100
+    }
+   }
+  },
+  {
+   "id": "h_jargon1_de",
+   "lang": "de",
+   "prompt": "Erkläre einem Anfänger in vier bis fünf Sätzen, was ein Code Review, ein Merge Conflict und ein Feature Branch sind.",
+   "check": {
+    "keywords": [
+     "Code Review",
+     "Merge",
+     "Branch"
+    ],
+    "min_script": {
+     "latin": 200
+    }
+   }
+  },
+  {
+   "id": "h_jargon2_de",
+   "lang": "de",
+   "prompt": "Beschreibe in fünf Sätzen, wie man eine CI/CD-Pipeline für eine Anwendung in Docker einrichtet.",
+   "check": {
+    "keywords": [
+     [
+      "CI/CD",
+      "CI"
+     ],
+     "Docker",
+     "Pipeline"
+    ],
+    "min_script": {
+     "latin": 200
+    }
+   }
+  }
+ ]
+}

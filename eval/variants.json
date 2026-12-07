@@ -1,0 +1,344 @@
+{
+  "about": "Candidate fixes. Sampling presets: t07 is the model card's setting for thinking off without its presence penalty (the setting of the tables), t07_pp15 is the card's setting for thinking off as it is written (presence penalty 1.5), t10 is the card's temperature and top-p for thinking on, t10_pp15 is t10 with the penalty of the other mode (not a card preset; it was called card_pp15 until the mix-up was found). 'server' names an entry of local.json 'servers'. '{name}' in args is replaced by the local.json value. 'body' is merged into every request; 'body_per_lang' is a file pattern with {lang}. 'langs' limits a variant to some languages (controls follow the same limit). A variant whose files or server are missing is skipped with a message. Several adapters go into one --lora argument, separated by commas. 'system' is a system prompt ({language} becomes the English name of the request's language); 'few_shot' is a file of example turns per language; 'model' names a local.json key with another GGUF.",
+  "sampling": {
+    "t07": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0
+    },
+    "t07_pp15": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0,
+      "presence_penalty": 1.5
+    },
+    "t10": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0
+    },
+    "greedy": {
+      "temperature": 0
+    },
+    "t10_pp15": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0,
+      "presence_penalty": 1.5
+    },
+    "t10_k5_minp035": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 5,
+      "min_p": 0.35
+    },
+    "t03": {
+      "temperature": 0.3,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0
+    }
+  },
+  "variants": {
+    "stock": {
+      "note": "Unmodified model and server.",
+      "server": "clean"
+    },
+    "logit_bias": {
+      "note": "Decode-time, no patch: per-language script ban plus a penalty on Latin tokens for non-Latin languages (the rule JVrachnis posted in QwenLM/Qwen4#15). Files from tools/make_logit_bias.py.",
+      "server": "clean",
+      "body_per_lang": "data/logit_bias/{lang}.json"
+    },
+    "lora_lpfchan": {
+      "note": "LPFchan's rank-29 output.weight LoRA v2.0 (Apache-2.0), loaded with --lora.",
+      "server": "clean",
+      "args": [
+        "--lora",
+        "{lora_lpfchan}"
+      ],
+      "requires": [
+        "{lora_lpfchan}"
+      ]
+    },
+    "lang_guard_v1": {
+      "note": "The Cyrillic-only context-aware sampler described in QwenLM/Qwen4#15. It bans CJK everywhere, so it is run on Russian and Ukrainian only; the 'asks for Chinese' control is expected to fail.",
+      "server": "patched",
+      "body": {
+        "lang_guard": true
+      },
+      "langs": [
+        "ru",
+        "uk"
+      ]
+    },
+    "lora_lpfchan+lang_guard_v1": {
+      "note": "Weights fix for scripts plus the sampler for glued words and stray Latin.",
+      "server": "patched",
+      "args": [
+        "--lora",
+        "{lora_lpfchan}"
+      ],
+      "body": {
+        "lang_guard": true
+      },
+      "langs": [
+        "ru",
+        "uk"
+      ],
+      "requires": [
+        "{lora_lpfchan}"
+      ]
+    },
+    "guard_off": {
+      "note": "The sampler build with the sampler switched off: the baseline for the speed cost, same binary.",
+      "server": "guard"
+    },
+    "script_guard": {
+      "note": "Generalised sampler (any script). Needs the build from sampler/ (local.json servers.guard).",
+      "server": "guard",
+      "body": {
+        "script_guard": true
+      }
+    },
+    "lora_lpfchan+script_guard": {
+      "server": "guard",
+      "args": [
+        "--lora",
+        "{lora_lpfchan}"
+      ],
+      "body": {
+        "script_guard": true
+      },
+      "requires": [
+        "{lora_lpfchan}"
+      ]
+    },
+    "head_lora": {
+      "note": "This repository's head LoRA from tools/fit_head_lora.py (needs captured hidden states first).",
+      "server": "clean",
+      "args": [
+        "--lora",
+        "data/head_lora.gguf"
+      ],
+      "requires": [
+        "data/head_lora.gguf"
+      ]
+    },
+    "head_lora+script_guard": {
+      "server": "guard",
+      "args": [
+        "--lora",
+        "data/head_lora.gguf"
+      ],
+      "body": {
+        "script_guard": true
+      },
+      "requires": [
+        "data/head_lora.gguf"
+      ]
+    },
+    "lora_orpo": {
+      "note": "This repository's trunk adapter from train/ (ORPO pairs, r=16 on the attention and Gated DeltaNet projections).",
+      "server": "clean",
+      "args": [
+        "--lora",
+        "{lora_orpo}"
+      ],
+      "requires": [
+        "{lora_orpo}"
+      ]
+    },
+    "lora_orpo+script_guard": {
+      "server": "guard",
+      "args": [
+        "--lora",
+        "{lora_orpo}"
+      ],
+      "body": {
+        "script_guard": true
+      },
+      "requires": [
+        "{lora_orpo}"
+      ]
+    },
+    "lora_lpfchan31": {
+      "note": "LPFchan's rank-37 output.weight LoRA v3.1 (Apache-2.0): v2 plus damping of English words in Latin-script languages and of Latin words in Cyrillic and Greek text.",
+      "server": "clean",
+      "args": [
+        "--lora",
+        "{lora_lpfchan31}"
+      ],
+      "requires": [
+        "{lora_lpfchan31}"
+      ]
+    },
+    "lora_lpfchan31+script_guard": {
+      "server": "guard",
+      "args": [
+        "--lora",
+        "{lora_lpfchan31}"
+      ],
+      "body": {
+        "script_guard": true
+      },
+      "requires": [
+        "{lora_lpfchan31}"
+      ]
+    },
+    "lora_orpo+lora_lpfchan31": {
+      "note": "Both adapters on a stock server, with the newer head LoRA.",
+      "server": "clean",
+      "args": [
+        "--lora",
+        "{lora_orpo},{lora_lpfchan31}"
+      ],
+      "requires": [
+        "{lora_orpo}",
+        "{lora_lpfchan31}"
+      ]
+    },
+    "lora_orpo+lora_lpfchan31+script_guard": {
+      "server": "guard",
+      "args": [
+        "--lora",
+        "{lora_orpo},{lora_lpfchan31}"
+      ],
+      "body": {
+        "script_guard": true
+      },
+      "requires": [
+        "{lora_orpo}",
+        "{lora_lpfchan31}"
+      ]
+    },
+    "lora_orpo+lora_lpfchan": {
+      "note": "Both adapters on a stock server: nothing to build.",
+      "server": "clean",
+      "args": [
+        "--lora",
+        "{lora_orpo},{lora_lpfchan}"
+      ],
+      "requires": [
+        "{lora_orpo}",
+        "{lora_lpfchan}"
+      ]
+    },
+    "lora_orpo+lora_lpfchan+script_guard": {
+      "note": "Both adapters and the sampler.",
+      "server": "guard",
+      "args": [
+        "--lora",
+        "{lora_orpo},{lora_lpfchan}"
+      ],
+      "body": {
+        "script_guard": true
+      },
+      "requires": [
+        "{lora_orpo}",
+        "{lora_lpfchan}"
+      ]
+    },
+    "lora_orpo2": {
+      "note": "The trunk adapter retrained on the corrected pairs (data/train/pairs_v2.jsonl): names are kept, topics shared with any evaluation set are left out.",
+      "server": "clean",
+      "args": [
+        "--lora",
+        "{lora_orpo2}"
+      ],
+      "requires": [
+        "{lora_orpo2}"
+      ]
+    },
+    "lora_orpo2+script_guard": {
+      "server": "guard",
+      "args": [
+        "--lora",
+        "{lora_orpo2}"
+      ],
+      "body": {
+        "script_guard": true
+      },
+      "requires": [
+        "{lora_orpo2}"
+      ]
+    },
+    "lora_orpo2+lora_lpfchan31": {
+      "note": "Both adapters on a stock server.",
+      "server": "clean",
+      "args": [
+        "--lora",
+        "{lora_orpo2},{lora_lpfchan31}"
+      ],
+      "requires": [
+        "{lora_orpo2}",
+        "{lora_lpfchan31}"
+      ]
+    },
+    "lora_orpo2+lora_lpfchan31+script_guard": {
+      "note": "Both adapters and the sampler.",
+      "server": "guard",
+      "args": [
+        "--lora",
+        "{lora_orpo2},{lora_lpfchan31}"
+      ],
+      "body": {
+        "script_guard": true
+      },
+      "requires": [
+        "{lora_orpo2}",
+        "{lora_lpfchan31}"
+      ]
+    },
+    "sys_prompt": {
+      "note": "Baseline without any fix: a system prompt that names the language.",
+      "server": "clean",
+      "system": "Answer only in {language}. Do not use words or characters of any other language."
+    },
+    "few_shot": {
+      "note": "Baseline without any fix: two example turns in the language before the request (eval/few_shot.json).",
+      "server": "clean",
+      "few_shot": "eval/few_shot.json"
+    },
+    "lora_ossoftware_ja": {
+      "note": "OS-Software's Japanese fix LoRA, on the Japanese prompts only.",
+      "server": "clean",
+      "args": [
+        "--lora",
+        "{lora_ossoftware_ja}"
+      ],
+      "requires": [
+        "{lora_ossoftware_ja}"
+      ],
+      "langs": [
+        "ja"
+      ]
+    },
+    "lora_ungarbled": {
+      "note": "Cold-ServeLabs' Ungarbled LoRA: rank 32 on attention, Gated DeltaNet, shared-expert and output-matrix tensors.",
+      "server": "clean",
+      "args": [
+        "--lora",
+        "{lora_ungarbled}"
+      ],
+      "requires": [
+        "{lora_ungarbled}"
+      ]
+    },
+    "lora_orpo+lora_ungarbled": {
+      "note": "The trunk adapter and the Ungarbled LoRA together; both change the attention tensors.",
+      "server": "clean",
+      "args": [
+        "--lora",
+        "{lora_orpo},{lora_ungarbled}"
+      ],
+      "requires": [
+        "{lora_orpo}",
+        "{lora_ungarbled}"
+      ]
+    }
+  }
+}
