@@ -35,6 +35,17 @@ folder or in `eval/` of the repository.
   ([by topic and by language](#by-topic-and-by-language)). The tables show 98 p-values without a correction for
   multiple comparisons: the six-seed comparisons above hold under the strictest one, 24 of the smaller ones do not,
   see [How the numbers are made](#how-the-numbers-are-made).
+- **Added on 2026-12-08, after the release: the trunk adapter can break code that is asked for in another
+  language, and the control check did not see it.** The control set has five requests for a Python function, in
+  Russian, Thai, Japanese, German and Greek. Every variant passes them, because the check only looks for expected
+  words in the answer. Parsing each Python block of those answers with `ast.parse` (six seeds, 30 answers per
+  variant), a block does not parse in: unchanged model 0, LPFchan's LoRA 2, Ungarbled 1, trunk adapter 6, trunk adapter with LPFchan's LoRA 6.
+  The adapter translates a keyword or a built-in: `for i в диапазоне(2, n):` instead of `for i in range(2, n):`
+  (Russian), `for i ใน range(n):` (Thai). At the model card's sampling preset: unchanged model 0 of 30, both
+  adapters 5. HumanEval+ did not show it, because its tasks are in English. So "186 of 186 controls passed" is true
+  of the check as it was written and too kind to the adapter: read the code rows of the control columns as "the
+  answer contains code", not as "the code runs". The answers are the published `c_code_*` rows; the parse check
+  becomes part of the benchmark in the next version.
 - **The cost found so far:** the preview trunk adapter changes how some names are written. Asked about
   language-learning apps with no instruction on spelling, it writes "듀오링고 (Duolingo)" where the unchanged model
   writes "Duolingo": in all three Korean answers, and with LPFchan's LoRA loaded as well also in two of the three

@@ -94,6 +94,11 @@ repeats per prompt; "leak or broken" is the headline column):
 | with the trunk adapter | 67 (12.4%) | 8.3–17.2% | 186/186 |
 | with the trunk adapter and LPFchan's LoRA v3.1 | 18 (3.3%) | 1.5–5.9% | 186/186 |
 
+Correction of 2026-12-08: "controls passed" checks the code requests only for expected words. Parsed as Python, a
+code block fails in 6 of 30 such answers with the trunk adapter (alone or with LPFchan's LoRA) and in 0 for the
+unchanged model; see the [Qwen4-35B-A3B page](results/qwen4-35b-a3b/README.md#the-short-version). A parse check is
+planned for the next version.
+
 The 90 prompts are six topics in fifteen languages, so the by-prompt interval is on the narrow side;
 `eval/by_topic.py` counts the same answers by topic and by language (for the last row, resampling whole languages
 gives 1.3–5.9%).
