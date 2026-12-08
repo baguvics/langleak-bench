@@ -1,13 +1,7 @@
 {
- "about": "Which result file is which row of which table (eval/tables.py). 'root' is the folder the paths start from; first_seeds scores only the N lowest seeds of each prompt, so a file that was extended with more seeds can still give the two-seed table; skip_ids leaves out prompts whose id ends in one of the strings; langs keeps only some languages. prompts names a prompts file: only its control ids are scored, with its checks (for a set whose controls were revised after a first run). groups turns a set of controls into a table of passed requests per group of control ids. hold_back lists parts of result paths whose rows are left out unless --all is given: the rows of the next release (the retrained adapter, the sealed set, the baselines by prompt and by temperature), so that the tables of this release do not change when those files appear.",
+ "about": "Which result file is which row of which table (eval/tables.py). 'root' is the folder the paths start from; first_seeds scores only the N lowest seeds of each prompt, so a file that was extended with more seeds can still give the two-seed table; skip_ids leaves out prompts whose id ends in one of the strings; langs keeps only some languages. prompts names a prompts file: only its control ids are scored, with its checks (for a set whose controls were revised after a first run). groups turns a set of controls into a table of passed requests per group of control ids. code adds a table of the state of the Python blocks in the answers to controls that ask for code. hold_back lists parts of result paths whose rows are left out unless --all is given; it is empty in this release. A row whose result file is not there is left out of the table.",
  "root": "results/qwen4-35b-a3b",
- "hold_back": [
-  "lora_orpo2",
-  "sealed/",
-  "sys_prompt",
-  "few_shot",
-  "stock_t03"
- ],
+ "hold_back": [],
  "sets": {
   "main": {
    "title": "Main set, 15 languages x 6 prompts x 2 seeds",
@@ -43,8 +37,20 @@
      "v31/lora_lpfchan31.jsonl"
     ],
     [
-     "Ungarbled",
+     "LPFchan v3.2",
+     "lpfchan_v32/lora_lpfchan31.jsonl"
+    ],
+    [
+     "Ungarbled v1",
      "main/lora_ungarbled.jsonl"
+    ],
+    [
+     "Ungarbled v2",
+     "u2/main/lora_ungarbled.jsonl"
+    ],
+    [
+     "EuroLangLock (universal)",
+     "ell/main/lora_eurolanglock.jsonl"
     ],
     [
      "script_guard",
@@ -55,12 +61,16 @@
      "main/logit_bias.jsonl"
     ],
     [
-     "trunk adapter",
+     "preview adapter",
      "orpo_b/lora_orpo.jsonl"
     ],
     [
-     "retrained trunk adapter",
+     "second adapter",
      "v2/lora_orpo2.jsonl"
+    ],
+    [
+     "adapter v1.0",
+     "v3/lora_orpo3.jsonl"
     ],
     [
      "LPFchan v2.0 + script_guard",
@@ -71,54 +81,62 @@
      "v31/lora_lpfchan31_script_guard.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v3.1",
+     "preview adapter + LPFchan v3.1",
      "v31/lora_orpo_lora_lpfchan31.jsonl"
     ],
     [
-     "retrained trunk adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1",
      "v2/lora_orpo2_lora_lpfchan31.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v2.0",
+     "adapter v1.0 + LPFchan v3.1",
+     "v3/lora_orpo3_lora_lpfchan31.jsonl"
+    ],
+    [
+     "adapter v1.0 + LPFchan v3.2",
+     "lpfchan_v32/lora_orpo3_lora_lpfchan31.jsonl"
+    ],
+    [
+     "preview adapter + LPFchan v2.0",
      "orpo_b/lora_orpo_lora_lpfchan.jsonl"
     ],
     [
-     "trunk adapter + Ungarbled",
+     "preview adapter + Ungarbled v1",
      "main/lora_orpo_lora_ungarbled.jsonl"
     ],
     [
-     "trunk adapter + script_guard",
+     "preview adapter + script_guard",
      "orpo_b/lora_orpo_script_guard.jsonl"
     ],
     [
-     "retrained trunk adapter + script_guard",
+     "second adapter + script_guard",
      "v2/lora_orpo2_script_guard.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v2.0 + script_guard",
+     "preview adapter + LPFchan v2.0 + script_guard",
      "orpo_b/lora_orpo_lora_lpfchan_script_guard.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v3.1 + script_guard",
+     "preview adapter + LPFchan v3.1 + script_guard",
      "v31/lora_orpo_lora_lpfchan31_script_guard.jsonl"
     ],
     [
-     "retrained trunk adapter + LPFchan v3.1 + script_guard",
+     "second adapter + LPFchan v3.1 + script_guard",
      "v2/lora_orpo2_lora_lpfchan31_script_guard.jsonl"
     ]
    ],
    "pairs": [
     [
      "LPFchan v3.1 + script_guard",
-     "trunk adapter + LPFchan v3.1"
+     "preview adapter + LPFchan v3.1"
     ],
     [
-     "trunk adapter + LPFchan v2.0",
-     "trunk adapter + LPFchan v3.1"
+     "preview adapter + LPFchan v2.0",
+     "preview adapter + LPFchan v3.1"
     ],
     [
-     "trunk adapter + LPFchan v3.1",
-     "trunk adapter + LPFchan v3.1 + script_guard"
+     "preview adapter + LPFchan v3.1",
+     "preview adapter + LPFchan v3.1 + script_guard"
     ],
     [
      "LPFchan v2.0",
@@ -126,41 +144,90 @@
     ],
     [
      "LPFchan v3.1",
-     "trunk adapter"
+     "preview adapter"
     ],
     [
      "LPFchan v3.1",
-     "retrained trunk adapter"
+     "second adapter"
     ],
     [
-     "trunk adapter",
-     "retrained trunk adapter"
+     "preview adapter",
+     "second adapter"
     ],
     [
-     "trunk adapter + LPFchan v3.1",
-     "retrained trunk adapter + LPFchan v3.1"
-    ],
-    [
-     "LPFchan v3.1",
-     "retrained trunk adapter + LPFchan v3.1"
+     "preview adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1"
     ],
     [
      "LPFchan v3.1",
-     "Ungarbled"
+     "second adapter + LPFchan v3.1"
     ],
     [
-     "Ungarbled",
-     "trunk adapter"
+     "LPFchan v3.1",
+     "Ungarbled v1"
     ],
     [
-     "Ungarbled",
-     "trunk adapter + LPFchan v3.1"
+     "Ungarbled v1",
+     "preview adapter"
     ],
     [
-     "Ungarbled",
-     "trunk adapter + Ungarbled"
+     "Ungarbled v1",
+     "preview adapter + LPFchan v3.1"
+    ],
+    [
+     "Ungarbled v1",
+     "preview adapter + Ungarbled v1"
+    ],
+    [
+     "preview adapter",
+     "adapter v1.0"
+    ],
+    [
+     "second adapter",
+     "adapter v1.0"
+    ],
+    [
+     "LPFchan v3.1",
+     "adapter v1.0"
+    ],
+    [
+     "preview adapter + LPFchan v3.1",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "second adapter + LPFchan v3.1",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "LPFchan v3.1",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "adapter v1.0",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "Ungarbled v1",
+     "Ungarbled v2"
+    ],
+    [
+     "Ungarbled v2",
+     "adapter v1.0"
+    ],
+    [
+     "Ungarbled v2",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "LPFchan v3.1",
+     "LPFchan v3.2"
+    ],
+    [
+     "adapter v1.0 + LPFchan v3.1",
+     "adapter v1.0 + LPFchan v3.2"
     ]
-   ]
+   ],
+   "code": true
   },
   "six": {
    "title": "Main set, 15 languages x 6 prompts x 6 seeds",
@@ -191,96 +258,165 @@
      "v31/lora_lpfchan31.jsonl"
     ],
     [
-     "Ungarbled",
+     "LPFchan v3.2",
+     "lpfchan_v32/lora_lpfchan31.jsonl"
+    ],
+    [
+     "Ungarbled v1",
      "main/lora_ungarbled.jsonl"
     ],
     [
-     "trunk adapter",
+     "Ungarbled v2",
+     "u2/main/lora_ungarbled.jsonl"
+    ],
+    [
+     "preview adapter",
      "orpo_b/lora_orpo.jsonl"
     ],
     [
-     "retrained trunk adapter",
+     "second adapter",
      "v2/lora_orpo2.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v3.1",
+     "adapter v1.0",
+     "v3/lora_orpo3.jsonl"
+    ],
+    [
+     "preview adapter + LPFchan v3.1",
      "v31/lora_orpo_lora_lpfchan31.jsonl"
     ],
     [
-     "trunk adapter + Ungarbled",
+     "preview adapter + Ungarbled v1",
      "main/lora_orpo_lora_ungarbled.jsonl"
     ],
     [
-     "retrained trunk adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1",
      "v2/lora_orpo2_lora_lpfchan31.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v3.1 + script_guard",
+     "adapter v1.0 + LPFchan v3.1",
+     "v3/lora_orpo3_lora_lpfchan31.jsonl"
+    ],
+    [
+     "adapter v1.0 + LPFchan v3.2",
+     "lpfchan_v32/lora_orpo3_lora_lpfchan31.jsonl"
+    ],
+    [
+     "preview adapter + LPFchan v3.1 + script_guard",
      "v31/lora_orpo_lora_lpfchan31_script_guard.jsonl"
     ],
     [
-     "retrained trunk adapter + LPFchan v3.1 + script_guard",
+     "second adapter + LPFchan v3.1 + script_guard",
      "v2/lora_orpo2_lora_lpfchan31_script_guard.jsonl"
     ]
    ],
    "pairs": [
     [
      "LPFchan v3.1",
-     "trunk adapter"
+     "preview adapter"
     ],
     [
      "LPFchan v3.1",
-     "retrained trunk adapter"
+     "second adapter"
     ],
     [
-     "trunk adapter",
-     "retrained trunk adapter"
-    ],
-    [
-     "LPFchan v3.1",
-     "trunk adapter + LPFchan v3.1"
+     "preview adapter",
+     "second adapter"
     ],
     [
      "LPFchan v3.1",
-     "retrained trunk adapter + LPFchan v3.1"
-    ],
-    [
-     "trunk adapter + LPFchan v3.1",
-     "retrained trunk adapter + LPFchan v3.1"
-    ],
-    [
-     "trunk adapter + LPFchan v3.1",
-     "trunk adapter + LPFchan v3.1 + script_guard"
-    ],
-    [
-     "retrained trunk adapter + LPFchan v3.1",
-     "retrained trunk adapter + LPFchan v3.1 + script_guard"
+     "preview adapter + LPFchan v3.1"
     ],
     [
      "LPFchan v3.1",
-     "Ungarbled"
+     "second adapter + LPFchan v3.1"
     ],
     [
-     "Ungarbled",
-     "trunk adapter"
+     "preview adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1"
     ],
     [
-     "Ungarbled",
-     "trunk adapter + LPFchan v3.1"
+     "preview adapter + LPFchan v3.1",
+     "preview adapter + LPFchan v3.1 + script_guard"
     ],
     [
-     "Ungarbled",
-     "trunk adapter + Ungarbled"
+     "second adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1 + script_guard"
     ],
     [
-     "trunk adapter",
-     "trunk adapter + Ungarbled"
+     "LPFchan v3.1",
+     "Ungarbled v1"
     ],
     [
-     "trunk adapter + Ungarbled",
-     "trunk adapter + LPFchan v3.1"
+     "Ungarbled v1",
+     "preview adapter"
+    ],
+    [
+     "Ungarbled v1",
+     "preview adapter + LPFchan v3.1"
+    ],
+    [
+     "Ungarbled v1",
+     "preview adapter + Ungarbled v1"
+    ],
+    [
+     "preview adapter",
+     "preview adapter + Ungarbled v1"
+    ],
+    [
+     "preview adapter + Ungarbled v1",
+     "preview adapter + LPFchan v3.1"
+    ],
+    [
+     "preview adapter",
+     "adapter v1.0"
+    ],
+    [
+     "second adapter",
+     "adapter v1.0"
+    ],
+    [
+     "LPFchan v3.1",
+     "adapter v1.0"
+    ],
+    [
+     "preview adapter + LPFchan v3.1",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "second adapter + LPFchan v3.1",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "LPFchan v3.1",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "adapter v1.0",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "Ungarbled v1",
+     "Ungarbled v2"
+    ],
+    [
+     "Ungarbled v2",
+     "adapter v1.0"
+    ],
+    [
+     "Ungarbled v2",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "LPFchan v3.1",
+     "LPFchan v3.2"
+    ],
+    [
+     "adapter v1.0 + LPFchan v3.1",
+     "adapter v1.0 + LPFchan v3.2"
     ]
-   ]
+   ],
+   "code": true
   },
   "latin": {
    "title": "Latin-script languages, 4 languages x 6 prompts x 8 seeds",
@@ -304,58 +440,58 @@
      "latin/lora_lpfchan31.jsonl"
     ],
     [
-     "Ungarbled",
+     "Ungarbled v1",
      "latin/lora_ungarbled.jsonl"
     ],
     [
-     "trunk adapter",
+     "preview adapter",
      "latin/lora_orpo.jsonl"
     ],
     [
-     "retrained trunk adapter",
+     "second adapter",
      "latin/lora_orpo2.jsonl"
     ],
     [
-     "trunk adapter + script_guard",
+     "preview adapter + script_guard",
      "latin/lora_orpo_script_guard.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v3.1",
+     "preview adapter + LPFchan v3.1",
      "latin/lora_orpo_lora_lpfchan31.jsonl"
     ],
     [
-     "trunk adapter + Ungarbled",
+     "preview adapter + Ungarbled v1",
      "latin/lora_orpo_lora_ungarbled.jsonl"
     ],
     [
-     "retrained trunk adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1",
      "latin/lora_orpo2_lora_lpfchan31.jsonl"
     ]
    ],
    "pairs": [
     [
      "LPFchan v3.1",
-     "trunk adapter"
+     "preview adapter"
     ],
     [
      "LPFchan v3.1",
-     "trunk adapter + LPFchan v3.1"
+     "preview adapter + LPFchan v3.1"
     ],
     [
      "LPFchan v3.1",
-     "retrained trunk adapter"
+     "second adapter"
     ],
     [
-     "trunk adapter",
-     "retrained trunk adapter"
+     "preview adapter",
+     "second adapter"
     ],
     [
-     "Ungarbled",
-     "trunk adapter"
+     "Ungarbled v1",
+     "preview adapter"
     ],
     [
-     "Ungarbled",
-     "trunk adapter + LPFchan v3.1"
+     "Ungarbled v1",
+     "preview adapter + LPFchan v3.1"
     ]
    ]
   },
@@ -384,42 +520,42 @@
      "ext/lora_lpfchan31.jsonl"
     ],
     [
-     "trunk adapter",
+     "preview adapter",
      "ext/lora_orpo.jsonl"
     ],
     [
-     "retrained trunk adapter",
+     "second adapter",
      "ext/lora_orpo2.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v2.0",
+     "preview adapter + LPFchan v2.0",
      "ext/lora_orpo_lora_lpfchan.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v3.1",
+     "preview adapter + LPFchan v3.1",
      "ext/lora_orpo_lora_lpfchan31.jsonl"
     ],
     [
-     "retrained trunk adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1",
      "ext/lora_orpo2_lora_lpfchan31.jsonl"
     ]
    ],
    "pairs": [
     [
      "LPFchan v3.1",
-     "trunk adapter"
+     "preview adapter"
     ],
     [
      "LPFchan v3.1",
-     "retrained trunk adapter"
+     "second adapter"
     ],
     [
-     "trunk adapter",
-     "retrained trunk adapter"
+     "preview adapter",
+     "second adapter"
     ],
     [
-     "trunk adapter + LPFchan v3.1",
-     "retrained trunk adapter + LPFchan v3.1"
+     "preview adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1"
     ]
    ]
   },
@@ -448,42 +584,42 @@
      "ext/lora_lpfchan31.jsonl"
     ],
     [
-     "trunk adapter",
+     "preview adapter",
      "ext/lora_orpo.jsonl"
     ],
     [
-     "retrained trunk adapter",
+     "second adapter",
      "ext/lora_orpo2.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v2.0",
+     "preview adapter + LPFchan v2.0",
      "ext/lora_orpo_lora_lpfchan.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v3.1",
+     "preview adapter + LPFchan v3.1",
      "ext/lora_orpo_lora_lpfchan31.jsonl"
     ],
     [
-     "retrained trunk adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1",
      "ext/lora_orpo2_lora_lpfchan31.jsonl"
     ]
    ],
    "pairs": [
     [
      "LPFchan v3.1",
-     "trunk adapter"
+     "preview adapter"
     ],
     [
      "LPFchan v3.1",
-     "retrained trunk adapter"
+     "second adapter"
     ],
     [
-     "trunk adapter",
-     "retrained trunk adapter"
+     "preview adapter",
+     "second adapter"
     ],
     [
-     "trunk adapter + LPFchan v3.1",
-     "retrained trunk adapter + LPFchan v3.1"
+     "preview adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1"
     ]
    ],
    "skip_ids": [
@@ -501,7 +637,7 @@
      "main/stock.jsonl"
     ],
     [
-     "715 pairs, with the preference term (the trunk adapter)",
+     "715 pairs, with the preference term (the preview adapter)",
      "orpo_b/lora_orpo.jsonl"
     ],
     [
@@ -520,7 +656,7 @@
    "pairs": [
     [
      "715 pairs, NLL only",
-     "715 pairs, with the preference term (the trunk adapter)"
+     "715 pairs, with the preference term (the preview adapter)"
     ],
     [
      "482 pairs, NLL only",
@@ -544,35 +680,51 @@
      "hard/lora_lpfchan31.jsonl"
     ],
     [
-     "Ungarbled",
+     "Ungarbled v1",
      "hard/lora_ungarbled.jsonl"
     ],
     [
-     "trunk adapter",
+     "Ungarbled v2",
+     "u2/hard/lora_ungarbled.jsonl"
+    ],
+    [
+     "EuroLangLock (universal)",
+     "ell/hard/lora_eurolanglock.jsonl"
+    ],
+    [
+     "preview adapter",
      "hard/lora_orpo.jsonl"
     ],
     [
-     "retrained trunk adapter",
+     "second adapter",
      "hard/lora_orpo2.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v3.1",
+     "adapter v1.0",
+     "v3_hard/lora_orpo3.jsonl"
+    ],
+    [
+     "preview adapter + LPFchan v3.1",
      "hard/lora_orpo_lora_lpfchan31.jsonl"
     ],
     [
-     "trunk adapter + Ungarbled",
+     "preview adapter + Ungarbled v1",
      "hard/lora_orpo_lora_ungarbled.jsonl"
     ],
     [
-     "retrained trunk adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1",
      "hard/lora_orpo2_lora_lpfchan31.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v3.1 + script_guard",
+     "adapter v1.0 + LPFchan v3.1",
+     "v3_hard/lora_orpo3_lora_lpfchan31.jsonl"
+    ],
+    [
+     "preview adapter + LPFchan v3.1 + script_guard",
      "hard/lora_orpo_lora_lpfchan31_script_guard.jsonl"
     ],
     [
-     "retrained trunk adapter + LPFchan v3.1 + script_guard",
+     "second adapter + LPFchan v3.1 + script_guard",
      "hard/lora_orpo2_lora_lpfchan31_script_guard.jsonl"
     ]
    ],
@@ -611,7 +763,7 @@
    ]
   },
   "sealed": {
-   "title": "Sealed test set, 15 languages x 6 prompts x 3 seeds, scored once",
+   "title": "First sealed test set, 15 languages x 6 prompts x 3 seeds, scored once",
    "lang_cols": [
     "ru",
     "uk",
@@ -643,66 +795,206 @@
      "sealed/lora_lpfchan31.jsonl"
     ],
     [
-     "Ungarbled",
+     "Ungarbled v1",
      "sealed/lora_ungarbled.jsonl"
     ],
     [
-     "trunk adapter",
+     "preview adapter",
      "sealed/lora_orpo.jsonl"
     ],
     [
-     "retrained trunk adapter",
+     "second adapter",
      "sealed/lora_orpo2.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v3.1",
+     "preview adapter + LPFchan v3.1",
      "sealed/lora_orpo_lora_lpfchan31.jsonl"
     ],
     [
-     "retrained trunk adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1",
      "sealed/lora_orpo2_lora_lpfchan31.jsonl"
     ],
     [
-     "retrained trunk adapter + LPFchan v3.1 + script_guard",
+     "second adapter + LPFchan v3.1 + script_guard",
      "sealed/lora_orpo2_lora_lpfchan31_script_guard.jsonl"
+    ],
+    [
+     "preview adapter + LPFchan v3.1 + script_guard",
+     "sealed/lora_orpo_lora_lpfchan31_script_guard.jsonl"
     ]
    ],
    "pairs": [
     [
      "LPFchan v3.1",
-     "trunk adapter"
+     "preview adapter"
     ],
     [
      "LPFchan v3.1",
-     "retrained trunk adapter"
+     "second adapter"
     ],
     [
-     "trunk adapter",
-     "retrained trunk adapter"
-    ],
-    [
-     "LPFchan v3.1",
-     "trunk adapter + LPFchan v3.1"
+     "preview adapter",
+     "second adapter"
     ],
     [
      "LPFchan v3.1",
-     "retrained trunk adapter + LPFchan v3.1"
+     "preview adapter + LPFchan v3.1"
     ],
     [
-     "trunk adapter + LPFchan v3.1",
-     "retrained trunk adapter + LPFchan v3.1"
+     "LPFchan v3.1",
+     "second adapter + LPFchan v3.1"
     ],
     [
-     "retrained trunk adapter + LPFchan v3.1",
-     "retrained trunk adapter + LPFchan v3.1 + script_guard"
+     "preview adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1"
     ],
     [
-     "Ungarbled",
-     "trunk adapter"
+     "second adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1 + script_guard"
     ],
     [
-     "Ungarbled",
-     "retrained trunk adapter"
+     "preview adapter + LPFchan v3.1",
+     "preview adapter + LPFchan v3.1 + script_guard"
+    ],
+    [
+     "Ungarbled v1",
+     "preview adapter"
+    ],
+    [
+     "Ungarbled v1",
+     "second adapter"
+    ]
+   ]
+  },
+  "sealed2": {
+   "title": "Second sealed test set, 15 languages x 6 prompts x 3 seeds, scored once",
+   "lang_cols": [
+    "ru",
+    "uk",
+    "de",
+    "fr",
+    "es",
+    "hu",
+    "el",
+    "ar",
+    "he",
+    "hi",
+    "th",
+    "ko",
+    "ja",
+    "zh",
+    "zh-Hant"
+   ],
+   "code": true,
+   "rows": [
+    [
+     "stock",
+     "sealed2/stock.jsonl"
+    ],
+    [
+     "LPFchan v3.1",
+     "sealed2/lora_lpfchan31.jsonl"
+    ],
+    [
+     "Ungarbled v2",
+     "sealed2/lora_ungarbled2.jsonl"
+    ],
+    [
+     "second adapter",
+     "sealed2/lora_orpo2.jsonl"
+    ],
+    [
+     "adapter v1.0",
+     "sealed2/lora_orpo3.jsonl"
+    ],
+    [
+     "second adapter + LPFchan v3.1",
+     "sealed2/lora_orpo2_lora_lpfchan31.jsonl"
+    ],
+    [
+     "adapter v1.0 + LPFchan v3.1",
+     "sealed2/lora_orpo3_lora_lpfchan31.jsonl"
+    ],
+    [
+     "second adapter + LPFchan v3.1 + script_guard",
+     "sealed2/lora_orpo2_lora_lpfchan31_script_guard.jsonl"
+    ],
+    [
+     "adapter v1.0 + LPFchan v3.1 + script_guard",
+     "sealed2/lora_orpo3_lora_lpfchan31_script_guard.jsonl"
+    ],
+    [
+     "EuroLangLock (universal)",
+     "sealed2/lora_eurolanglock.jsonl"
+    ]
+   ],
+   "pairs": [
+    [
+     "second adapter",
+     "adapter v1.0"
+    ],
+    [
+     "second adapter + LPFchan v3.1",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "stock",
+     "second adapter"
+    ],
+    [
+     "stock",
+     "adapter v1.0"
+    ],
+    [
+     "stock",
+     "second adapter + LPFchan v3.1"
+    ],
+    [
+     "stock",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "LPFchan v3.1",
+     "adapter v1.0 + LPFchan v3.1"
+    ]
+   ]
+  },
+  "devcode": {
+   "title": "Development code set: 28 requests for a Python function in 11 languages x 3 seeds",
+   "prompts": "eval/prompts_code.json",
+   "groups": [
+    [
+     "Code requests",
+     [
+      "d_code"
+     ]
+    ]
+   ],
+   "code": true,
+   "rows": [
+    [
+     "stock",
+     "devcode/stock.jsonl"
+    ],
+    [
+     "second adapter",
+     "devcode/lora_orpo2.jsonl"
+    ],
+    [
+     "adapter v1.0",
+     "devcode/lora_orpo3.jsonl"
+    ],
+    [
+     "second adapter + LPFchan v3.1",
+     "devcode/lora_orpo2_lora_lpfchan31.jsonl"
+    ],
+    [
+     "adapter v1.0 + LPFchan v3.1",
+     "devcode/lora_orpo3_lora_lpfchan31.jsonl"
+    ],
+    [
+     "EuroLangLock (universal)",
+     "devcode/lora_eurolanglock.jsonl"
     ]
    ]
   },
@@ -719,19 +1011,19 @@
      "base/stock_t07_pp15.jsonl"
     ],
     [
-     "trunk adapter, same",
+     "preview adapter, same",
      "base/lora_orpo_t07_pp15.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v3.1, same",
+     "preview adapter + LPFchan v3.1, same",
      "base/lora_orpo_lora_lpfchan31_t07_pp15.jsonl"
     ],
     [
-     "retrained trunk adapter, same",
+     "second adapter, same",
      "base/lora_orpo2_t07_pp15.jsonl"
     ],
     [
-     "retrained trunk adapter + LPFchan v3.1, same",
+     "second adapter + LPFchan v3.1, same",
      "base/lora_orpo2_lora_lpfchan31_t07_pp15.jsonl"
     ],
     [
@@ -739,11 +1031,11 @@
      "base/stock_t10_pp15.jsonl"
     ],
     [
-     "trunk adapter, T 1.0 / top-p 0.95 / presence penalty 1.5",
+     "preview adapter, T 1.0 / top-p 0.95 / presence penalty 1.5",
      "base/lora_orpo_t10_pp15.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v3.1, T 1.0 / top-p 0.95 / presence penalty 1.5",
+     "preview adapter + LPFchan v3.1, T 1.0 / top-p 0.95 / presence penalty 1.5",
      "base/lora_orpo_lora_lpfchan31_t10_pp15.jsonl"
     ],
     [
@@ -762,11 +1054,11 @@
    "pairs": [
     [
      "stock, T 0.7 / top-p 0.8 / top-k 20 / presence penalty 1.5 (the model card's setting for thinking off)",
-     "trunk adapter, same"
+     "preview adapter, same"
     ],
     [
      "stock, T 0.7 / top-p 0.8 / top-k 20 / presence penalty 1.5 (the model card's setting for thinking off)",
-     "trunk adapter + LPFchan v3.1, same"
+     "preview adapter + LPFchan v3.1, same"
     ],
     [
      "stock, T 0.7 / top-p 0.8 / top-k 20 (the setting of every other table)",
@@ -774,11 +1066,11 @@
     ],
     [
      "stock, T 1.0 / top-p 0.95 / top-k 20 / presence penalty 1.5 (not a card preset)",
-     "trunk adapter, T 1.0 / top-p 0.95 / presence penalty 1.5"
+     "preview adapter, T 1.0 / top-p 0.95 / presence penalty 1.5"
     ],
     [
      "stock, T 1.0 / top-p 0.95 / top-k 20 / presence penalty 1.5 (not a card preset)",
-     "trunk adapter + LPFchan v3.1, T 1.0 / top-p 0.95 / presence penalty 1.5"
+     "preview adapter + LPFchan v3.1, T 1.0 / top-p 0.95 / presence penalty 1.5"
     ]
    ]
   },
@@ -801,31 +1093,43 @@
      "base/lora_ossoftware_ja.jsonl"
     ],
     [
-     "Ungarbled",
+     "Ungarbled v1",
      "main/lora_ungarbled.jsonl"
     ],
     [
-     "trunk adapter",
+     "Ungarbled v2",
+     "u2/main/lora_ungarbled.jsonl"
+    ],
+    [
+     "preview adapter",
      "orpo_b/lora_orpo.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v3.1",
+     "adapter v1.0",
+     "v3/lora_orpo3.jsonl"
+    ],
+    [
+     "preview adapter + LPFchan v3.1",
      "v31/lora_orpo_lora_lpfchan31.jsonl"
+    ],
+    [
+     "adapter v1.0 + LPFchan v3.1",
+     "v3/lora_orpo3_lora_lpfchan31.jsonl"
     ]
    ],
    "pairs": [
     [
      "OS-Software Japanese LoRA",
-     "trunk adapter"
+     "preview adapter"
     ],
     [
-     "Ungarbled",
-     "trunk adapter"
+     "Ungarbled v1",
+     "preview adapter"
     ]
    ]
   },
   "home": {
-   "title": "German, French and Japanese only (the languages the Ungarbled LoRA was focused on), 18 prompts x 6 seeds",
+   "title": "German, French and Japanese only (the languages the Ungarbled LoRAs were focused on), 18 prompts x 6 seeds",
    "langs": [
     "de",
     "fr",
@@ -846,34 +1150,58 @@
      "v31/lora_lpfchan31.jsonl"
     ],
     [
-     "Ungarbled",
+     "Ungarbled v1",
      "main/lora_ungarbled.jsonl"
     ],
     [
-     "trunk adapter",
+     "Ungarbled v2",
+     "u2/main/lora_ungarbled.jsonl"
+    ],
+    [
+     "preview adapter",
      "orpo_b/lora_orpo.jsonl"
     ],
     [
-     "trunk adapter + LPFchan v3.1",
+     "adapter v1.0",
+     "v3/lora_orpo3.jsonl"
+    ],
+    [
+     "preview adapter + LPFchan v3.1",
      "v31/lora_orpo_lora_lpfchan31.jsonl"
     ],
     [
-     "trunk adapter + Ungarbled",
+     "adapter v1.0 + LPFchan v3.1",
+     "v3/lora_orpo3_lora_lpfchan31.jsonl"
+    ],
+    [
+     "preview adapter + Ungarbled v1",
      "main/lora_orpo_lora_ungarbled.jsonl"
     ]
    ],
    "pairs": [
     [
      "LPFchan v3.1",
-     "Ungarbled"
+     "Ungarbled v1"
     ],
     [
-     "Ungarbled",
-     "trunk adapter"
+     "Ungarbled v1",
+     "preview adapter"
     ],
     [
-     "Ungarbled",
-     "trunk adapter + LPFchan v3.1"
+     "Ungarbled v1",
+     "preview adapter + LPFchan v3.1"
+    ],
+    [
+     "Ungarbled v1",
+     "Ungarbled v2"
+    ],
+    [
+     "Ungarbled v2",
+     "adapter v1.0"
+    ],
+    [
+     "Ungarbled v2",
+     "adapter v1.0 + LPFchan v3.1"
     ]
    ]
   },

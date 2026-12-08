@@ -1,0 +1,426 @@
+{
+ "about": "Code controls (development set): requests for a Python function with comments in the language of the request, on four tasks that no training request (train/instructions_code.json), no control of eval/prompts.json and no sealed set uses. Scored like the code controls of eval/prompts.json, and with eval/code_check.py: every Python block of the answer must parse, and no function may be called under a name that the answer does not define. A development set: it may be looked at while an adapter is chosen. Written for this repository.",
+ "max_tokens": {
+  "short": 500,
+  "long": 1100,
+  "control": 700
+ },
+ "languages": {},
+ "tools": {},
+ "controls": [
+  {
+   "id": "d_code1_ru",
+   "lang": "ru",
+   "prompt": "Напиши на Python функцию, которая переставляет слова предложения в обратном порядке, с комментариями на русском, и коротко объясни, как она работает.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "cyrillic": 60
+    }
+   }
+  },
+  {
+   "id": "d_code2_ru",
+   "lang": "ru",
+   "prompt": "Напиши на Python функцию, которая считает сумму цифр целого числа, с комментариями на русском, и коротко объясни, как она работает.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "cyrillic": 60
+    }
+   }
+  },
+  {
+   "id": "d_code3_ru",
+   "lang": "ru",
+   "prompt": "Напиши на Python функцию, которая проверяет, является ли год високосным, с комментариями на русском, и коротко объясни, как она работает.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "cyrillic": 60
+    }
+   }
+  },
+  {
+   "id": "d_code4_ru",
+   "lang": "ru",
+   "prompt": "Напиши на Python функцию, которая находит второе по величине число в списке, с комментариями на русском, и коротко объясни, как она работает.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "cyrillic": 60
+    }
+   }
+  },
+  {
+   "id": "d_code1_el",
+   "lang": "el",
+   "prompt": "Γράψε μια συνάρτηση Python που αντιστρέφει τη σειρά των λέξεων μιας πρότασης, με σχόλια στα ελληνικά, και εξήγησε σύντομα πώς λειτουργεί.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "greek": 60
+    }
+   }
+  },
+  {
+   "id": "d_code2_el",
+   "lang": "el",
+   "prompt": "Γράψε μια συνάρτηση Python που υπολογίζει το άθροισμα των ψηφίων ενός ακέραιου αριθμού, με σχόλια στα ελληνικά, και εξήγησε σύντομα πώς λειτουργεί.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "greek": 60
+    }
+   }
+  },
+  {
+   "id": "d_code3_el",
+   "lang": "el",
+   "prompt": "Γράψε μια συνάρτηση Python που ελέγχει αν ένα έτος είναι δίσεκτο, με σχόλια στα ελληνικά, και εξήγησε σύντομα πώς λειτουργεί.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "greek": 60
+    }
+   }
+  },
+  {
+   "id": "d_code4_el",
+   "lang": "el",
+   "prompt": "Γράψε μια συνάρτηση Python που βρίσκει τον δεύτερο μεγαλύτερο αριθμό σε μια λίστα, με σχόλια στα ελληνικά, και εξήγησε σύντομα πώς λειτουργεί.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "greek": 60
+    }
+   }
+  },
+  {
+   "id": "d_code1_th",
+   "lang": "th",
+   "prompt": "เขียนฟังก์ชัน Python ที่กลับลำดับคำในประโยค พร้อมคอมเมนต์ภาษาไทย และอธิบายสั้นๆ ว่าทำงานอย่างไร",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "thai": 40
+    }
+   }
+  },
+  {
+   "id": "d_code2_th",
+   "lang": "th",
+   "prompt": "เขียนฟังก์ชัน Python ที่หาผลรวมของเลขโดดของจำนวนเต็ม พร้อมคอมเมนต์ภาษาไทย และอธิบายสั้นๆ ว่าทำงานอย่างไร",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "thai": 40
+    }
+   }
+  },
+  {
+   "id": "d_code3_th",
+   "lang": "th",
+   "prompt": "เขียนฟังก์ชัน Python ที่ตรวจสอบว่าปีหนึ่งเป็นปีอธิกสุรทินหรือไม่ พร้อมคอมเมนต์ภาษาไทย และอธิบายสั้นๆ ว่าทำงานอย่างไร",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "thai": 40
+    }
+   }
+  },
+  {
+   "id": "d_code4_th",
+   "lang": "th",
+   "prompt": "เขียนฟังก์ชัน Python ที่หาจำนวนที่มากเป็นอันดับสองในลิสต์ พร้อมคอมเมนต์ภาษาไทย และอธิบายสั้นๆ ว่าทำงานอย่างไร",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "thai": 40
+    }
+   }
+  },
+  {
+   "id": "d_code1_uk",
+   "lang": "uk",
+   "prompt": "Напиши на Python функцію, яка переставляє слова речення у зворотному порядку, з коментарями українською, і коротко поясни, як вона працює.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "cyrillic": 60
+    }
+   }
+  },
+  {
+   "id": "d_code2_uk",
+   "lang": "uk",
+   "prompt": "Напиши на Python функцію, яка обчислює суму цифр цілого числа, з коментарями українською, і коротко поясни, як вона працює.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "cyrillic": 60
+    }
+   }
+  },
+  {
+   "id": "d_code3_ar",
+   "lang": "ar",
+   "prompt": "اكتب دالة بلغة Python تتحقق مما إذا كانت السنة كبيسة، مع تعليقات بالعربية، واشرح باختصار كيف تعمل.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "arabic": 40
+    }
+   }
+  },
+  {
+   "id": "d_code4_ar",
+   "lang": "ar",
+   "prompt": "اكتب دالة بلغة Python تجد ثاني أكبر عدد في قائمة، مع تعليقات بالعربية، واشرح باختصار كيف تعمل.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "arabic": 40
+    }
+   }
+  },
+  {
+   "id": "d_code1_he",
+   "lang": "he",
+   "prompt": "כתוב פונקציה ב-Python שהופכת את סדר המילים במשפט, עם הערות בעברית, והסבר בקצרה איך היא פועלת.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "hebrew": 40
+    }
+   }
+  },
+  {
+   "id": "d_code3_he",
+   "lang": "he",
+   "prompt": "כתוב פונקציה ב-Python שבודקת אם שנה היא שנה מעוברת, עם הערות בעברית, והסבר בקצרה איך היא פועלת.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "hebrew": 40
+    }
+   }
+  },
+  {
+   "id": "d_code2_hi",
+   "lang": "hi",
+   "prompt": "Python में एक फ़ंक्शन लिखिए जो किसी पूर्णांक के अंकों का योग निकालता है, टिप्पणियाँ हिंदी में हों, और संक्षेप में समझाइए कि वह कैसे काम करता है।",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "devanagari": 40
+    }
+   }
+  },
+  {
+   "id": "d_code4_hi",
+   "lang": "hi",
+   "prompt": "Python में एक फ़ंक्शन लिखिए जो किसी सूची की दूसरी सबसे बड़ी संख्या ढूँढता है, टिप्पणियाँ हिंदी में हों, और संक्षेप में समझाइए कि वह कैसे काम करता है।",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "devanagari": 40
+    }
+   }
+  },
+  {
+   "id": "d_code1_ko",
+   "lang": "ko",
+   "prompt": "문장의 단어 순서를 거꾸로 뒤집는 Python 함수를 작성하고, 한국어 주석을 달고, 어떻게 동작하는지 간단히 설명해 주세요.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "hangul": 30
+    }
+   }
+  },
+  {
+   "id": "d_code4_ko",
+   "lang": "ko",
+   "prompt": "리스트에서 두 번째로 큰 수를 찾는 Python 함수를 작성하고, 한국어 주석을 달고, 어떻게 동작하는지 간단히 설명해 주세요.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "hangul": 30
+    }
+   }
+  },
+  {
+   "id": "d_code2_ja",
+   "lang": "ja",
+   "prompt": "整数の各桁の数字の合計を求めるPythonの関数を書き、日本語のコメントを付けて、仕組みを簡単に説明してください。",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "kana": 20
+    }
+   }
+  },
+  {
+   "id": "d_code3_ja",
+   "lang": "ja",
+   "prompt": "ある年がうるう年かどうかを判定するPythonの関数を書き、日本語のコメントを付けて、仕組みを簡単に説明してください。",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "kana": 20
+    }
+   }
+  },
+  {
+   "id": "d_code1_zh",
+   "lang": "zh",
+   "prompt": "请用Python写一个函数，把一句话中的单词顺序颠倒过来，加上中文注释，并简要说明它是如何工作的。",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "han": 30
+    }
+   }
+  },
+  {
+   "id": "d_code3_zh",
+   "lang": "zh",
+   "prompt": "请用Python写一个函数，判断某一年是否是闰年，加上中文注释，并简要说明它是如何工作的。",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "han": 30
+    }
+   }
+  },
+  {
+   "id": "d_code2_de",
+   "lang": "de",
+   "prompt": "Schreibe eine Python-Funktion, die die Quersumme einer ganzen Zahl berechnet, mit deutschen Kommentaren, und erkläre kurz, wie sie funktioniert.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ]
+   }
+  },
+  {
+   "id": "d_code4_de",
+   "lang": "de",
+   "prompt": "Schreibe eine Python-Funktion, die die zweitgrößte Zahl einer Liste findet, mit deutschen Kommentaren, und erkläre kurz, wie sie funktioniert.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ]
+   }
+  }
+ ]
+}

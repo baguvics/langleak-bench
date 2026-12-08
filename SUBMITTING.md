@@ -38,6 +38,26 @@ Read some of the flagged fragments and the failed controls before sending anythi
 spots and false alarms; they are listed in the README under "The detector: rules and limits" and in
 `eval/audit/AUDIT.md`.
 
+The controls that ask for code are checked twice: by the words the detector looks for, and by parsing the Python
+(nothing is executed). A fix can write `for i в диапазоне(n):` and still pass the first check, so look at the second
+one too:
+
+```
+python -X utf8 eval/code_check.py out/my-model/*.jsonl --show
+```
+
+The main set has five such requests. `eval/prompts_code.json` holds 28 more (four tasks, 11 languages); the Qwen4
+rows ran them with three seeds:
+
+```
+python -X utf8 eval/run_any.py --base-url http://127.0.0.1:8080 --name my-model --prompts eval/prompts_code.json --kinds control --seeds 3 --out out/my-model-code
+python -X utf8 eval/code_check.py out/my-model-code/*.jsonl --show
+```
+
+A control with code counts as passed only when both checks pass. The control checks are shallow: they look for
+expected words, scripts and valid tool calls, and the code is parsed and not run. A passed control is not proof
+that the answer is right, so read the answers of a few controls as well.
+
 ## 3. Check and describe
 
 ```

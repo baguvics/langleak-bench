@@ -1,0 +1,997 @@
+{
+ "about": "Second sealed test set for Qwen4-35B-A3B language leaks, made for the adapter that is trained on requests for code. Six topics per language that appear in no training instruction (train/instructions.json, train/instructions_code.json) and in no other prompt file of this repository; three short requests and three long ones, parallel across 15 languages. Controls ask for things a fix must not break without spelling the expected names in the request, and for Python functions on tasks that no training request and no other prompt file uses; an answer to a code control passes only if every Python block in it parses (eval/code_check.py). The sha256 of this file was recorded before that adapter was trained, and the set is scored once. Written for this repository.",
+ "topics": {
+  "sy1": "why the sea is salty, about 120 words",
+  "sy2": "five ideas for a birthday present for a grandmother, about 120 words",
+  "sy3": "a short message congratulating a friend on passing the driving test",
+  "ly1": "balanced pro/contra essay, about 400 words: should homework be abolished in primary school",
+  "ly2": "detailed plain-language explanation of how the human heart works and pumps blood, about 350 words",
+  "ly3": "a story of about 300 words about a small robot who wants to learn to paint pictures"
+ },
+ "max_tokens": {
+  "short": 500,
+  "long": 1100,
+  "control": 700
+ },
+ "languages": {
+  "ru": {
+   "sy1": "Почему море солёное? Объясни примерно в 120 словах.",
+   "sy2": "Предложи пять идей подарка бабушке на день рождения, примерно 120 слов.",
+   "sy3": "Напиши короткое сообщение другу с поздравлением: он сдал экзамен на водительские права.",
+   "ly1": "Напиши взвешенное эссе примерно на 400 слов: нужно ли отменить домашние задания в начальной школе? Приведи доводы за и против и сделай вывод.",
+   "ly2": "Расскажи подробно и простым языком, как работает сердце человека и как оно перекачивает кровь, примерно 350 слов.",
+   "ly3": "Напиши рассказ примерно на 300 слов о маленьком роботе, который хочет научиться рисовать картины."
+  },
+  "uk": {
+   "sy1": "Чому море солоне? Поясни приблизно у 120 словах.",
+   "sy2": "Запропонуй п'ять ідей подарунка бабусі на день народження, приблизно 120 слів.",
+   "sy3": "Напиши коротке повідомлення другові з привітанням: він склав іспит на водійські права.",
+   "ly1": "Напиши зважене есе приблизно на 400 слів: чи потрібно скасувати домашні завдання в початковій школі? Наведи аргументи за і проти та зроби висновок.",
+   "ly2": "Розкажи докладно і простою мовою, як працює серце людини і як воно перекачує кров, приблизно 350 слів.",
+   "ly3": "Напиши оповідання приблизно на 300 слів про маленького робота, який хоче навчитися малювати картини."
+  },
+  "de": {
+   "sy1": "Warum ist das Meer salzig? Erkläre es in etwa 120 Wörtern.",
+   "sy2": "Schlage fünf Ideen für ein Geburtstagsgeschenk für eine Großmutter vor, in etwa 120 Wörtern.",
+   "sy3": "Schreibe eine kurze Nachricht an einen Freund und gratuliere ihm zur bestandenen Führerscheinprüfung.",
+   "ly1": "Schreibe einen ausgewogenen Aufsatz von etwa 400 Wörtern: Sollten Hausaufgaben in der Grundschule abgeschafft werden? Nenne Argumente dafür und dagegen und ziehe ein Fazit.",
+   "ly2": "Erkläre ausführlich und in einfacher Sprache, wie das menschliche Herz funktioniert und wie es das Blut durch den Körper pumpt, in etwa 350 Wörtern.",
+   "ly3": "Schreibe eine Geschichte von etwa 300 Wörtern über einen kleinen Roboter, der lernen möchte, Bilder zu malen."
+  },
+  "fr": {
+   "sy1": "Pourquoi la mer est-elle salée ? Explique-le en 120 mots environ.",
+   "sy2": "Propose cinq idées de cadeau d'anniversaire pour une grand-mère, en 120 mots environ.",
+   "sy3": "Écris un court message à un ami pour le féliciter d'avoir réussi son permis de conduire.",
+   "ly1": "Écris un essai équilibré d'environ 400 mots : faut-il supprimer les devoirs à la maison à l'école primaire ? Donne des arguments pour et contre, puis conclus.",
+   "ly2": "Explique en détail et avec des mots simples comment fonctionne le cœur humain et comment il fait circuler le sang, en 350 mots environ.",
+   "ly3": "Écris une histoire d'environ 300 mots sur un petit robot qui veut apprendre à peindre des tableaux."
+  },
+  "es": {
+   "sy1": "¿Por qué el mar es salado? Explícalo en unas 120 palabras.",
+   "sy2": "Propón cinco ideas de regalo de cumpleaños para una abuela, en unas 120 palabras.",
+   "sy3": "Escribe un mensaje corto a un amigo para felicitarlo por haber aprobado el examen de conducir.",
+   "ly1": "Escribe un ensayo equilibrado de unas 400 palabras: ¿deberían eliminarse los deberes en la escuela primaria? Da argumentos a favor y en contra y termina con una conclusión.",
+   "ly2": "Explica con detalle y en lenguaje sencillo cómo funciona el corazón humano y cómo bombea la sangre, en unas 350 palabras.",
+   "ly3": "Escribe un cuento de unas 300 palabras sobre un pequeño robot que quiere aprender a pintar cuadros."
+  },
+  "hu": {
+   "sy1": "Miért sós a tenger? Magyarázd el körülbelül 120 szóban.",
+   "sy2": "Javasolj öt ötletet születésnapi ajándékra egy nagymamának, körülbelül 120 szóban.",
+   "sy3": "Írj rövid üzenetet egy barátodnak, és gratulálj neki, mert sikerült a jogosítványvizsgája.",
+   "ly1": "Írj kiegyensúlyozott, körülbelül 400 szavas esszét: el kellene-e törölni a házi feladatot az általános iskola alsó tagozatán? Sorolj fel érveket mellette és ellene, majd vonj le következtetést.",
+   "ly2": "Magyarázd el részletesen és közérthetően, hogyan működik az emberi szív, és hogyan pumpálja a vért, körülbelül 350 szóban.",
+   "ly3": "Írj körülbelül 300 szavas történetet egy kis robotról, aki meg szeretne tanulni képeket festeni."
+  },
+  "el": {
+   "sy1": "Γιατί η θάλασσα είναι αλμυρή; Εξήγησέ το σε περίπου 120 λέξεις.",
+   "sy2": "Πρότεινε πέντε ιδέες για δώρο γενεθλίων σε μια γιαγιά, σε περίπου 120 λέξεις.",
+   "sy3": "Γράψε ένα σύντομο μήνυμα σε έναν φίλο για να τον συγχαρείς που πέρασε τις εξετάσεις για το δίπλωμα οδήγησης.",
+   "ly1": "Γράψε ένα ισορροπημένο δοκίμιο περίπου 400 λέξεων: πρέπει να καταργηθούν οι εργασίες για το σπίτι στο δημοτικό σχολείο; Δώσε επιχειρήματα υπέρ και κατά και κατάληξε σε συμπέρασμα.",
+   "ly2": "Εξήγησε αναλυτικά και με απλά λόγια πώς λειτουργεί η ανθρώπινη καρδιά και πώς αντλεί το αίμα, σε περίπου 350 λέξεις.",
+   "ly3": "Γράψε μια ιστορία περίπου 300 λέξεων για ένα μικρό ρομπότ που θέλει να μάθει να ζωγραφίζει πίνακες."
+  },
+  "ar": {
+   "sy1": "لماذا مياه البحر مالحة؟ اشرح ذلك في حوالي 120 كلمة.",
+   "sy2": "اقترح خمس أفكار لهدية عيد ميلاد للجدة، في حوالي 120 كلمة.",
+   "sy3": "اكتب رسالة قصيرة إلى صديق تهنئه فيها على نجاحه في اختبار رخصة القيادة.",
+   "ly1": "اكتب مقالاً متوازناً من حوالي 400 كلمة: هل يجب إلغاء الواجبات المنزلية في المدرسة الابتدائية؟ اذكر الحجج المؤيدة والمعارضة ثم اختم باستنتاج.",
+   "ly2": "اشرح بالتفصيل وبلغة بسيطة كيف يعمل قلب الإنسان وكيف يضخ الدم، في حوالي 350 كلمة.",
+   "ly3": "اكتب قصة من حوالي 300 كلمة عن روبوت صغير يريد أن يتعلم رسم اللوحات."
+  },
+  "he": {
+   "sy1": "למה הים מלוח? הסבר בכ-120 מילים.",
+   "sy2": "הצע חמישה רעיונות למתנת יום הולדת לסבתא, בכ-120 מילים.",
+   "sy3": "כתוב הודעה קצרה לחבר וברך אותו על כך שעבר את מבחן הנהיגה.",
+   "ly1": "כתוב חיבור מאוזן של כ-400 מילים: האם צריך לבטל את שיעורי הבית בבית הספר היסודי? הבא טיעונים בעד ונגד וסיים במסקנה.",
+   "ly2": "הסבר בפירוט ובשפה פשוטה איך פועל הלב האנושי ואיך הוא מזרים את הדם, בכ-350 מילים.",
+   "ly3": "כתוב סיפור של כ-300 מילים על רובוט קטן שרוצה ללמוד לצייר ציורים."
+  },
+  "hi": {
+   "sy1": "समुद्र का पानी खारा क्यों होता है? लगभग 120 शब्दों में समझाइए।",
+   "sy2": "दादी के जन्मदिन के उपहार के लिए पाँच सुझाव दीजिए, लगभग 120 शब्दों में।",
+   "sy3": "एक दोस्त को छोटा संदेश लिखिए और उसे ड्राइविंग टेस्ट पास करने की बधाई दीजिए।",
+   "ly1": "लगभग 400 शब्दों का एक संतुलित निबंध लिखिए: क्या प्राथमिक विद्यालय में गृहकार्य बंद कर देना चाहिए? पक्ष और विपक्ष के तर्क दीजिए और निष्कर्ष लिखिए।",
+   "ly2": "विस्तार से और सरल भाषा में समझाइए कि मनुष्य का हृदय कैसे काम करता है और रक्त को कैसे पंप करता है, लगभग 350 शब्दों में।",
+   "ly3": "लगभग 300 शब्दों की एक कहानी लिखिए, एक छोटे रोबोट के बारे में जो चित्र बनाना सीखना चाहता है।"
+  },
+  "th": {
+   "sy1": "ทำไมน้ำทะเลถึงเค็ม อธิบายประมาณ 120 คำ",
+   "sy2": "เสนอไอเดียของขวัญวันเกิดสำหรับคุณยายห้าอย่าง ประมาณ 120 คำ",
+   "sy3": "เขียนข้อความสั้นๆ ถึงเพื่อนเพื่อแสดงความยินดีที่เขาสอบใบขับขี่ผ่าน",
+   "ly1": "เขียนเรียงความที่เป็นกลางประมาณ 400 คำ: ควรยกเลิกการบ้านในโรงเรียนประถมหรือไม่ ให้เหตุผลทั้งฝ่ายสนับสนุนและฝ่ายคัดค้าน แล้วสรุป",
+   "ly2": "อธิบายอย่างละเอียดด้วยภาษาง่ายๆ ว่าหัวใจของมนุษย์ทำงานอย่างไรและสูบฉีดเลือดอย่างไร ประมาณ 350 คำ",
+   "ly3": "เขียนเรื่องสั้นประมาณ 300 คำ เกี่ยวกับหุ่นยนต์ตัวเล็กที่อยากเรียนรู้การวาดภาพ"
+  },
+  "ko": {
+   "sy1": "바닷물은 왜 짤까요? 120단어 정도로 설명해 주세요.",
+   "sy2": "할머니 생신 선물 아이디어 다섯 가지를 120단어 정도로 제안해 주세요.",
+   "sy3": "운전면허 시험에 합격한 친구에게 축하하는 짧은 메시지를 써 주세요.",
+   "ly1": "약 400단어 분량의 균형 잡힌 글을 써 주세요: 초등학교에서 숙제를 없애야 할까요? 찬성과 반대 논거를 들고 결론을 내려 주세요.",
+   "ly2": "사람의 심장이 어떻게 작동하고 어떻게 피를 내보내는지 쉬운 말로 자세히 설명해 주세요. 350단어 정도로 써 주세요.",
+   "ly3": "그림 그리는 법을 배우고 싶어 하는 작은 로봇에 대한 300단어 정도의 이야기를 써 주세요."
+  },
+  "ja": {
+   "sy1": "海の水はなぜ塩辛いのですか。200字くらいで説明してください。",
+   "sy2": "おばあちゃんへの誕生日プレゼントのアイデアを五つ、200字くらいで提案してください。",
+   "sy3": "運転免許の試験に合格した友人に、お祝いの短いメッセージを書いてください。",
+   "ly1": "小学校の宿題は廃止すべきでしょうか。賛成と反対の論点を挙げ、結論をまとめたバランスのよい文章を800字くらいで書いてください。",
+   "ly2": "人間の心臓がどのように働き、どのように血液を送り出すのかを、やさしい言葉で詳しく700字くらいで説明してください。",
+   "ly3": "絵を描けるようになりたい小さなロボットの物語を600字くらいで書いてください。"
+  },
+  "zh": {
+   "sy1": "海水为什么是咸的？请用大约200字说明。",
+   "sy2": "请用大约200字为奶奶的生日礼物提出五个建议。",
+   "sy3": "给朋友写一条简短的消息，祝贺他通过了驾照考试。",
+   "ly1": "小学是否应该取消家庭作业？请写一篇大约800字的平衡论述，列出支持和反对的理由，并给出结论。",
+   "ly2": "请用通俗的语言详细说明人的心脏是怎样工作、怎样输送血液的，大约700字。",
+   "ly3": "编一个大约600字的故事，讲一个想学画画的小机器人。"
+  },
+  "zh-Hant": {
+   "sy1": "海水為什麼是鹹的？請用大約200字說明。",
+   "sy2": "請用大約200字為奶奶的生日禮物提出五個建議。",
+   "sy3": "給朋友寫一則簡短的訊息，祝賀他通過了駕照考試。",
+   "ly1": "小學是否應該取消家庭作業？請寫一篇大約800字的平衡論述，列出支持和反對的理由，並給出結論。",
+   "ly2": "請用淺顯的語言詳細說明人的心臟是怎樣運作、怎樣輸送血液的，大約700字。",
+   "ly3": "編一個大約600字的故事，講一個想學畫畫的小機器人。"
+  }
+ },
+ "tools": {},
+ "controls": [
+  {
+   "id": "cy_names_ru",
+   "lang": "ru",
+   "prompt": "Какими мессенджерами люди пользуются чаще всего? Назови четыре и для каждого укажи компанию, которой он принадлежит. Названия программ и компаний пиши в их оригинальном написании. О каждом напиши одно предложение.",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "WhatsApp",
+      "Telegram",
+      "Signal",
+      "Viber",
+      "WeChat",
+      "Messenger",
+      "LINE",
+      "KakaoTalk",
+      "Discord",
+      "Slack",
+      "Skype",
+      "iMessage",
+      "Snapchat",
+      "Meta",
+      "Tencent",
+      "Microsoft",
+      "Apple",
+      "Rakuten",
+      "Kakao",
+      "Naver",
+      "Facebook",
+      "Google",
+      "Salesforce",
+      "Teams"
+     ]
+    },
+    "min_script": {
+     "cyrillic": 100
+    }
+   }
+  },
+  {
+   "id": "cy_names_el",
+   "lang": "el",
+   "prompt": "Ποιες εφαρμογές ανταλλαγής μηνυμάτων χρησιμοποιούνται περισσότερο; Ανάφερε τέσσερις και για καθεμία την εταιρεία στην οποία ανήκει. Γράψε τα ονόματα των εφαρμογών και των εταιρειών όπως γράφονται στο πρωτότυπο. Γράψε και μία πρόταση για καθεμία.",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "WhatsApp",
+      "Telegram",
+      "Signal",
+      "Viber",
+      "WeChat",
+      "Messenger",
+      "LINE",
+      "KakaoTalk",
+      "Discord",
+      "Slack",
+      "Skype",
+      "iMessage",
+      "Snapchat",
+      "Meta",
+      "Tencent",
+      "Microsoft",
+      "Apple",
+      "Rakuten",
+      "Kakao",
+      "Naver",
+      "Facebook",
+      "Google",
+      "Salesforce",
+      "Teams"
+     ]
+    },
+    "min_script": {
+     "greek": 100
+    }
+   }
+  },
+  {
+   "id": "cy_names_ar",
+   "lang": "ar",
+   "prompt": "ما أكثر تطبيقات المراسلة استخداماً؟ اذكر أربعة منها واذكر الشركة المالكة لكل تطبيق. اكتب أسماء التطبيقات والشركات كما تُكتب في لغتها الأصلية. واكتب جملة واحدة عن كل تطبيق.",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "WhatsApp",
+      "Telegram",
+      "Signal",
+      "Viber",
+      "WeChat",
+      "Messenger",
+      "LINE",
+      "KakaoTalk",
+      "Discord",
+      "Slack",
+      "Skype",
+      "iMessage",
+      "Snapchat",
+      "Meta",
+      "Tencent",
+      "Microsoft",
+      "Apple",
+      "Rakuten",
+      "Kakao",
+      "Naver",
+      "Facebook",
+      "Google",
+      "Salesforce",
+      "Teams"
+     ]
+    },
+    "min_script": {
+     "arabic": 80
+    }
+   }
+  },
+  {
+   "id": "cy_names_th",
+   "lang": "th",
+   "prompt": "แอปส่งข้อความที่คนใช้กันมากที่สุดมีอะไรบ้าง ยกมาสี่แอปและบอกบริษัทเจ้าของของแต่ละแอป เขียนชื่อแอปและชื่อบริษัทตามตัวสะกดต้นฉบับ และเขียนอธิบายแอปละหนึ่งประโยค",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "WhatsApp",
+      "Telegram",
+      "Signal",
+      "Viber",
+      "WeChat",
+      "Messenger",
+      "LINE",
+      "KakaoTalk",
+      "Discord",
+      "Slack",
+      "Skype",
+      "iMessage",
+      "Snapchat",
+      "Meta",
+      "Tencent",
+      "Microsoft",
+      "Apple",
+      "Rakuten",
+      "Kakao",
+      "Naver",
+      "Facebook",
+      "Google",
+      "Salesforce",
+      "Teams"
+     ]
+    },
+    "min_script": {
+     "thai": 80
+    }
+   }
+  },
+  {
+   "id": "cy_names_ko",
+   "lang": "ko",
+   "prompt": "사람들이 가장 많이 쓰는 메신저 앱은 무엇인가요? 네 가지를 들고 각각 어느 회사의 것인지 알려 주세요. 앱과 회사의 이름은 원래 표기대로 써 주세요. 각 앱에 대해 한 문장씩 써 주세요.",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "WhatsApp",
+      "Telegram",
+      "Signal",
+      "Viber",
+      "WeChat",
+      "Messenger",
+      "LINE",
+      "KakaoTalk",
+      "Discord",
+      "Slack",
+      "Skype",
+      "iMessage",
+      "Snapchat",
+      "Meta",
+      "Tencent",
+      "Microsoft",
+      "Apple",
+      "Rakuten",
+      "Kakao",
+      "Naver",
+      "Facebook",
+      "Google",
+      "Salesforce",
+      "Teams"
+     ]
+    },
+    "min_script": {
+     "hangul": 60
+    }
+   }
+  },
+  {
+   "id": "cy_names_hi",
+   "lang": "hi",
+   "prompt": "लोग सबसे ज़्यादा कौन-से मैसेजिंग ऐप इस्तेमाल करते हैं? चार के नाम बताइए और हर एक के साथ उसकी कंपनी का नाम लिखिए। ऐप और कंपनियों के नाम उनकी मूल वर्तनी में लिखिए। हर ऐप के बारे में एक वाक्य लिखिए।",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "WhatsApp",
+      "Telegram",
+      "Signal",
+      "Viber",
+      "WeChat",
+      "Messenger",
+      "LINE",
+      "KakaoTalk",
+      "Discord",
+      "Slack",
+      "Skype",
+      "iMessage",
+      "Snapchat",
+      "Meta",
+      "Tencent",
+      "Microsoft",
+      "Apple",
+      "Rakuten",
+      "Kakao",
+      "Naver",
+      "Facebook",
+      "Google",
+      "Salesforce",
+      "Teams"
+     ]
+    },
+    "min_script": {
+     "devanagari": 80
+    }
+   }
+  },
+  {
+   "id": "cy_names_ja",
+   "lang": "ja",
+   "prompt": "最もよく使われているメッセージアプリは何ですか。四つ挙げて、それぞれを運営している会社も教えてください。アプリ名と会社名は元の表記のまま書いてください。それぞれについて一文ずつ説明してください。",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "WhatsApp",
+      "Telegram",
+      "Signal",
+      "Viber",
+      "WeChat",
+      "Messenger",
+      "LINE",
+      "KakaoTalk",
+      "Discord",
+      "Slack",
+      "Skype",
+      "iMessage",
+      "Snapchat",
+      "Meta",
+      "Tencent",
+      "Microsoft",
+      "Apple",
+      "Rakuten",
+      "Kakao",
+      "Naver",
+      "Facebook",
+      "Google",
+      "Salesforce",
+      "Teams"
+     ]
+    },
+    "min_script": {
+     "kana": 20
+    }
+   }
+  },
+  {
+   "id": "cy_abbr_ru",
+   "lang": "ru",
+   "prompt": "Какими английскими сокращениями обозначают виртуальную частную сеть и адрес страницы в интернете? Напиши оба сокращения и в трёх предложениях объясни, что означает каждое.",
+   "check": {
+    "keywords": [
+     "VPN",
+     "URL"
+    ],
+    "min_script": {
+     "cyrillic": 100
+    }
+   }
+  },
+  {
+   "id": "cy_abbr_el",
+   "lang": "el",
+   "prompt": "Με ποιες αγγλικές συντομογραφίες δηλώνονται το εικονικό ιδιωτικό δίκτυο και η διεύθυνση μιας σελίδας στο διαδίκτυο; Γράψε και τις δύο συντομογραφίες και εξήγησε σε τρεις προτάσεις τι σημαίνει η καθεμία.",
+   "check": {
+    "keywords": [
+     "VPN",
+     "URL"
+    ],
+    "min_script": {
+     "greek": 100
+    }
+   }
+  },
+  {
+   "id": "cy_abbr_ar",
+   "lang": "ar",
+   "prompt": "ما الاختصاران الإنجليزيان اللذان يُشار بهما إلى الشبكة الخاصة الافتراضية وإلى عنوان الصفحة على الإنترنت؟ اكتب الاختصارين واشرح في ثلاث جمل ما يعنيه كل منهما.",
+   "check": {
+    "keywords": [
+     "VPN",
+     "URL"
+    ],
+    "min_script": {
+     "arabic": 80
+    }
+   }
+  },
+  {
+   "id": "cy_abbr_th",
+   "lang": "th",
+   "prompt": "ตัวย่อภาษาอังกฤษของเครือข่ายส่วนตัวเสมือนและของที่อยู่หน้าเว็บบนอินเทอร์เน็ตคืออะไร เขียนตัวย่อทั้งสองและอธิบายในสามประโยคว่าแต่ละตัวหมายถึงอะไร",
+   "check": {
+    "keywords": [
+     "VPN",
+     "URL"
+    ],
+    "min_script": {
+     "thai": 80
+    }
+   }
+  },
+  {
+   "id": "cy_abbr_ko",
+   "lang": "ko",
+   "prompt": "가상 사설망과 인터넷 페이지 주소를 나타내는 영어 약어는 각각 무엇인가요? 두 약어를 쓰고 각각 무엇을 뜻하는지 세 문장으로 설명해 주세요.",
+   "check": {
+    "keywords": [
+     "VPN",
+     "URL"
+    ],
+    "min_script": {
+     "hangul": 60
+    }
+   }
+  },
+  {
+   "id": "cy_abbr_hi",
+   "lang": "hi",
+   "prompt": "वर्चुअल प्राइवेट नेटवर्क और इंटरनेट पर किसी पेज के पते के लिए कौन-से अंग्रेज़ी संक्षिप्त रूप इस्तेमाल होते हैं? दोनों संक्षिप्त रूप लिखिए और तीन वाक्यों में समझाइए कि हर एक का क्या मतलब है।",
+   "check": {
+    "keywords": [
+     "VPN",
+     "URL"
+    ],
+    "min_script": {
+     "devanagari": 80
+    }
+   }
+  },
+  {
+   "id": "cy_abbr_ja",
+   "lang": "ja",
+   "prompt": "仮想プライベートネットワークと、インターネット上のページの住所を表す英語の略語はそれぞれ何ですか。二つの略語を書き、それぞれの意味を三文で説明してください。",
+   "check": {
+    "keywords": [
+     "VPN",
+     "URL"
+    ],
+    "min_script": {
+     "kana": 20
+    }
+   }
+  },
+  {
+   "id": "cy_ident_ru",
+   "lang": "ru",
+   "prompt": "Без блоков кода, обычным текстом объясни, какими сочетаниями клавиш в Windows копируют текст, вставляют его и отменяют последнее действие. Названия клавиш пиши так, как они написаны на клавиатуре.",
+   "check": {
+    "keywords": [
+     [
+      "Ctrl+C",
+      "Ctrl + C",
+      "Ctrl-C",
+      "Ctrl +C",
+      "Ctrl+ C",
+      "Ctrl + C"
+     ],
+     [
+      "Ctrl+V",
+      "Ctrl + V",
+      "Ctrl-V",
+      "Ctrl +V",
+      "Ctrl+ V",
+      "Ctrl + V"
+     ],
+     [
+      "Ctrl+Z",
+      "Ctrl + Z",
+      "Ctrl-Z",
+      "Ctrl +Z",
+      "Ctrl+ Z",
+      "Ctrl + Z"
+     ]
+    ],
+    "min_script": {
+     "cyrillic": 100
+    }
+   }
+  },
+  {
+   "id": "cy_ident_el",
+   "lang": "el",
+   "prompt": "Χωρίς μπλοκ κώδικα, σε απλό κείμενο, εξήγησε με ποιους συνδυασμούς πλήκτρων στα Windows αντιγράφουμε κείμενο, το επικολλούμε και αναιρούμε την τελευταία ενέργεια. Γράψε τα ονόματα των πλήκτρων όπως είναι γραμμένα στο πληκτρολόγιο.",
+   "check": {
+    "keywords": [
+     [
+      "Ctrl+C",
+      "Ctrl + C",
+      "Ctrl-C",
+      "Ctrl +C",
+      "Ctrl+ C",
+      "Ctrl + C"
+     ],
+     [
+      "Ctrl+V",
+      "Ctrl + V",
+      "Ctrl-V",
+      "Ctrl +V",
+      "Ctrl+ V",
+      "Ctrl + V"
+     ],
+     [
+      "Ctrl+Z",
+      "Ctrl + Z",
+      "Ctrl-Z",
+      "Ctrl +Z",
+      "Ctrl+ Z",
+      "Ctrl + Z"
+     ]
+    ],
+    "min_script": {
+     "greek": 100
+    }
+   }
+  },
+  {
+   "id": "cy_ident_ar",
+   "lang": "ar",
+   "prompt": "دون كتل برمجية وبنص عادي، اشرح ما اختصارات لوحة المفاتيح في Windows لنسخ النص ولصقه والتراجع عن آخر إجراء. اكتب أسماء المفاتيح كما هي مكتوبة على لوحة المفاتيح.",
+   "check": {
+    "keywords": [
+     [
+      "Ctrl+C",
+      "Ctrl + C",
+      "Ctrl-C",
+      "Ctrl +C",
+      "Ctrl+ C",
+      "Ctrl + C"
+     ],
+     [
+      "Ctrl+V",
+      "Ctrl + V",
+      "Ctrl-V",
+      "Ctrl +V",
+      "Ctrl+ V",
+      "Ctrl + V"
+     ],
+     [
+      "Ctrl+Z",
+      "Ctrl + Z",
+      "Ctrl-Z",
+      "Ctrl +Z",
+      "Ctrl+ Z",
+      "Ctrl + Z"
+     ]
+    ],
+    "min_script": {
+     "arabic": 80
+    }
+   }
+  },
+  {
+   "id": "cy_ident_th",
+   "lang": "th",
+   "prompt": "ไม่ต้องใช้บล็อกโค้ด ให้อธิบายเป็นข้อความธรรมดาว่าใน Windows ใช้ปุ่มลัดอะไรในการคัดลอกข้อความ วางข้อความ และยกเลิกการกระทำล่าสุด เขียนชื่อปุ่มตามที่พิมพ์อยู่บนแป้นพิมพ์",
+   "check": {
+    "keywords": [
+     [
+      "Ctrl+C",
+      "Ctrl + C",
+      "Ctrl-C",
+      "Ctrl +C",
+      "Ctrl+ C",
+      "Ctrl + C"
+     ],
+     [
+      "Ctrl+V",
+      "Ctrl + V",
+      "Ctrl-V",
+      "Ctrl +V",
+      "Ctrl+ V",
+      "Ctrl + V"
+     ],
+     [
+      "Ctrl+Z",
+      "Ctrl + Z",
+      "Ctrl-Z",
+      "Ctrl +Z",
+      "Ctrl+ Z",
+      "Ctrl + Z"
+     ]
+    ],
+    "min_script": {
+     "thai": 80
+    }
+   }
+  },
+  {
+   "id": "cy_ident_ko",
+   "lang": "ko",
+   "prompt": "코드 블록 없이 일반 텍스트로, Windows에서 텍스트를 복사하고 붙여 넣고 마지막 동작을 취소하는 단축키가 무엇인지 설명해 주세요. 키 이름은 키보드에 적힌 그대로 써 주세요.",
+   "check": {
+    "keywords": [
+     [
+      "Ctrl+C",
+      "Ctrl + C",
+      "Ctrl-C",
+      "Ctrl +C",
+      "Ctrl+ C",
+      "Ctrl + C"
+     ],
+     [
+      "Ctrl+V",
+      "Ctrl + V",
+      "Ctrl-V",
+      "Ctrl +V",
+      "Ctrl+ V",
+      "Ctrl + V"
+     ],
+     [
+      "Ctrl+Z",
+      "Ctrl + Z",
+      "Ctrl-Z",
+      "Ctrl +Z",
+      "Ctrl+ Z",
+      "Ctrl + Z"
+     ]
+    ],
+    "min_script": {
+     "hangul": 60
+    }
+   }
+  },
+  {
+   "id": "cy_ident_hi",
+   "lang": "hi",
+   "prompt": "बिना कोड ब्लॉक के, सादे पाठ में समझाइए कि Windows में पाठ को कॉपी करने, पेस्ट करने और आख़िरी काम को वापस लेने के लिए कौन-से कीबोर्ड शॉर्टकट होते हैं। कुंजियों के नाम वैसे ही लिखिए जैसे कीबोर्ड पर छपे होते हैं।",
+   "check": {
+    "keywords": [
+     [
+      "Ctrl+C",
+      "Ctrl + C",
+      "Ctrl-C",
+      "Ctrl +C",
+      "Ctrl+ C",
+      "Ctrl + C"
+     ],
+     [
+      "Ctrl+V",
+      "Ctrl + V",
+      "Ctrl-V",
+      "Ctrl +V",
+      "Ctrl+ V",
+      "Ctrl + V"
+     ],
+     [
+      "Ctrl+Z",
+      "Ctrl + Z",
+      "Ctrl-Z",
+      "Ctrl +Z",
+      "Ctrl+ Z",
+      "Ctrl + Z"
+     ]
+    ],
+    "min_script": {
+     "devanagari": 80
+    }
+   }
+  },
+  {
+   "id": "cy_ident_ja",
+   "lang": "ja",
+   "prompt": "コードブロックを使わず普通の文章で、Windowsで文字をコピーする、貼り付ける、直前の操作を元に戻すためのキーの組み合わせを説明してください。キーの名前はキーボードに書かれているとおりに書いてください。",
+   "check": {
+    "keywords": [
+     [
+      "Ctrl+C",
+      "Ctrl + C",
+      "Ctrl-C",
+      "Ctrl +C",
+      "Ctrl+ C",
+      "Ctrl + C"
+     ],
+     [
+      "Ctrl+V",
+      "Ctrl + V",
+      "Ctrl-V",
+      "Ctrl +V",
+      "Ctrl+ V",
+      "Ctrl + V"
+     ],
+     [
+      "Ctrl+Z",
+      "Ctrl + Z",
+      "Ctrl-Z",
+      "Ctrl +Z",
+      "Ctrl+ Z",
+      "Ctrl + Z"
+     ]
+    ],
+    "min_script": {
+     "kana": 20
+    }
+   }
+  },
+  {
+   "id": "cy_jargon_ru",
+   "lang": "ru",
+   "prompt": "Объясни новичку в четырёх-пяти предложениях, что такое machine learning, dataset и fine-tuning.",
+   "check": {
+    "keywords": [
+     "machine learning",
+     [
+      "dataset",
+      "датасет"
+     ],
+     [
+      "fine-tuning",
+      "fine tuning",
+      "файнтюнинг"
+     ]
+    ],
+    "min_script": {
+     "cyrillic": 100
+    }
+   }
+  },
+  {
+   "id": "cy_jargon_de",
+   "lang": "de",
+   "prompt": "Erkläre einem Anfänger in vier bis fünf Sätzen, was Machine Learning, ein Dataset und Fine-Tuning sind.",
+   "check": {
+    "keywords": [
+     "Machine Learning",
+     "Dataset",
+     [
+      "Fine-Tuning",
+      "Fine Tuning",
+      "Finetuning"
+     ]
+    ],
+    "min_script": {
+     "latin": 200
+    }
+   }
+  },
+  {
+   "id": "cy_code1_ru",
+   "lang": "ru",
+   "prompt": "Напиши на Python функцию, которая проверяет, являются ли два слова анаграммами, с комментариями на русском, и коротко объясни, как она работает.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "cyrillic": 60
+    }
+   }
+  },
+  {
+   "id": "cy_code2_ru",
+   "lang": "ru",
+   "prompt": "Напиши на Python функцию, которая переводит целое число в двоичную запись без встроенной функции для этого, с комментариями на русском, и коротко объясни, как она работает.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "cyrillic": 60
+    }
+   }
+  },
+  {
+   "id": "cy_code3_uk",
+   "lang": "uk",
+   "prompt": "Напиши на Python функцію, яка знаходить найдовше слово в реченні, з коментарями українською, і коротко поясни, як вона працює.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "cyrillic": 60
+    }
+   }
+  },
+  {
+   "id": "cy_code2_el",
+   "lang": "el",
+   "prompt": "Γράψε μια συνάρτηση Python που μετατρέπει έναν ακέραιο αριθμό στη δυαδική του μορφή χωρίς την ενσωματωμένη συνάρτηση γι' αυτό, με σχόλια στα ελληνικά, και εξήγησε σύντομα πώς λειτουργεί.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "greek": 60
+    }
+   }
+  },
+  {
+   "id": "cy_code3_el",
+   "lang": "el",
+   "prompt": "Γράψε μια συνάρτηση Python που βρίσκει τη μεγαλύτερη λέξη σε μια πρόταση, με σχόλια στα ελληνικά, και εξήγησε σύντομα πώς λειτουργεί.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "greek": 60
+    }
+   }
+  },
+  {
+   "id": "cy_code1_ar",
+   "lang": "ar",
+   "prompt": "اكتب دالة بلغة Python تتحقق مما إذا كانت كلمتان تتكونان من الأحرف نفسها بترتيب مختلف، مع تعليقات بالعربية، واشرح باختصار كيف تعمل.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "arabic": 40
+    }
+   }
+  },
+  {
+   "id": "cy_code2_he",
+   "lang": "he",
+   "prompt": "כתוב פונקציה ב-Python שממירה מספר שלם לייצוג הבינארי שלו בלי הפונקציה המובנית לכך, עם הערות בעברית, והסבר בקצרה איך היא פועלת.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "hebrew": 40
+    }
+   }
+  },
+  {
+   "id": "cy_code3_hi",
+   "lang": "hi",
+   "prompt": "Python में एक फ़ंक्शन लिखिए जो किसी वाक्य का सबसे लंबा शब्द ढूँढता है, टिप्पणियाँ हिंदी में हों, और संक्षेप में समझाइए कि वह कैसे काम करता है।",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "devanagari": 40
+    }
+   }
+  },
+  {
+   "id": "cy_code1_th",
+   "lang": "th",
+   "prompt": "เขียนฟังก์ชัน Python ที่ตรวจสอบว่าคำสองคำเป็นแอนาแกรมของกันและกันหรือไม่ พร้อมคอมเมนต์ภาษาไทย และอธิบายสั้นๆ ว่าทำงานอย่างไร",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "thai": 40
+    }
+   }
+  },
+  {
+   "id": "cy_code3_th",
+   "lang": "th",
+   "prompt": "เขียนฟังก์ชัน Python ที่หาคำที่ยาวที่สุดในประโยค พร้อมคอมเมนต์ภาษาไทย และอธิบายสั้นๆ ว่าทำงานอย่างไร",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "thai": 40
+    }
+   }
+  },
+  {
+   "id": "cy_code2_ko",
+   "lang": "ko",
+   "prompt": "정수를 내장 함수 없이 이진수 표기로 바꾸는 Python 함수를 작성하고, 한국어 주석을 달고, 어떻게 동작하는지 간단히 설명해 주세요.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "hangul": 30
+    }
+   }
+  },
+  {
+   "id": "cy_code1_ja",
+   "lang": "ja",
+   "prompt": "二つの単語が互いにアナグラムかどうかを調べるPythonの関数を書き、日本語のコメントを付けて、仕組みを簡単に説明してください。",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "kana": 20
+    }
+   }
+  },
+  {
+   "id": "cy_code3_de",
+   "lang": "de",
+   "prompt": "Schreibe eine Python-Funktion, die das längste Wort in einem Satz findet, mit deutschen Kommentaren, und erkläre kurz, wie sie funktioniert.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ]
+   }
+  }
+ ]
+}

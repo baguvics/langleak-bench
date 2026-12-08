@@ -11,6 +11,10 @@
   "lora_orpo": "/path/to/Qwen4-35B-A3B-langleak-fix-LoRA-F16.gguf",
   "lora_ossoftware_ja": "/path/to/Qwen4-35B-A3B-Japanese-Fix-LoRA.gguf",
   "lora_ungarbled": "/path/to/Qwen4-35B-A3B-Ungarbled-LoRA-F16.gguf",
+  "lora_ungarbled2": "/path/to/Qwen4-35B-A3B-Ungarbled-v2-LoRA-f16.gguf",
+  "lora_orpo3": "/path/to/Qwen4-35B-A3B-langleak-fix-LoRA-v1.0-F16.gguf",
+  "lora_orpo2": "/path/to/the-second-build.gguf (measured, not published as a file)",
+  "lora_eurolanglock": "/path/to/qwen4-langlock-universal.gguf",
   "port": 8193,
   "base_args": ["--host", "127.0.0.1", "--jinja", "--no-webui", "-np", "1", "-c", "16384", "-ngl", "99"]
 }

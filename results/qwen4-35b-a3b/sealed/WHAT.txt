@@ -1,0 +1,1 @@
+In one Ukrainian answer (the same prompt and seed in stock.jsonl and script_guard.jsonl) the model wrote an e-mail address at a real mail provider into a letter. The copies in this folder read name@example.com in its place. Nothing else in any answer file was changed.

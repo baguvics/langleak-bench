@@ -19,15 +19,22 @@ Version 0.1.0. Results are comparable only within one version (see [Versions](#v
 - **The audit of the detector was read by an AI assistant**, the same one that wrote the detector, not by native
   speakers: 218 answers in 15 languages (`eval/audit/`). A native speaker read Russian only, and that was a blind
   preference test between two variants (24 pairs), not a check of the detector's labels.
-- **The prompt set is public**, so a fix can be trained on it. One part is not public yet: a sealed set of 90
-  prompts (six other topics in the same 15 languages) and 23 controls, kept for one scored run of a retrained
-  adapter. Its sha256 is `f00ca4300ed225ca6387ecdf50a068881c9c94c4f78cd4a629025ef91b1c95f8` (28,436 bytes,
-  `eval/prompts_sealed.sha256.txt`), recorded before that adapter was trained; the file is published with its one
-  run. After that there is no hidden part.
+- **The prompt set is public**, so a fix can be trained on it. Two more sets of 90 prompts each (six other topics
+  in the same 15 languages, with 23 and 36 controls) were kept back, each for one scored run, and are public now
+  with every answer: `eval/prompts_sealed.json` and `eval/prompts_sealed2.json`. The sha256 of the first was
+  published before its run (`f00ca4300ed225ca6387ecdf50a068881c9c94c4f78cd4a629025ef91b1c95f8`,
+  `eval/prompts_sealed.sha256.txt`). That of the second was written down before its run in the project's notes only,
+  so for it a reader has the author's record and no outside proof. Both have been used, so there is no hidden part
+  now. What each set can and cannot show is said
+  [on the Qwen4 page](results/qwen4-35b-a3b/README.md#the-sealed-test-sets).
 - **The author also ships two of the measured fixes** (an adapter and a sampler, in
-  [qwen4-langleak-fix](https://github.com/baguvics/qwen4-langleak-fix)), and the adapter was selected on this
-  prompt set. Which numbers were seen before that choice is said
-  [here](results/qwen4-35b-a3b/README.md#which-numbers-were-seen-before-the-adapter-was-picked).
+  [qwen4-langleak-fix](https://github.com/baguvics/qwen4-langleak-fix)), and the first build of the adapter was
+  selected on this prompt set. Which numbers were seen before each choice is said
+  [here](results/qwen4-35b-a3b/README.md#which-numbers-were-seen-before-each-build-was-picked).
+- **The control checks are shallow.** They look for expected words, scripts and valid tool calls. The first release
+  counted a code answer as passed when it held a code fence and the words "def" and "return", and so missed code
+  with a translated keyword. Code answers are parsed since 2026-12-08 (`eval/code_check.py`); they are still not
+  run. One control group in each sealed set turned out to measure wording and not harm; the Qwen4 page says which.
 
 ### What is next
 
@@ -57,7 +64,10 @@ Version 0.1.0. Results are comparable only within one version (see [Versions](#v
   failed even when it holds no foreign letter.
 - **Controls.** Requests where a second script or language is wanted: code, a requested translation into English,
   Chinese or Japanese, brand names, tool calls. They are scored pass or fail by their own checks and are not part of
-  the leak rate. A fix that simply bans characters fails them. `eval/prompts_hard.json` adds 32 harder ones.
+  the leak rate. A fix that simply bans characters fails them. A request for code passes only if the answer holds a
+  block fenced as Python and every such block parses (`eval/code_check.py`; nothing is executed).
+  `eval/prompts_hard.json` adds 32 harder controls and `eval/prompts_code.json` 28 requests for a Python function
+  in 11 languages.
 - **Paired comparisons.** Every request carries a seed derived from the prompt, the same for every model and fix,
   so two rows can be compared prompt by prompt. Intervals come from resampling whole prompts; the paired test is an
   exact sign test on prompts.
@@ -89,19 +99,20 @@ repeats per prompt; "leak or broken" is the headline column):
 | Variant | Leak or broken | 95% by prompt | Controls passed |
 |---|---:|---:|---:|
 | Qwen4-35B-A3B, unchanged | 263 (48.7%) | 41.3–56.5% | 184/186 |
-| with LPFchan's LoRA v3.1 | 134 (24.8%) | 19.3–30.6% | 185/186 |
-| with Cold-ServeLabs' Ungarbled LoRA | 120 (22.2%) | 16.7–28.3% | 185/186 |
-| with the trunk adapter | 67 (12.4%) | 8.3–17.2% | 186/186 |
-| with the trunk adapter and LPFchan's LoRA v3.1 | 18 (3.3%) | 1.5–5.9% | 186/186 |
+| with LPFchan's LoRA v3.1 | 134 (24.8%) | 19.3–30.6% | 183/186 |
+| with Cold-ServeLabs' Ungarbled LoRA v2 | 111 (20.6%) | 14.8–27.4% | 183/186 |
+| with the trunk adapter v1.0 | 75 (13.9%) | 10.2–18.0% | 185/186 |
+| with the trunk adapter v1.0 and LPFchan's LoRA v3.1 | 21 (3.9%) | 2.0–5.9% | 185/186 |
 
-Correction of 2026-12-08: "controls passed" checks the code requests only for expected words. Parsed as Python, a
-code block fails in 6 of 30 such answers with the trunk adapter (alone or with LPFchan's LoRA) and in 0 for the
-unchanged model; see the [Qwen4-35B-A3B page](results/qwen4-35b-a3b/README.md#the-short-version). A parse check is
-planned for the next version.
+The control column includes the parse check of the code answers. The first release printed this table without it,
+for an earlier build of the adapter: 67 and 18 answers with a leak, and 186 of 186 controls for both rows. With the
+parse check that build passes 180 and 179, because some of its code holds a translated keyword; see the
+[Qwen4-35B-A3B page](results/qwen4-35b-a3b/README.md#code-asked-for-in-another-language).
 
 The 90 prompts are six topics in fifteen languages, so the by-prompt interval is on the narrow side;
 `eval/by_topic.py` counts the same answers by topic and by language (for the last row, resampling whole languages
-gives 1.3–5.9%).
+gives 1.5–6.9%). On 90 other prompts that no fix was tuned on, the last row has 18 of 270 answers with a leak
+(6.7%) against 123 for the unchanged model.
 
 **First model measured: [Qwen4-35B-A3B](results/qwen4-35b-a3b/README.md)**: all tables, the other fixes, sampling
 settings, a second detector, side effects of the fixes, limits, and how each number was made.
@@ -111,7 +122,10 @@ settings, a second detector, side effects of the fixes, limits, and how each num
 | Part | What it is | Needs |
 |---|---|---|
 | `eval/prompts.json`, `eval/prompts_hard.json`, `eval/prompts_tools.json` | 15 languages, 90 prompts, 31 controls, 32 hard controls, a 60-request tool-calling test | nothing |
+| `eval/prompts_code.json` | 28 requests for a Python function in 11 languages | nothing |
+| `eval/prompts_sealed.json`, `eval/prompts_sealed2.json` | the two sets that were kept back for one scored run each: 90 prompts each, 23 and 36 controls | nothing |
 | `eval/detect.py`, `lfcore.py` | the detector and its language tables | Python |
+| `eval/code_check.py` | the parse check for answers that were asked for code; part of the control score in the tables | Python |
 | `eval/run_any.py` | the runner for any OpenAI-compatible server | a running server |
 | `eval/run_eval.py`, `eval/variants.json` | the runner behind the Qwen4 results: starts one llama-server per variant from `local.json` | llama.cpp |
 | `eval/tables.py`, `eval/tables.json`, `eval/intervals.py`, `eval/by_topic.py` | tables from result files, with intervals by prompt and paired tests; the same answers by topic and by language | Python |
@@ -131,6 +145,11 @@ change, the version changes and the published answers are scored again from thei
 
 The Qwen4 answer files of 0.1.0 were written before the runners had the stamp; their version is recorded in the
 manifest.
+
+One thing changed inside 0.1.0: since 2026-12-08 the table step counts a control that asks for code as passed only
+if its Python parses (`eval/code_check.py`). The prompts, the seeds and the detector are the same, so the stamp and
+every leak number are unchanged, and the published answers were counted again from their text. Control counts
+printed before that date are not comparable with those printed now.
 
 ## The detector: rules and limits
 

@@ -67,6 +67,7 @@ def main():
     root = os.path.join(tables.ROOT, whole.get("root", "results"))
     hold = () if a.all else tuple(whole.get("hold_back") or ())
     rows = [r for r in whole["sets"][a.set]["rows"] if not any(h in r[1] for h in hold)]
+    rows = [r for r in rows if os.path.exists(os.path.join(root, r[1]))]   # a row without a result file is left out
     print("| variant | answers with a leak | " + " | ".join(TOPICS) +
           " | one topic left out | 95% by language | topics fewer / more | languages fewer / more |")
     print("|---|---:|" + "---:|" * len(TOPICS) + "---:|---:|---:|---:|")

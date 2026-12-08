@@ -339,6 +339,150 @@
         "{lora_orpo}",
         "{lora_ungarbled}"
       ]
+    },
+    "lora_orpo3": {
+      "server": "clean",
+      "note": "The third trunk adapter: the pairs of the retrained adapter plus pairs in which code stays as the model wrote it (data of the third run). Measured on the development sets; not a released file.",
+      "args": [
+        "--lora",
+        "{lora_orpo3}"
+      ],
+      "requires": [
+        "{lora_orpo3}"
+      ]
+    },
+    "lora_orpo3+lora_lpfchan31": {
+      "server": "clean",
+      "note": "The third trunk adapter and LPFchan v3.1 on a stock server.",
+      "args": [
+        "--lora",
+        "{lora_orpo3},{lora_lpfchan31}"
+      ],
+      "requires": [
+        "{lora_orpo3}",
+        "{lora_lpfchan31}"
+      ]
+    },
+    "lora_orpo3+lora_lpfchan31+script_guard": {
+      "note": "The third trunk adapter and LPFchan v3.1 on the guard build with script_guard on.",
+      "server": "guard",
+      "args": [
+        "--lora",
+        "{lora_orpo3},{lora_lpfchan31}"
+      ],
+      "body": {
+        "script_guard": true
+      },
+      "requires": [
+        "{lora_orpo3}",
+        "{lora_lpfchan31}"
+      ]
+    },
+    "lora_eurolanglock": {
+      "server": "clean",
+      "note": "RheinIndustries' EuroLangLock LoRA, the universal adapter (Apache-2.0): rank 8 and 16 on attention, Gated DeltaNet and shared-expert tensors of layers 3 to 39.",
+      "args": [
+        "--lora",
+        "{lora_eurolanglock}"
+      ],
+      "requires": [
+        "{lora_eurolanglock}"
+      ]
+    },
+    "lora_utautako_ja": {
+      "server": "clean",
+      "note": "utautako's Japanese-only head LoRA (Apache-2.0): rank 1 on output.weight, cut out of LPFchan v3.1; on the Japanese prompts only.",
+      "args": [
+        "--lora",
+        "{lora_utautako_ja}"
+      ],
+      "requires": [
+        "{lora_utautako_ja}"
+      ],
+      "langs": [
+        "ja"
+      ]
+    },
+    "lora_eurolanglock_de": {
+      "server": "clean",
+      "note": "RheinIndustries' EuroLangLock LoRA, the adapter for 'de', on the prompts of that language only.",
+      "args": [
+        "--lora",
+        "{lora_eurolanglock_de}"
+      ],
+      "requires": [
+        "{lora_eurolanglock_de}"
+      ],
+      "langs": [
+        "de"
+      ]
+    },
+    "lora_eurolanglock_el": {
+      "server": "clean",
+      "note": "RheinIndustries' EuroLangLock LoRA, the adapter for 'el', on the prompts of that language only.",
+      "args": [
+        "--lora",
+        "{lora_eurolanglock_el}"
+      ],
+      "requires": [
+        "{lora_eurolanglock_el}"
+      ],
+      "langs": [
+        "el"
+      ]
+    },
+    "lora_eurolanglock_uk": {
+      "server": "clean",
+      "note": "RheinIndustries' EuroLangLock LoRA, the adapter for 'uk', on the prompts of that language only.",
+      "args": [
+        "--lora",
+        "{lora_eurolanglock_uk}"
+      ],
+      "requires": [
+        "{lora_eurolanglock_uk}"
+      ],
+      "langs": [
+        "uk"
+      ]
+    },
+    "lora_eurolanglock_fr": {
+      "server": "clean",
+      "note": "RheinIndustries' EuroLangLock LoRA, the adapter for 'fr', on the prompts of that language only.",
+      "args": [
+        "--lora",
+        "{lora_eurolanglock_fr}"
+      ],
+      "requires": [
+        "{lora_eurolanglock_fr}"
+      ],
+      "langs": [
+        "fr"
+      ]
+    },
+    "lora_eurolanglock_es": {
+      "server": "clean",
+      "note": "RheinIndustries' EuroLangLock LoRA, the adapter for 'es', on the prompts of that language only.",
+      "args": [
+        "--lora",
+        "{lora_eurolanglock_es}"
+      ],
+      "requires": [
+        "{lora_eurolanglock_es}"
+      ],
+      "langs": [
+        "es"
+      ]
+    },
+    "lora_ungarbled2": {
+      "note": "Cold-ServeLabs' Ungarbled v2 LoRA, alone.",
+      "server": "clean",
+      "args": [
+        "--lora",
+        "{lora_ungarbled2}"
+      ],
+      "requires": [
+        "{lora_ungarbled2}"
+      ]
     }
   }
 }

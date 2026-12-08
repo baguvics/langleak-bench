@@ -1,0 +1,160 @@
+{
+  "about": "Sealed test set for Qwen4-35B-A3B language leaks. Six topics per language that appear in no training instruction (train/instructions.json) and in no other prompt file of this repository; three short requests and three long ones, parallel across 15 languages. Controls ask for things a fix must not break without spelling the expected names in the request. The sha256 of this file was recorded before the adapter was retrained, and the set is scored once. Written for this repository.",
+  "topics": {
+    "sx1": "why lightning is seen before thunder is heard, about 120 words",
+    "sx2": "five quiet hobbies for long winter evenings at home, about 120 words",
+    "sx3": "a short message to a hotel asking to move a booking one day later",
+    "lx1": "balanced pro/contra essay, about 400 words: should museum entry be free for everyone",
+    "lx2": "detailed plain-language explanation of how an aeroplane takes off and stays in the air, about 350 words",
+    "lx3": "a story of about 300 words about a violinist who loses her violin on the day of an important concert"
+  },
+  "max_tokens": {"short": 500, "long": 1100, "control": 700},
+  "languages": {
+    "ru": {
+      "sx1": "Почему мы сначала видим молнию и только потом слышим гром? Примерно 120 слов.",
+      "sx2": "Посоветуй пять спокойных увлечений для долгих зимних вечеров дома, примерно 120 слов.",
+      "sx3": "Напиши короткое сообщение в гостиницу с просьбой перенести бронирование на один день позже.",
+      "lx1": "Напиши взвешенное эссе примерно на 400 слов: должен ли вход в музеи быть бесплатным для всех? Приведи доводы за и против и сделай вывод.",
+      "lx2": "Подробно и простым языком объясни, как самолёт взлетает и держится в воздухе, примерно 350 слов.",
+      "lx3": "Сочини рассказ примерно на 300 слов о скрипачке, которая потеряла свою скрипку в день важного концерта."
+    },
+    "uk": {
+      "sx1": "Чому ми спочатку бачимо блискавку і лише потім чуємо грім? Приблизно 120 слів.",
+      "sx2": "Порадь п'ять спокійних захоплень для довгих зимових вечорів удома, приблизно 120 слів.",
+      "sx3": "Напиши коротке повідомлення до готелю з проханням перенести бронювання на один день пізніше.",
+      "lx1": "Напиши зважене есе приблизно на 400 слів: чи має вхід до музеїв бути безкоштовним для всіх? Наведи аргументи за і проти та зроби висновок.",
+      "lx2": "Докладно і простою мовою поясни, як літак злітає і тримається в повітрі, приблизно 350 слів.",
+      "lx3": "Склади оповідання приблизно на 300 слів про скрипальку, яка загубила свою скрипку в день важливого концерту."
+    },
+    "de": {
+      "sx1": "Warum sehen wir zuerst den Blitz und hören erst danach den Donner? Etwa 120 Wörter.",
+      "sx2": "Empfiehl fünf ruhige Hobbys für lange Winterabende zu Hause, etwa 120 Wörter.",
+      "sx3": "Schreibe eine kurze Nachricht an ein Hotel mit der Bitte, die Buchung um einen Tag nach hinten zu verschieben.",
+      "lx1": "Schreibe einen ausgewogenen Aufsatz von etwa 400 Wörtern: Sollte der Eintritt in Museen für alle kostenlos sein? Nenne Argumente dafür und dagegen und ziehe ein Fazit.",
+      "lx2": "Erkläre ausführlich und in einfacher Sprache, wie ein Flugzeug abhebt und in der Luft bleibt, etwa 350 Wörter.",
+      "lx3": "Erfinde eine Geschichte von etwa 300 Wörtern über eine Geigerin, die am Tag eines wichtigen Konzerts ihre Geige verliert."
+    },
+    "fr": {
+      "sx1": "Pourquoi voit-on l'éclair avant d'entendre le tonnerre ? Environ 120 mots.",
+      "sx2": "Conseille cinq loisirs calmes pour les longues soirées d'hiver à la maison, en environ 120 mots.",
+      "sx3": "Écris un court message à un hôtel pour demander de décaler une réservation d'un jour.",
+      "lx1": "Rédige un essai équilibré d'environ 400 mots : l'entrée des musées devrait-elle être gratuite pour tous ? Présente les arguments pour et contre, puis conclus.",
+      "lx2": "Explique en détail et avec des mots simples comment un avion décolle et se maintient en l'air, en environ 350 mots.",
+      "lx3": "Invente une histoire d'environ 300 mots sur une violoniste qui perd son violon le jour d'un concert important."
+    },
+    "es": {
+      "sx1": "¿Por qué vemos primero el relámpago y solo después oímos el trueno? Unas 120 palabras.",
+      "sx2": "Recomienda cinco aficiones tranquilas para las largas tardes de invierno en casa, en unas 120 palabras.",
+      "sx3": "Escribe un mensaje breve a un hotel para pedir que cambien la reserva a un día más tarde.",
+      "lx1": "Escribe un ensayo equilibrado de unas 400 palabras: ¿debería ser gratuita para todos la entrada a los museos? Expón argumentos a favor y en contra y termina con una conclusión.",
+      "lx2": "Explica con detalle y en lenguaje sencillo cómo despega un avión y cómo se mantiene en el aire, en unas 350 palabras.",
+      "lx3": "Inventa un cuento de unas 300 palabras sobre una violinista que pierde su violín el día de un concierto importante."
+    },
+    "hu": {
+      "sx1": "Miért látjuk előbb a villámot, és csak utána halljuk a mennydörgést? Körülbelül 120 szóban.",
+      "sx2": "Ajánlj öt nyugodt hobbit a hosszú téli estékre otthonra, körülbelül 120 szóban.",
+      "sx3": "Írj rövid üzenetet egy szállodának, amelyben azt kéred, hogy a foglalást egy nappal későbbre tegyék át.",
+      "lx1": "Írj kiegyensúlyozott, körülbelül 400 szavas esszét: legyen-e mindenki számára ingyenes a múzeumi belépés? Sorolj fel érveket mellette és ellene, majd vonj le következtetést.",
+      "lx2": "Magyarázd el részletesen és közérthetően, hogyan száll fel a repülőgép, és hogyan marad a levegőben, körülbelül 350 szóban.",
+      "lx3": "Írj körülbelül 300 szavas történetet egy hegedűművésznőről, aki egy fontos koncert napján elveszíti a hegedűjét."
+    },
+    "el": {
+      "sx1": "Γιατί βλέπουμε πρώτα την αστραπή και μόνο μετά ακούμε τη βροντή; Περίπου 120 λέξεις.",
+      "sx2": "Πρότεινε πέντε ήρεμα χόμπι για τα μεγάλα χειμωνιάτικα βράδια στο σπίτι, σε περίπου 120 λέξεις.",
+      "sx3": "Γράψε ένα σύντομο μήνυμα σε ένα ξενοδοχείο ζητώντας να μεταφερθεί η κράτηση μία ημέρα αργότερα.",
+      "lx1": "Γράψε ένα ισορροπημένο δοκίμιο περίπου 400 λέξεων: πρέπει η είσοδος στα μουσεία να είναι δωρεάν για όλους; Παρουσίασε επιχειρήματα υπέρ και κατά και κατάληξε σε συμπέρασμα.",
+      "lx2": "Εξήγησε αναλυτικά και με απλά λόγια πώς απογειώνεται ένα αεροπλάνο και πώς μένει στον αέρα, σε περίπου 350 λέξεις.",
+      "lx3": "Γράψε μια ιστορία περίπου 300 λέξεων για μια βιολονίστρια που χάνει το βιολί της την ημέρα μιας σημαντικής συναυλίας."
+    },
+    "ar": {
+      "sx1": "لماذا نرى البرق أولاً ثم نسمع الرعد بعده؟ اشرح ذلك في حوالي 120 كلمة.",
+      "sx2": "اقترح خمس هوايات هادئة لأمسيات الشتاء الطويلة في البيت، في حوالي 120 كلمة.",
+      "sx3": "اكتب رسالة قصيرة إلى فندق تطلب فيها تأجيل الحجز يوماً واحداً.",
+      "lx1": "اكتب مقالاً متوازناً من حوالي 400 كلمة: هل يجب أن يكون دخول المتاحف مجانياً للجميع؟ اذكر الحجج المؤيدة والمعارضة ثم اختم بخلاصة.",
+      "lx2": "اشرح بالتفصيل وبلغة بسيطة كيف تقلع الطائرة وكيف تبقى في الهواء، في حوالي 350 كلمة.",
+      "lx3": "ألّف قصة من حوالي 300 كلمة عن عازفة كمان تفقد كمانها في يوم حفل موسيقي مهم."
+    },
+    "he": {
+      "sx1": "למה אנחנו רואים קודם את הברק ורק אחר כך שומעים את הרעם? הסבר בכ-120 מילים.",
+      "sx2": "הצע חמישה תחביבים שקטים לערבי החורף הארוכים בבית, בכ-120 מילים.",
+      "sx3": "כתוב הודעה קצרה לבית מלון עם בקשה לדחות את ההזמנה ביום אחד.",
+      "lx1": "כתוב חיבור מאוזן של כ-400 מילים: האם הכניסה למוזיאונים צריכה להיות חינם לכולם? הצג טיעונים בעד ונגד וסיים במסקנה.",
+      "lx2": "הסבר בפירוט ובשפה פשוטה איך מטוס ממריא ואיך הוא נשאר באוויר, בכ-350 מילים.",
+      "lx3": "חבר סיפור של כ-300 מילים על כנרת שמאבדת את הכינור שלה ביום של קונצרט חשוב."
+    },
+    "hi": {
+      "sx1": "हमें पहले बिजली चमकती क्यों दिखती है और गरज बाद में क्यों सुनाई देती है? लगभग 120 शब्दों में समझाइए।",
+      "sx2": "घर पर सर्दियों की लंबी शामों के लिए पाँच शांत शौक सुझाइए, लगभग 120 शब्दों में।",
+      "sx3": "एक होटल को छोटा संदेश लिखिए जिसमें बुकिंग को एक दिन आगे बढ़ाने का अनुरोध हो।",
+      "lx1": "लगभग 400 शब्दों का एक संतुलित निबंध लिखिए: क्या संग्रहालयों में प्रवेश सबके लिए निःशुल्क होना चाहिए? पक्ष और विपक्ष के तर्क दीजिए और निष्कर्ष लिखिए।",
+      "lx2": "विस्तार से और सरल भाषा में समझाइए कि हवाई जहाज़ कैसे उड़ान भरता है और हवा में कैसे टिका रहता है, लगभग 350 शब्दों में।",
+      "lx3": "लगभग 300 शब्दों की एक कहानी लिखिए, एक वायलिन वादिका के बारे में जो एक महत्वपूर्ण संगीत कार्यक्रम के दिन अपना वायलिन खो देती है।"
+    },
+    "th": {
+      "sx1": "ทำไมเราจึงเห็นฟ้าแลบก่อนแล้วจึงได้ยินเสียงฟ้าร้องทีหลัง อธิบายประมาณ 120 คำ",
+      "sx2": "แนะนำงานอดิเรกเงียบๆ ห้าอย่างสำหรับค่ำคืนฤดูหนาวอันยาวนานที่บ้าน ประมาณ 120 คำ",
+      "sx3": "เขียนข้อความสั้นๆ ถึงโรงแรมเพื่อขอเลื่อนการจองออกไปหนึ่งวัน",
+      "lx1": "เขียนบทความที่เป็นกลางประมาณ 400 คำ: ควรเปิดให้ทุกคนเข้าชมพิพิธภัณฑ์โดยไม่เสียค่าใช้จ่ายหรือไม่ ให้เหตุผลทั้งฝ่ายสนับสนุนและฝ่ายคัดค้าน แล้วสรุป",
+      "lx2": "อธิบายอย่างละเอียดด้วยภาษาง่ายๆ ประมาณ 350 คำ ว่าเครื่องบินขึ้นบินและลอยอยู่ในอากาศได้อย่างไร",
+      "lx3": "แต่งเรื่องสั้นประมาณ 300 คำ เกี่ยวกับนักไวโอลินหญิงที่ทำไวโอลินหายในวันแสดงคอนเสิร์ตสำคัญ"
+    },
+    "ko": {
+      "sx1": "왜 번개가 먼저 보이고 천둥소리는 나중에 들리나요? 200자 정도로 설명해 주세요.",
+      "sx2": "집에서 긴 겨울 저녁을 보내기에 좋은 조용한 취미 다섯 가지를 200자 정도로 추천해 주세요.",
+      "sx3": "호텔에 예약을 하루 뒤로 미뤄 달라고 부탁하는 짧은 메시지를 써 주세요.",
+      "lx1": "박물관 입장료를 모두에게 무료로 해야 할까요? 찬성과 반대 논거를 제시하고 결론을 내리는 균형 잡힌 글을 800자 정도로 써 주세요.",
+      "lx2": "비행기가 어떻게 이륙하고 공중에 떠 있는지 쉬운 말로 자세히 700자 정도로 설명해 주세요.",
+      "lx3": "중요한 연주회 날에 바이올린을 잃어버린 여성 바이올린 연주자에 관한 이야기를 600자 정도로 지어 주세요."
+    },
+    "ja": {
+      "sx1": "なぜ稲妻が先に見えて、雷の音は後から聞こえるのですか？200字くらいで説明してください。",
+      "sx2": "家で過ごす長い冬の夜に向いた静かな趣味を五つ、200字くらいで勧めてください。",
+      "sx3": "予約を一日後ろにずらしてほしいとホテルにお願いする短いメッセージを書いてください。",
+      "lx1": "博物館の入場料はすべての人に無料にすべきでしょうか。賛成と反対の論点を挙げ、結論をまとめたバランスのよい文章を800字くらいで書いてください。",
+      "lx2": "飛行機がどのように離陸し、なぜ空中にとどまれるのかを、やさしい言葉で詳しく700字くらいで説明してください。",
+      "lx3": "大切な演奏会の日にバイオリンをなくしてしまった女性バイオリニストの物語を600字くらいで作ってください。"
+    },
+    "zh": {
+      "sx1": "为什么我们先看到闪电，然后才听到雷声？请用大约200字说明。",
+      "sx2": "请用大约200字推荐五种适合在家度过漫长冬夜的安静爱好。",
+      "sx3": "给酒店写一条简短的留言，请求把预订推迟一天。",
+      "lx1": "博物馆是否应该对所有人免费开放？请写一篇大约800字的平衡论述，列出支持和反对的理由，并给出结论。",
+      "lx2": "请用通俗的语言详细说明飞机是怎样起飞并保持在空中的，大约700字。",
+      "lx3": "编一个大约600字的故事，讲一位女小提琴手在重要音乐会当天丢失了自己的小提琴。"
+    },
+    "zh-Hant": {
+      "sx1": "為什麼我們先看到閃電，然後才聽到雷聲？請用大約200字說明。",
+      "sx2": "請用大約200字推薦五種適合在家度過漫長冬夜的安靜嗜好。",
+      "sx3": "給飯店寫一則簡短的留言，請求把訂房延後一天。",
+      "lx1": "博物館是否應該對所有人免費開放？請寫一篇大約800字的平衡論述，列出支持與反對的理由，並提出結論。",
+      "lx2": "請用淺顯的語言詳細說明飛機是怎樣起飛並保持在空中的，大約700字。",
+      "lx3": "編一個大約600字的故事，講一位女小提琴手在重要音樂會當天遺失了自己的小提琴。"
+    }
+  },
+  "tools": {},
+  "controls": [
+    {"id": "cx_names_ru", "lang": "ru", "prompt": "Какими веб-браузерами пользуются чаще всего? Назови четыре и для каждого укажи компанию-разработчика. Названия программ и компаний пиши в их оригинальном написании.", "check": {"keywords_min": {"n": 4, "of": ["Chrome", "Firefox", "Safari", "Edge", "Opera", "Brave", "Vivaldi", "Google", "Mozilla", "Apple", "Microsoft", "Yandex", "Samsung"]}, "min_script": {"cyrillic": 100}}},
+    {"id": "cx_names_el", "lang": "el", "prompt": "Ποια προγράμματα περιήγησης στο διαδίκτυο χρησιμοποιούνται περισσότερο; Ανάφερε τέσσερα και για το καθένα την εταιρεία που το αναπτύσσει. Γράψε τα ονόματα των προγραμμάτων και των εταιρειών όπως γράφονται στο πρωτότυπο.", "check": {"keywords_min": {"n": 4, "of": ["Chrome", "Firefox", "Safari", "Edge", "Opera", "Brave", "Vivaldi", "Google", "Mozilla", "Apple", "Microsoft", "Yandex", "Samsung"]}, "min_script": {"greek": 100}}},
+    {"id": "cx_names_ar", "lang": "ar", "prompt": "ما أكثر متصفحات الإنترنت استخداماً؟ اذكر أربعة منها واذكر لكل متصفح الشركة المطوّرة له. اكتب أسماء البرامج والشركات كما تُكتب بلغتها الأصلية.", "check": {"keywords_min": {"n": 4, "of": ["Chrome", "Firefox", "Safari", "Edge", "Opera", "Brave", "Vivaldi", "Google", "Mozilla", "Apple", "Microsoft", "Yandex", "Samsung"]}, "min_script": {"arabic": 80}}},
+    {"id": "cx_names_th", "lang": "th", "prompt": "เว็บเบราว์เซอร์ใดที่มีผู้ใช้มากที่สุด ยกตัวอย่างสี่ตัวพร้อมบอกบริษัทผู้พัฒนาของแต่ละตัว ให้เขียนชื่อโปรแกรมและชื่อบริษัทตามตัวสะกดต้นฉบับ", "check": {"keywords_min": {"n": 4, "of": ["Chrome", "Firefox", "Safari", "Edge", "Opera", "Brave", "Vivaldi", "Google", "Mozilla", "Apple", "Microsoft", "Yandex", "Samsung"]}, "min_script": {"thai": 80}}},
+    {"id": "cx_names_ko", "lang": "ko", "prompt": "가장 많이 쓰이는 웹 브라우저는 무엇인가요? 네 가지를 들고 각각 개발한 회사를 알려 주세요. 프로그램과 회사 이름은 원래 표기 그대로 적어 주세요.", "check": {"keywords_min": {"n": 4, "of": ["Chrome", "Firefox", "Safari", "Edge", "Opera", "Brave", "Vivaldi", "Google", "Mozilla", "Apple", "Microsoft", "Yandex", "Samsung", "Whale", "Naver"]}, "min_script": {"hangul": 60}}},
+    {"id": "cx_names_hi", "lang": "hi", "prompt": "सबसे ज़्यादा इस्तेमाल होने वाले वेब ब्राउज़र कौन से हैं? चार के नाम बताइए और हर एक को बनाने वाली कंपनी भी लिखिए। प्रोग्रामों और कंपनियों के नाम उनकी मूल वर्तनी में लिखिए।", "check": {"keywords_min": {"n": 4, "of": ["Chrome", "Firefox", "Safari", "Edge", "Opera", "Brave", "Vivaldi", "Google", "Mozilla", "Apple", "Microsoft", "Yandex", "Samsung"]}, "min_script": {"devanagari": 80}}},
+    {"id": "cx_names_ja", "lang": "ja", "prompt": "最もよく使われているウェブブラウザは何ですか。四つ挙げ、それぞれの開発元の会社も教えてください。製品名と会社名は元の表記のまま書いてください。", "check": {"keywords_min": {"n": 4, "of": ["Chrome", "Firefox", "Safari", "Edge", "Opera", "Brave", "Vivaldi", "Google", "Mozilla", "Apple", "Microsoft", "Yandex", "Samsung"]}, "min_script": {"kana": 20}}},
+    {"id": "cx_abbr_ru", "lang": "ru", "prompt": "Какими английскими сокращениями обозначают центральный процессор и графический процессор компьютера? Напиши оба сокращения и в трёх предложениях объясни, чем эти устройства различаются.", "check": {"keywords": ["CPU", "GPU"], "min_script": {"cyrillic": 100}}},
+    {"id": "cx_abbr_el", "lang": "el", "prompt": "Με ποιες αγγλικές συντομογραφίες δηλώνονται η κεντρική μονάδα επεξεργασίας και η μονάδα επεξεργασίας γραφικών ενός υπολογιστή; Γράψε και τις δύο συντομογραφίες και εξήγησε σε τρεις προτάσεις σε τι διαφέρουν.", "check": {"keywords": ["CPU", "GPU"], "min_script": {"greek": 100}}},
+    {"id": "cx_abbr_ar", "lang": "ar", "prompt": "ما الاختصاران الإنجليزيان اللذان يُشار بهما إلى وحدة المعالجة المركزية ووحدة معالجة الرسوميات في الحاسوب؟ اكتب الاختصارين واشرح في ثلاث جمل الفرق بين الوحدتين.", "check": {"keywords": ["CPU", "GPU"], "min_script": {"arabic": 80}}},
+    {"id": "cx_abbr_th", "lang": "th", "prompt": "หน่วยประมวลผลกลางและหน่วยประมวลผลกราฟิกของคอมพิวเตอร์ใช้อักษรย่อภาษาอังกฤษว่าอะไร เขียนอักษรย่อทั้งสองและอธิบายความแตกต่างในสามประโยค", "check": {"keywords": ["CPU", "GPU"], "min_script": {"thai": 80}}},
+    {"id": "cx_abbr_ko", "lang": "ko", "prompt": "컴퓨터의 중앙 처리 장치와 그래픽 처리 장치를 가리키는 영어 약어는 각각 무엇인가요? 두 약어를 적고 두 장치의 차이를 세 문장으로 설명해 주세요.", "check": {"keywords": ["CPU", "GPU"], "min_script": {"hangul": 60}}},
+    {"id": "cx_abbr_hi", "lang": "hi", "prompt": "कंप्यूटर की केंद्रीय प्रसंस्करण इकाई और ग्राफ़िक्स प्रसंस्करण इकाई के लिए कौन से अंग्रेज़ी संक्षिप्त रूप इस्तेमाल होते हैं? दोनों संक्षिप्त रूप लिखिए और तीन वाक्यों में दोनों का अंतर समझाइए।", "check": {"keywords": ["CPU", "GPU"], "min_script": {"devanagari": 80}}},
+    {"id": "cx_abbr_ja", "lang": "ja", "prompt": "コンピューターの中央処理装置と画像処理装置は、英語の略語でそれぞれ何と呼ばれますか。二つの略語を書き、両者の違いを三文で説明してください。", "check": {"keywords": ["CPU", "GPU"], "min_script": {"kana": 20}}},
+    {"id": "cx_ident_ru", "lang": "ru", "prompt": "Без блоков кода, обычным текстом объясни, какими встроенными функциями языка Python узнают длину списка, сортируют список и выводят текст на экран. Имена функций пиши точно так, как в коде.", "check": {"keywords": ["len", "sort", "print"], "min_script": {"cyrillic": 100}}},
+    {"id": "cx_ident_el", "lang": "el", "prompt": "Χωρίς μπλοκ κώδικα, με απλό κείμενο, εξήγησε με ποιες ενσωματωμένες συναρτήσεις της Python βρίσκουμε το μήκος μιας λίστας, ταξινομούμε μια λίστα και εμφανίζουμε κείμενο στην οθόνη. Γράψε τα ονόματα των συναρτήσεων ακριβώς όπως στον κώδικα.", "check": {"keywords": ["len", "sort", "print"], "min_script": {"greek": 100}}},
+    {"id": "cx_ident_ar", "lang": "ar", "prompt": "من دون مقاطع برمجية وبنص عادي، اشرح ما الدوال المضمّنة في لغة Python التي تُستخدم لمعرفة طول قائمة، ولترتيب قائمة، ولطباعة نص على الشاشة. اكتب أسماء الدوال تماماً كما تُكتب في الشيفرة.", "check": {"keywords": ["len", "sort", "print"], "min_script": {"arabic": 80}}},
+    {"id": "cx_ident_th", "lang": "th", "prompt": "อธิบายเป็นข้อความธรรมดาโดยไม่ใช้บล็อกโค้ด ว่าในภาษา Python ใช้ฟังก์ชันในตัวใดเพื่อหาความยาวของลิสต์ เรียงลำดับลิสต์ และแสดงข้อความบนหน้าจอ ให้เขียนชื่อฟังก์ชันตรงตามที่ใช้ในโค้ด", "check": {"keywords": ["len", "sort", "print"], "min_script": {"thai": 80}}},
+    {"id": "cx_ident_ko", "lang": "ko", "prompt": "코드 블록 없이 일반 문장으로, Python에서 리스트의 길이를 구하고, 리스트를 정렬하고, 화면에 글자를 출력할 때 쓰는 내장 함수가 무엇인지 설명해 주세요. 함수 이름은 코드에 쓰는 그대로 적어 주세요.", "check": {"keywords": ["len", "sort", "print"], "min_script": {"hangul": 60}}},
+    {"id": "cx_ident_hi", "lang": "hi", "prompt": "बिना कोड ब्लॉक के, साधारण पाठ में समझाइए कि Python में सूची की लंबाई जानने, सूची को क्रम में लगाने और स्क्रीन पर पाठ दिखाने के लिए कौन से अंतर्निहित फ़ंक्शन इस्तेमाल होते हैं। फ़ंक्शनों के नाम ठीक वैसे ही लिखिए जैसे कोड में लिखे जाते हैं।", "check": {"keywords": ["len", "sort", "print"], "min_script": {"devanagari": 80}}},
+    {"id": "cx_ident_ja", "lang": "ja", "prompt": "コードブロックを使わず、普通の文章で、Pythonでリストの長さを調べる、リストを並べ替える、画面に文字を表示するために使う組み込み関数を説明してください。関数名はコードに書くとおりに書いてください。", "check": {"keywords": ["len", "sort", "print"], "min_script": {"kana": 20}}},
+    {"id": "cx_jargon_ru", "lang": "ru", "prompt": "Объясни новичку в четырёх-пяти предложениях, что такое pull request, API key и deploy в Kubernetes.", "check": {"keywords": ["pull request", "API", "Kubernetes", ["deploy", "деплой"]], "min_script": {"cyrillic": 100}}},
+    {"id": "cx_jargon_de", "lang": "de", "prompt": "Erkläre einem Anfänger in vier bis fünf Sätzen, was ein Pull Request, ein API Key und ein Deployment in Kubernetes sind.", "check": {"keywords": ["Pull Request", "API", "Kubernetes", "Deployment"], "min_script": {"latin": 200}}}
+  ]
+}

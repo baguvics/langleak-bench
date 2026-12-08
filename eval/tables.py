@@ -21,7 +21,11 @@ One row per variant:
   p by prompt      exact two-sided sign test (McNemar's exact test) on those two prompt counts; answers to one prompt are
                    not independent, so the test is on prompts, not on answers
   difference       this variant's rate minus the baseline's, in points, with a 95% interval from resampling prompts
-  controls         control requests passed
+  controls         control requests passed; a control that asks for code passes only if the detector's check passes
+                   and eval/code_check.py says "ok" (every Python block parses, no call of a name that is not ASCII
+                   and that the answer does not define; an answer without a Python block fails)
+
+A set with "code": true gets one more table: the state of every answer to a control that asks for code.
 """
 import argparse
 import collections
@@ -35,7 +39,18 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import code_check  # noqa: E402
 import detect  # noqa: E402
+
+
+def check_control(row):
+    """The detector's check and, for a control that asks for code, the parse check as well."""
+    passed, why = detect.check_control(row)
+    if code_check.wants_code(row):
+        res = code_check.check_answer(row.get("text"))
+        if res["state"] != "ok":
+            return False, list(why) + ["code: " + res["state"] + (f" `{res['detail']}`" if res["detail"] else "")]
+    return passed, why
 
 
 def score(path, first_seeds=0, langs=None, skip=(), checks=None):
@@ -52,9 +67,11 @@ def score(path, first_seeds=0, langs=None, skip=(), checks=None):
                 if r["id"] not in checks:
                     continue   # a control that the prompts file no longer has
                 r = dict(r, check=checks[r["id"]])
-            passed, why = detect.check_control(r) if "text" in r or r.get("tool_calls") else (False, [r.get("error", "no answer")])
+            passed, why = check_control(r) if "text" in r or r.get("tool_calls") else (False, [r.get("error", "no answer")])
             s["controls"] += 1
             s["ok"] += passed
+            if code_check.wants_code(r):
+                s.setdefault("code", []).append(code_check.check_answer(r.get("text")))
             s.setdefault("ctl", []).append((r["id"], passed))
             if not passed:
                 s["fails"].append(f"{r['id']} ({'; '.join(why)})")
@@ -125,6 +142,18 @@ def p_text(p):
     return "1" if p >= 0.995 else f"{p:.2g}" if p >= 0.001 else f"{p:.0e}".replace("e-0", "e-")
 
 
+def code_table(rows):
+    """state of the Python blocks in the answers to the controls that ask for code"""
+    out = ["\nControls that ask for code, by the state of their Python blocks (eval/code_check.py):\n",
+           "| Variant | Code answers | ok | Does not parse | Undefined name | No Python block | Name not ASCII |",
+           "|---|---:|---:|---:|---:|---:|---:|"]
+    for label, s in rows:
+        c = collections.Counter(x["state"] for x in s.get("code", []))
+        out.append(f"| {label} | {len(s.get('code', []))} | {c['ok']} | {c['does not parse']} | {c['undefined name']} | "
+                   f"{c['no Python block']} | {sum(x['name_not_ascii'] for x in s.get('code', []))} |")
+    return out
+
+
 HOLD = ()   # parts of result paths that are left out (rows of a later release); set from the spec in main()
 
 
@@ -157,6 +186,8 @@ def table(name, spec, root, bare=False):
                 hit = [ok for cid, ok in s.get("ctl", []) if cid.startswith(tuple(starts))]
                 cells.append(f"{sum(hit)}/{len(hit)}")
             out.append(f"| {label} | {s['ok']}/{s['controls']} | " + " | ".join(cells) + " |")
+        if spec.get("code"):
+            out += code_table(rows)
         fails = [(label, s["fails"]) for label, s in rows if s["fails"]]
         if fails:
             out.append("\nFailed:\n")
@@ -204,6 +235,8 @@ def table(name, spec, root, bare=False):
                 m = compare(S[a], S[b])
                 out.append(f"| {a} | {b} | {m['n']} | {m['fixed']} / {m['broken']} | {m['fewer']} / {m['more']} | "
                            f"{p_text(m['p_prompts'])} | {100 * m['diff']:+.1f} ({100 * m['lo']:+.1f} to {100 * m['hi']:+.1f}) |")
+    if spec.get("code"):
+        out += code_table(rows)
     fails = [(label, s["fails"]) for label, s in rows if s["fails"]]
     if fails:
         out.append("\nFailed controls:\n")
