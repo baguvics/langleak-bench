@@ -1,5 +1,5 @@
 {
- "bench_version": "0.2.0",
+ "bench_version": "0.3.0",
  "detector": {
   "eval/detect.py": "e94f3b92953b6bf2fd9c350e730954420392daaaf000ea8c694730498c6eb063",
   "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
