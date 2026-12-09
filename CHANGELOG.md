@@ -38,6 +38,13 @@ Added
   HTTP 400): the tool controls are "n/a", not failed; the run prints why and how to turn tools on, and
   `eval/check_submission.py` refuses such a file unless `--no-tools` is given. With tools turned on, the same command
   asks only those controls; a skipped control answered later counts once.
+- One setting per result file: a run into a folder whose answers were asked with other options (sampling, server
+  mode, thinking switch, system prompt, `--extra`, model) stops before the first request; `check` refuses a file
+  whose rows or run records differ in them.
+- The run record keeps only the file name of a model given as a path, also in `request_example` (and `check`
+  cleans that field in run records of `eval/run_any.py`).
+- `--base-url` defaults to `http://127.0.0.1:8080`. The block says when a file was made with another version of
+  the benchmark, and "sent: not recorded" for files without that field.
 - Every request (the server probe too) sends `User-Agent: langleak-bench/<version>`: Cloudflare in front of a
   rented pod refuses the default Python agent with HTTP 403 "error code: 1010", which the error message now explains.
 - Output in `./langleak-results/<name>/` in the current folder (`--out DIR`: `DIR/<name>/`, one folder per name). The run file writes loopback and private hosts as
@@ -59,8 +66,9 @@ Known
 - Under the default stamp, files of 0.3.0 and of 0.2.0 differ in the version field only; `eval/check_submission.py`
   of one version does not take files of the other. Rows are scored again from their text, so the tables are not
   affected.
-- Tried with llama.cpp, Ollama and LM Studio (a 4B model, quick tier) and Strata (Qwen4-35B-A3B, ranked tier).
-  vLLM has not been tried yet. How vLLM, Ollama and LM Studio switch thinking off is not assumed: use a model
+- Tried with llama.cpp, Ollama and LM Studio (a 4B model, quick tier), Strata (Qwen4-35B-A3B, ranked tier) and vLLM.
+  vLLM 0.35 was tried with the quick tier on a rented pod: without its tool options it refuses tool requests (now
+  n/a, see above). No hosted API was tried. How vLLM, Ollama and LM Studio switch thinking off is not assumed: use a model
   without thinking or send the server's switch with `--extra`.
 
 ## 0.2.0

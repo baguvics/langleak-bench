@@ -220,7 +220,8 @@ def summarise(path, P, prompts_path, tier=None, no_tools=False, run_records=None
         "thinking": thinking,
         "sampling": sorted({r.get("sampling") for r in loaded if r.get("sampling")}),
         "sampling_sent": json.loads(sent_values[0]) if len(sent_values) == 1 else [json.loads(x) for x in sent_values],
-        "no_tools": no_tools or any(r.get("skipped") == "no-tools" for r in loaded),
+        "no_tools": no_tools or any(r.get("skipped") == "no-tools" and not r.get("refused_by_server") for r in loaded),
+        "same_benchmark": same_benchmark(bench, prompts_path),
         "answers": n,
         "columns": columns,
         "range_method": RANGE_METHOD,
@@ -232,6 +233,24 @@ def summarise(path, P, prompts_path, tier=None, no_tools=False, run_records=None
         "per_language": {k: per[k] for k in sorted(per)},
         "per_1k_words": round(1000 * s["items2"] / max(1, s["words"]), 2),
     }
+
+
+def same_benchmark(bench, prompts_path):
+    """"same" when the rows carry this installation's stamp; "same prompts and detector" when only the version and
+    the runner hashes differ (0.2.0 and 0.3.0: rows may share a table); "other" when not; None without a stamp."""
+    import benchver
+    if not isinstance(bench, dict):
+        return None
+    if bench.get("stamp") == 2:
+        from langleak_bench import stamp as S2
+        return "same" if bench.get("request") == S2.stamp(prompts_path)["request"] and \
+            bench.get("score") == S2.stamp(prompts_path)["score"] else "other"
+    want = benchver.stamp(prompts_path)
+    if bench == want:
+        return "same"
+    if bench.get("prompts") == want["prompts"] and bench.get("detector") == want["detector"]:
+        return "same prompts and detector"
+    return "other"
 
 
 def refused_tools(r):
@@ -287,7 +306,10 @@ def block(summary):
              "unknown": "not switched off; no reasoning seen"}[th["state"]]
     server = s.get("server") or {}
     sent = s["sampling_sent"]
-    sent_txt = ", ".join(f"{k} {v}" for k, v in sent.items()) if isinstance(sent, dict) else "mixed"
+    if isinstance(sent, dict):
+        sent_txt = ", ".join(f"{k} {v}" for k, v in sent.items())
+    else:
+        sent_txt = "mixed" if sent else "not recorded"
     lines = [
         head,
         _line("script-level or broken", s["columns"]["script"]),
@@ -298,6 +320,15 @@ def block(summary):
         f"  server: {_ascii(server.get('kind', 'unknown'))}   sent: {_ascii(sent_txt)}",
         "  ranges: exact 95%, answers taken as independent (at least this wide)",
     ]
+    same = s.get("same_benchmark", "same")
+    version = s.get("bench_version") or "no stamp"
+    if same is None:
+        lines.append(f"  made without a stamp (an older version): not comparable with {s['langleak_bench']} rows")
+    elif same == "other":
+        lines.append(f"  made with another version of the benchmark ({_ascii(version)}): not comparable with "
+                     f"{s['langleak_bench']} rows")
+    elif same == "same prompts and detector":
+        lines.append(f"  made with {_ascii(version)}: same prompts and detector as {s['langleak_bench']}, comparable")
     if s.get("tools_refused_by_server"):
         lines.append(f"  tools: {s['tools_refused_by_server']} requests refused by the server (n/a, not a model failure); "
                      "not a submission until tools are on or --no-tools is meant")

@@ -19,6 +19,8 @@ Also runs under pytest. What is checked:
   - every request sends User-Agent langleak-bench/<version>; a 403 "error code: 1010" is explained;
   - a server that refuses tool calls (vLLM without its tool options): tool controls n/a, check refuses the run
     unless --no-tools is said, and turning tools on asks only them;
+  - one setting per result file: the command refuses a second run with other options, check a mixed file;
+  - no folder of a model path in the run record or the description; two tool-refused runs still pass check;
   - a request that fails makes the run partial (not a smaller tier); the same command then asks only it;
   - score --tier quick of a ranked file scores 90 answers;
   - stamp 2 only with LANGLEAK_STAMP=2.
@@ -262,6 +264,62 @@ def test_server_refuses_tools():
         assert c.returncode == 0, c.out[-600:]
 
 
+def test_one_setting_per_file():
+    """Bug 1 of the review: a second run with other request settings into the same folder is refused by the command,
+    and a file that mixes settings anyway (written by hand here) is refused by check."""
+    with tempfile.TemporaryDirectory() as tmp:
+        with Mock(kind="llama") as m:
+            r = cli(["--base-url", m.url, "--quick", "--pause", "0", "--name", "x"], tmp)
+            assert r.returncode == 0, r.err[-600:]
+            for other in (["--standard-sampling"], ["--server", "openai"], ["--system", "Answer in {language}."],
+                          ["--extra", '{"reasoning_effort": "low"}']):
+                r = cli(["--base-url", m.url, "--tier", "ranked", "--pause", "0", "--name", "x"] + other, tmp)
+                assert r.returncode != 0 and "holds answers asked another way" in r.err, (other, r.err[-600:])
+            folder = os.path.join(tmp, "langleak-results", "x")
+            assert len(rows(os.path.join(folder, "x.jsonl"))) == 121
+            r = cli(["--base-url", m.url, "--tier", "ranked", "--pause", "0", "--name", "x"], tmp)   # same options
+            assert r.returncode == 0 and "121 to do" in r.out, r.err[-600:]
+            # a file whose rows were asked with two settings (one row edited by hand): check refuses it
+            path = os.path.join(folder, "x.jsonl")
+            rs = rows(path)
+            rs[0]["sent"] = {"temperature": 0.7, "top_p": 0.8}
+            with open(path, "w", encoding="utf8") as f:
+                f.write("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rs))
+            c = cli(["check", path, "--model", "m", "--server", "s"], tmp)
+            assert c.returncode != 0 and "different sampling settings" in c.out, c.out[-600:]
+
+
+def test_model_path_not_in_run_record():
+    """Bug 2: a model listed as a file path by a server that is not llama.cpp: no folder in the run record or in the
+    description, also when the run record was written by eval/run_any.py with --model <path>."""
+    with tempfile.TemporaryDirectory() as tmp:
+        with Mock(kind="pathlist") as m:
+            r = cli(["--base-url", m.url, "--pause", "0", "--no-tools"], tmp)
+            assert r.returncode == 0, r.err[-600:]
+            folder = os.path.join(tmp, "langleak-results", "Mock-8B-Q4_K_M")
+            assert "secret-folder" not in open(os.path.join(folder, "Mock-8B-Q4_K_M.run.json"), encoding="utf8").read()
+            r = run_any(["--base-url", m.url, "--name", "ra", "--pause", "0", "--no-tools", "--model",
+                         "/home/secret-folder/models/Mock-8B-Q4_K_M.gguf", "--out", os.path.join(tmp, "ra")], tmp)
+            assert r.returncode == 0, r.stderr[-600:]
+            path = os.path.join(tmp, "ra", "ra.jsonl")
+            c = cli(["check", path, "--model", "m", "--server", "s", "--no-tools"], tmp)
+            assert c.returncode == 0, c.out[-800:]
+            assert "secret-folder" not in open(os.path.join(tmp, "ra", "ra.meta.json"), encoding="utf8").read()
+
+
+def test_tools_refused_twice():
+    """Bug 3: a server that refuses tools on two runs: check --no-tools takes the file (one skipped row each)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        with Mock(kind="vllm", MOCK_NO_TOOLS="1") as m:
+            for _ in range(2):
+                r = cli(["--base-url", m.url, "--pause", "0", "--name", "v"], tmp)
+                assert r.returncode == 0, r.err[-600:]
+        path = os.path.join(tmp, "langleak-results", "v", "v.jsonl")
+        assert len(rows(path)) == 254
+        c = cli(["check", path, "--model", "m", "--server", "vllm", "--no-tools"], tmp)
+        assert c.returncode == 0 and "refused by the server" in c.out, c.out[-800:]
+
+
 def test_failed_requests_make_partial():
     with tempfile.TemporaryDirectory() as tmp:
         with Mock(MOCK_FAIL_EVERY="50") as m:
@@ -352,8 +410,18 @@ def test_units():
                 controls={"code": {"passed": 3, "n": 3, "na": 2}, "tools": {"passed": 0, "n": 0, "na": 6}},
                 cut={"short": {"cut": 1}, "control": {"cut": 2}}, sampling_sent={"temperature": 0.7},
                 thinking={"state": "unknown", "answers_with_reasoning": 0})
+    assert servers.tools_refused(400, '"auto" tool choice requires --enable-auto-tool-choice')
+    assert servers.tools_refused(400, "model does not support tools")
+    assert not servers.tools_refused(404, "model 'my-tool-model' not found")
+    assert "Cloudflare" in servers.http_error_text(403, "error code: 1010")
+    assert "Cloudflare" not in servers.http_error_text(403, "error code: 10100")
     b = summary.block(fake)
     assert "code 3/3 (2 n/a)" in b and "tools n/a" in b and "1 (and 2 controls)" in b and b.isascii(), b
+    assert "sent: temperature 0.7" in b and "not comparable" not in b
+    b = summary.block(dict(fake, sampling_sent=[], same_benchmark=None))
+    assert "sent: not recorded" in b and "made without a stamp" in b, b
+    b = summary.block(dict(fake, same_benchmark="other", bench_version="0.1.0"))
+    assert "another version of the benchmark (0.1.0): not comparable" in b, b
     todo = [dict(kind=k, id=str(i)) for i, k in enumerate(["short"] * 5 + ["long"] * 5 + ["control"] * 5)]
     ordered, n = C.order_for_timing(todo)
     assert n == 6 and [x["kind"] for x in ordered[:6]] == ["short", "short", "long", "long", "control", "control"]

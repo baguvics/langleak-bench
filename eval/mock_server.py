@@ -18,7 +18,8 @@ through chat_template_kwargs (as llama.cpp does).
 
 A third argument makes GET requests answer like a server of that kind (tests/test_cli.py uses it): "llama" (model
 list owned by "llamacpp", /props with a build string; the listed id is a file path), "strata" (owned by
-"strata", /props too, an alias and an image model in the list), "vllm", "ollama", "lmstudio",
+"strata", /props too, an alias and an image model in the list), "pathlist" (an unknown server that lists its
+model as a file path), "vllm", "ollama", "lmstudio",
 or "two" (a model list with two models). The environment variable MOCK_LOG names a file that gets every request
 body as one JSON line; MOCK_FAIL_EVERY=N refuses every Nth request after the fifth with HTTP 400; MOCK_UA_LOG
 names a file that gets the method, path and User-Agent of every request; MOCK_BLOCK_UA=prefix refuses every
@@ -76,10 +77,11 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         if self._ua():
             return
-        owner = {"llama": "llamacpp", "strata": "strata", "vllm": "vllm", "ollama": "library", "lmstudio": "organization_owner",
+        owner = {"llama": "llamacpp", "strata": "strata", "vllm": "vllm", "pathlist": "someone", "ollama": "library", "lmstudio": "organization_owner",
                  "two": "someone"}.get(KIND)
         if self.path.startswith("/v1/models") and owner:
-            ids = ["/models/Mock-4B-Q4_K_M.gguf"] if KIND == "llama" else ["mock-a", "mock-b"] if KIND == "two" else ["mock:4b"]
+            ids = ["/models/Mock-4B-Q4_K_M.gguf"] if KIND == "llama" else \
+                ["/home/secret-folder/models/Mock-8B-Q4_K_M.gguf"] if KIND == "pathlist" else ["mock-a", "mock-b"] if KIND == "two" else ["mock:4b"]
             data = [{"id": i, "object": "model", "owned_by": owner} for i in ids]
             if KIND == "strata":   # an alias of the chat model and an image model are listed too
                 data = [{"id": "Mock-35B", "object": "model", "owned_by": owner},

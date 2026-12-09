@@ -74,9 +74,12 @@ def warnings_of(rows):
     if same:
         out.append(f"{same} answers repeat the answer to the same prompt with another seed word for word: "
                    "the server may ignore the seed or cache requests")
-    n = sum("skipped" in r for r in rows)
+    n = sum("skipped" in r and not r.get("refused_by_server") for r in rows)
     if n:
         out.append(f"{n} control requests were not sent (--no-tools); they are n/a")
+    n = sum(bool(r.get("refused_by_server")) for r in rows)
+    if n:
+        out.append(f"{n} control requests were refused by the server (it does not take tool calls); they are n/a")
     return out
 
 
@@ -123,6 +126,10 @@ def tidy_runs(runs):
         if _file_name(run.get("request_model")) != run.get("request_model"):
             run["request_model"] = _file_name(run["request_model"])
             notes.append("--model was a file path; only the file name is kept in the run record")
+        ex = run.get("request_example")
+        if isinstance(ex, dict) and _file_name(ex.get("model")) != ex.get("model"):
+            ex["model"] = _file_name(ex["model"])
+            notes.append("the request's model field was a file path; only the file name is kept in the run record")
         if _local_host(run.get("host")) and run.get("host") != "local":
             run["host"] = "local"
             notes.append('the address of the server was a local one; the run record says "local"')
@@ -165,11 +172,14 @@ def main():
     # a control that was skipped and asked again later (tools turned on, or a run without --no-tools after one
     # with it): the answer counts, the skipped row does not
     asked = {(r["id"], r["seed"]) for r in rows if "skipped" not in r}
-    rows = [r for r in rows if "skipped" not in r or (r["id"], r["seed"]) not in asked]
+    last_skip = {(r["id"], r["seed"]): i for i, r in enumerate(rows) if "skipped" in r}   # a skipped control asked
+    rows = [r for i, r in enumerate(rows) if "skipped" not in r                        # twice: the last one counts
+            or ((r["id"], r["seed"]) not in asked and last_skip[(r["id"], r["seed"])] == i)]
     refused = [r for r in rows if r.get("refused_by_server")]
     if refused and not a.no_tools:
         problems.append(f"{len(refused)} tool controls were refused by the server ({refused[0]['refused_by_server'][:120]}). "
-                        "Turn tool calls on in the server (vLLM: --enable-auto-tool-choice --tool-call-parser hermes) "
+                        "Turn tool calls on in the server (vLLM: --enable-auto-tool-choice and the --tool-call-parser for your "
+                        "model, for example hermes) "
                         "and run the same command again, or give --no-tools here if this model is run without tools")
     answered = {(r["id"], r["seed"]) for r in rows}
     problems += [f"line {n}: a failed request ({i}) that was not answered later; run the same command again to repeat it"
@@ -181,11 +191,25 @@ def main():
         problems.append(f"one variant per file, found {variants}")
     if len(samplings) != 1:
         problems.append(f"one sampling preset per file, found {samplings}")
+    sents = sorted({json.dumps(r["sent"], sort_keys=True) for r in rows if "sent" in r})
+    if len(sents) > 1:
+        problems.append(f"the rows were asked with {len(sents)} different sampling settings ({'; '.join(sents)}): "
+                        "one file holds one setting; ask the rest again into a new folder")
+    run_path0 = os.path.splitext(a.file)[0] + ".run.json"
+    if os.path.exists(run_path0):
+        with open(run_path0, encoding="utf8") as f:
+            recs = json.load(f)
+        keys = ("llama_fields", "llama_sampling", "thinking_switch", "system", "extra", "max_tokens_field", "sampling")
+        kinds = {json.dumps({k: rec.get(k) for k in keys}, sort_keys=True) for rec in recs if isinstance(rec, dict)}
+        if len(kinds) > 1:
+            problems.append("the runs recorded in " + os.path.basename(run_path0) + " used different request settings "
+                            "(server mode, thinking switch, system prompt, --extra or sampling): one file holds one setting")
     seen = collections.Counter((r["id"], r["seed"]) for r in rows)
     problems += [f"{k[0]} seed {k[1]}: answered {c} times" for k, c in seen.items() if c > 1][:5]
     reps = max(collections.Counter(r["id"] for r in rows).values(), default=0)
     if reps < 2:
-        problems.append("at least two repeats per prompt are needed (--seeds 2)")
+        problems.append("at least two repeats per prompt are needed (langleak-bench --tier ranked, or eval/run_any.py "
+                        "--seeds 2)")
     langs = list(dict.fromkeys(list(P["languages"]) + ["en"] + [c["lang"] for c in P["controls"]]))
     want = {(it["id"], R.seed_of(it)): it["prompt"] for it in R.build_items(P, langs, ["short", "long", "control"], reps, False)}
     missing = [k for k in want if k not in seen]

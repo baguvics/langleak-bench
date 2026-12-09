@@ -37,7 +37,7 @@ def user_agent(version):
 def http_error_text(code, body):
     """The text of a failed request, with what a known refusal most likely means."""
     text = f"HTTP {code} {body[:240]}"
-    if code == 403 and "1010" in body:
+    if code == 403 and re.search(r"\b1010\b", body):
         text += (" (Cloudflare error 1010: a proxy in front of the server refused the request by its client "
                  "signature, not the server itself; check the URL and the key, and whether the proxy allows API "
                  "clients)")
@@ -45,14 +45,20 @@ def http_error_text(code, body):
 
 
 TOOLS_HINT = ("the server refused tool calls; the tool controls are not applicable (neither passed nor failed). "
-              "Turn tool calls on in the server (vLLM: --enable-auto-tool-choice --tool-call-parser hermes) and run "
+              "Turn tool calls on in the server (vLLM: --enable-auto-tool-choice and the --tool-call-parser for "
+              "your model, for example hermes) and run "
               "the same command again to ask only them, or run with --no-tools if the model has no tool calls")
+
+
+TOOL_REFUSALS = ("tool choice requires", "does not support tools")   # vLLM, Ollama
 
 
 def tools_refused(code, body):
     """A request with tools was answered with a client error that is about tools: the server, not the model,
     cannot take tool calls (vLLM without --enable-auto-tool-choice: HTTP 400 '"auto" tool choice requires ...')."""
-    return code in (400, 404, 422, 501) and "tool" in str(body).lower()
+    text = str(body).lower()
+    about_tools = any(m in text for m in TOOL_REFUSALS) or bool(re.search(r"\btools\b", text))
+    return code in (400, 404, 422, 501) and about_tools
 
 
 LAST_ERRORS = {}   # path -> why the probe got no answer there; printed when no server kind was found

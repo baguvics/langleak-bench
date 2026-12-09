@@ -15,19 +15,22 @@ uvx langleak-bench check langleak-results/<name>/<name>.jsonl --model "Some-Mode
 
 - The ranked tier (two seeds, 242 requests) is the least a submission needs; `--tier full` (six seeds) is welcome.
   A quick run is for a first look and is not accepted: `check` asks for two repeats per prompt. A quick run can be
-  completed later: the same command with `--tier ranked` in the same folder asks only the missing seed.
+  completed later with the same command and `--tier ranked`: it asks only the missing seed. That works only with the
+  same options as the quick run; the command refuses a run that would ask another way into the same folder, and
+  `check` refuses a file that mixes settings. Decide on the options (below) before the first run.
 - The command recognises llama.cpp and then sends the fields the published rows were made with (`top_k`, `min_p`,
   `cache_prompt` off, thinking off). Other servers get standard fields only; switch thinking off on the server or
   with `--extra`, and check that the block at the end says `thinking: off`. The fields sent are in every row and in
   the run file.
 - Ranked rows use one sampling policy: standard fields only (temperature 0.7, top-p 0.8), thinking off. Until it
-  becomes the default, add `--standard-sampling` on llama.cpp and Strata for a new row; `--llama-sampling` reproduces
-  the published Qwen4 rows. A vendor's own setting can be sent as a second, labelled row.
+  becomes the default, start a new row on llama.cpp and Strata with `--standard-sampling` from its first run (quick
+  included); `--llama-sampling` reproduces the published Qwen4 rows. A vendor's own setting can be sent as a second, labelled row.
 - Strata with its reasoning recovery on retries looping answers inside the server at another temperature; say so in
   `--notes`.
 - A run with `--langs` is partial (`"complete": false` in `summary.json`) and goes only into per-language tables.
-- Send the answer file, its `.run.json` and the `.meta.json` that `check` writes (step 4). `summary.json` is for you:
-  the tables are made from the answers, so a number computed on your machine is not taken over.
+- Send the answer file and the `.meta.json` that `check` writes (step 4); the description carries the cleaned run
+  record, so the `.run.json` is not sent. `summary.json` is for you: the tables are made from the answers, so a
+  number computed on your machine is not taken over.
 - Everything below holds for the command as well: it builds the same requests as `eval/run_any.py` and takes the
   same options (`--model`, `--key-env`, `--no-tools`, `--system`, `--extra`, `--max-tokens-field`, `--path`).
 

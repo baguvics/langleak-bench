@@ -10,8 +10,8 @@ the text. Example from the first model measured (German answer, unchanged model)
 <!-- package: start -->
 ### One command
 
-With [uv](https://docs.astral.sh/uv/) and a running server with an OpenAI-compatible chat API (llama.cpp, vLLM,
-Ollama, LM Studio, Strata, a hosted API):
+With [uv](https://docs.astral.sh/uv/) and a running server with an OpenAI-compatible chat API (tried with
+llama.cpp, vLLM, Ollama, LM Studio and Strata; a hosted API should work through `--key-env` but was not tried):
 
 ```
 uvx langleak-bench --base-url http://127.0.0.1:8080 --quick
@@ -38,7 +38,7 @@ per column, controls by group, per language) and the detector's full report.
 | Tier | Seeds | Requests | What it is for |
 |---|---:|---:|---|
 | `--quick` (`--tier quick`) | 1 | 121 (90 answers, 31 controls) | a first look; the range is wide |
-| `--tier ranked` (default) | 2 | 242 | a row that can be [submitted](SUBMITTING.md) and compared |
+| `--tier ranked` (default) | 2 | 242 | a row that can be [submitted](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md) and compared |
 | `--tier full` | 6 | 726 | the six-seed tables |
 
 The tiers nest: the seed of a request depends only on the prompt and the repeat, so `--tier ranked` after a quick
@@ -69,7 +69,7 @@ for the ranked tier. With thinking on the same tier can take several times as lo
   environment variable and written nowhere), `--no-tools` for a model without tool calls, `--langs ru,de` for a
   partial run (marked partial, never ranked). `langleak-bench --help` lists the rest.
 - `langleak-bench run`, `langleak-bench score <folder>` and `langleak-bench check <file> --model ... --server ...`
-  do one step each; `check` is the submission check of [SUBMITTING.md](SUBMITTING.md).
+  do one step each; `check` is the submission check of [SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md).
 - Without uv: `pip install langleak-bench`, then the same command without `uvx`. From a clone of this repository:
   `python -m langleak_bench ...`.
 - The run file writes a loopback or private host as `local`. Nothing is sent anywhere but to the server you name.
@@ -91,7 +91,7 @@ python -X utf8 eval/detect.py out/my-model/*.jsonl --show 2
   server wants one. For a model that cannot call tools add `--no-tools`. The runner was used against llama.cpp
   (the two development rows below) and the stand-in server of this repository; no other server was tried.
 - `--quick` sends 91 requests and is a smoke test: its numbers do not compare with anything. Without it the run
-  sends 242 requests (about 15 minutes for the first model measured) and can be [sent in](SUBMITTING.md).
+  sends 242 requests (about 15 minutes for the first model measured) and can be [sent in](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md).
 - The command `langleak-bench` above does the same in one step, with the tiers instead of this `--quick`.
 
 What comes out, here for the published file of the unchanged first model (six repeats, version 0.2.0): the last
@@ -111,13 +111,13 @@ into three columns, the strictest first, and its controls also parse the code th
 (`eval/code_check.py`), which is why it says 181 of 186 for this file. That one extra failure is a false alarm
 of the code check (a valid block that is indented as a whole inside a list item); without it the unchanged
 model passes 182 of 186
-([the note](results/qwen4-35b-a3b/README.md#a-false-alarm-of-the-code-check)).
+([the note](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#a-false-alarm-of-the-code-check)).
 
 **Before you trust a number:** a rate errs in both directions: the detector misses some leaks (estimated recall
 about 0.8 in the audit of 0.1.0) and counts some names and deliberate quotations, which is why rows under 5% are
 read one by one; one model family has been measured and two more are development rows; the labels were checked
 by an AI assistant, not by native speakers; the author also ships two of the measured fixes. [Status and limits](#status) ·
-[Results for Qwen4-35B-A3B](results/qwen4-35b-a3b/README.md#the-short-version)
+[Results for Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#the-short-version)
 
 Version 0.2.0. Results are comparable only within one version (see [Versions](#versions)). The Qwen4 page is the
 record of 0.1.0 and has one section with the 15 rows of its six-seed table asked again under 0.2.0.
@@ -128,7 +128,7 @@ and every answer behind every published number.
 
 ## Status
 
-- **One model has been measured so far**: [Qwen4-35B-A3B](results/qwen4-35b-a3b/README.md), with the public fixes
+- **One model has been measured so far**: [Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md), with the public fixes
   for it. Two more models are [development rows](#results-across-models): the rules of 0.2.0 were revised on
   their answers, so their numbers are not independent.
 - **The detector's rules were shaped by that model's failures** (the counting rules of its issue thread). Other
@@ -147,11 +147,11 @@ and every answer behind every published number.
   `eval/prompts_sealed.sha256.txt`). That of the second was written down before its run in the project's notes only,
   so for it a reader has the author's record and no outside proof. Both have been used, so there is no hidden part
   now. What each set can and cannot show is said
-  [on the Qwen4 page](results/qwen4-35b-a3b/README.md#the-sealed-test-sets).
+  [on the Qwen4 page](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#the-sealed-test-sets).
 - **The author also ships two of the measured fixes** (an adapter and a sampler, in
   [qwen4-langleak-fix](https://github.com/baguvics/qwen4-langleak-fix)), and the first build of the adapter was
   selected on this prompt set. Which numbers were seen before each choice is said
-  [here](results/qwen4-35b-a3b/README.md#which-numbers-were-seen-before-each-build-was-picked).
+  [here](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#which-numbers-were-seen-before-each-build-was-picked).
 - **The control checks are shallow.** They look for expected words, scripts and valid tool calls. The first release
   counted a code answer as passed when it held a code fence and the words "def" and "return", and so missed code
   with a translated keyword. Code answers are parsed since 2026-12-08 (`eval/code_check.py`); they are still not
@@ -172,7 +172,7 @@ and every answer behind every published number.
 - **Native speakers, to check the detector on their language.** `eval/audit/sample.json` holds the sampled answers,
   `eval/audit/labels.json` the labels an AI assistant gave them, and `eval/audit/AUDIT.md` says how they were read.
   Corrected labels for one language, as an issue or a pull request, are the most useful contribution.
-- **Results for other fixes and models**: [SUBMITTING.md](SUBMITTING.md).
+- **Results for other fixes and models**: [SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md).
 - **A run on Apple Silicon.** Nothing here was run on macOS.
 
 ## Results across models
@@ -199,11 +199,11 @@ A cell with two counts is "flagged / confirmed": the row's thread-rule rate is u
 <!-- /table:cross -->
 
 - **Qwen4-35B-A3B** is the model the benchmark grew out of. Its public fixes are compared, with the same three
-  columns, [on its page](results/qwen4-35b-a3b/README.md#version-020-the-six-seed-table-asked-again).
+  columns, [on its page](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#version-020-the-six-seed-table-asked-again).
 - **Development rows** are not independent measurements. Qwen3-4B and Gemma 3 12B are the two models whose
   answers under 0.1.0 were read in full to revise the rules of the detector and to set the token limits
   (`eval/audit/VALIDATION.md`, `eval/audit/LIMITS.md`). The rows show what the rules give on the models they
-  were tuned on. Both models were asked again under 0.2.0 with the commands of [SUBMITTING.md](SUBMITTING.md);
+  were tuned on. Both models were asked again under 0.2.0 with the commands of [SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md);
   the answers and their descriptions are in `results/qwen3-4b/` and `results/gemma3-12b/`.
 - **Settings.** Every row uses the preset `t07` with the llama.cpp fields (`--llama`) and thinking off. The Qwen4
   row was run with the server arguments listed on its page, the development rows with a plain `llama-server`.
@@ -250,7 +250,7 @@ nothing but Python 3 and the address of a server. `--llama` is for llama.cpp: it
 thinking has to be off on the server: the detector scores the answer text only, and a run with thinking on is
 another setting than the rows it would be compared with. The second prints the leak table and shows flagged fragments. The
 third checks that the file is complete and writes the small description that goes with it.
-[SUBMITTING.md](SUBMITTING.md) says how to send a result and what a row in a table needs.
+[SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md) says how to send a result and what a row in a table needs.
 
 `run_any.py` was run against llama.cpp (the two development rows) and tested against the stand-in server of this
 repository (`eval/mock_server.py`); no other server was tried. The Qwen4 results were made with
@@ -275,7 +275,7 @@ A cell with two counts is "flagged / confirmed": the row's thread-rule rate is u
 The control column includes the parse check of the code answers; one of the five failures of the unchanged model
 is a false alarm of that check (182 of 186 without it, see the quick start above). All fifteen rows of this set,
 the tests between them and the failed controls are on the
-[Qwen4-35B-A3B page](results/qwen4-35b-a3b/README.md#version-020-the-six-seed-table-asked-again); the same page
+[Qwen4-35B-A3B page](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#version-020-the-six-seed-table-asked-again); the same page
 is the record of version 0.1.0, where the same five variants read 263, 134, 111, 75 and 21 answers with a leak or
 broken (the unchanged model first, the pair last).
 
@@ -285,7 +285,7 @@ of the table, 22 answers by the thread rule, resampling whole languages gives 1.
 that no fix was tuned on, that pair has 18 of 270 answers with a leak (6.7%) against 123 for the unchanged model;
 this set was asked under version 0.1.0 and has not been asked again.
 
-**First model measured: [Qwen4-35B-A3B](results/qwen4-35b-a3b/README.md)**: all tables, the other fixes, sampling
+**First model measured: [Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md)**: all tables, the other fixes, sampling
 settings, a second detector, side effects of the fixes, limits, and how each number was made.
 
 ## What is in the repository
@@ -305,8 +305,8 @@ settings, a second detector, side effects of the fixes, limits, and how each num
 | `eval/run_eval.py`, `eval/variants.json` | the runner behind the Qwen4 results: starts one llama-server per variant from `local.json` | llama.cpp |
 | `eval/tables.py`, `eval/tables.json`, `eval/intervals.py`, `eval/by_topic.py` | tables from result files, with intervals by prompt and paired tests; the same answers by topic and by language | Python |
 | `eval/score_lcb.py` | a second detector: the metrics of the Language Confusion Benchmark on the same answers | see its header |
-| `eval/kl_agree.py`, `eval/tools_test.py`, `eval/humaneval_*.{py,sh}` | side-effect checks for a fix: agreement with the unchanged model, a tool-calling test, a runner for HumanEval+ | see the [Qwen4 page](results/qwen4-35b-a3b/README.md#how-to-run) |
-| `eval/check_submission.py`, `eval/benchver.py`, [SUBMITTING.md](SUBMITTING.md) | how to add a result; the version stamp | Python |
+| `eval/kl_agree.py`, `eval/tools_test.py`, `eval/humaneval_*.{py,sh}` | side-effect checks for a fix: agreement with the unchanged model, a tool-calling test, a runner for HumanEval+ | see the [Qwen4 page](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#how-to-run) |
+| `eval/check_submission.py`, `eval/benchver.py`, [SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md) | how to add a result; the version stamp | Python |
 | `eval/audit/`, `eval/validate_rules.py` | the audit of the detector by reading (the sample, the labels, the report) and its test on constructed cases and on answers scored as another language (`eval/audit/cases.json`, `eval/audit/VALIDATION.md`) | nothing |
 | `results/<model>/` | every answer behind the published numbers, as JSON lines, and the page of that model; `results/MANIFEST.json` lists the sha256 of each file and the version, detector and prompt files they belong to (`eval/make_manifest.py --check`) | nothing |
 
@@ -315,7 +315,8 @@ settings, a second detector, side effects of the fixes, limits, and how each num
 `VERSION` holds the version of the benchmark: prompts, seeds and detector together. The runners write a stamp into
 every row (the field `bench`: the version, the sha256 of the prompts file, of the detector files and of the runner
 files; `eval/benchver.py` lists them), `eval/check_submission.py` refuses a file without it, and `results/MANIFEST.json` records it for the
-published files. Two results can be compared only when their stamps are equal. When the prompts or the detector
+published files. Two results can be compared only when their stamps are equal (from 0.3.0 on: equal prompts and
+detector hashes, see "Version 0.3.0"). When the prompts or the detector
 change, the version changes. A table that compares rows then holds rows of one version only: when only the detector
 changed, the stored answers are scored again with the new rules; when the prompts or the token limits changed,
 the rows are asked again. A page that is the record of an older version keeps the rules of that version
@@ -337,9 +338,13 @@ The benchmark as a package: `uvx langleak-bench --base-url ... --quick`. The pro
 and the detector are those of 0.2.0, and so is every request for the same options. The tiers are new (quick, ranked,
 full by the number of seeds) and so are `summary.json` and the block. The stamp still holds the version number
 and the hashes of the runner files, so a file of 0.3.0 and one of 0.2.0 carry different stamps although nothing
-that decides a request or a score changed; `eval/check_submission.py` therefore takes 0.3.0 files only. A form of the
-stamp that hashes only what decides the request and the score is in `langleak_bench/stamp.py`, switched off
-(`LANGLEAK_STAMP=2`). [CHANGELOG.md](CHANGELOG.md) lists the changes.
+that decides a request or a score changed; `eval/check_submission.py` therefore takes 0.3.0 files only, and the
+published 0.2.0 files can no longer go through `check` with a 0.3.0 checkout. Rows of 0.2.0 and of 0.3.0 may still
+stand in one table: what makes rows comparable is equal `prompts` and `detector` hashes in their stamps (and the
+same request settings, which every row records in `sent`), and these are equal between the two versions; the block
+of `langleak-bench score` says so for a 0.2.0 file. A form of the stamp that hashes only what decides the request
+and the score is in `langleak_bench/stamp.py`, switched off (`LANGLEAK_STAMP=2`); do not make rows with it yet:
+`check` of 0.3.0 refuses them. [CHANGELOG.md](https://github.com/baguvics/langleak-bench/blob/main/CHANGELOG.md) lists the changes.
 
 ### Version 0.2.0
 
@@ -354,7 +359,7 @@ it. The Qwen4 page is the record of 0.1.0; the numbers on this page are those of
 front: `LANGLEAK_OFF=all python -X utf8 eval/detect.py results/qwen4-35b-a3b/main/stock.jsonl` (263 answers;
 without it the present rules give 266 for the same file; in PowerShell set `$env:LANGLEAK_OFF = "all"` first).
 The 15 six-seed rows of the page were asked again under 0.2.0
-([what changed](results/qwen4-35b-a3b/README.md#version-020-the-six-seed-table-asked-again)): of the 10,521
+([what changed](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#version-020-the-six-seed-table-asked-again)): of the 10,521
 answers that had ended by themselves under the old limits, 10,506 came back identical character for character,
 text and tool calls (the unchanged model: 700 of 701), and the answers that had been cut are longer.
 
@@ -362,7 +367,7 @@ text and tool calls (the unchanged model: 700 of 701), and the answers that had 
   The old limits cut answers of a model whose tokeniser is poor for a language (Greek at 5.7 tokens per word in one
   of the calibration models), and two thirds of the answers to the controls that ask for code. The new ones are the
   tokens that the longest answer of any measured model needs under the costliest tokeniser of the Qwen 3, Qwen4,
-  Gemma and Llama 3 families, plus 10%; [`eval/audit/LIMITS.md`](eval/audit/LIMITS.md) has the numbers. Tokenisers
+  Gemma and Llama 3 families, plus 10%; [`eval/audit/LIMITS.md`](https://github.com/baguvics/langleak-bench/blob/main/eval/audit/LIMITS.md) has the numbers. Tokenisers
   that split a script into bytes need more and are not covered. The same limits are in `eval/prompts_code.json`,
   `eval/prompts_hard.json` and `eval/prompts_tools.json`; the two sealed files keep the old ones, their hashes
   are published. The answer files of the hard, code, tool, Latin and external sets on the Qwen4 page were made
@@ -472,13 +477,13 @@ needs a checkout of that benchmark and fastText.
   under CC-BY-SA-4.0). The reference row is text from Wikipedia (CC BY-SA 4.0); `results/reference/README.md`
   names every article and revision.
 - Everyone whose fixes, reports and prompts went into the first results is credited on the
-  [Qwen4 page](results/qwen4-35b-a3b/README.md#credits). Related work is listed [there](results/qwen4-35b-a3b/README.md#related-work)
-  and in [references.bib](references.bib).
+  [Qwen4 page](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#credits). Related work is listed [there](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#related-work)
+  and in [references.bib](https://github.com/baguvics/langleak-bench/blob/main/references.bib).
 
 ## Licence and citation
 
-Apache-2.0, see [LICENSE](LICENSE), with two exceptions that carry their own licence: `common_words.txt` (derived
+Apache-2.0, see [LICENSE](https://github.com/baguvics/langleak-bench/blob/main/LICENSE), with two exceptions that carry their own licence: `common_words.txt` (derived
 from FrequencyWords, CC-BY-SA-4.0; its header names the source and the revision) and the text in
 `results/reference/` (Wikipedia, CC BY-SA 4.0; the README there names the articles and their revisions).
-[NOTICE.md](NOTICE.md) lists both with source, changes and licence. To cite:
-[CITATION.cff](CITATION.cff).
+[NOTICE.md](https://github.com/baguvics/langleak-bench/blob/main/NOTICE.md) lists both with source, changes and licence. To cite:
+[CITATION.cff](https://github.com/baguvics/langleak-bench/blob/main/CITATION.cff).

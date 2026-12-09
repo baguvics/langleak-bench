@@ -155,7 +155,8 @@ def ask_yes(question):
 
 
 def run_args(ap):
-    ap.add_argument("--base-url", required=True, help="the server, for example http://127.0.0.1:8080 (a trailing /v1 is removed)")
+    ap.add_argument("--base-url", default="http://127.0.0.1:8080",
+                    help="the server (default http://127.0.0.1:8080, llama-server's address); a trailing /v1 is removed")
     ap.add_argument("--model", help="value of the request's 'model' field; needed where the server lists several models")
     ap.add_argument("--name", help="label of the row and file name; default: from --model or the server's model list")
     ap.add_argument("--key-env", help="environment variable that holds the API key")
@@ -258,6 +259,11 @@ def run(a):
           f"{len(items)} requests, {len(todo)} to do")
     print(f"   server: {srv['kind']} ({srv['how']}{', ' + str(srv['version']) if srv['version'] else ''}); "
           f"mode {mode}" + (" (chosen)" if a.server != "auto" else ""))
+    if os.path.exists(out_path):
+        other = mixed_settings(out_path, sent, probe_body, a, model)
+        if other:
+            sys.exit(f"{out_dir} holds answers asked another way ({other}). One result file is one setting: use "
+                     "another --out or --name, or the same options as before")
     example = probe_body
     shown = {k: v for k, v in example.items() if k not in ("messages", "tools", "seed", a.max_tokens_field)}
     print("   fields sent with every request: " + json.dumps(shown, ensure_ascii=True))
@@ -292,9 +298,10 @@ def run(a):
                     left = estimate(timed, todo[n_probe:])
                     done_min = (time.time() - t_start) / 60
                     clear_line()
+                    speed = (f"requests 2 to {len(timed)} (the first may include loading the model)"
+                             if len(timed) > 2 else "the first requests")
                     print(f"   {len(timed)} requests in {done_min:.1f} min; about {left / 60:.0f} more minutes for "
-                          f"the {len(todo) - n_probe} left at the speed of requests 2 to {len(timed)} (the first may "
-                          "include loading the model)")
+                          f"the {len(todo) - n_probe} left at the speed of {speed}")
                     if left / 60 >= WARN_MINUTES:
                         print(f"   this is more than {WARN_MINUTES:g} minutes (a big model, long answers or thinking on). "
                               "The answers so far are kept; the same command continues later.")
@@ -304,6 +311,8 @@ def run(a):
                 body = request_body(it, P, preset, mode, a.max_tokens_field, model, a.system, extra, llama_sampling)
                 if run_rec["request_example"] is None:
                     run_rec["request_example"] = {k: v for k, v in body.items() if k not in ("messages", "tools")}
+                    if "model" in run_rec["request_example"]:
+                        run_rec["request_example"]["model"] = servers.short_model(run_rec["request_example"]["model"])
                 base_row = dict(variant=name, lang=it["lang"], id=it["id"], kind=it["kind"], seed=R.seed_of(it),
                                 sampling=a.sampling, prompt=it["prompt"], check=it.get("check"), bench=bench, sent=sent)
                 if a.no_tools and it.get("tools"):
@@ -375,6 +384,48 @@ def run(a):
     if stopped:
         print(f"   {stopped}: the same command continues where this run stopped")
     return out_path, stopped
+
+
+def request_settings(body, model_field=True):
+    """What decides a request apart from the prompt, its seed and its token limit: the body without them."""
+    out = {k: v for k, v in (body or {}).items() if k not in ("messages", "tools", "seed", "max_tokens",
+                                                                "max_completion_tokens")}
+    if "model" in out:
+        out["model"] = servers.short_model(out["model"])
+    return out
+
+
+def mixed_settings(out_path, sent, body, a, model):
+    """Why the run about to start would ask differently from the rows already in out_path; "" when it would not.
+    Compared: the sampling fields of every row ("sent"), and the request body, system prompt and token-limit field of
+    the last run record."""
+    seen = set()
+    with open(out_path, encoding="utf8") as f:
+        for line in f:
+            if line.strip():
+                r = json.loads(line)
+                if "sent" in r:
+                    seen.add(json.dumps(r["sent"], sort_keys=True))
+    want = json.dumps(sent, sort_keys=True)
+    if seen and seen != {want}:
+        return f"sampling sent {', '.join(sorted(seen))}, now {want}"
+    run_path = os.path.splitext(out_path)[0] + ".run.json"
+    if not os.path.exists(run_path):
+        return ""
+    with open(run_path, encoding="utf8") as f:
+        runs = json.load(f)
+    last = next((r for r in reversed(runs) if r.get("request_example")), None)
+    if last is None:
+        return ""
+    before, now = request_settings(last["request_example"]), request_settings(body)
+    diff = sorted(k for k in set(before) | set(now) if before.get(k) != now.get(k))
+    if diff:
+        return "request fields " + ", ".join(f"{k}: {before.get(k)!r} then, {now.get(k)!r} now" for k in diff)
+    if (last.get("system") or None) != (a.system or None):
+        return "the system prompt differs"
+    if last.get("max_tokens_field", "max_tokens") != a.max_tokens_field:
+        return "the token-limit field differs"
+    return ""
 
 
 def find_result(path):
