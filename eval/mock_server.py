@@ -20,7 +20,9 @@ A third argument makes GET requests answer like a server of that kind (tests/tes
 list owned by "llamacpp", /props with a build string; the listed id is a file path), "strata" (owned by
 "strata", /props too, an alias and an image model in the list), "vllm", "ollama", "lmstudio",
 or "two" (a model list with two models). The environment variable MOCK_LOG names a file that gets every request
-body as one JSON line; MOCK_FAIL_EVERY=N refuses every Nth request after the fifth with HTTP 400.
+body as one JSON line; MOCK_FAIL_EVERY=N refuses every Nth request after the fifth with HTTP 400; MOCK_UA_LOG
+names a file that gets the method, path and User-Agent of every request; MOCK_BLOCK_UA=prefix refuses every
+request whose User-Agent starts with it, with HTTP 403 and "error code: 1010", as Cloudflare does.
 """
 import os
 import json
@@ -30,6 +32,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 MODE = sys.argv[2] if len(sys.argv) > 2 else "leaky"
 KIND = sys.argv[3] if len(sys.argv) > 3 else None
 LOG = os.environ.get("MOCK_LOG")
+UA_LOG = os.environ.get("MOCK_UA_LOG")   # a file that gets the User-Agent of every request, one per line
+BLOCK_UA = os.environ.get("MOCK_BLOCK_UA")   # refuse requests whose User-Agent starts with this, as Cloudflare does
 FAIL_EVERY = int(os.environ.get("MOCK_FAIL_EVERY") or 0)   # every Nth request after the fifth gets HTTP 400
 POSTS = [0]
 LEAKY = "Небо кажется голубым, потому что свет рассеивается. Это расположеныspecialные частицы, а slightly синий 的 оттенок сильнее."
@@ -53,7 +57,23 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b)
 
+    def _ua(self):
+        ua = self.headers.get("User-Agent") or ""
+        if UA_LOG:
+            with open(UA_LOG, "a", encoding="utf8") as f:
+                f.write(f"{self.command} {self.path} {ua}\n")
+        if BLOCK_UA and ua.startswith(BLOCK_UA):
+            b = b"error code: 1010"
+            self.send_response(403)
+            self.send_header("Content-Length", str(len(b)))
+            self.end_headers()
+            self.wfile.write(b)
+            return True
+        return False
+
     def do_GET(self):
+        if self._ua():
+            return
         owner = {"llama": "llamacpp", "strata": "strata", "vllm": "vllm", "ollama": "library", "lmstudio": "organization_owner",
                  "two": "someone"}.get(KIND)
         if self.path.startswith("/v1/models") and owner:
@@ -76,6 +96,8 @@ class H(BaseHTTPRequestHandler):
         self._send({"status": "ok"})
 
     def do_POST(self):
+        if self._ua():
+            return
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])).decode("utf8"))
         if LOG:
             with open(LOG, "a", encoding="utf8") as f:

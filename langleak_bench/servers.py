@@ -20,12 +20,45 @@ OWNED_BY = {"llamacpp": "llama.cpp", "strata": "strata", "vllm": "vllm", "librar
             "organization_owner": "lm-studio"}
 
 
+USER_AGENT = None   # set by user_agent(); every request of the package sends it
+
+
+def user_agent(version):
+    """Send "User-Agent: langleak-bench/<version>" with every request of this process, also those of
+    eval/run_any.py (through the default opener of urllib). Some proxies (Cloudflare in front of a rented pod)
+    refuse the default "Python-urllib/3.x" with HTTP 403 and "error code: 1010"."""
+    global USER_AGENT
+    USER_AGENT = f"langleak-bench/{version}"
+    opener = urllib.request.build_opener()
+    opener.addheaders = [("User-Agent", USER_AGENT)]
+    urllib.request.install_opener(opener)
+
+
+def http_error_text(code, body):
+    """The text of a failed request, with what a known refusal most likely means."""
+    text = f"HTTP {code} {body[:240]}"
+    if code == 403 and "1010" in body:
+        text += (" (Cloudflare error 1010: a proxy in front of the server refused the request by its client "
+                 "signature, not the server itself; check the URL and the key, and whether the proxy allows API "
+                 "clients)")
+    return text
+
+
+LAST_ERRORS = {}   # path -> why the probe got no answer there; printed when no server kind was found
+
+
 def get_json(url, key=None, timeout=5):
     headers = {"Authorization": "Bearer " + key} if key else {}
+    if USER_AGENT:
+        headers["User-Agent"] = USER_AGENT
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=timeout) as r:
             return json.loads(r.read().decode("utf8"))
-    except (urllib.error.URLError, OSError, ValueError):
+    except urllib.error.HTTPError as e:
+        LAST_ERRORS[url] = http_error_text(e.code, e.read().decode("utf8", "replace"))
+        return None
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        LAST_ERRORS[url] = f"{type(e).__name__} {e}"[:200]
         return None
 
 
@@ -34,6 +67,8 @@ def probe(base, key=None):
     identified it; models are the ids of /v1/models (an empty list when the server has no such list)."""
     out = dict(kind="unknown", how="no match", version=None, models=[])
     listed = get_json(base + "/v1/models", key)
+    if listed is None and LAST_ERRORS.get(base + "/v1/models", "").startswith("HTTP 403"):
+        out["how"] = "/v1/models refused: " + LAST_ERRORS[base + "/v1/models"]
     data = (listed or {}).get("data") if isinstance(listed, dict) else None
     if isinstance(data, list):
         # chat models only: not an alias of a listed model, not a model that writes images (Strata lists both)

@@ -16,6 +16,7 @@ Also runs under pytest. What is checked:
   - the block is pure ASCII and prints under a cp1251 console;
   - the 20-minute question does not block a run without a terminal;
   - --out DIR writes to DIR/<name>/; REPORT.md counts code controls with the parse check, like summary.json;
+  - every request sends User-Agent langleak-bench/<version>; a 403 "error code: 1010" is explained;
   - a request that fails makes the run partial (not a smaller tier); the same command then asks only it;
   - score --tier quick of a ranked file scores 90 answers;
   - stamp 2 only with LANGLEAK_STAMP=2.
@@ -208,6 +209,29 @@ def test_reasoning_is_reported():
             assert r.returncode == 0 and "thinking: switch sent with --extra" in r.out, r.out[-1200:]
             s = json.load(open(os.path.join(tmp, "langleak-results", "t3", "summary.json"), encoding="utf8"))
             assert s["thinking"]["state"] == "switch-sent" and s["thinking"]["switched_off"] == "extra"
+
+
+def test_user_agent():
+    """Every request, the probe included, says langleak-bench/<version>: a proxy that refuses the default
+    Python-urllib agent (Cloudflare, error 1010) then lets it through."""
+    with tempfile.TemporaryDirectory() as tmp:
+        ua = os.path.join(tmp, "ua.log")
+        with Mock(kind="llama", MOCK_UA_LOG=ua, MOCK_BLOCK_UA="Python-urllib") as m:
+            r = cli(["--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--key-env", "MOCK_KEY"], tmp,
+                    MOCK_KEY=KEY)
+            assert r.returncode == 0 and "server: llama.cpp" in r.out, r.err[-600:] + r.out[-600:]
+            lines = [x for x in open(ua, encoding="utf8").read().splitlines() if " /health " not in x]   # the test's own
+            assert any(x.startswith("GET /v1/models ") for x in lines) and any(x.startswith("POST ") for x in lines)
+            assert all(x.split(" ", 2)[2].startswith("langleak-bench/") for x in lines), lines[:3]
+            # the plain runner, with the default agent, is refused by the same stand-in
+            r = run_any(["--base-url", m.url, "--seeds", "1", "--langs", "ru", "--name", "x", "--pause", "0",
+                         "--out", os.path.join(tmp, "plain")], tmp)
+            assert r.returncode != 0 and "1010" in (r.stdout + r.stderr)
+        # a proxy that refuses this agent too: the message says what error 1010 is
+        with Mock(kind="llama", MOCK_BLOCK_UA="langleak-bench") as m:
+            r = cli(["--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--name", "b"], tmp)
+            assert r.returncode != 0 and "Cloudflare error 1010" in r.err, r.err[-600:]
+            assert "/v1/models refused" in r.out, r.out[:600]
 
 
 def test_failed_requests_make_partial():

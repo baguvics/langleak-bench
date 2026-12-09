@@ -319,7 +319,7 @@ def run(a):
                         models[str(servers.short_model(r.get("model")))] += 1
                         prints[str(r.get("system_fingerprint"))] += 1
                 except urllib.error.HTTPError as e:
-                    res = {"error": f"HTTP {e.code} {e.read().decode('utf8', 'replace')[:240]}"}
+                    res = {"error": servers.http_error_text(e.code, e.read().decode("utf8", "replace"))}
                 except (OSError, KeyError, ValueError, IndexError, TypeError) as e:
                     res = {"error": f"{type(e).__name__} {e}"[:300]}
                 errors += "error" in res
@@ -427,6 +427,7 @@ def score(path, tier=None, no_tools=False, quiet=False):
 
 def main(argv=None):
     utf8_console()
+    servers.user_agent(__version__)
     argv = list(sys.argv[1:] if argv is None else argv)
     sub = argv[0] if argv and argv[0] in ("run", "score", "check") else None
     if sub:

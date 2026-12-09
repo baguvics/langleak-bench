@@ -34,6 +34,8 @@ Added
   tables, `summary.json` and the block do.
 - A short block at the end, pure ASCII: counts with ranges, controls as k/n, version, tier, thinking state, the
   server and the fields sent.
+- Every request (the server probe too) sends `User-Agent: langleak-bench/<version>`: Cloudflare in front of a
+  rented pod refuses the default Python agent with HTTP 403 "error code: 1010", which the error message now explains.
 - Output in `./langleak-results/<name>/` in the current folder (`--out DIR`: `DIR/<name>/`, one folder per name). The run file writes loopback and private hosts as
   `local`.
 - `langleak_bench/stamp.py`: a second form of the stamp that hashes what decides the request (prompts file, seeds,
