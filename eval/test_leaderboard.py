@@ -1,0 +1,70 @@
+"""The leaderboard builder gives the counts that were published for the same files and seeds.
+
+  python -X utf8 eval/test_leaderboard.py
+
+eval/leaderboard.py scores through langleak_bench/summary.py and re-implements nothing; this checks it against
+counts printed elsewhere (the Qwen4, Qwen3-4B and Gemma pages, and the run blocks of the 0.3.0 runs), and checks
+the boards and the rank ranges.
+"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import leaderboard as L  # noqa: E402
+
+# id: (script, words, thread) at the ranked tier, controls passed/n
+RANKED = {
+    "qwen4-stock-llama-6s": ((60, 89, 90), (61, 62)),
+    "qwen4-stock-standard": ((59, 89, 90), (61, 62)),
+    "qwen4-merged-v1-f16": ((14, 27, 27), (62, 62)),
+    "qwen4-strata-stock": ((68, 94, 94), (62, 62)),
+    "qwen4-strata-merged-v1-q8": ((16, 35, 35), (61, 62)),
+}
+# id: (script, words, thread) at six seeds, controls passed/n, n/a
+FULL = {
+    "qwen4-stock-llama-6s": ((178, 265, 266), (181, 186, 0)),
+    "qwen3-4b": ((28, 31, 31), (182, 186, 0)),
+    "gemma3-12b": ((4, 10, 16), (150, 150, 36)),
+}
+
+
+def cols(c):
+    return tuple(c["columns"][k]["k"] for k in L.COLUMNS)
+
+
+def main():
+    lb = L.build(os.path.join(L.ROOT, "results", "leaderboard_rows.json"))
+    rows = {r["id"]: r for r in lb["rows"]}
+    for i, (want, ctl) in RANKED.items():
+        r = rows[i]["ranked"]
+        assert r["answers"] == 180, (i, r["answers"])
+        assert cols(r) == want, (i, cols(r), want)
+        assert (r["controls_passed"], r["controls_n"]) == ctl, (i, r["controls_passed"], r["controls_n"])
+    for i, (want, ctl) in FULL.items():
+        f = rows[i]["full"]
+        assert f["answers"] == 540, (i, f["answers"])
+        assert cols(f) == want, (i, cols(f), want)
+        assert (f["controls_passed"], f["controls_n"], f["controls_na"]) == ctl, (i, f["controls_passed"], f["controls_n"], f["controls_na"])
+    for r in lb["rows"]:
+        assert r["comparable"], r["id"]
+        assert sum(p["n"] for p in r["ranked"]["per_language"].values()) == 180, r["id"]
+        assert r["full"] is None or r["seeds_in_file"] >= 6
+    # one reference row per model, standard sampling where it exists
+    main_ids = [b["id"] for b in lb["boards"]["main"]]
+    assert sorted(main_ids) == ["gemma3-12b", "qwen3-4b", "qwen4-stock-standard"], main_ids
+    # every fix row names a stock row of the same engine and sampling
+    for r in lb["rows"]:
+        if r["weights"] in ("lora", "merged"):
+            s = rows[r["stock_row"]]
+            assert s["weights"] == "official" and s["sampling"] == r["sampling"], (r["id"], s["id"])
+    assert rows["qwen4-strata-merged-v1-q8"]["stock_row"] == "qwen4-strata-stock"
+    # rank ranges: a row whose range lies wholly below another's ranks before it, overlapping rows share ranks
+    fx = {b["id"]: b for b in lb["boards"]["fixes"]["Qwen4-35B-A3B"]}
+    assert fx["qwen4-stock-standard"]["rank_best"] > fx["qwen4-merged-v1-f16"]["rank_worst"]
+    assert fx["qwen4-stock-standard"]["rank"] == fx["qwen4-strata-stock"]["rank"]
+    print("leaderboard: all checks passed")
+
+
+if __name__ == "__main__":
+    main()
