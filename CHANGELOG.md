@@ -53,8 +53,9 @@ Known
 - Under the default stamp, files of 0.3.0 and of 0.2.0 differ in the version field only; `eval/check_submission.py`
   of one version does not take files of the other. Rows are scored again from their text, so the tables are not
   affected.
-- Tried against the stand-in server only. llama.cpp, Strata, vLLM, Ollama and LM Studio have not been tried with the
-  package yet; how each of the last three switches thinking off is not assumed.
+- Tried with llama.cpp, Ollama and LM Studio (a 4B model, quick tier) and Strata (Qwen4-35B-A3B, ranked tier).
+  vLLM has not been tried yet. How vLLM, Ollama and LM Studio switch thinking off is not assumed: use a model
+  without thinking or send the server's switch with `--extra`.
 
 ## 0.2.0
 
