@@ -1,0 +1,403 @@
+"""langleak-bench: ask a model the benchmark's prompts through any OpenAI-compatible server, score the answers.
+
+  langleak-bench --base-url http://127.0.0.1:8080 --quick          # run and score: the quick tier (121 requests)
+  langleak-bench --base-url http://127.0.0.1:8080                  # the ranked tier (242 requests; adds seed 2)
+  langleak-bench run   --base-url URL [options]                    # only ask
+  langleak-bench score langleak-results/my-model [--tier quick]    # only score: summary.json, REPORT.md, the block
+  langleak-bench check langleak-results/my-model/my-model.jsonl --model "..." --server "..."   # before submitting
+
+Tiers are seeds over all 90 prompts of the main set, and they nest: quick = seed 1 (90 answers and 31 controls),
+ranked = seeds 1 and 2 (242 requests), full = six seeds (726). A bigger tier after a smaller one in the same
+folder only asks what is missing. quick means fewer requests, not a fixed time: the time depends on the model,
+the hardware, the length of the answers and thinking. The first requests are timed and the expected time is
+printed; above about 20 minutes the command asks before it continues (--yes skips the question).
+
+The server: llama.cpp is recognised (or chosen with --server llama); the request then carries what the published
+rows carried: top_k and min_p of the preset, cache_prompt off and thinking switched off through
+chat_template_kwargs. Any other server (--server openai) gets the standard fields only; thinking is not switched
+off for it unless you send the switch with --extra. The fields that go out are printed before the first request
+and recorded in every row. When answers come back with reasoning, the command says so: the token limits leave no
+room for reasoning, and the score is of the answer text only.
+
+Output goes to ./langleak-results/<name>/ in the current folder (--out to change): <name>.jsonl (the answers),
+<name>.run.json (the record of each run: host, settings, the model strings the server returned; loopback and
+private hosts are written as "local"), summary.json (counts per column with their range, controls, per language),
+REPORT.md (the detector's full report). The key of a hosted API is read from the environment variable named by
+--key-env and written nowhere.
+"""
+import argparse
+import collections
+import datetime
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+
+from langleak_bench import EVAL, ROOT, __version__, servers  # noqa: F401
+import run_any as A  # noqa: E402
+import run_eval as R  # noqa: E402
+
+TIER_SEEDS = {"quick": 1, "ranked": 2, "full": 6}
+WARN_MINUTES = float(os.environ.get("LANGLEAK_WARN_MINUTES", "20"))   # the variable is for the tests
+PROBE_PER_KIND = 2       # requests of each kind asked first, to time them
+LLAMA_FIELDS = {"cache_prompt": False, "chat_template_kwargs": {"enable_thinking": False}}
+
+
+def utf8_console():
+    """A console script cannot be started with -X utf8; set the encoding of the output streams here."""
+    for s in (sys.stdout, sys.stderr):
+        try:
+            s.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+
+def request_body(it, P, preset, mode, max_tokens_field, model, system, extra):
+    """The request for one item, as eval/run_any.py builds it (mode "llama" = its --llama)."""
+    messages = [{"role": "user", "content": it["prompt"]}]
+    if system:
+        messages.insert(0, {"role": "system", "content": system.replace("{language}", R.lfcore.LANGS[it["lang"]]["name"])})
+    body = dict(stream=False, seed=R.seed_of(it), messages=messages)
+    body[max_tokens_field] = it.get("max_tokens") or P["max_tokens"][it["kind"]]
+    body.update({k: v for k, v in preset.items() if mode == "llama" or k in A.STANDARD})
+    if mode == "llama":
+        body.update(json.loads(json.dumps(LLAMA_FIELDS)))
+    if model:
+        body["model"] = model
+    if it.get("tools"):
+        body["tools"] = P["tools"][it["tools"]]
+    body.update(extra)
+    return body
+
+
+def parse_answer(r, t0):
+    """A row's answer fields from a chat-completions response, as eval/run_any.py reads them."""
+    if "error" in r:
+        return {"error": json.dumps(r["error"], ensure_ascii=False)[:300]}, None
+    ch = r["choices"][0]
+    m = ch["message"]
+    tm = r.get("timings") or {}
+    res = dict(text=m.get("content") or "", reasoning=m.get("reasoning_content") or m.get("reasoning") or "",
+               tool_calls=m.get("tool_calls") or [], finish_reason=R.norm_finish(ch.get("finish_reason")),
+               n_tokens=tm.get("predicted_n") or (r.get("usage") or {}).get("completion_tokens"),
+               tok_s=tm.get("predicted_per_second"), secs=round(time.time() - t0, 2))
+    return res, ch
+
+
+def order_for_timing(todo):
+    """The first PROBE_PER_KIND requests of each kind first (controls without tools), the rest in their order.
+    Requests are independent (fixed seed each), so the order changes no answer."""
+    first, seen = [], collections.Counter()
+    for it in todo:
+        k = it["kind"]
+        if seen[k] < PROBE_PER_KIND and not it.get("tools"):
+            first.append(it)
+            seen[k] += 1
+    ids = {id(x) for x in first}
+    return first + [it for it in todo if id(it) not in ids], len(first)
+
+
+def estimate(timed, todo_rest):
+    """Seconds still to go: the mean time per request of each kind, times the requests of that kind left."""
+    per = collections.defaultdict(list)
+    for kind, secs in timed:
+        per[kind].append(secs)
+    every = [s for v in per.values() for s in v]
+    mean_all = sum(every) / len(every) if every else 0
+    return sum((sum(per[it["kind"]]) / len(per[it["kind"]]) if per.get(it["kind"]) else mean_all) for it in todo_rest)
+
+
+TTY = None
+
+
+def progress(text, keep):
+    """One line that is overwritten in a terminal; in a log only every few requests."""
+    global TTY
+    if TTY is None:
+        TTY = sys.stdout.isatty()
+    if TTY:
+        print(text[:110].ljust(110), end="\r", flush=True)
+    elif keep:
+        print(text, flush=True)
+
+
+def clear_line():
+    if TTY:
+        print(" " * 110, end="\r")
+
+
+def ask_yes(question):
+    if not sys.stdin or not sys.stdin.isatty():
+        return True
+    try:
+        return input(question + " [y/N] ").strip().lower() in ("y", "yes")
+    except EOFError:
+        return True
+
+
+def run_args(ap):
+    ap.add_argument("--base-url", required=True, help="the server, for example http://127.0.0.1:8080 (a trailing /v1 is removed)")
+    ap.add_argument("--model", help="value of the request's 'model' field; needed where the server lists several models")
+    ap.add_argument("--name", help="label of the row and file name; default: from --model or the server's model list")
+    ap.add_argument("--key-env", help="environment variable that holds the API key")
+    ap.add_argument("--tier", choices=list(TIER_SEEDS), default="ranked",
+                    help="quick = 1 seed (121 requests), ranked = 2 (242), full = 6 (726); default ranked")
+    ap.add_argument("--quick", action="store_true", help="the same as --tier quick")
+    ap.add_argument("--server", choices=["auto", "llama", "openai"], default="auto",
+                    help="llama: also send top_k, min_p, cache_prompt off, thinking off (llama.cpp); openai: standard "
+                         "fields only; auto (default): llama when the server is recognised as llama.cpp")
+    ap.add_argument("--sampling", default="t07", help="a preset of eval/variants.json (default t07)")
+    ap.add_argument("--extra", default="{}", help="JSON merged into every request; recorded in the run file, so no secrets")
+    ap.add_argument("--max-tokens-field", default="max_tokens", help="for example max_completion_tokens")
+    ap.add_argument("--path", default="/v1/chat/completions", help="path of the endpoint under --base-url")
+    ap.add_argument("--retries", type=int, default=5, help="repeats of a request answered with HTTP 429 or 5xx")
+    ap.add_argument("--pause", type=float, default=2.0, help="seconds before the first repeat; doubled every time")
+    ap.add_argument("--no-tools", action="store_true", help="the model cannot call tools: the tool controls are n/a")
+    ap.add_argument("--system", help="a system prompt; {language} is replaced by the name of the request's language")
+    ap.add_argument("--langs", default="", help="comma list of languages; such a run is partial and never ranked")
+    ap.add_argument("--timeout", type=int, default=900, help="seconds per request")
+    ap.add_argument("--out", help="output folder; default ./langleak-results/<name>")
+    ap.add_argument("--yes", action="store_true", help="do not ask before a run expected to take more than 20 minutes")
+
+
+def run(a):
+    """Ask what the tier still needs. Returns (result file, prompts file)."""
+    if a.quick:
+        a.tier = "quick"
+    key = os.environ.get(a.key_env) if a.key_env else None
+    if a.key_env and not key:
+        sys.exit(f"the environment variable {a.key_env} is empty")
+    base, cut_v1 = servers.split_base(a.base_url)
+    if cut_v1:
+        print(f"   base URL taken as {base} (the path {a.path} is added)")
+    srv = servers.probe(base, key)
+    mode = a.server if a.server != "auto" else ("llama" if srv["kind"] == "llama.cpp" else "openai")
+    model = a.model
+    if not model and mode == "openai" and len(srv["models"]) == 1:
+        model = srv["models"][0]          # servers such as vLLM and Ollama want the field
+    if not a.model and len(srv["models"]) > 1:
+        sys.exit("the server lists several models; choose one with --model: " + ", ".join(srv["models"][:10]))
+    name = a.name or servers.name_of(a.model or (srv["models"][0] if srv["models"] else ""))
+    if not name:
+        sys.exit("no model name from the server; give --name (letters, digits, '-', '_' and '.')")
+    if not all(ch.isascii() and (ch.isalnum() or ch in "-_.") for ch in name):
+        sys.exit("--name: letters, digits, '-', '_' and '.' only")
+    with open(os.path.join(EVAL, "prompts.json"), encoding="utf8") as f:
+        P = json.load(f)
+    with open(os.path.join(EVAL, "variants.json"), encoding="utf8") as f:
+        preset = json.load(f)["sampling"][a.sampling]
+    extra = json.loads(a.extra)
+    langs = [x for x in a.langs.split(",") if x]
+    all_langs = list(dict.fromkeys(list(P["languages"]) + ["en"] + [c["lang"] for c in P["controls"]]))
+    bad = [x for x in langs if x not in all_langs]
+    if bad:
+        sys.exit(f"--langs: unknown {bad}; the languages are {', '.join(all_langs)}")
+    seeds = TIER_SEEDS[a.tier]
+    items = R.build_items(P, [x for x in all_langs if not langs or x in langs], ["short", "long", "control"], seeds, False)
+    out_dir = os.path.abspath(a.out or os.path.join("langleak-results", name))
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, name + ".jsonl")
+    from langleak_bench import stamp as S
+    bench = S.row_stamp()
+    done = set()
+    if os.path.exists(out_path):
+        with open(out_path, encoding="utf8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                r = json.loads(line)
+                if r.get("bench") != bench:
+                    sys.exit(f"{out_path} was started with another version of the benchmark, prompts file or detector; "
+                             "use another --out")
+                if "error" not in r and (a.no_tools or "skipped" not in r):
+                    done.add((r["id"], r["seed"]))
+    todo = [it for it in items if (it["id"], R.seed_of(it)) not in done]
+    todo, n_probe = order_for_timing(todo)
+    sent = {k: v for k, v in preset.items() if mode == "llama" or k in A.STANDARD}
+    sent.update({k: v for k, v in extra.items() if k in preset or k in A.STANDARD})
+    switch = dict(LLAMA_FIELDS) if mode == "llama" else {}
+    switch.update({k: v for k, v in extra.items() if k in ("chat_template_kwargs", "reasoning_effort", "think", "reasoning")})
+    thinking_off = mode == "llama" or bool(switch)
+    print(f"== langleak-bench {__version__}: {name}, tier {a.tier} ({seeds} seed{'s' if seeds > 1 else ''}), "
+          f"{len(items)} requests, {len(todo)} to do")
+    print(f"   server: {srv['kind']} ({srv['how']}{', ' + str(srv['version']) if srv['version'] else ''}); "
+          f"mode {mode}" + (" (chosen)" if a.server != "auto" else ""))
+    example = request_body(dict(items[0]), P, preset, mode, a.max_tokens_field, model, a.system, extra)
+    shown = {k: v for k, v in example.items() if k not in ("messages", "tools", "seed", a.max_tokens_field)}
+    print("   fields sent with every request: " + json.dumps(shown, ensure_ascii=True))
+    if not thinking_off:
+        print("   thinking is not switched off for this server; a reasoning model may spend the token limit on it")
+    url = base + "/" + a.path.lstrip("/")
+    host = urllib.parse.urlsplit(base if "//" in base else "//" + base)
+    run_rec = dict(started=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   tool=f"langleak-bench {__version__}", host=servers.public_host(host.hostname), port=host.port,
+                   path="/" + a.path.lstrip("/"), request_model=servers.short_model(model),
+                   server=dict(kind=srv["kind"], how=srv["how"], version=srv["version"], mode=mode,
+                               chosen=a.server != "auto"),
+                   tier=a.tier, seeds=seeds, langs=langs or "all",
+                   sampling=a.sampling, sampling_sent=sent, sampling_not_sent=sorted(k for k in preset if k not in sent),
+                   thinking_off_sent=thinking_off, thinking_switch=switch or None,
+                   llama_fields=mode == "llama", extra=extra, system=a.system, max_tokens_field=a.max_tokens_field,
+                   no_tools=a.no_tools, quick=a.tier == "quick", retries=a.retries, bench=bench,
+                   requests=len(todo), failed=0, skipped=0, response_models={}, system_fingerprints={}, finish_reasons={},
+                   answers_with_reasoning=0, request_example=None)
+    models, prints, reasons = collections.Counter(), collections.Counter(), collections.Counter()
+    errors = reasoning = 0
+    timed = []
+    t_start = time.time()
+    stopped = None
+    try:
+        with open(out_path, "a", encoding="utf8", newline="\n") as f:
+            for n, it in enumerate(todo, 1):
+                if n == n_probe + 1 and len(todo) > n_probe:
+                    left = estimate(timed, todo[n_probe:])
+                    done_min = (time.time() - t_start) / 60
+                    clear_line()
+                    print(f"   timed {len(timed)} requests in {done_min:.1f} min; about {left / 60:.0f} more minutes for "
+                          f"the {len(todo) - n_probe} left at this speed")
+                    if left / 60 >= WARN_MINUTES:
+                        print(f"   this is more than {WARN_MINUTES:g} minutes (a big model, long answers or thinking on). "
+                              "The answers so far are kept; the same command continues later.")
+                        if not a.yes and not ask_yes("   continue now?"):
+                            stopped = "stopped after the timing requests"
+                            break
+                body = request_body(it, P, preset, mode, a.max_tokens_field, model, a.system, extra)
+                if run_rec["request_example"] is None:
+                    run_rec["request_example"] = {k: v for k, v in body.items() if k not in ("messages", "tools")}
+                base_row = dict(variant=name, lang=it["lang"], id=it["id"], kind=it["kind"], seed=R.seed_of(it),
+                                sampling=a.sampling, prompt=it["prompt"], check=it.get("check"), bench=bench, sent=sent)
+                if a.no_tools and it.get("tools"):
+                    f.write(json.dumps(dict(base_row, skipped="no-tools"), ensure_ascii=False) + "\n")
+                    run_rec["skipped"] += 1
+                    continue
+                t0 = time.time()
+                ch = None
+                try:
+                    r = A.post(url, body, key, a.timeout, a.retries, a.pause)
+                    res, ch = parse_answer(r, t0)
+                    if ch is not None:
+                        models[str(servers.short_model(r.get("model")))] += 1
+                        prints[str(r.get("system_fingerprint"))] += 1
+                except urllib.error.HTTPError as e:
+                    res = {"error": f"HTTP {e.code} {e.read().decode('utf8', 'replace')[:240]}"}
+                except (OSError, KeyError, ValueError, IndexError, TypeError) as e:
+                    res = {"error": f"{type(e).__name__} {e}"[:300]}
+                errors += "error" in res
+                if "error" not in res:
+                    timed.append((it["kind"], time.time() - t0))
+                f.write(json.dumps(dict(base_row, **res), ensure_ascii=False) + "\n")
+                f.flush()
+                if "error" not in res:
+                    reasons[str(ch.get("finish_reason"))] += 1
+                    if res["reasoning"] or "</think>" in res["text"] or "<think>" in res["text"]:
+                        reasoning += 1
+                        if reasoning == 1:
+                            clear_line()
+                            print("   NOTE: this answer came back with reasoning: thinking is on. The token limits leave "
+                                  "no room for it and the score is of the answer text only; switch thinking off "
+                                  "(--server llama for llama.cpp, or the server's own switch through --extra).")
+                progress(f"   {n}/{len(todo)} {it['id']} {res.get('error') or str(res.get('n_tokens')) + ' tok'}",
+                         n == len(todo) or n % 20 == 0)
+                if errors >= 5 and errors == n:
+                    print()
+                    sys.exit(f"the first five requests failed; the last error: {res['error']}")
+    except KeyboardInterrupt:
+        stopped = "interrupted"
+    clear_line()
+    run_rec.update(failed=errors, response_models=dict(models), system_fingerprints=dict(prints),
+                   finish_reasons=dict(reasons), answers_with_reasoning=reasoning, stopped=stopped,
+                   minutes=round((time.time() - t_start) / 60, 2),
+                   finished=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    cut, lines = R.cut_report(out_path, P["max_tokens"])
+    run_rec["cut_by_limit"] = cut
+    if todo:
+        A.write_run(os.path.join(out_dir, name + ".run.json"), run_rec)
+    for line in lines:
+        print(line)
+    if errors:
+        print(f"   {errors} requests failed; run the same command again to repeat only those")
+    if stopped:
+        print(f"   {stopped}: the same command continues where this run stopped")
+    return out_path, stopped
+
+
+def find_result(path):
+    """A result file from a file or a folder that holds one."""
+    if os.path.isdir(path):
+        files = [os.path.join(path, x) for x in sorted(os.listdir(path)) if x.endswith(".jsonl")]
+        if len(files) != 1:
+            sys.exit(f"{path}: expected one .jsonl result file, found {len(files)}; name the file")
+        return files[0]
+    if not os.path.exists(path):
+        sys.exit(f"{path}: no such file")
+    return path
+
+
+def score(path, tier=None, no_tools=False, quiet=False):
+    from langleak_bench import summary as S
+    import detect
+    path = os.path.abspath(find_result(path))
+    out_dir = os.path.dirname(path)
+    stem = os.path.splitext(path)[0]
+    runs = None
+    if os.path.exists(stem + ".run.json"):
+        with open(stem + ".run.json", encoding="utf8") as f:
+            runs = json.load(f)
+    prompts_path = os.path.join(EVAL, "prompts.json")
+    with open(prompts_path, encoding="utf8") as f:
+        P = json.load(f)
+    summ = S.summarise(path, P, prompts_path, tier, no_tools, runs)
+    with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf8", newline="\n") as f:
+        f.write(json.dumps(summ, ensure_ascii=False, indent=1) + "\n")
+    detect.NO_TOOLS = no_tools
+    rep = detect.report(detect.load([path], summ["seeds"]))
+    with open(os.path.join(out_dir, "REPORT.md"), "w", encoding="utf8", newline="\n") as f:
+        f.write(f"Report of the detector for {os.path.basename(path)}, {summ['tier']} tier ({summ['seeds']} seed(s)).\n" + rep + "\n")
+    text = S.block(summ)
+    if not quiet:
+        print()
+        print(text)
+        print()
+        print(f"wrote {os.path.join(out_dir, 'summary.json')} and REPORT.md")
+    return summ, text
+
+
+def main(argv=None):
+    utf8_console()
+    argv = list(sys.argv[1:] if argv is None else argv)
+    sub = argv[0] if argv and argv[0] in ("run", "score", "check") else None
+    if sub:
+        argv = argv[1:]
+    if sub == "check":
+        import check_submission
+        sys.argv = ["langleak-bench check"] + argv
+        return check_submission.main()
+    if sub == "score":
+        ap = argparse.ArgumentParser(prog="langleak-bench score", description="Score a result file: summary.json, "
+                                     "REPORT.md and the short block.")
+        ap.add_argument("path", help="a result folder or its .jsonl file")
+        ap.add_argument("--tier", choices=list(TIER_SEEDS), help="score this tier's seeds only; default: the largest "
+                        "tier the file holds")
+        ap.add_argument("--no-tools", action="store_true", help="the tool controls are n/a")
+        a = ap.parse_args(argv)
+        score(a.path, a.tier, a.no_tools)
+        return 0
+    ap = argparse.ArgumentParser(prog="langleak-bench" + (" run" if sub else ""), description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--version", action="version", version=f"langleak-bench {__version__}")
+    run_args(ap)
+    a = ap.parse_args(argv)
+    path, stopped = run(a)
+    if sub == "run":
+        print(f"score with: langleak-bench score {os.path.dirname(path)}")
+        return 0
+    if stopped:
+        return 1
+    score(path, a.tier, a.no_tools)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

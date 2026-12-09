@@ -1,0 +1,263 @@
+"""Tests of the command langleak-bench against the stand-in server (eval/mock_server.py). No model, no GPU, no
+network beyond 127.0.0.1.
+
+  python -X utf8 tests/test_cli.py              # the package from this checkout (python -m langleak_bench)
+  LANGLEAK_TEST_INSTALLED=1 python tests/test_cli.py   # the installed command `langleak-bench` (a wheel)
+
+Also runs under pytest. What is checked:
+
+  - the request of every item equals the one eval/run_any.py sends with the same options (--llama or not);
+  - quick is 121 requests; ranked after quick asks exactly the 121 missing ones, and the name stays the same;
+  - llama.cpp is recognised and gets thinking off; an Ollama-like server gets its one listed model; a server
+    that lists two models needs --model;
+  - answers with reasoning are reported, in the output and in summary.json;
+  - private hosts are written as "local"; the key of a hosted API is in no file;
+  - summary.json: counts with exact ranges, controls by group, per language, complete (false with --langs);
+  - the block is pure ASCII and prints under a cp1251 console;
+  - the 20-minute question does not block a run without a terminal;
+  - score --tier quick of a ranked file scores 90 answers;
+  - stamp 2 only with LANGLEAK_STAMP=2.
+"""
+import json
+import os
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+MOCK = os.path.join(REPO, "eval", "mock_server.py")
+INSTALLED = os.environ.get("LANGLEAK_TEST_INSTALLED") == "1"
+KEY = "sk-test-0123456789-never-written"
+
+
+def free_port():
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+class Mock:
+    def __init__(self, mode="clean", kind=None, log=None):
+        self.port = free_port()
+        env = dict(os.environ, MOCK_LOG=log) if log else dict(os.environ)
+        self.proc = subprocess.Popen([sys.executable, "-X", "utf8", MOCK, str(self.port), mode] + ([kind] if kind else []),
+                                     env=env)
+        for _ in range(100):
+            try:
+                urllib.request.urlopen(f"http://127.0.0.1:{self.port}/health", timeout=1).read()
+                break
+            except OSError:
+                time.sleep(0.1)
+        self.url = f"http://127.0.0.1:{self.port}"
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        self.proc.terminate()
+        self.proc.wait(10)
+
+
+def cli(args, cwd, **env):
+    cmd = ["langleak-bench"] if INSTALLED else [sys.executable, "-m", "langleak_bench"]
+    e = dict(os.environ, **env)
+    if not INSTALLED:
+        e["PYTHONPATH"] = REPO + os.pathsep + e.get("PYTHONPATH", "")
+    r = subprocess.run(cmd + args, cwd=cwd, capture_output=True, env=e)
+    r.out = r.stdout.decode("utf8", "replace")
+    r.err = r.stderr.decode("utf8", "replace")
+    return r
+
+
+def run_any(args, cwd):
+    return subprocess.run([sys.executable, "-X", "utf8", os.path.join(REPO, "eval", "run_any.py")] + args, cwd=cwd,
+                          capture_output=True, text=True, encoding="utf8")
+
+
+def rows(path):
+    with open(path, encoding="utf8") as f:
+        return [json.loads(x) for x in f if x.strip()]
+
+
+def bodies(log):
+    return sorted(json.dumps(b, sort_keys=True, ensure_ascii=False) for b in rows(log))
+
+
+def test_same_request_as_run_any():
+    for llama in (True, False):
+        with tempfile.TemporaryDirectory() as tmp:
+            a_log, b_log = os.path.join(tmp, "a.log"), os.path.join(tmp, "b.log")
+            with Mock(log=a_log) as m:
+                r = run_any(["--base-url", m.url, "--seeds", "1", "--langs", "ru,th", "--name", "x", "--pause", "0",
+                             "--out", os.path.join(tmp, "a")] + (["--llama"] if llama else []), tmp)
+                assert r.returncode == 0, r.stderr[-500:]
+            with Mock(log=b_log) as m:
+                r = cli(["run", "--base-url", m.url, "--quick", "--langs", "ru,th", "--name", "x", "--pause", "0",
+                         "--server", "llama" if llama else "openai", "--out", os.path.join(tmp, "b")], tmp)
+                assert r.returncode == 0, r.err[-800:]
+            a, b = bodies(a_log), bodies(b_log)
+            assert len(a) == len(b) > 20 and a == b, (len(a), len(b))
+
+
+def test_quick_then_ranked_nest():
+    with tempfile.TemporaryDirectory() as tmp:
+        log = os.path.join(tmp, "req.log")
+        with Mock(kind="llama", log=log) as m:
+            r = cli(["--base-url", m.url + "/v1", "--quick", "--key-env", "MOCK_KEY", "--pause", "0"], tmp, MOCK_KEY=KEY)
+            assert r.returncode == 0, r.err[-800:] + r.out[-800:]
+            assert "server: llama.cpp" in r.out and '"enable_thinking": false' in r.out, r.out[:800]
+            folder = os.path.join(tmp, "langleak-results", "Mock-4B-Q4_K_M")
+            res = os.path.join(folder, "Mock-4B-Q4_K_M.jsonl")
+            assert len(rows(res)) == 121 and len(rows(log)) == 121
+            s = json.load(open(os.path.join(folder, "summary.json"), encoding="utf8"))
+            assert s["tier"] == "quick" and s["answers"] == 90 and s["complete"] and s["set"] == "main15"
+            assert s["thinking"]["state"] == "off" and s["server"]["kind"] == "llama.cpp"
+            assert s["sampling_sent"] == {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0}
+            # the second run of the same command, ranked: only seed 2 is asked
+            r = cli(["--base-url", m.url, "--tier", "ranked", "--key-env", "MOCK_KEY", "--pause", "0"], tmp, MOCK_KEY=KEY)
+            assert r.returncode == 0, r.err[-800:]
+            assert "242 requests, 121 to do" in r.out, r.out[:400]
+            assert len(rows(res)) == 242 and len(rows(log)) == 242
+            s = json.load(open(os.path.join(folder, "summary.json"), encoding="utf8"))
+            assert s["tier"] == "ranked" and s["answers"] == 180 and s["complete"]
+            assert sum(v["n"] + v["na"] for v in s["controls"].values()) == 62
+            # the run file: local host, server, no key; two runs
+            runs = json.load(open(os.path.join(folder, "Mock-4B-Q4_K_M.run.json"), encoding="utf8"))
+            assert len(runs) == 2 and all(x["host"] == "local" for x in runs)
+            assert runs[0]["server"]["kind"] == "llama.cpp" and runs[0]["thinking_off_sent"]
+            for root, _, files in os.walk(tmp):
+                for name in files:
+                    assert KEY not in open(os.path.join(root, name), encoding="utf8").read(), name
+            # score the quick slice of the ranked file
+            r = cli(["score", folder, "--tier", "quick"], tmp)
+            assert r.returncode == 0, r.err[-800:]
+            s = json.load(open(os.path.join(folder, "summary.json"), encoding="utf8"))
+            assert s["tier"] == "quick" and s["answers"] == 90 and s["seeds_in_file"] == 2
+            r = cli(["score", folder, "--tier", "full"], tmp)
+            assert r.returncode != 0 and "needs 6" in r.err
+
+
+def test_servers_and_names():
+    with tempfile.TemporaryDirectory() as tmp:
+        log = os.path.join(tmp, "req.log")
+        with Mock(kind="ollama", log=log) as m:
+            r = cli(["--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0"], tmp)
+            assert r.returncode == 0, r.err[-800:]
+            assert "server: ollama" in r.out and "thinking is not switched off" in r.out
+            sent = rows(log)
+            assert all(b.get("model") == "mock:4b" and "top_k" not in b and "chat_template_kwargs" not in b for b in sent)
+            folder = os.path.join(tmp, "langleak-results", "mock-4b")
+            s = json.load(open(os.path.join(folder, "summary.json"), encoding="utf8"))
+            assert not s["complete"] and s["missing_requests"] > 0 and s["thinking"]["state"] == "unknown"
+            assert "PARTIAL" in r.out
+        with Mock(kind="two") as m:
+            r = cli(["--base-url", m.url, "--quick", "--pause", "0"], tmp)
+            assert r.returncode != 0 and "--model" in r.err and "mock-a" in r.err
+        with Mock(kind="vllm") as m:
+            r = cli(["run", "--base-url", m.url, "--quick", "--langs", "de", "--pause", "0", "--out", "v"], tmp)
+            assert r.returncode == 0 and "server: vllm" in r.out, r.err[-500:]
+            assert os.path.exists(os.path.join(tmp, "v", "mock-4b.jsonl"))
+            assert not os.path.exists(os.path.join(tmp, "v", "summary.json"))   # run only asks
+
+
+def test_reasoning_is_reported():
+    with tempfile.TemporaryDirectory() as tmp:
+        with Mock(mode="think") as m:
+            r = cli(["--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--name", "t", "--server", "openai"], tmp)
+            assert r.returncode == 0, r.err[-800:]
+            assert "came back with reasoning" in r.out and "thinking: ON" in r.out, r.out[-1500:]
+            s = json.load(open(os.path.join(tmp, "langleak-results", "t", "summary.json"), encoding="utf8"))
+            assert s["thinking"]["state"] == "on" and s["thinking"]["answers_with_reasoning"] > 0
+            # llama mode switches it off: the stand-in then sends no reasoning
+            r = cli(["--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--name", "t2", "--server", "llama"], tmp)
+            assert r.returncode == 0 and "came back with reasoning" not in r.out and "thinking: off" in r.out
+
+
+def test_block_ascii_and_cp1251_console():
+    with tempfile.TemporaryDirectory() as tmp:
+        with Mock(mode="leaky") as m:
+            r = cli(["--base-url", m.url, "--quick", "--pause", "0", "--name", "leaky"], tmp,
+                    PYTHONIOENCODING="cp1251", PYTHONUTF8="0", LANGLEAK_WARN_MINUTES="0")
+            assert r.returncode == 0, r.err[-800:]
+            # the warning path ran without a terminal and did not wait for an answer
+            assert "more than 0 minutes" in r.out
+            out = r.out.replace("\r\n", "\n")
+            block = out[out.index("\nlangleak-bench ") + 1:].split("\n\n")[0]
+            assert block.isascii() and "quick tier: wide range" in block, block
+            for word in ("script-level or broken", "+ foreign words", "thread rule", "controls", "thinking: not switched off"):
+                assert word in block, (word, block)
+            s = json.load(open(os.path.join(tmp, "langleak-results", "leaky", "summary.json"), encoding="utf8"))
+            c = s["columns"]["script"]
+            assert c["n"] == 90 and 0 <= c["range"][0] <= c["k"] / c["n"] <= c["range"][1] <= 1
+            assert set(s["per_language"]) == {"ru", "uk", "de", "fr", "es", "hu", "el", "ar", "he", "hi", "th", "ko", "ja",
+                                             "zh", "zh-Hant"}
+            assert sum(v["n"] for v in s["per_language"].values()) == 90
+            assert set(s["controls"]) == {"code", "language", "names", "tools"}
+            assert "core_leak_rate" not in json.dumps(s)
+            assert os.path.exists(os.path.join(tmp, "langleak-results", "leaky", "REPORT.md"))
+
+
+def test_check_subcommand():
+    with tempfile.TemporaryDirectory() as tmp:
+        with Mock() as m:
+            r = cli(["--base-url", m.url, "--pause", "0", "--name", "full", "--no-tools"], tmp)
+            assert r.returncode == 0, r.err[-800:]
+            path = os.path.join(tmp, "langleak-results", "full", "full.jsonl")
+            r = cli(["check", path, "--model", "mock", "--server", "mock", "--no-tools"], tmp)
+            assert r.returncode == 0 and "ready: 180 answers and 62 control requests" in r.out, r.out[-800:] + r.err[-800:]
+
+
+def test_stamp_switch():
+    with tempfile.TemporaryDirectory() as tmp:
+        with Mock() as m:
+            r = cli(["run", "--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--name", "s1"], tmp)
+            assert r.returncode == 0, r.err[-500:]
+            r = cli(["run", "--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--name", "s2"], tmp,
+                    LANGLEAK_STAMP="2")
+            assert r.returncode == 0, r.err[-500:]
+        one = rows(os.path.join(tmp, "langleak-results", "s1", "s1.jsonl"))[0]["bench"]
+        two = rows(os.path.join(tmp, "langleak-results", "s2", "s2.jsonl"))[0]["bench"]
+        assert "version" in one and "runner" in one and "stamp" not in one
+        assert two["stamp"] == 2 and "version" not in two and set(two["parts"]) == {"request", "score"}
+        assert two["parts"]["score"] == one["detector"]
+
+
+def test_units():
+    if INSTALLED:
+        return
+    sys.path.insert(0, REPO)
+    from langleak_bench import servers, summary, cli as C
+    assert [round(100 * x, 1) for x in summary.clopper_pearson(0, 90)] == [0.0, 4.0]
+    assert [round(100 * x, 1) for x in summary.clopper_pearson(4, 90)] == [1.2, 11.0]
+    assert [round(100 * x, 1) for x in summary.clopper_pearson(9, 90)] == [4.7, 18.1]
+    assert [round(x * 100) for x in summary.clopper_pearson(44, 90)] == [38, 60]
+    for h in ("127.0.0.1", "10.1.2.3", "192.168.0.5", "172.20.0.1", "localhost", "my-box", "pc.lan", "[::1]", "fe80::1"):
+        assert servers.public_host(h) == "local", h
+    for h in ("api.example.com", "abc-8000.proxy.example.net", "8.8.8.8"):
+        assert servers.public_host(h) == h, h
+    assert servers.name_of("/models/Qwen3-4B-Q4_K_M.gguf") == "Qwen3-4B-Q4_K_M"
+    assert servers.name_of("qwen/qwen3-4b") == "qwen3-4b" and servers.name_of("qwen3:4b") == "qwen3-4b"
+    assert servers.short_model("D:\\m\\x.gguf") == "x.gguf" and servers.short_model("Qwen/Qwen3-4B") == "Qwen/Qwen3-4B"
+    assert servers.split_base("http://h:1/v1/") == ("http://h:1", True)
+    todo = [dict(kind=k, id=str(i)) for i, k in enumerate(["short"] * 5 + ["long"] * 5 + ["control"] * 5)]
+    ordered, n = C.order_for_timing(todo)
+    assert n == 6 and [x["kind"] for x in ordered[:6]] == ["short", "short", "long", "long", "control", "control"]
+    assert sorted(x["id"] for x in ordered) == sorted(x["id"] for x in todo)
+    assert C.estimate([("short", 1.0), ("long", 3.0)], [dict(kind="short"), dict(kind="long"), dict(kind="control")]) == 6.0
+
+
+def main():
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
+    for t in tests:
+        t0 = time.time()
+        t()
+        print(f"ok  {t.__name__}  ({time.time() - t0:.1f} s)")
+    print(f"all {len(tests)} tests passed")
+
+
+if __name__ == "__main__":
+    main()

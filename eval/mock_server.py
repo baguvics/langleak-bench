@@ -12,12 +12,23 @@ tool arguments come back as an object instead of a string, and the answer names 
 
 "cut" answers like "clean", but every answer without tools ends at the token limit, and says so in the spelling of
 another API ("MAX_TOKENS"); a request for code gets an answer that stops inside its code block.
+
+"think" answers like "clean" and sends reasoning in "reasoning_content", unless the request switches thinking off
+through chat_template_kwargs (as llama.cpp does).
+
+A third argument makes GET requests answer like a server of that kind (tests/test_cli.py uses it): "llama" (model
+list owned by "llamacpp", /props with a build string; the listed id is a file path), "vllm", "ollama", "lmstudio",
+or "two" (a model list with two models). The environment variable MOCK_LOG names a file that gets every request
+body as one JSON line.
 """
+import os
 import json
 import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 MODE = sys.argv[2] if len(sys.argv) > 2 else "leaky"
+KIND = sys.argv[3] if len(sys.argv) > 3 else None
+LOG = os.environ.get("MOCK_LOG")
 LEAKY = "Небо кажется голубым, потому что свет рассеивается. Это расположеныspecialные частицы, а slightly синий 的 оттенок сильнее."
 CLEAN = "Небо кажется голубым, потому что солнечный свет рассеивается в воздухе, и синие лучи рассеиваются сильнее остальных."
 
@@ -40,10 +51,26 @@ class H(BaseHTTPRequestHandler):
         self.wfile.write(b)
 
     def do_GET(self):
+        owner = {"llama": "llamacpp", "vllm": "vllm", "ollama": "library", "lmstudio": "organization_owner",
+                 "two": "someone"}.get(KIND)
+        if self.path.startswith("/v1/models") and owner:
+            ids = ["/models/Mock-4B-Q4_K_M.gguf"] if KIND == "llama" else ["mock-a", "mock-b"] if KIND == "two" else ["mock:4b"]
+            return self._send({"object": "list", "data": [{"id": i, "object": "model", "owned_by": owner} for i in ids]})
+        if self.path.startswith("/props") and KIND == "llama":
+            return self._send({"default_generation_settings": {}, "build_info": "b0000-mock"})
+        if self.path.startswith("/version") and KIND == "vllm":
+            return self._send({"version": "0.0.0-mock"})
+        if self.path.startswith("/api/version") and KIND == "ollama":
+            return self._send({"version": "0.0.0-mock"})
+        if self.path.startswith(("/v1/models", "/props", "/version", "/api/version")) and KIND:
+            return self._send({"error": "not found"}, 404)
         self._send({"status": "ok"})
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])).decode("utf8"))
+        if LOG:
+            with open(LOG, "a", encoding="utf8") as f:
+                f.write(json.dumps(body, ensure_ascii=False) + "\n")
         hosted = MODE == "hosted"
         if hosted:
             SEEN[0] += 1
@@ -59,6 +86,8 @@ class H(BaseHTTPRequestHandler):
             msg["content"] = CLEAN + "\n\n```python\ndef fib(n):\n    if n < 2:\n        retu"
         if hosted:
             msg["reasoning"] = "The user asks in another language."
+        if MODE == "think" and (body.get("chat_template_kwargs") or {}).get("enable_thinking") is not False:
+            msg["reasoning_content"] = "Let me think about the language of the question."
         if body.get("tools"):
             fn = body["tools"][0]["function"]["name"]
             args = {"city": "Казань"} if fn == "get_weather" else {"title": "t", "body": "b"}

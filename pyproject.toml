@@ -1,0 +1,87 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langleak-bench"
+dynamic = ["version"]
+description = "Counts how often a language model puts foreign words or characters into answers in 15 languages; one command against any OpenAI-compatible server."
+readme = "README.md"
+requires-python = ">=3.9"
+# the code and the prompts are Apache-2.0; common_words.txt is CC BY-SA 4.0 (see NOTICE.md)
+license = "Apache-2.0 AND CC-BY-SA-4.0"
+license-files = ["LICENSE", "NOTICE.md"]
+authors = [{ name = "baguvics" }]
+keywords = ["llm", "benchmark", "multilingual", "language-leak", "evaluation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/baguvics/langleak-bench"
+Changelog = "https://github.com/baguvics/langleak-bench/blob/main/CHANGELOG.md"
+
+[project.scripts]
+langleak-bench = "langleak_bench.cli:main"
+
+# one version source: the VERSION file, which is also the "version" of the stamp in every result row
+[tool.hatch.version]
+path = "VERSION"
+pattern = "^(?P<version>[0-9][0-9A-Za-z.+-]*)\\s*$"
+
+# The wheel keeps the layout of the repository under langleak_bench/ (eval/ next to lfcore.py and the data files),
+# so the scripts find their files as they do in a checkout and the hashes of the stamp are those of the same bytes.
+# results/ is not in the wheel.
+[tool.hatch.build.targets.wheel]
+packages = ["langleak_bench"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"VERSION" = "langleak_bench/VERSION"
+"LICENSE" = "langleak_bench/LICENSE"
+"NOTICE.md" = "langleak_bench/NOTICE.md"
+"lfcore.py" = "langleak_bench/lfcore.py"
+"han_forms.txt" = "langleak_bench/han_forms.txt"
+"common_words.txt" = "langleak_bench/common_words.txt"
+"eval/benchver.py" = "langleak_bench/eval/benchver.py"
+"eval/check_submission.py" = "langleak_bench/eval/check_submission.py"
+"eval/code_check.py" = "langleak_bench/eval/code_check.py"
+"eval/detect.py" = "langleak_bench/eval/detect.py"
+"eval/intervals.py" = "langleak_bench/eval/intervals.py"
+"eval/prompts.json" = "langleak_bench/eval/prompts.json"
+"eval/result_row.schema.json" = "langleak_bench/eval/result_row.schema.json"
+"eval/run_any.py" = "langleak_bench/eval/run_any.py"
+"eval/run_eval.py" = "langleak_bench/eval/run_eval.py"
+"eval/tables.py" = "langleak_bench/eval/tables.py"
+"eval/variants.json" = "langleak_bench/eval/variants.json"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "langleak_bench/",
+    "tests/",
+    "eval/benchver.py",
+    "eval/check_submission.py",
+    "eval/code_check.py",
+    "eval/detect.py",
+    "eval/intervals.py",
+    "eval/mock_server.py",
+    "eval/prompts.json",
+    "eval/result_row.schema.json",
+    "eval/run_any.py",
+    "eval/run_eval.py",
+    "eval/tables.py",
+    "eval/variants.json",
+    "lfcore.py",
+    "han_forms.txt",
+    "common_words.txt",
+    "VERSION",
+    "LICENSE",
+    "NOTICE.md",
+    "README.md",
+    "CHANGELOG.md",
+    "SUBMITTING.md",
+]
