@@ -24,16 +24,22 @@ or "two" (a model list with two models). The environment variable MOCK_LOG names
 body as one JSON line; MOCK_FAIL_EVERY=N refuses every Nth request after the fifth with HTTP 400; MOCK_UA_LOG
 names a file that gets the method, path and User-Agent of every request; MOCK_BLOCK_UA=prefix refuses every
 request whose User-Agent starts with it, with HTTP 403 and "error code: 1010", as Cloudflare does; MOCK_NO_TOOLS=1
-refuses every request with tools with HTTP 400, as vLLM started without --enable-auto-tool-choice does.
+refuses every request with tools with HTTP 400, as vLLM started without --enable-auto-tool-choice does;
+MOCK_DELAY=seconds waits that long before each answer (requests are served in threads, so N at a time take about
+as long as one).
 """
 import os
 import json
 import sys
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 MODE = sys.argv[2] if len(sys.argv) > 2 else "leaky"
 KIND = sys.argv[3] if len(sys.argv) > 3 else None
 LOG = os.environ.get("MOCK_LOG")
+DELAY = float(os.environ.get("MOCK_DELAY") or 0)   # seconds before each answer
+LOCK = threading.Lock()   # the server answers requests in threads; counters and logs are kept one at a time
 UA_LOG = os.environ.get("MOCK_UA_LOG")   # a file that gets the User-Agent of every request, one per line
 NO_TOOLS = os.environ.get("MOCK_NO_TOOLS")   # refuse requests with tools as vLLM does without its tool options
 BLOCK_UA = os.environ.get("MOCK_BLOCK_UA")   # refuse requests whose User-Agent starts with this, as Cloudflare does
@@ -100,6 +106,12 @@ class H(BaseHTTPRequestHandler):
         self._send({"status": "ok"})
 
     def do_POST(self):
+        if DELAY:
+            time.sleep(DELAY)   # outside the lock: requests that arrive together wait together, like a server with slots
+        with LOCK:
+            return self._post()
+
+    def _post(self):
         if self._ua():
             return
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])).decode("utf8"))
@@ -143,4 +155,4 @@ class H(BaseHTTPRequestHandler):
         self._send(out)
 
 
-HTTPServer(("127.0.0.1", int(sys.argv[1])), H).serve_forever()
+ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), H).serve_forever()

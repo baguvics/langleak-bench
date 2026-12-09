@@ -28,6 +28,7 @@ REPORT.md (the detector's full report). The key of a hosted API is read from the
 """
 import argparse
 import collections
+import concurrent.futures
 import datetime
 import json
 import os
@@ -186,6 +187,9 @@ def run_args(ap):
     ap.add_argument("--timeout", type=int, default=900, help="seconds per request")
     ap.add_argument("--out", help="parent folder of the output; the files go to <out>/<name>/ "
                                   "(default ./langleak-results/<name>/)")
+    ap.add_argument("--parallel", type=int, default=1, metavar="N",
+                    help="N requests at a time (default 1). The server needs N slots: llama.cpp -np N (and -c N times "
+                         "the context of one request); vLLM batches by itself")
     ap.add_argument("--yes", action="store_true", help="do not ask before a run expected to take more than 20 minutes")
 
 
@@ -193,6 +197,8 @@ def run(a):
     """Ask what the tier still needs. Returns (result file, prompts file)."""
     if a.quick:
         a.tier = "quick"
+    if a.parallel < 1:
+        sys.exit("--parallel: 1 or more")
     key = os.environ.get(a.key_env) if a.key_env else None
     if a.key_env and not key:
         sys.exit(f"the environment variable {a.key_env} is empty")
@@ -257,6 +263,13 @@ def run(a):
         thinking_off = "extra" if switch else False
     print(f"== langleak-bench {__version__}: {name}, tier {a.tier} ({seeds} seed{'s' if seeds > 1 else ''}), "
           f"{len(items)} requests, {len(todo)} to do")
+    reused = len(items) - len(todo)
+    if reused:
+        print(f"   reusing {reused} answers from {out_dir}; give another --name for a new configuration")
+    if a.parallel > 1:
+        print(f"   {a.parallel} requests at a time: the server needs {a.parallel} slots (llama.cpp: -np {a.parallel}, "
+              f"and -c {a.parallel} times the context of one request; vLLM batches by itself). With fewer slots the "
+              "requests wait in the server's queue")
     print(f"   server: {srv['kind']} ({srv['how']}{', ' + str(srv['version']) if srv['version'] else ''}); "
           f"mode {mode}" + (" (chosen)" if a.server != "auto" else ""))
     if os.path.exists(out_path):
@@ -285,89 +298,127 @@ def run(a):
                    system=a.system, max_tokens_field=a.max_tokens_field,
                    no_tools=a.no_tools, quick=a.tier == "quick", retries=a.retries, bench=bench,
                    requests=len(todo), failed=0, skipped=0, response_models={}, system_fingerprints={}, finish_reasons={},
-                   answers_with_reasoning=0, tools_refused_by_server=0, request_example=None)
+                   answers_with_reasoning=0, tools_refused_by_server=0, parallel=a.parallel, request_example=None)
     models, prints, reasons = collections.Counter(), collections.Counter(), collections.Counter()
-    errors = reasoning = tools_refused = 0
+    st = dict(n=0, errors=0, reasoning=0, tools_refused=0)
     timed = []
     t_start = time.time()
     stopped = None
+
+    def ask(it):
+        """One request; nothing is written here, so it can run in a worker thread."""
+        body = request_body(it, P, preset, mode, a.max_tokens_field, model, a.system, extra, llama_sampling)
+        t0 = time.time()
+        ch = r = None
+        refused = False
+        try:
+            r = A.post(url, body, key, a.timeout, a.retries, a.pause)
+            res, ch = parse_answer(r, t0)
+        except urllib.error.HTTPError as e:
+            body_text = e.read().decode("utf8", "replace")
+            res = {"error": servers.http_error_text(e.code, body_text)}
+            refused = bool(it.get("tools") and servers.tools_refused(e.code, body_text))
+        except (OSError, KeyError, ValueError, IndexError, TypeError) as e:
+            res = {"error": f"{type(e).__name__} {e}"[:300]}
+        return it, body, res, ch, r, refused, time.time() - t0
+
+    def base_row(it):
+        return dict(variant=name, lang=it["lang"], id=it["id"], kind=it["kind"], seed=R.seed_of(it),
+                    sampling=a.sampling, prompt=it["prompt"], check=it.get("check"), bench=bench, sent=sent)
+
+    def record(f, it, body, res, ch, r, refused, secs):
+        """Write one answer and count it; only the main thread calls this."""
+        st["n"] += 1
+        n = st["n"]
+        if run_rec["request_example"] is None:
+            run_rec["request_example"] = {k: v for k, v in body.items() if k not in ("messages", "tools")}
+            if "model" in run_rec["request_example"]:
+                run_rec["request_example"]["model"] = servers.short_model(run_rec["request_example"]["model"])
+        if refused:
+            # the server cannot take tool calls: not applicable, like --no-tools, and marked so that
+            # eval/check_submission.py does not take the row for a deliberate --no-tools run
+            f.write(json.dumps(dict(base_row(it), skipped="no-tools", refused_by_server=res["error"]),
+                               ensure_ascii=False) + "\n")
+            f.flush()
+            run_rec["skipped"] += 1
+            st["tools_refused"] += 1
+            if st["tools_refused"] == 1:
+                clear_line()
+                print("   NOTE: " + servers.TOOLS_HINT)
+            return
+        if ch is not None:
+            models[str(servers.short_model(r.get("model")))] += 1
+            prints[str(r.get("system_fingerprint"))] += 1
+        st["errors"] += "error" in res
+        if "error" not in res:
+            timed.append((it["kind"], secs))
+        f.write(json.dumps(dict(base_row(it), **res), ensure_ascii=False) + "\n")
+        f.flush()
+        if "error" not in res:
+            reasons[str(ch.get("finish_reason"))] += 1
+            if res["reasoning"] or "</think>" in res["text"] or "<think>" in res["text"]:
+                st["reasoning"] += 1
+                if st["reasoning"] == 1:
+                    clear_line()
+                    print("   NOTE: this answer came back with reasoning: thinking is on. The token limits leave "
+                          "no room for it and the score is of the answer text only; switch thinking off "
+                          "(--server llama for llama.cpp, or the server's own switch through --extra).")
+        progress(f"   {n}/{len(todo)} {it['id']} {res.get('error') or str(res.get('n_tokens')) + ' tok'}",
+                 n == len(todo) or n % 20 == 0)
+        if st["errors"] >= 5 and st["errors"] == n:
+            print()
+            sys.exit(f"the first five requests failed; the last error: {res['error']}")
+
+    def skip(f, it):
+        """A tool control of a run with --no-tools: written, not sent."""
+        st["n"] += 1
+        f.write(json.dumps(dict(base_row(it), skipped="no-tools"), ensure_ascii=False) + "\n")
+        run_rec["skipped"] += 1
+
+    def sent_now(it):
+        return not (a.no_tools and it.get("tools"))
+
     try:
         with open(out_path, "a", encoding="utf8", newline="\n") as f:
-            for n, it in enumerate(todo, 1):
-                if n == n_probe + 1 and len(todo) > n_probe:
-                    left = estimate(timed, todo[n_probe:])
-                    done_min = (time.time() - t_start) / 60
-                    clear_line()
-                    speed = (f"requests 2 to {len(timed)} (the first may include loading the model)"
-                             if len(timed) > 2 else "the first requests")
-                    print(f"   {len(timed)} requests in {done_min:.1f} min; about {left / 60:.0f} more minutes for "
-                          f"the {len(todo) - n_probe} left at the speed of {speed}")
-                    if left / 60 >= WARN_MINUTES:
-                        print(f"   this is more than {WARN_MINUTES:g} minutes (a big model, long answers or thinking on). "
-                              "The answers so far are kept; the same command continues later.")
-                        if not a.yes and not ask_yes("   continue now?"):
-                            stopped = "stopped after the timing requests"
-                            break
-                body = request_body(it, P, preset, mode, a.max_tokens_field, model, a.system, extra, llama_sampling)
-                if run_rec["request_example"] is None:
-                    run_rec["request_example"] = {k: v for k, v in body.items() if k not in ("messages", "tools")}
-                    if "model" in run_rec["request_example"]:
-                        run_rec["request_example"]["model"] = servers.short_model(run_rec["request_example"]["model"])
-                base_row = dict(variant=name, lang=it["lang"], id=it["id"], kind=it["kind"], seed=R.seed_of(it),
-                                sampling=a.sampling, prompt=it["prompt"], check=it.get("check"), bench=bench, sent=sent)
-                if a.no_tools and it.get("tools"):
-                    f.write(json.dumps(dict(base_row, skipped="no-tools"), ensure_ascii=False) + "\n")
-                    run_rec["skipped"] += 1
-                    continue
-                t0 = time.time()
-                ch = None
+            first, rest = todo[:n_probe], todo[n_probe:]
+            for it in first:   # one at a time: their time is the measure of one request
+                record(f, *ask(it)) if sent_now(it) else skip(f, it)
+            if first and rest:
+                left = estimate(timed, rest) / max(1, a.parallel)
+                done_min = (time.time() - t_start) / 60
+                clear_line()
+                speed = (f"requests 2 to {len(timed)} (the first may include loading the model)"
+                         if len(timed) > 2 else "the first requests")
+                par = (f", {a.parallel} at a time if the server really serves them together"
+                       if a.parallel > 1 else "")
+                print(f"   {len(timed)} requests in {done_min:.1f} min; about {left / 60:.0f} more minutes for "
+                      f"the {len(rest)} left at the speed of {speed}{par}")
+                if left / 60 >= WARN_MINUTES:
+                    print(f"   this is more than {WARN_MINUTES:g} minutes (a big model, long answers or thinking on). "
+                          "The answers so far are kept; the same command continues later.")
+                    if not a.yes and not ask_yes("   continue now?"):
+                        stopped = "stopped after the timing requests"
+                        rest = []
+            for it in [x for x in rest if not sent_now(x)]:
+                skip(f, it)
+            rest = [x for x in rest if sent_now(x)]
+            if a.parallel <= 1:
+                for it in rest:
+                    record(f, *ask(it))
+            elif rest:
+                pool = concurrent.futures.ThreadPoolExecutor(max_workers=a.parallel)
                 try:
-                    r = A.post(url, body, key, a.timeout, a.retries, a.pause)
-                    res, ch = parse_answer(r, t0)
-                    if ch is not None:
-                        models[str(servers.short_model(r.get("model")))] += 1
-                        prints[str(r.get("system_fingerprint"))] += 1
-                except urllib.error.HTTPError as e:
-                    body_text = e.read().decode("utf8", "replace")
-                    res = {"error": servers.http_error_text(e.code, body_text)}
-                    if it.get("tools") and servers.tools_refused(e.code, body_text):
-                        # the server cannot take tool calls: not applicable, like --no-tools, and marked so that
-                        # eval/check_submission.py does not take the row for a deliberate --no-tools run
-                        f.write(json.dumps(dict(base_row, skipped="no-tools", refused_by_server=res["error"]),
-                                           ensure_ascii=False) + "\n")
-                        f.flush()
-                        run_rec["skipped"] += 1
-                        tools_refused += 1
-                        if tools_refused == 1:
-                            clear_line()
-                            print("   NOTE: " + servers.TOOLS_HINT)
-                        continue
-                except (OSError, KeyError, ValueError, IndexError, TypeError) as e:
-                    res = {"error": f"{type(e).__name__} {e}"[:300]}
-                errors += "error" in res
-                if "error" not in res:
-                    timed.append((it["kind"], time.time() - t0))
-                f.write(json.dumps(dict(base_row, **res), ensure_ascii=False) + "\n")
-                f.flush()
-                if "error" not in res:
-                    reasons[str(ch.get("finish_reason"))] += 1
-                    if res["reasoning"] or "</think>" in res["text"] or "<think>" in res["text"]:
-                        reasoning += 1
-                        if reasoning == 1:
-                            clear_line()
-                            print("   NOTE: this answer came back with reasoning: thinking is on. The token limits leave "
-                                  "no room for it and the score is of the answer text only; switch thinking off "
-                                  "(--server llama for llama.cpp, or the server's own switch through --extra).")
-                progress(f"   {n}/{len(todo)} {it['id']} {res.get('error') or str(res.get('n_tokens')) + ' tok'}",
-                         n == len(todo) or n % 20 == 0)
-                if errors >= 5 and errors == n:
-                    print()
-                    sys.exit(f"the first five requests failed; the last error: {res['error']}")
+                    futures = [pool.submit(ask, it) for it in rest]
+                    for fu in concurrent.futures.as_completed(futures):
+                        record(f, *fu.result())   # answers go into the file as they come: keyed by prompt and seed
+                finally:
+                    pool.shutdown(wait=False, cancel_futures=True)
     except KeyboardInterrupt:
         stopped = "interrupted"
     clear_line()
+    errors, tools_refused = st["errors"], st["tools_refused"]
     run_rec.update(failed=errors, response_models=dict(models), system_fingerprints=dict(prints),
-                   finish_reasons=dict(reasons), answers_with_reasoning=reasoning, stopped=stopped,
+                   finish_reasons=dict(reasons), answers_with_reasoning=st["reasoning"], stopped=stopped,
                    tools_refused_by_server=tools_refused,
                    minutes=round((time.time() - t_start) / 60, 2),
                    finished=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))

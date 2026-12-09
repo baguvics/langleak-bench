@@ -217,6 +217,7 @@ def summarise(path, P, prompts_path, tier=None, no_tools=False, run_records=None
                   "request_model": last.get("request_model"),
                   "response_models": last.get("response_models")},
         "server": last.get("server"),
+        "parallel": max([rec.get("parallel", 1) for rec in run_records or [] if isinstance(rec, dict)] or [1]),
         "thinking": thinking,
         "sampling": sorted({r.get("sampling") for r in loaded if r.get("sampling")}),
         "sampling_sent": json.loads(sent_values[0]) if len(sent_values) == 1 else [json.loads(x) for x in sent_values],

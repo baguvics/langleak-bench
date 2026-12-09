@@ -21,6 +21,7 @@ Also runs under pytest. What is checked:
     unless --no-tools is said, and turning tools on asks only them;
   - one setting per result file: the command refuses a second run with other options, check a mixed file;
   - no folder of a model path in the run record or the description; two tool-refused runs still pass check;
+  - --parallel 4 gives the same file as 1 at a time (order aside), continues a run, and is faster;
   - a request that fails makes the run partial (not a smaller tier); the same command then asks only it;
   - score --tier quick of a ranked file scores 90 answers;
   - stamp 2 only with LANGLEAK_STAMP=2.
@@ -318,6 +319,38 @@ def test_tools_refused_twice():
         assert len(rows(path)) == 254
         c = cli(["check", path, "--model", "m", "--server", "vllm", "--no-tools"], tmp)
         assert c.returncode == 0 and "refused by the server" in c.out, c.out[-800:]
+
+
+def test_parallel():
+    """--parallel N: the same answers as one at a time (order aside), keyed by prompt and seed, resumable, faster."""
+    def content(path):
+        return sorted(json.dumps({k: v for k, v in x.items() if k not in ("secs", "tok_s", "variant")}, sort_keys=True,
+                                 ensure_ascii=False) for x in rows(path))
+    with tempfile.TemporaryDirectory() as tmp:
+        times = {}
+        for n in (1, 4):
+            with Mock(MOCK_DELAY="0.05") as m:
+                if n == 4:   # part of the run first: the parallel run must continue it
+                    r = cli(["--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--name", "p4",
+                             "--parallel", "4"], tmp)
+                    assert r.returncode == 0, r.err[-600:]
+                t0 = time.time()
+                r = cli(["run", "--base-url", m.url, "--quick", "--pause", "0", "--name", f"p{n}", "--parallel", str(n)], tmp)
+                times[n] = time.time() - t0
+                assert r.returncode == 0, r.err[-800:]
+                if n == 4:
+                    assert "4 requests at a time" in r.out and "-np 4" in r.out, r.out[:800]
+                    assert "reusing 12 answers" in r.out, r.out[:800]
+        a = content(os.path.join(tmp, "langleak-results", "p1", "p1.jsonl"))
+        b = content(os.path.join(tmp, "langleak-results", "p4", "p4.jsonl"))
+        assert len(a) == 121 and a == b
+        assert times[1] > 1.8 * times[4], times
+        runs = json.load(open(os.path.join(tmp, "langleak-results", "p4", "p4.run.json"), encoding="utf8"))
+        assert runs[-1]["parallel"] == 4
+        r = cli(["score", os.path.join(tmp, "langleak-results", "p4")], tmp)
+        s = json.load(open(os.path.join(tmp, "langleak-results", "p4", "summary.json"), encoding="utf8"))
+        assert r.returncode == 0 and s["parallel"] == 4
+        print(f"    --parallel: 1 at a time {times[1]:.1f} s, 4 at a time {times[4]:.1f} s (121 and 109 requests, 0.05 s each)")
 
 
 def test_failed_requests_make_partial():
