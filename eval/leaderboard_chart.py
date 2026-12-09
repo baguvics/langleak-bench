@@ -36,6 +36,7 @@ INK, INK2, GRID, AXIS, SURFACE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f
 SEQ = ["#ffffff", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 FONT = ["Segoe UI", "Helvetica Neue", "Arial", "DejaVu Sans"]
 SITE = "huggingface.co/spaces/Baguvics/langleak-leaderboard"
+FOOT = 1.35   # inches below the plot: four footer lines
 COMMAND = "uvx langleak-bench --base-url http://127.0.0.1:8080 --tier ranked"
 
 # The fixes shown in the debates chart (the newest public build of each), in this order, when present.
@@ -60,7 +61,11 @@ def short_model(r):
 def label(r, with_model=False):
     parts = [short_model(r) + (f" {r['quant']}" if r.get("_quant") else "")] if with_model else []
     parts.append("stock" if r["weights"] == "official" else r["config"])
+    if r.get("_quant") and not with_model:
+        parts[-1] += f" {r['quant']}"
     eng = r["engine"].split(" ")[0]
+    if r.get("_build") and r.get("engine_build"):
+        eng += f" {r['engine_build']}"
     extra = [eng]
     if r.get("_drafter"):
         extra.append({"none": "no speculation"}.get(r["drafter"], r["drafter"]))
@@ -72,21 +77,22 @@ def label(r, with_model=False):
     if r.get("picked_on_main_set"):
         text += " †"
     if r.get("status") == "development":
-        text += " *"
+        text += " (dev)"
     return text
 
 
 def footer(fig, lb, column, extra="", ranges=True):
     v = sorted({r["bench_version"] for r in lb["rows"]})
-    lines = [f"langleak-bench {' / '.join(v)} (same prompts and detector) · Qwen4-35B-A3B: UD-IQ4_XS GGUF · "
+    lines = [f"langleak-bench {' / '.join(v)} (same prompts and detector) · Qwen4-35B-A3B: UD-IQ4_XS GGUF unless a row names another quant · "
              "thinking off · every row: 180 answers = 15 languages × 6 prompts × 2 seeds",
              f"counted: {lb['column_names'][column]}"
              + (" · lines: exact 95% range (answers taken as independent, so at least this wide)" if ranges else ""),
              "† fix tuned or picked on this prompt set (flatters it; see the held-out sets in the repo)   "
-             "* development row: the detector's rules were tuned on this model" + extra,
+             "(dev) development row: the detector's rules were tuned on this model, not ranked" + extra,
              f"Measure your model: {COMMAND}      {SITE}"]
     for i, t in enumerate(lines):
-        fig.text(0.012, 0.012 + 0.024 * (len(lines) - 1 - i), t, fontsize=8.2,
+        # fixed spacing in inches, so the footer keeps its size on a taller figure (FOOT inches in all)
+        fig.text(0.012, (0.12 + 0.24 * (len(lines) - 1 - i)) / fig.get_figheight(), t, fontsize=8.2,
                  color=INK if i == len(lines) - 1 else INK2, weight="bold" if i == len(lines) - 1 else "normal")
 
 
@@ -112,7 +118,8 @@ def debate_groups(lb):
         ("Is it the sampling settings?", "same model, engine and drafter, with and without top_k / min_p", board("sampling"), None),
         ("Is it the drafter?", "native MTP head, no speculation, DFlash2 drafter (draft 3)",
          board("drafters", _drafter=1), "no rows yet"),
-        ("Is it the quant?", "BF16 / Q8 / Q6 / Q4 / Q3 of one model", board("quants"), "no quant ladder yet"),
+        ("Is it the quant?", "one model at several quants; the engine build is named where it differs",
+         board("quants", _quant=1, _build=1), "no quant ladder yet"),
     ]
     stock = rows.get("qwen4-stock-llama-6s")
     fixes = ([stock] if stock else []) + [rows[i] for i in FIX_PICKS if i in rows]
@@ -141,9 +148,9 @@ def chart_debates(lb, column, out):
             items.append(("row", r))
         if pending and len(rs) < 2:
             items.append(("pending", pending))
-    h = 1.9 + 0.34 * len(items) + 0.9
+    h = 1.9 + 0.34 * len(items) + FOOT
     fig = plt.figure(figsize=(12, h), dpi=160)
-    top, bottom = 1 - 1.65 / h, 1.05 / h
+    top, bottom = 1 - 1.65 / h, FOOT / h
     ax = fig.add_axes([0.40, bottom, 0.50, top - bottom])
     n = len(items)
     ax.set_ylim(n - 0.4, -0.7)
@@ -204,9 +211,9 @@ def heat_rows(lb):
 def chart_languages(lb, column, out):
     rs = heat_rows(lb)
     langs = list(lb["languages"])
-    fig_h = 1.9 + 0.42 * len(rs) + 0.9
+    fig_h = 1.9 + 0.42 * len(rs) + FOOT
     fig = plt.figure(figsize=(13, fig_h), dpi=160)
-    top, bottom = 1 - 1.55 / fig_h, 1.0 / fig_h
+    top, bottom = 1 - 1.55 / fig_h, FOOT / fig_h
     ax = fig.add_axes([0.335, bottom, 0.60, top - bottom])
     cmap = LinearSegmentedColormap.from_list("seq", SEQ)
     for y, r in enumerate(rs):
@@ -246,9 +253,9 @@ def chart_dumbbell(lb, column, out, fix_id="qwen4-merged-v1-f16", stock_id=None)
     stock = rows[stock_id or fix["stock_row"]]
     langs = list(lb["languages"])
     order = sorted(langs, key=lambda l: -stock["ranked"]["per_language"][l][column])
-    h = 1.6 + 0.36 * len(order) + 1.0
+    h = 1.6 + 0.36 * len(order) + FOOT
     fig = plt.figure(figsize=(12, h), dpi=160)
-    top, bottom = 1 - 1.5 / h, 1.05 / h
+    top, bottom = 1 - 1.5 / h, FOOT / h
     ax = fig.add_axes([0.2, bottom, 0.68, top - bottom])
     a_col, b_col = "#1757ac", "#84b9f3"   # one hue, two shades
     ax.set_xlim(0, 12)

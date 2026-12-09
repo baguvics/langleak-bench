@@ -22,6 +22,7 @@ RANKED = {
     "qwen4-strata-merged-v1-q8": ((16, 35, 35), (61, 62)),
     "qwen4-stock-nospec": ((64, 86, 87), (62, 62)),
     "qwen4-stock-dflash3": ((48, 78, 78), (61, 62)),
+    "qwen4-q8_0-a40": ((58, 83, 84), (62, 62)),
 }
 # id: (script, words, thread) at six seeds, controls passed/n, n/a
 FULL = {
@@ -55,6 +56,11 @@ def main():
     # one reference row per model, standard sampling where it exists
     main_ids = [b["id"] for b in lb["boards"]["main"]]
     assert sorted(main_ids) == ["gemma3-12b", "qwen3-4b", "qwen4-stock-standard"], main_ids
+    # ordered by + foreign words; development rows come after the ranked rows, without a rank
+    assert lb["order_by"] == "words"
+    ranks = {b["id"]: b["rank"] for b in lb["boards"]["main"]}
+    assert ranks == {"qwen4-stock-standard": "1", "gemma3-12b": "", "qwen3-4b": ""}, ranks
+    assert main_ids[0] == "qwen4-stock-standard"
     # every fix row names a stock row of the same engine and sampling
     for r in lb["rows"]:
         if r["weights"] in ("lora", "merged"):
@@ -69,7 +75,7 @@ def main():
     assert ids("drafters") == ["qwen4-stock-dflash3", "qwen4-stock-llama-6s", "qwen4-stock-nospec"], ids("drafters")
     assert ids("engines") == ["qwen4-merged-v1-f16", "qwen4-stock-llama-6s", "qwen4-strata-merged-v1-q8",
                               "qwen4-strata-stock"], ids("engines")
-    assert lb["boards"]["quants"] == {}
+    assert ids("quants") == ["qwen4-q8_0-a40", "qwen4-stock-llama-6s"], ids("quants")
     # rank ranges: a row whose range lies wholly below another's ranks before it, overlapping rows share ranks
     fx = {b["id"]: b for b in lb["boards"]["fixes"]["Qwen4-35B-A3B"]}
     assert fx["qwen4-stock-standard"]["rank_best"] > fx["qwen4-merged-v1-f16"]["rank_worst"]

@@ -72,7 +72,8 @@ def config_columns(r):
         "Configuration": "stock" if r["weights"] == "official" else r["config"],
         "Weights": WEIGHTS.get(r["weights"], r["weights"]),
         "Quant": r.get("quant", ""),
-        "Engine": r["engine"] + (f" {r['engine_version']}" if r.get("engine_version") else ""),
+        "Engine": r["engine"] + (f" {r['engine_version']}" if r.get("engine_version") else "")
+                  + (f" ({r['engine_build']})" if r.get("engine_build") else ""),
         "Sampling": SAMPLING.get(r["sampling"], r["sampling"]),
         "Drafter": r.get("drafter", ""),
         "Thinking": r["thinking"],
@@ -233,7 +234,7 @@ def build():
         gr.Markdown("# langleak-bench leaderboard\nHow often does a model put foreign words or characters into "
                     "answers in 15 languages? One row per configuration: model, weights, quant, engine, sampling, "
                     "thinking. Cells: answers flagged / answers · share (95% range); lower is better. "
-                    "*(dev)*: development row, the detector was tuned on this model. †: fix picked on this prompt set.")
+                    "*(dev)*: development row, the detector was tuned on this model; not ranked. †: fix picked on this prompt set.")
         with gr.Accordion("How to add your model", open=False):
             gr.Markdown(HOW_TO)
         with gr.Tabs():
@@ -264,7 +265,9 @@ def build():
                             "rows are samples, not copies.")
                 show(flat_board("drafters"), "No configuration with two drafter settings yet.")
             with gr.Tab("Quant ladder"):
-                gr.Markdown("Official weights of one model at several quants, same engine.")
+                gr.Markdown("Official weights of one model at several quants, same engine, sampling and drafter. "
+                            "The engine build is named in the Engine column: the Qwen4 UD-IQ4_XS rows ran on a local "
+                            "llama.cpp build, the Q8_0 row on the upstream release on a rented GPU.")
                 show(flat_board("quants"), "*Waiting for data:* quant ladders (BF16 / Q8 / Q6 / Q4 / Q3) come with "
                      "the next wave of runs.")
             with gr.Tab("Per language"):

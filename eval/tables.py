@@ -38,12 +38,11 @@ eval/intervals.py and eval/check_submission.py use the same function, so the thr
 A set with "code": true gets one more table: the state of every answer to a control that asks for code.
 
 A set with "cross": true is a table across models (its "root" may name another folder than the spec's). Its rows
-are ordered by the first of three columns ("order": "words" orders by the second, for the page of one model),
-each a share of the answers:
+are ordered by the first of three columns, or with "order": "words" by the second (the table across models and the
+leaderboard use the second), each a share of the answers:
 
   script-level, wrong language or broken   a character of another script, a glued word, an answer that is as a
-                   whole in another language, an empty or looping answer: what needs no word list. The ordering
-                   column
+                   whole in another language, an empty or looping answer: what needs no word list
   plus foreign words   the first column, or a foreign word: detect.foreign_words() (a capitalised Latin word
                    counts only when a list of common words holds its lowercase form)
   thread rule      "leak or broken" of the other tables, kept for continuity
@@ -240,7 +239,7 @@ def labels_of(path):
 
 
 def cross_table(name, spec, root, bare=False):
-    """A table across models: three columns, ordered by the first (see the module text)."""
+    """A table across models: three columns, ordered by the first or, with "order": "words", the second."""
     root = os.path.join(ROOT, spec["root"]) if spec.get("root") else root
     first = spec.get("first_seeds", 0)
     out = [] if bare else [f"\n### {spec.get('title', name)}\n"]
@@ -257,7 +256,7 @@ def cross_table(name, spec, root, bare=False):
 
     def rate(s, d):
         return sum(bool(v) for v in d.values()) / max(1, s["n"])
-    by_words = spec.get("order") == "words" and have_list   # the page of one model orders by the second column
+    by_words = spec.get("order") == "words" and have_list   # "+ foreign words" orders the rows
 
     def order(r):
         one, two = rate(r[1], r[1]["lvl1"]), rate(r[1], r[1]["lvl2"]) if have_list else 0

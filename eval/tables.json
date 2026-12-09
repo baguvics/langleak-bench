@@ -1626,6 +1626,7 @@
   "cross": {
    "title": "Across models, version 0.2.0: main set, 15 languages x 6 prompts x 6 seeds",
    "cross": true,
+   "order": "words",
    "root": "results",
    "rows": [
     [

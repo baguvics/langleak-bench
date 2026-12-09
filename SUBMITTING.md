@@ -168,8 +168,8 @@ weights' and adapters' sha256 in `--files`: a row for "v3" of something that lat
 cannot be compared with anything.
 
 A row of another model goes into the table across models (a set with `"cross": true` in `eval/tables.json`). It
-has three columns and the first one orders the rows: script-level leaks, wrong language or broken answers; then
-those plus foreign words; then the thread rule. When fewer than 5% of a row's answers are flagged, every flagged
+has three columns: script-level leaks, wrong language or broken answers; then those plus foreign words, which orders
+the rows (here and on the leaderboard); then the thread rule. When fewer than 5% of a row's answers are flagged, every flagged
 answer is read and the verdicts go into `<name>.labels.json` next to the result file, as
 `{"read_by": "...", "labels": {"<lang>|<prompt id>|<seed>": {"leak": true or false, "flagged": ["..."], "why": "..."}}}`
 (`leak` true: the answer holds a real leak; `flagged`: the fragments the detector named; `why`: one line on the

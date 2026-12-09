@@ -60,11 +60,13 @@ fields are described at the top of `leaderboard_rows.json`; the row format of th
 - **Qwen4-35B-A3B** (UD-IQ4_XS GGUF): the unchanged model on llama.cpp (six seeds; a ranked run with standard
   sampling; two-seed runs without speculative decoding and with the DFlash2 drafter) and on Strata; 14 fix
   configurations (adapters, their stacks, a sampler), six seeds each; the merged adapter on llama.cpp (F16 tensors)
-  and on Strata (Q8_0 tensors).
+  and on Strata (Q8_0 tensors); the first rung of a quant ladder, Q8_0 on upstream llama.cpp on a rented GPU (the
+  UD-IQ4_XS rows ran on a local build).
 - **Qwen3-4B-Instruct-2507** and **Gemma 3 12B it QAT**: *development rows*. The detector's rules were tuned while
-  reading these two models' answers, so they are shown but are not independent measurements.
+  reading these two models' answers, so they are shown without a rank and are not independent measurements.
 
-**Which files have a `.meta.json`.** The rows made with benchmark 0.3.0 (`v030/`) and the two development rows carry
+**Which files have a `.meta.json`.** The rows made with benchmark 0.3.0 (`v030/`, `wave-2026-12-10/`) and the two
+development rows carry
 the description `check` wrote. The Qwen4 rows of 0.2.0 (`v020/`) were made before that description existed, and
 `check` of 0.3.0 refuses files with an older stamp; their model files, adapters and server arguments are in
 `WHAT.txt` and on the Qwen4 results page, and they are scored here from the answers like every other row (0.2.0 and
@@ -106,7 +108,8 @@ The full rules: [SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/
   files also get their six-seed numbers in a separate tab.
 - Three columns, each a count of answers with a 95% range (exact binomial; answers taken as independent, so the
   true range is at least this wide): script-level leak or broken answer; plus foreign words; the thread rule.
-- Ranks are ranges: rows whose ranges overlap share ranks.
+- Rows are ordered by the second column, plus foreign words. Ranks are ranges: rows whose ranges overlap share
+  ranks. Development rows are shown after the ranked rows, without a rank.
 - Rows of benchmark 0.2.0 and 0.3.0 share prompts and detector and are comparable. A change of the detector
   rescores every row from its answers; a change of the prompts or token limits needs the rows asked again.
 

@@ -16,7 +16,7 @@
   "prompts_tools.json": "bd47908fee59e290118fb0d7bf24bf96b1b042e90989538564b5210062452c5d"
  },
  "tables": {
-  "eval/tables.json": "fb7f7055e71daa24e7cb4267f885f1639c14eb7df6893a4eefa6cc95c93af5e2"
+  "eval/tables.json": "d6c801d2eccb911ceadd8003c1049a2a75d351e409ca5d1336bcbb279bc721c0"
  },
  "files": {
   "results/gemma3-12b/gemma3-12b.jsonl": {
@@ -40,7 +40,7 @@
    "sha256": "edfc5aa76358e41a180e8ffdc2b21da52fc7c65b7185a3908c1cbe09e489d2d0"
   },
   "results/leaderboard_rows.json": {
-   "sha256": "53cb7370ade842c3d087dd83761edc0a3b3df41025bc398b64324ca030560118"
+   "sha256": "a17d6f350bf356edd2abb53e4c5af4311bcda44b03eef198ce517c2a69466a92"
   },
   "results/qwen3-4b/qwen3-4b.jsonl": {
    "sha256": "667c0fe8e876ad66364963e43c8d81a72b2bd8c1c042351572567dac86b291f1",
@@ -2361,6 +2361,26 @@
    "sampling": [
     "t07"
    ]
+  },
+  "results/qwen4-35b-a3b/wave-2026-12-10/WHAT.txt": {
+   "sha256": "537a9342f4efc922d7196cb898538d13026b2498e3ad5d7875e6bcf7f2ac5165"
+  },
+  "results/qwen4-35b-a3b/wave-2026-12-10/qwen4-35b-a3b-q8_0-a40.jsonl": {
+   "sha256": "abace9468d9203ea600fbd383a24f0c63785181301957498de0e628ec62283a0",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "0.3.0"
+   ],
+   "variants": [
+    "qwen4-35b-a3b-q8_0-a40"
+   ],
+   "sampling": [
+    "t07"
+   ]
+  },
+  "results/qwen4-35b-a3b/wave-2026-12-10/qwen4-35b-a3b-q8_0-a40.meta.json": {
+   "sha256": "893251e9b23c5e5d11b0d4405e3c45b5d5b05c039ca8692bb32e1f64697feab6"
   },
   "results/reference/wikipedia.jsonl": {
    "sha256": "d3da8bd6a22359ff4ca37c8e2a82c2500cd6983a3280d4a527e0739217d024cf",

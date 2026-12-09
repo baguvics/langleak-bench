@@ -1,15 +1,16 @@
 {
- "about": "The rows of the leaderboard: one entry per result file, with the configuration a reader needs (model, weights, quant, engine, thinking, sampling). The numbers are not here: eval/leaderboard.py scores every file with langleak_bench/summary.py. A submission adds its .jsonl and .meta.json (written by langleak-bench check) and one entry here. Paths are relative to this file. Fields left out take the values of the model's entry in 'models'.",
+ "about": "The rows of the leaderboard: one entry per result file, with the configuration a reader needs (model, weights, quant, engine, thinking, sampling). The numbers are not here: eval/leaderboard.py scores every file with langleak_bench/summary.py. A submission adds its .jsonl and .meta.json (written by langleak-bench check) and one entry here. Paths are relative to this file. Fields left out take the values of the model's entry in 'models'; a row of a new model can carry family, params_total_b, params_active_b, quant and drafter itself, so adding a row is one entry here.",
  "fields": {
   "weights": "official: the published weights as they are; lora: an adapter loaded at run time (--lora); merged: an adapter merged into the weights file; modified: weights changed by someone else (fine-tunes, abliterated or other edited weights; kept in a tab of their own, hidden until decided)",
   "sampling": "standard: temperature 0.7, top-p 0.8 and nothing else (the policy of ranked rows); llama: the same plus top_k 20 and min_p 0 (llama.cpp fields; the published Qwen4 rows)",
   "status": "ranked: an independent row; development: the detector's rules were tuned on this model's answers, shown but not an independent measurement",
   "picked_on_main_set": "true for a fix that was chosen or tuned while looking at the main set: its main-set numbers flatter it",
   "drafter": "speculative decoding: none, MTP (the model's own head; draft n = tokens drafted a step) or a separate drafter model; 'not recorded' when the run does not say",
+  "engine_build": "where the engine came from when it matters for a comparison: a local build or the upstream release, and the machine",
   "recorded": "true when the engine, sampling and thinking come from the run record in the .meta.json; false when they are declared here (files made before the run record existed)"
  },
  "models": {
-  "Qwen4-35B-A3B": {"family": "Qwen4", "params_total_b": 35, "params_active_b": 3, "quant": "UD-IQ4_XS", "weights_source": "unsloth/Qwen4-35B-A3B-GGUF", "drafter": "MTP, draft 1"},
+  "Qwen4-35B-A3B": {"family": "Qwen4", "params_total_b": 35, "params_active_b": 3, "quant": "UD-IQ4_XS", "weights_source": "unsloth/Qwen4-35B-A3B-GGUF", "drafter": "MTP, draft 1", "engine_build": "local build b13015"},
   "Qwen3-4B-Instruct-2507": {"family": "Qwen3", "params_total_b": 4, "params_active_b": 4, "quant": "Q4_K_M", "weights_source": "unsloth", "drafter": "none"},
   "Gemma 3 12B it QAT": {"family": "Gemma 3", "params_total_b": 12, "params_active_b": 12, "quant": "UD-Q4_K_XL", "weights_source": "unsloth", "drafter": "none"}
  },
@@ -18,6 +19,7 @@
   {"id": "qwen4-stock-standard", "file": "qwen4-35b-a3b/v030/stock-standard.jsonl", "model": "Qwen4-35B-A3B", "config": "stock", "weights": "official", "fix": null, "engine": "llama.cpp", "thinking": "off", "sampling": "standard", "recorded": true},
   {"id": "qwen4-stock-nospec", "file": "qwen4-35b-a3b/v020/spec/none/stock.jsonl", "model": "Qwen4-35B-A3B", "config": "stock", "weights": "official", "fix": null, "engine": "llama.cpp", "thinking": "off", "sampling": "llama", "drafter": "none", "recorded": false},
   {"id": "qwen4-stock-dflash3", "file": "qwen4-35b-a3b/v020/spec/dflash3/stock.jsonl", "model": "Qwen4-35B-A3B", "config": "stock", "weights": "official", "fix": null, "engine": "llama.cpp", "thinking": "off", "sampling": "llama", "drafter": "DFlash2 drafter, draft 3", "recorded": false},
+  {"id": "qwen4-q8_0-a40", "file": "qwen4-35b-a3b/wave-2026-12-10/qwen4-35b-a3b-q8_0-a40.jsonl", "model": "Qwen4-35B-A3B", "config": "stock", "weights": "official", "fix": null, "quant": "Q8_0", "weights_source": "unsloth/Qwen4-35B-A3B-GGUF revision 3260a77", "engine": "llama.cpp", "engine_build": "upstream b13119, rented A40", "thinking": "off", "sampling": "llama", "drafter": "MTP, draft 1", "recorded": true},
   {"id": "qwen4-strata-stock", "file": "qwen4-35b-a3b/v030/strata-stock.jsonl", "model": "Qwen4-35B-A3B", "config": "stock", "weights": "official", "fix": null, "engine": "Strata", "thinking": "off", "sampling": "llama", "drafter": "not recorded", "recorded": true},
 
   {"id": "qwen4-lpfchan31", "file": "qwen4-35b-a3b/v020/main/lora_lpfchan31.jsonl", "model": "Qwen4-35B-A3B", "config": "LPFchan LoRA v3.1", "weights": "lora", "fix": "LPFchan Multilingual-Fix LoRA v3.1 (output matrix)", "engine": "llama.cpp", "thinking": "off", "sampling": "llama", "recorded": false},

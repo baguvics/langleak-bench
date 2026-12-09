@@ -13,8 +13,9 @@ The shared slice. Every row is scored at the ranked tier (seeds 1-2 of the main 
 requests), whatever more the file holds, so all rows of a board are counted on the same requests. A file with six
 seeds also gets its full-tier numbers ("full"), shown as a precision column and never mixed into the ranks.
 
-Ranks are ranges. Rows are ordered by one column (--order-by, default the first column, as in the table across
-models). The rank of a row is "a-b": a = 1 + the rows whose 95% range lies wholly below this row's range, b = the
+Ranks are ranges. Rows are ordered by one column (--order-by, default the second, + foreign words, as in the table
+across models). Development rows (the detector's rules were tuned on them) are shown after the ranked rows, without a
+rank. The rank of a row is "a-b": a = 1 + the rows whose 95% range lies wholly below this row's range, b = the
 number of rows minus the rows whose range lies wholly above it. Rows whose ranges overlap share ranks. The ranges
 are the exact binomial ranges of summary.py, which take the answers as independent, so they are on the narrow side
 and the bands at least this wide.
@@ -134,10 +135,12 @@ def rate(row, col, tier="ranked"):
 
 
 def rank_ranges(rows, col):
-    """Rows in order of the column (then the next columns) with their rank range "a-b" (see the module text)."""
+    """Rows in order of the column (then the next columns) with their rank range "a-b" (see the module text).
+    Only rows with status "ranked" get a rank; development rows follow them in the same order with rank "" and are
+    not counted in anyone's rank."""
     def key(r):
         return tuple(rate(r, c) for c in COLUMNS[COLUMNS.index(col):] + COLUMNS[:COLUMNS.index(col)]) + (r["id"],)
-    ordered = sorted(rows, key=key)
+    ordered = sorted([r for r in rows if r.get("status", "ranked") == "ranked"], key=key)
     out = []
     for r in ordered:
         lo, hi = r["ranked"]["columns"][col]["lo"], r["ranked"]["columns"][col]["hi"]
@@ -145,6 +148,8 @@ def rank_ranges(rows, col):
         worse = sum(1 for o in ordered if o is not r and o["ranked"]["columns"][col]["lo"] > hi)
         a, b = 1 + better, len(ordered) - worse
         out.append({"id": r["id"], "rank": f"{a}" if a == b else f"{a}-{b}", "rank_best": a, "rank_worst": b})
+    for r in sorted([r for r in rows if r.get("status", "ranked") != "ranked"], key=key):
+        out.append({"id": r["id"], "rank": "", "rank_best": None, "rank_worst": None})
     return out
 
 
@@ -195,10 +200,12 @@ def boards(rows, col):
         # one field varies, the others are held: engine (the merged fix counts as one configuration across engines
         # even when an engine needs another storage type; rows with a non-default drafter are left out)
         usual = [r for r in rs if r["drafter_default"] or r["drafter"] == "not recorded"]
+        for r in rs:   # the quant of the model file; a merged fix may store its own tensors in another type
+            r["base_quant"] = (r.get("quant") or "").split(" ")[0]
         boards_of = {
-            "engines": vary(usual, engine_family, ("weights", "sampling")),
-            "sampling": vary(rs, lambda r: r["sampling"], ("weights", "fix", "engine", "drafter")),
-            "drafters": vary(rs, lambda r: r["drafter"], ("weights", "fix", "engine", "sampling")),
+            "engines": vary(usual, engine_family, ("weights", "sampling", "base_quant")),
+            "sampling": vary(rs, lambda r: r["sampling"], ("weights", "fix", "engine", "drafter", "quant")),
+            "drafters": vary(rs, lambda r: r["drafter"], ("weights", "fix", "engine", "sampling", "quant")),
             "quants": vary(stock, lambda r: r["quant"], ("engine", "sampling", "drafter")),
         }
         for name, entries in boards_of.items():
@@ -233,7 +240,7 @@ def flat(row):
     return d
 
 
-def build(rows_path, order_by="script"):
+def build(rows_path, order_by="words"):
     with open(rows_path, encoding="utf8") as f:
         reg = json.load(f)
     base = os.path.dirname(os.path.abspath(rows_path))
@@ -264,7 +271,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--rows", default=os.path.join(ROOT, "results", "leaderboard_rows.json"))
     ap.add_argument("--out", default=os.path.join(ROOT, "out", "leaderboard"))
-    ap.add_argument("--order-by", choices=COLUMNS, default="script")
+    ap.add_argument("--order-by", choices=COLUMNS, default="words")
     a = ap.parse_args(argv)
     lb = build(a.rows, a.order_by)
     os.makedirs(a.out, exist_ok=True)
