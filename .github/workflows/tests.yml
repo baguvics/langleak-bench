@@ -1,0 +1,79 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    name: tests from the checkout (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: runner and detector
+        run: |
+          python -X utf8 eval/test_runner.py
+          python -X utf8 eval/test_columns.py
+      - name: the command langleak-bench
+        run: python -X utf8 tests/test_cli.py
+
+  wheel:
+    name: the built wheel, installed (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+      - name: build
+        run: uv build
+      - name: what the wheel holds
+        shell: bash
+        run: |
+          python - <<'EOF'
+          import glob, zipfile
+          names = zipfile.ZipFile(glob.glob("dist/*.whl")[0]).namelist()
+          assert not any("/results/" in n for n in names), "results/ must not be in the wheel"
+          for need in ("langleak_bench/eval/prompts.json", "langleak_bench/eval/detect.py", "langleak_bench/lfcore.py",
+                       "langleak_bench/han_forms.txt", "langleak_bench/common_words.txt", "langleak_bench/VERSION",
+                       "langleak_bench/NOTICE.md"):
+              assert need in names, need
+          print(len(names), "files in the wheel")
+          EOF
+      - name: version of the wheel is the VERSION file
+        shell: bash
+        run: ls dist/langleak_bench-$(cat VERSION)-py3-none-any.whl
+      - name: the installed command against the stand-in server
+        shell: bash
+        run: |
+          uv venv .venv-wheel
+          if [ -d .venv-wheel/Scripts ]; then BIN=.venv-wheel/Scripts; else BIN=.venv-wheel/bin; fi
+          uv pip install --python $BIN/python dist/*.whl
+          export PATH="$PWD/$BIN:$PATH"
+          langleak-bench --help
+          cd tests && LANGLEAK_TEST_INSTALLED=1 python -X utf8 test_cli.py
+      - name: the stamp of the installed files equals the checkout's
+        shell: bash
+        run: |
+          if [ -d .venv-wheel/Scripts ]; then PY=.venv-wheel/Scripts/python; else PY=.venv-wheel/bin/python; fi
+          A=$(cd /tmp && "$OLDPWD/$PY" -c "import langleak_bench, benchver, json; print(json.dumps(benchver.stamp(), sort_keys=True))")
+          B=$(python -c "import sys, json; sys.path.insert(0, 'eval'); import benchver; print(json.dumps(benchver.stamp(), sort_keys=True))")
+          test "$A" = "$B" || { echo "installed: $A"; echo "checkout:  $B"; exit 1; }
