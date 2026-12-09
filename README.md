@@ -119,8 +119,9 @@ read one by one; one model family has been measured and two more are development
 by an AI assistant, not by native speakers; the author also ships two of the measured fixes. [Status and limits](#status) ·
 [Results for Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#the-short-version)
 
-Version 0.2.0. Results are comparable only within one version (see [Versions](#versions)). The Qwen4 page is the
-record of 0.1.0 and has one section with the 15 rows of its six-seed table asked again under 0.2.0.
+Version 0.3.0. Results are comparable when their prompts and detector are the same (see [Versions](#versions)):
+rows of 0.2.0 and 0.3.0 may share a table, rows of 0.1.0 may not. The Qwen4 page is the record of 0.1.0 and has
+one section with the 15 rows of its six-seed table asked again under 0.2.0.
 
 The repository holds 90 prompts in 15 languages, controls that have to keep working (code, requested translations,
 names, tool calls), one detector with its rules written down, paired seeds, the statistics and the table scripts,

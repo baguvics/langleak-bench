@@ -2,7 +2,8 @@ name: publish
 
 # Publishes the package to PyPI when a version tag (v0.3.0, ...) is pushed. Trusted Publishing: PyPI accepts the
 # upload because it comes from this workflow, in this repository, in the environment "pypi"; there is no token.
-# The tag must equal the VERSION file.
+# The tag must equal the VERSION file. publish-test.yml is the same workflow for TestPyPI (tags test-v*), for a
+# rehearsal before the one upload that counts.
 
 on:
   push:

@@ -1,0 +1,59 @@
+name: publish-test
+
+# A rehearsal of publish.yml on TestPyPI: the same build, published to test.pypi.org when a tag test-v0.3.0 (the
+# word "test-" and the VERSION file) is pushed. Trusted Publishing as in publish.yml, from the environment
+# "testpypi"; the trusted publisher has to be registered on test.pypi.org for this file, publish-test.yml. A
+# version can be uploaded once to each index, so the rehearsal does not block the real upload.
+
+on:
+  push:
+    tags: ["test-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+      - name: the tag is the version
+        run: |
+          test "${GITHUB_REF_NAME}" = "test-v$(cat VERSION)" || { echo "tag ${GITHUB_REF_NAME} but VERSION $(cat VERSION)"; exit 1; }
+      - name: tests
+        run: |
+          python -X utf8 eval/test_runner.py
+          python -X utf8 eval/test_columns.py
+          python -X utf8 tests/test_cli.py
+      - name: build
+        run: uv build
+      - name: the built wheel works
+        run: |
+          uv venv /tmp/w
+          uv pip install --python /tmp/w/bin/python dist/*.whl
+          /tmp/w/bin/langleak-bench --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  testpypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/project/langleak-bench/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
