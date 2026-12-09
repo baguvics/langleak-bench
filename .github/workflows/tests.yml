@@ -20,15 +20,22 @@ jobs:
         python: ["3.9", "3.13"]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
-      - name: runner and detector
+      # uv provides the Python version: the runner images drop old versions (3.9 is not on ubuntu-latest)
+      - uses: astral-sh/setup-uv@v6
+      - name: Python ${{ matrix.python }}
+        shell: bash
         run: |
-          python -X utf8 eval/test_runner.py
-          python -X utf8 eval/test_columns.py
+          uv python install --no-bin ${{ matrix.python }}
+          echo "PY=$(uv python find --managed-python ${{ matrix.python }})" >> "$GITHUB_ENV"
+      - name: runner and detector
+        shell: bash
+        run: |
+          "$PY" --version
+          "$PY" -X utf8 eval/test_runner.py
+          "$PY" -X utf8 eval/test_columns.py
       - name: the command langleak-bench
-        run: python -X utf8 tests/test_cli.py
+        shell: bash
+        run: '"$PY" -X utf8 tests/test_cli.py'
 
   wheel:
     name: the built wheel, installed (${{ matrix.os }})
@@ -66,7 +73,7 @@ jobs:
         run: |
           uv venv .venv-wheel
           if [ -d .venv-wheel/Scripts ]; then BIN=.venv-wheel/Scripts; else BIN=.venv-wheel/bin; fi
-          uv pip install --python $BIN/python dist/*.whl
+          uv pip install --python .venv-wheel dist/*.whl   # the folder: on Windows Scripts/python is not found
           export PATH="$PWD/$BIN:$PATH"
           langleak-bench --help
           cd tests && LANGLEAK_TEST_INSTALLED=1 python -X utf8 test_cli.py
