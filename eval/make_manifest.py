@@ -63,8 +63,22 @@ def build():
             if samplings - {None}:
                 entry["sampling"] = sorted(samplings - {None})
         files[rel] = entry
+    sys.path.insert(0, ROOT)
+    from langleak_bench import stamp as stamp2
+    now2 = stamp2.stamp()
+    prompts = os.path.join(HERE, "prompts.json")
+    for rel, entry in files.items():   # the request hash of each answer file, where its stamp gives one
+        if rel.endswith(".jsonl") and entry.get("rows_with_bench_stamp"):
+            with open(os.path.join(ROOT, rel), encoding="utf8") as f:
+                first = json.loads(next(line for line in f if line.strip()))
+            req = stamp2.request_of(first.get("bench"), prompts)
+            entry["request"] = req or "other (not comparable with this version's requests)"
     return {
         "bench_version": benchver.version(),
+        "stamp2": {"request": now2["request"], "score": now2["score"]},
+        # stamp 1 -> stamp 2: rows of these versions with this prompts hash were asked as stamp 2's request says
+        "stamp1_to_stamp2": {v: {"prompts": benchver.sha256(prompts), "request": now2["request"]}
+                             for v in stamp2.STAMP1_SAME_REQUEST},
         "detector": benchver.detector(),   # the five files of benchver.DETECTOR_FILES
         "prompts": {os.path.basename(p): sha256(p) for p in sorted(glob.glob(os.path.join(HERE, "prompts*.json")))},
         "tables": {"eval/tables.json": sha256(os.path.join(HERE, "tables.json"))},
@@ -80,7 +94,8 @@ def main():
     if a.check:
         with open(OUT, encoding="utf8") as f:
             old = json.load(f)
-        bad = [k for k in ("bench_version", "detector", "prompts", "tables") if old.get(k) != now[k]]
+        bad = [k for k in ("bench_version", "stamp2", "stamp1_to_stamp2", "detector", "prompts", "tables")
+               if old.get(k) != now[k]]
         bad += sorted(k for k in set(old["files"]) | set(now["files"]) if old["files"].get(k) != now["files"].get(k))
         if bad:
             print("differs from the manifest:")

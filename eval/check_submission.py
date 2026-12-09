@@ -184,7 +184,13 @@ def main():
     answered = {(r["id"], r["seed"]) for r in rows}
     problems += [f"line {n}: a failed request ({i}) that was not answered later; run the same command again to repeat it"
                  for n, i, sd in failed if (i, sd) not in answered]
-    problems += benchver.problems(rows, prompts_path)
+    stamp_notes = []
+    try:   # the stamp rule of version 0.3.1 (langleak_bench/stamp.py); the old rule where the package is not there
+        from langleak_bench import stamp as stamp2
+        found, stamp_notes = stamp2.problems(rows, prompts_path)
+        problems += found
+    except ImportError:
+        problems += benchver.problems(rows, prompts_path)
     variants = sorted({r["variant"] for r in rows})
     samplings = sorted({r["sampling"] for r in rows})
     if len(variants) != 1:
@@ -246,7 +252,7 @@ def main():
         else:
             g[0] += passed
             g[1] += 1
-    warn = warnings_of(rows)
+    warn = warnings_of(rows) + stamp_notes
     run_path = os.path.splitext(a.file)[0] + ".run.json"
     runs = None
     if os.path.exists(run_path):

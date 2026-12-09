@@ -21,6 +21,7 @@ Also runs under pytest. What is checked:
     unless --no-tools is said, and turning tools on asks only them;
   - one setting per result file: the command refuses a second run with other options, check a mixed file;
   - no folder of a model path in the run record or the description; two tool-refused runs still pass check;
+  - stamp 2 by default; check takes 0.2.0 files (same requests) and refuses others; the code check dedents;
   - --parallel 4 gives the same file as 1 at a time (order aside), continues a run, and is faster;
   - a request that fails makes the run partial (not a smaller tier); the same command then asks only it;
   - score --tier quick of a ranked file scores 90 answers;
@@ -405,18 +406,54 @@ def test_check_subcommand():
 
 
 def test_stamp_switch():
+    """Stamp 2 is the default from 0.3.1; LANGLEAK_STAMP=1 gives the stamp of eval/benchver.py."""
     with tempfile.TemporaryDirectory() as tmp:
         with Mock() as m:
-            r = cli(["run", "--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--name", "s1"], tmp)
+            r = cli(["run", "--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--name", "s2"], tmp)
             assert r.returncode == 0, r.err[-500:]
-            r = cli(["run", "--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--name", "s2"], tmp,
-                    LANGLEAK_STAMP="2")
+            r = cli(["run", "--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--name", "s1"], tmp,
+                    LANGLEAK_STAMP="1")
             assert r.returncode == 0, r.err[-500:]
         one = rows(os.path.join(tmp, "langleak-results", "s1", "s1.jsonl"))[0]["bench"]
         two = rows(os.path.join(tmp, "langleak-results", "s2", "s2.jsonl"))[0]["bench"]
         assert "version" in one and "runner" in one and "stamp" not in one
         assert two["stamp"] == 2 and "version" not in two and set(two["parts"]) == {"request", "score"}
         assert two["parts"]["score"] == one["detector"]
+
+
+def test_check_takes_earlier_versions():
+    """check of 0.3.1 takes a published 0.2.0 file (same requests; scored here with this detector, said in a note)
+    and a stamp-2 file, and refuses a 0.1.0 file (other token limits) and a file with another request hash."""
+    if INSTALLED:
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        v020 = os.path.join(tmp, "stock.jsonl")
+        with open(os.path.join(REPO, "results", "qwen4-35b-a3b", "v020", "main", "stock.jsonl"), encoding="utf8") as f:
+            text = f.read()
+        with open(v020, "w", encoding="utf8") as f:
+            f.write(text)
+        c = cli(["check", v020, "--model", "Qwen4-35B-A3B", "--server", "llama.cpp"], tmp)
+        assert c.returncode == 0 and "the same requests as this version" in c.out, c.out[-1200:]
+        assert "540 answers" in c.out
+        # the same file under another version label that is not known to ask the same way
+        rs = [json.loads(x) for x in text.splitlines() if x.strip()]
+        for r in rs:
+            r["bench"] = dict(r["bench"], version="0.1.0")
+        old = os.path.join(tmp, "old.jsonl")
+        with open(old, "w", encoding="utf8") as f:
+            f.write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rs))
+        c = cli(["check", old, "--model", "m", "--server", "s"], tmp)
+        assert c.returncode != 0 and "not comparable" in c.out, c.out[-800:]
+        # a stamp-2 file with another request hash
+        for r in rs:
+            r["bench"] = {"stamp": 2, "request": "0" * 64, "score": "1" * 64}
+        with open(old, "w", encoding="utf8") as f:
+            f.write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rs))
+        c = cli(["check", old, "--model", "m", "--server", "s"], tmp)
+        assert c.returncode != 0 and "request hash differs" in c.out, c.out[-800:]
+        # the block of score says that a 0.2.0 file was asked the same way
+        r = cli(["score", v020], tmp)
+        assert r.returncode == 0 and "the same requests as" in r.out, r.out[-800:]
 
 
 def test_units():
@@ -460,6 +497,11 @@ def test_units():
     assert n == 6 and [x["kind"] for x in ordered[:6]] == ["short", "short", "long", "long", "control", "control"]
     assert sorted(x["id"] for x in ordered) == sorted(x["id"] for x in todo)
     # the first request (model loading) is left out of the estimate
+    # code check of 0.3.1: a block indented as a whole parses (the one changed published answer)
+    import code_check
+    with open(os.path.join(REPO, "results", "qwen4-35b-a3b", "v020", "main", "stock.jsonl"), encoding="utf8") as f:
+        el = [json.loads(x) for x in f if '"c_code_el"' in x and '"seed": 564064' in x]
+    assert el and code_check.check_answer(el[0]["text"])["state"] == "ok"
     assert C.estimate([("short", 60.0), ("short", 1.0), ("long", 3.0)],
                       [dict(kind="short"), dict(kind="long"), dict(kind="control")]) == 6.0
     # REPORT.md counts a code control that does not parse as failed, like summary.json and the tables

@@ -33,6 +33,7 @@ jobs:
           "$PY" --version
           "$PY" -X utf8 eval/test_runner.py
           "$PY" -X utf8 eval/test_columns.py
+          "$PY" -X utf8 eval/code_check.py --selftest
       - name: the command langleak-bench
         shell: bash
         run: '"$PY" -X utf8 tests/test_cli.py'
@@ -61,7 +62,7 @@ jobs:
           assert not any("/results/" in n for n in names), "results/ must not be in the wheel"
           for need in ("langleak_bench/eval/prompts.json", "langleak_bench/eval/detect.py", "langleak_bench/lfcore.py",
                        "langleak_bench/han_forms.txt", "langleak_bench/common_words.txt", "langleak_bench/VERSION",
-                       "langleak_bench/NOTICE.md"):
+                       "langleak_bench/NOTICE.md", "langleak_bench/eval/report.py"):
               assert need in names, need
           print(len(names), "files in the wheel")
           EOF

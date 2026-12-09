@@ -1,10 +1,28 @@
 {
- "bench_version": "0.3.0",
+ "bench_version": "0.3.1",
+ "stamp2": {
+  "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521",
+  "score": "2be5cca117ce7cf476fdaa18e406b91a72200a9a251cb15fb14b44c3b4c5f45f"
+ },
+ "stamp1_to_stamp2": {
+  "0.2.0": {
+   "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "0.3.0": {
+   "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "0.3.1": {
+   "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  }
+ },
  "detector": {
-  "eval/detect.py": "e94f3b92953b6bf2fd9c350e730954420392daaaf000ea8c694730498c6eb063",
+  "eval/detect.py": "c2b575017441ccb54b1266121f58e21520aabd3ecf5f462f03c49667f2ccceb2",
   "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
   "han_forms.txt": "86367b8d083cad7a596108369c7ec70505331d500b7c20351a9f2071afeb05d7",
-  "eval/code_check.py": "8e5fd71d40ca66198984e6a309a3898bfe70f55b1e9a309e5bdddd7bc043b39f",
+  "eval/code_check.py": "1b471119ebbdfef217345d830d407320d05d4d4bec7fe4e8c31f1007df6489bd",
   "common_words.txt": "b5586df6deafe45339626b91a8d85475af06ea1778ed77a388d6cadc8f6d6c04"
  },
  "prompts": {
@@ -31,7 +49,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "results/gemma3-12b/gemma3-12b.labels.json": {
    "sha256": "ea855165a2f923409bc482ff633ba9e5cd0bc506e62db471c1763c2144174053"
@@ -51,7 +70,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "results/qwen3-4b/qwen3-4b.meta.json": {
    "sha256": "e81a3a7b19bb0ecdcdac70b88dc9ae74cb5e8049a2303032ed8f57b962ecf5d0"
@@ -68,7 +88,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/base/lora_orpo2_lora_lpfchan31_t07_pp15.jsonl": {
    "sha256": "a146999854c7e39914856a00ce45859adbaa7c815de4a4b13d5efc13fc80862b",
@@ -82,7 +103,8 @@
    ],
    "sampling": [
     "t07_pp15"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/base/lora_orpo2_t07_pp15.jsonl": {
    "sha256": "87c2217f3dca0f734e6d7168d515a20868a3e2aa616343d2c795650642716904",
@@ -96,7 +118,8 @@
    ],
    "sampling": [
     "t07_pp15"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/base/lora_orpo_lora_lpfchan31_t07_pp15.jsonl": {
    "sha256": "a3b32dede5645c749387c78ed0b8fdbe69c0abf327b4b62f697c29861e6bd150",
@@ -175,7 +198,8 @@
    ],
    "sampling": [
     "t03"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/base/stock_t07_pp15.jsonl": {
    "sha256": "229dcd5e0d48a540e5c4e114621a00cf2a6e8060a9d6fa4fe59b1fb874f1ed01",
@@ -202,7 +226,8 @@
    ],
    "sampling": [
     "t10"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/base/stock_t10_k5_minp035.jsonl": {
    "sha256": "e56cc8dbadfec027d83f12e2c2243ef4070fc0b860ccf7005105500c58c097b5",
@@ -242,7 +267,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/commacheck/lora_orpo_lora_lpfchan31.jsonl": {
    "sha256": "a6ac94fe3d50a3b032f34ccadd2f68e37148498b4338fcfe9f7038586e2558d0",
@@ -269,7 +295,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/devcode/lora_orpo2.jsonl": {
    "sha256": "14fde379c6e3beeb98e14b190b10311e544f4e28373558426801afde8bfab53f",
@@ -283,7 +310,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/devcode/lora_orpo2_lora_lpfchan31.jsonl": {
    "sha256": "bd2e848792a5a4a3d99176415246590b9b31738a85330134c7e67659d3a6d90c",
@@ -297,7 +325,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/devcode/lora_orpo3.jsonl": {
    "sha256": "a60794218c94d8ed6495d96ff544ec851877cd3d1be75a2187e14fbc8e80822a",
@@ -311,7 +340,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/devcode/lora_orpo3_lora_lpfchan31.jsonl": {
    "sha256": "efccadd40dbdf5f6930d5e5e78bea436babc5d61d29d0adb990173b8ce3950d7",
@@ -325,7 +355,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/devcode/stock.jsonl": {
    "sha256": "e67bb039caf4f2b7cd409830cd9d5ea07270b252b008d57cede6403465923602",
@@ -339,7 +370,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/ell/WHAT.txt": {
    "sha256": "688a3a9d10278c0d43066b67ec60e0a284cf6b9046a4d429d47e98e7da574bfe"
@@ -356,7 +388,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/ell/kl/lora_eurolanglock.jsonl": {
    "sha256": "95a0c75d1f278c4aef112b6178ec96d69cdab8988128ca915c9d5a18038d6f0e",
@@ -380,7 +413,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/ext/lora_lpfchan.jsonl": {
    "sha256": "8a27fdd9684c396c475968da5938721f09ad592b3be4399f44c5024fd8f4985c",
@@ -498,7 +532,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/hard/lora_lpfchan31.jsonl": {
    "sha256": "45f39430018478059f796c4c2f7afa4863459f254b20624cd308d58a631c9608",
@@ -655,7 +690,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/humaneval/evaluator_check/canonical-sanitized.jsonl": {
    "sha256": "c82b72eb797c0fd22cbc101b2d80838f23d400c6095035ce7ae97948c0e07762",
@@ -1023,7 +1059,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/lpfchan_v32/lora_orpo3_lora_lpfchan31.jsonl": {
    "sha256": "1b7b786eac004800c87e1837548fa3dcf3dd9b658aa074e5b9f7e66ce6f5515c",
@@ -1037,7 +1074,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/main/lang_guard_v1.jsonl": {
    "sha256": "0646c0d259b7f52f3651cebc93d19226be54f346af5528cfd7034361071d007e",
@@ -1168,7 +1206,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/mtp/new_n1/stock.jsonl": {
    "sha256": "cb7ef2397ca8b4c6e84491c14502b54008019eb05254d138e37a1418c81db02e",
@@ -1182,7 +1221,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/mtp/new_n2/lora_orpo_lora_lpfchan31.jsonl": {
    "sha256": "1d9b4cda9b83f12409581ec7449e34acecbbad7ae93dade0827c56907d455c33",
@@ -1196,7 +1236,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/mtp/new_n2/stock.jsonl": {
    "sha256": "c7d6e31986efcdbe314d30e083cf7b830b37c8ea6749a6a67e8ff4e217ae73ad",
@@ -1210,7 +1251,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/mtp/old_n2/lora_orpo_lora_lpfchan31.jsonl": {
    "sha256": "6eeb2f26ca46a8559517a2631cb99a937e74d13eb936674cd29ac5e2a9b847d5",
@@ -1224,7 +1266,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/mtp/old_n2/stock.jsonl": {
    "sha256": "ac50405ea3d05b9c892f216a1c7d0b42a8c6db007a68bde37b1989cec9b97fe6",
@@ -1238,7 +1281,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/orpo_a/lora_orpo.jsonl": {
    "sha256": "6fb08257ae890a1a0844deea44fecff03d924d0a95fd7bc10ca5de3fe8640c90",
@@ -1359,7 +1403,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed2/lora_lpfchan31.jsonl": {
    "sha256": "82973ee09ae12260f7915f28da5aa47dba413f4ec26c1cb37bf59e92edd45947",
@@ -1373,7 +1418,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed2/lora_orpo2.jsonl": {
    "sha256": "a2028479fcf2c565b9c2379199306d16c3a648a79bc40bcca1b681dc7e27f341",
@@ -1387,7 +1433,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed2/lora_orpo2_lora_lpfchan31.jsonl": {
    "sha256": "df2b78f15ce203b0c96cbb397e01a677c48635478337dc9bb18026a9dbb8630c",
@@ -1401,7 +1448,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed2/lora_orpo2_lora_lpfchan31_script_guard.jsonl": {
    "sha256": "082ee184bce41bb02c45bde5f1cf102c1ed53f9f3838006465498b857ed69f15",
@@ -1415,7 +1463,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed2/lora_orpo3.jsonl": {
    "sha256": "e0cb6cea5cc8bedab4e4aaf6942006834af6ee568794dd50eef14f72816fe491",
@@ -1429,7 +1478,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed2/lora_orpo3_lora_lpfchan31.jsonl": {
    "sha256": "58d33f9f85ab1437053ef204cd92eb5a2ce2fa72b0b2464ecd05696ab1c079a6",
@@ -1443,7 +1493,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed2/lora_orpo3_lora_lpfchan31_script_guard.jsonl": {
    "sha256": "20a3cceef46a86bf02fd3ade8f311e4ffd46e754ed6ece1b6d6fc130a6ff9a60",
@@ -1457,7 +1508,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed2/lora_ungarbled2.jsonl": {
    "sha256": "8480e7857917fffe817fa717b094b07d63df8aed9c429379fce936152d604fd1",
@@ -1471,7 +1523,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed2/stock.jsonl": {
    "sha256": "6c12787933a30958e19278fb5ebe201fe5693e97ee3e3a7a19c8f40c3fda2589",
@@ -1485,7 +1538,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed/WHAT.txt": {
    "sha256": "f09a94c93eb12fbd887039132f1283c3835fb8f0b2db54a6eb7b3623c4f554ef"
@@ -1502,7 +1556,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed/lora_orpo.jsonl": {
    "sha256": "282715a323d70d55389d6f34d11b9f655aa61f233eacec081c134213f3b7e9b4",
@@ -1516,7 +1571,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed/lora_orpo2.jsonl": {
    "sha256": "33ca631163ac525ba525b97d2c7d925b80101100be6d6992d1b1ba8241e215e4",
@@ -1530,7 +1586,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed/lora_orpo2_lora_lpfchan31.jsonl": {
    "sha256": "a6626f3c491f16cbed6d9eba0aafbfb715e38775ea5cdf63bf828522b29ceb41",
@@ -1544,7 +1601,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed/lora_orpo2_lora_lpfchan31_script_guard.jsonl": {
    "sha256": "b93f4b849a9fe6cf29766b11cddf75356fc1dc79ffbacb03acccd7fa8201d3ca",
@@ -1558,7 +1616,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed/lora_orpo_lora_lpfchan31.jsonl": {
    "sha256": "0a98f3ae17839ae9fcda3f06391aeb4dee585b667147ef7659cebeddeef79450",
@@ -1572,7 +1631,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed/lora_orpo_lora_lpfchan31_script_guard.jsonl": {
    "sha256": "5ac2efe89fa7f6bde8131c0f8dc00103d12f73349d1bf4d7d7dc60910876417e",
@@ -1586,7 +1646,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed/lora_ungarbled.jsonl": {
    "sha256": "ea0355dd1b540b7e39e5eb483d260cbbdda9a5ac677ee673d5851b3812e3bde5",
@@ -1600,7 +1661,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed/script_guard.jsonl": {
    "sha256": "7bc7939e5aed662a8e3183cd307c66d898ec4b0875cfebf56faee46aeefde713",
@@ -1614,7 +1676,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/sealed/stock.jsonl": {
    "sha256": "188506e3f87a638c375100a13e5964554de29a1453f95ef67fc941323a70f332",
@@ -1628,7 +1691,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/speed/guard.script_guard.json": {
    "sha256": "cad4be05b842075b0f4655aa81eb3d0ab2b1e24a19d5cf18165f24cb771828d0"
@@ -1654,7 +1718,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/think2/lora_orpo2_lora_lpfchan31_script_guard_think.jsonl": {
    "sha256": "5c5a51c41772cfeb1e56f7caae5f6cd0fac210af5047376512358bb152fb060d",
@@ -1668,7 +1733,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/think2/lora_orpo2_lora_lpfchan31_think.jsonl": {
    "sha256": "78dd466cfbeaceb4e38e3eb150af549567c66f016098a9faaa850b1cad3c23f1",
@@ -1682,7 +1748,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/think2/stock_think.jsonl": {
    "sha256": "822b19483a2ae33e102e06caa3f56736c57c8704b6527c0d95aa0d9592ec657f",
@@ -1696,7 +1763,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/think/lora_orpo_lora_lpfchan_script_guard_think.jsonl": {
    "sha256": "9036c8476edc8d2d09b8536b85ea07d4fa7852512795daf8cae0e9eb664d3738",
@@ -1843,7 +1911,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/u2/kl/lora_ungarbled.jsonl": {
    "sha256": "cd1447b5878f75420c9da7699751b7e35424be68c50edfc49cd3bba144959748",
@@ -1867,7 +1936,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/v020/WHAT.txt": {
    "sha256": "48c6fa36ca908833ae436c1ebb293b5e49c46fca71cd9ee6672fe05b7f8d2dba"
@@ -1884,7 +1954,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "results/qwen4-35b-a3b/v020/lpfchan_v32/lora_orpo3_lora_lpfchan31.jsonl": {
    "sha256": "4026ca0e584a6ffdbaf79b7f35e9144ef410b4b5c8ccc6bb0f540871ecc4274d",
@@ -1898,7 +1969,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "results/qwen4-35b-a3b/v020/lpfchan_v32/lora_orpo3_lora_lpfchan31.labels.json": {
    "sha256": "b9fcae97b5d34eb1b748c8bab3ce6a431adf5b83ee8d0f6372274c9938ca847b"
@@ -1915,7 +1987,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "results/qwen4-35b-a3b/v020/main/lora_orpo.jsonl": {
    "sha256": "8d3c3f336815c764db824a7936b69e25b81185866dea584e43a9a931ebcf0d33",
@@ -1929,7 +2002,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "results/qwen4-35b-a3b/v020/main/lora_orpo2.jsonl": {
    "sha256": "f080ac27d7cdbc5f1ecb12a491619ea8416cce25b067e512d7b85b2fb78cdcc8",
@@ -1943,7 +2017,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "results/qwen4-35b-a3b/v020/main/lora_orpo2_lora_lpfchan31.jsonl": {
    "sha256": "745a36cce5e5b24d17d8926b237a9584b7c5b6407296e5dd6d8f174c3d90c92c",
@@ -1957,7 +2032,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "results/qwen4-35b-a3b/v020/main/lora_orpo2_lora_lpfchan31_script_guard.jsonl": {
    "sha256": "d20eb82d825f4ec3a7d8382b4c76ff140d8410399f7e5306debd1cc52efc8cc9",
@@ -1971,7 +2047,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "results/qwen4-35b-a3b/v020/main/lora_orpo2_lora_lpfchan31_script_guard.labels.json": {
    "sha256": "03ceaef897bf8374844a0466add764070d7c8bc0dfddcb9e0a9f04bc853859df"
@@ -1988,7 +2065,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "results/qwen4-35b-a3b/v020/main/lora_orpo3_lora_lpfchan31.jsonl": {
    "sha256": "e69011bbb057c35492724c637eff1f96b5f844b3d1b0f45723e3451f7ba56a8f",
@@ -2002,7 +2080,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "results/qwen4-35b-a3b/v020/main/lora_orpo3_lora_lpfchan31.labels.json": {
    "sha256": "6a319bb336ff7e342efcc1ff69bd80e0f9ac472faa9de89cefe10c7b1e2ffd6f"
@@ -2019,7 +2098,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "results/qwen4-35b-a3b/v020/main/lora_orpo_lora_lpfchan31.labels.json": {
    "sha256": "10acf0f1a47d225e8d86eb53ed15d7a2576550f4f8304d00f54773f9d8690724"
@@ -2036,7 +2116,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "results/qwen4-35b-a3b/v020/main/lora_orpo_lora_lpfchan31_script_guard.labels.json": {
    "sha256": "4181cc3d8ef3138c93ae68c6ffeb41a6d47a04af65a4993b84fdcf7ecfbb7210"
@@ -2053,7 +2134,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "results/qwen4-35b-a3b/v020/main/lora_ungarbled.jsonl": {
    "sha256": "305fdfaa5905b95845da595e2f4ed10be3ab9d1e44fbeb4c24f94e2da5a12488",
@@ -2067,7 +2149,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "results/qwen4-35b-a3b/v020/main/stock.jsonl": {
    "sha256": "99796c5d189428f21aa52833a0dca95b348b8a63dd0ba9218f34dc30fa677010",
@@ -2081,7 +2164,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "results/qwen4-35b-a3b/v020/u2/lora_ungarbled.jsonl": {
    "sha256": "102a074d598fd67943993dc0b6360b8d5045bebf13177387a30b77b57c73e944",
@@ -2095,7 +2179,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "results/qwen4-35b-a3b/v2/lora_orpo2.jsonl": {
    "sha256": "312b0f5bcaab4ed7fa2bd9c717354b5cecc8d80d0eeed550a087a4130e0a8ff1",
@@ -2213,7 +2298,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/v3/lora_orpo3_lora_lpfchan31.jsonl": {
    "sha256": "b1caac9e68984fe31dfcdb7fd3e4a1b864b8c186de4274b94e1330f45f7191ef",
@@ -2227,7 +2313,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/v3_hard/lora_orpo3.jsonl": {
    "sha256": "76fbf6b146a182541f8ed287b5cb04c1036394778a33baade3a7bd6a66cdeafa",
@@ -2241,7 +2328,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/qwen4-35b-a3b/v3_hard/lora_orpo3_lora_lpfchan31.jsonl": {
    "sha256": "7c59da0472c075dc186a2310ab8b9e98cadfe7fcc1f999b85630132598ab9063",
@@ -2255,7 +2343,8 @@
    ],
    "sampling": [
     "t07"
-   ]
+   ],
+   "request": "other (not comparable with this version's requests)"
   },
   "results/reference/wikipedia.jsonl": {
    "sha256": "d3da8bd6a22359ff4ca37c8e2a82c2500cd6983a3280d4a527e0739217d024cf",

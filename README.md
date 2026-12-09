@@ -65,6 +65,9 @@ for the ranked tier. With thinking on the same tier can take several times as lo
   inside the server at a higher temperature and presence penalty, and only the second answer comes back; a row from
   Strata may then hold such answers. Say so in the row's notes (the server's status counts them as
   `reasoning_recoveries`).
+- `--parallel N` sends N requests at a time: much faster on a server with N slots (llama.cpp `-np N` with `-c` N
+  times the context of one request; vLLM batches by itself). A server that batches requests can give slightly
+  different answers than one at a time for the same seed; the run file records N.
 - `--model` where the server lists several models, `--key-env NAME` for a hosted API (the key is read from that
   environment variable and written nowhere), `--no-tools` for a model without tool calls, `--langs ru,de` for a
   partial run (marked partial, never ranked). `langleak-bench --help` lists the rest.
@@ -119,8 +122,9 @@ read one by one; one model family has been measured and two more are development
 by an AI assistant, not by native speakers; the author also ships two of the measured fixes. [Status and limits](#status) ·
 [Results for Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#the-short-version)
 
-Version 0.3.0. Results are comparable when their prompts and detector are the same (see [Versions](#versions)):
-rows of 0.2.0 and 0.3.0 may share a table, rows of 0.1.0 may not. The Qwen4 page is the record of 0.1.0 and has
+Version 0.3.1. Results are comparable when they were asked the same way: equal request hashes in their stamps (see
+[Versions](#versions)). Rows of 0.2.0, 0.3.0 and 0.3.1 may share a table and are scored with the detector of 0.3.1;
+rows of 0.1.0 may not. The Qwen4 page is the record of 0.1.0 and has
 one section with the 15 rows of its six-seed table asked again under 0.2.0.
 
 The repository holds 90 prompts in 15 languages, controls that have to keep working (code, requested translations,
@@ -316,8 +320,8 @@ settings, a second detector, side effects of the fixes, limits, and how each num
 `VERSION` holds the version of the benchmark: prompts, seeds and detector together. The runners write a stamp into
 every row (the field `bench`: the version, the sha256 of the prompts file, of the detector files and of the runner
 files; `eval/benchver.py` lists them), `eval/check_submission.py` refuses a file without it, and `results/MANIFEST.json` records it for the
-published files. Two results can be compared only when their stamps are equal (from 0.3.0 on: equal prompts and
-detector hashes, see "Version 0.3.0"). When the prompts or the detector
+published files. Two results can be compared only when their stamps are equal (from 0.3.1 on: equal request
+hashes of stamp 2, see "Version 0.3.1"). When the prompts or the detector
 change, the version changes. A table that compares rows then holds rows of one version only: when only the detector
 changed, the stored answers are scored again with the new rules; when the prompts or the token limits changed,
 the rows are asked again. A page that is the record of an older version keeps the rules of that version
@@ -333,6 +337,22 @@ if its Python parses (`eval/code_check.py`). The prompts, the seeds and the dete
 every leak number are unchanged, and the published answers were counted again from their text. Control counts
 printed before that date are not comparable with those printed now.
 
+### Version 0.3.1
+
+- The stamp of a row is now stamp 2 (`langleak_bench/stamp.py`): a hash of what decides the request (the prompts
+  file, the seeds, the fixed fields of the request body) and a hash of what decides the score (the detector files),
+  without the version number and the code of the runners. `check` takes a file whose request hash is this
+  version's and scores it here; stamp-1 rows of 0.2.0, 0.3.0 and 0.3.1 with this prompts file count as asked the
+  same way, which `results/MANIFEST.json` records (`stamp1_to_stamp2`, and `request` for every answer file). So the
+  published 0.2.0 files pass `check` again. `LANGLEAK_STAMP=1` writes the old stamp.
+- The code check takes the common indent of a block away before parsing. Of the 2,314 code answers under
+  `results/` one changes: the unchanged Qwen4 model, `c_code_el` seed 564064, now parses; its control count is
+  182/186 instead of 181/186. No leak number changes.
+- `--parallel N` asks N requests at a time (the server needs N slots), and a run that reuses answers of its
+  folder says so.
+- The report that `eval/detect.py` prints is in `eval/report.py`, so that `eval/detect.py` holds only what decides
+  a score.
+
 ### Version 0.3.0
 
 The benchmark as a package: `uvx langleak-bench --base-url ... --quick`. The prompts, the seeds, the token limits
@@ -345,7 +365,7 @@ stand in one table: what makes rows comparable is equal `prompts` and `detector`
 same request settings, which every row records in `sent`), and these are equal between the two versions; the block
 of `langleak-bench score` says so for a 0.2.0 file. A form of the stamp that hashes only what decides the request
 and the score is in `langleak_bench/stamp.py`, switched off (`LANGLEAK_STAMP=2`); do not make rows with it yet:
-`check` of 0.3.0 refuses them. [CHANGELOG.md](https://github.com/baguvics/langleak-bench/blob/main/CHANGELOG.md) lists the changes.
+`check` of 0.3.0 refuses them (0.3.1 made it the default). [CHANGELOG.md](https://github.com/baguvics/langleak-bench/blob/main/CHANGELOG.md) lists the changes.
 
 ### Version 0.2.0
 

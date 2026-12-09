@@ -3,6 +3,28 @@
 The version in `VERSION` is the version of the benchmark and of the package. The section "Versions" of the README
 says what a version change means for the comparability of results.
 
+## 0.3.1
+
+Changed (stamped files: a new version)
+- `eval/code_check.py` takes the common indent of a code block away before parsing (`textwrap.dedent`; part of
+  rule `code_block`, so tables scored with the rules of 0.1.0 keep them). Of the 2,314 code answers under
+  `results/` exactly one changes, from "does not parse" to "ok": the unchanged Qwen4 model, `c_code_el`, seed
+  564064. Its control count is 182/186 where 0.2.0 and 0.3.0 printed 181/186 (front page, Qwen4 page; tables
+  refilled, the notes on the false alarm say it is corrected). No leak count changes.
+- The report printer moved from `eval/detect.py` to `eval/report.py` (same output on the published files; a
+  `check=` parameter replaces the command's patch of the detector). `eval/detect.py`: two docstring corrections.
+- Stamp 2 is the default (`LANGLEAK_STAMP=1` for the old one). `check` takes a file whose request hash equals this
+  version's; a stamp-1 row of 0.2.0, 0.3.0 or 0.3.1 counts as asked the same way when its prompts hash is this
+  version's (same seed rule and request body). A different score hash is a note: the rows are scored with this
+  detector. `results/MANIFEST.json` holds `stamp2`, `stamp1_to_stamp2` and `request` per answer file (17 files map;
+  the 54 stamped 0.1.0 files, made under other token limits, do not).
+
+Added
+- `--parallel N`: N requests at a time after the timing requests; rows keyed by prompt and seed as before, so a
+  run continues and nests as it does one at a time. N is in the run record and in `summary.json`; the run prints
+  that the server needs N slots. On the stand-in server the quick tier took 7.7 s one at a time and 2.1 s with 4.
+- A run that reuses answers says "reusing K answers from <folder>; give another --name for a new configuration".
+
 ## 0.3.0
 
 The benchmark as a package with one command. Prompts, seeds, token limits and detector are those of 0.2.0.

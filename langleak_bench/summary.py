@@ -237,21 +237,16 @@ def summarise(path, P, prompts_path, tier=None, no_tools=False, run_records=None
 
 
 def same_benchmark(bench, prompts_path):
-    """"same" when the rows carry this installation's stamp; "same prompts and detector" when only the version and
-    the runner hashes differ (0.2.0 and 0.3.0: rows may share a table); "other" when not; None without a stamp."""
-    import benchver
+    """"same" when the rows were asked as this version asks and scored by this detector; "same requests" when only
+    the detector differs (the rows are scored here with this one: comparable); "other" when the requests differ;
+    None without a stamp."""
+    from langleak_bench import stamp as S2
     if not isinstance(bench, dict):
         return None
-    if bench.get("stamp") == 2:
-        from langleak_bench import stamp as S2
-        return "same" if bench.get("request") == S2.stamp(prompts_path)["request"] and \
-            bench.get("score") == S2.stamp(prompts_path)["score"] else "other"
-    want = benchver.stamp(prompts_path)
-    if bench == want:
-        return "same"
-    if bench.get("prompts") == want["prompts"] and bench.get("detector") == want["detector"]:
-        return "same prompts and detector"
-    return "other"
+    want = S2.stamp(prompts_path)
+    if S2.request_of(bench, prompts_path) != want["request"]:
+        return "other"
+    return "same" if S2.score_of(bench) == want["score"] else "same requests"
 
 
 def refused_tools(r):
@@ -322,14 +317,15 @@ def block(summary):
         "  ranges: exact 95%, answers taken as independent (at least this wide)",
     ]
     same = s.get("same_benchmark", "same")
-    version = s.get("bench_version") or "no stamp"
+    version = s.get("bench_version") or ("stamp 2" if s.get("stamp") == 2 else "no stamp")
     if same is None:
         lines.append(f"  made without a stamp (an older version): not comparable with {s['langleak_bench']} rows")
     elif same == "other":
         lines.append(f"  made with another version of the benchmark ({_ascii(version)}): not comparable with "
                      f"{s['langleak_bench']} rows")
-    elif same == "same prompts and detector":
-        lines.append(f"  made with {_ascii(version)}: same prompts and detector as {s['langleak_bench']}, comparable")
+    elif same == "same requests":
+        lines.append(f"  made with {_ascii(version)}: the same requests as {s['langleak_bench']}; scored here with "
+                     f"the detector of {s['langleak_bench']}, comparable")
     if s.get("tools_refused_by_server"):
         lines.append(f"  tools: {s['tools_refused_by_server']} requests refused by the server (n/a, not a model failure); "
                      "not a submission until tools are on or --no-tools is meant")
