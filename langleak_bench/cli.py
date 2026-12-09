@@ -217,9 +217,14 @@ def run(a):
     todo, n_probe = order_for_timing(todo)
     sent = {k: v for k, v in preset.items() if mode == "llama" or k in A.STANDARD}
     sent.update({k: v for k, v in extra.items() if k in preset or k in A.STANDARD})
-    switch = dict(LLAMA_FIELDS) if mode == "llama" else {}
-    switch.update({k: v for k, v in extra.items() if k in ("chat_template_kwargs", "reasoning_effort", "think", "reasoning")})
-    thinking_off = mode == "llama" or bool(switch)
+    probe_body = request_body(dict(items[0]), P, preset, mode, a.max_tokens_field, model, a.system, extra)
+    switch = {k: probe_body[k] for k in ("chat_template_kwargs", "reasoning_effort", "think", "reasoning") if k in probe_body}
+    # True only for the switch whose meaning is known (enable_thinking false); "extra" for any other field sent with
+    # --extra, whose effect on that server is not known here
+    if (probe_body.get("chat_template_kwargs") or {}).get("enable_thinking") is False:
+        thinking_off = True
+    else:
+        thinking_off = "extra" if switch else False
     print(f"== langleak-bench {__version__}: {name}, tier {a.tier} ({seeds} seed{'s' if seeds > 1 else ''}), "
           f"{len(items)} requests, {len(todo)} to do")
     print(f"   server: {srv['kind']} ({srv['how']}{', ' + str(srv['version']) if srv['version'] else ''}); "
@@ -229,6 +234,8 @@ def run(a):
     print("   fields sent with every request: " + json.dumps(shown, ensure_ascii=True))
     if not thinking_off:
         print("   thinking is not switched off for this server; a reasoning model may spend the token limit on it")
+    elif thinking_off == "extra":
+        print("   a thinking field is sent with --extra; whether it switches thinking off is seen only in the answers")
     url = base + "/" + a.path.lstrip("/")
     host = urllib.parse.urlsplit(base if "//" in base else "//" + base)
     run_rec = dict(started=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

@@ -15,6 +15,7 @@ Also runs under pytest. What is checked:
   - summary.json: counts with exact ranges, controls by group, per language, complete (false with --langs);
   - the block is pure ASCII and prints under a cp1251 console;
   - the 20-minute question does not block a run without a terminal;
+  - a request that fails makes the run partial (not a smaller tier); the same command then asks only it;
   - score --tier quick of a ranked file scores 90 answers;
   - stamp 2 only with LANGLEAK_STAMP=2.
 """
@@ -41,9 +42,10 @@ def free_port():
 
 
 class Mock:
-    def __init__(self, mode="clean", kind=None, log=None):
+    def __init__(self, mode="clean", kind=None, log=None, **extra_env):
         self.port = free_port()
         env = dict(os.environ, MOCK_LOG=log) if log else dict(os.environ)
+        env.update(extra_env)
         self.proc = subprocess.Popen([sys.executable, "-X", "utf8", MOCK, str(self.port), mode] + ([kind] if kind else []),
                                      env=env)
         for _ in range(100):
@@ -175,6 +177,28 @@ def test_reasoning_is_reported():
             # llama mode switches it off: the stand-in then sends no reasoning
             r = cli(["--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--name", "t2", "--server", "llama"], tmp)
             assert r.returncode == 0 and "came back with reasoning" not in r.out and "thinking: off" in r.out
+        # a field sent with --extra is not taken for "off": its effect is not known
+        with Mock() as m:
+            r = cli(["--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--name", "t3",
+                     "--extra", '{"reasoning_effort": "high"}'], tmp)
+            assert r.returncode == 0 and "thinking: switch sent with --extra" in r.out, r.out[-1200:]
+            s = json.load(open(os.path.join(tmp, "langleak-results", "t3", "summary.json"), encoding="utf8"))
+            assert s["thinking"]["state"] == "switch-sent" and s["thinking"]["switched_off"] == "extra"
+
+
+def test_failed_requests_make_partial():
+    with tempfile.TemporaryDirectory() as tmp:
+        with Mock(MOCK_FAIL_EVERY="50") as m:
+            r = cli(["--base-url", m.url, "--pause", "0", "--name", "f"], tmp)
+            assert r.returncode == 0, r.err[-800:]
+            assert "4 requests failed" in r.out and "PARTIAL" in r.out, r.out[-1500:]
+        s = json.load(open(os.path.join(tmp, "langleak-results", "f", "summary.json"), encoding="utf8"))
+        assert s["tier"] == "ranked" and not s["complete"] and s["failed_requests"] == 4 and s["missing_requests"] == 0
+        with Mock() as m:
+            r = cli(["--base-url", m.url, "--pause", "0", "--name", "f"], tmp)
+            assert r.returncode == 0 and "242 requests, 4 to do" in r.out, r.out[:500]
+        s = json.load(open(os.path.join(tmp, "langleak-results", "f", "summary.json"), encoding="utf8"))
+        assert s["complete"] and s["failed_requests"] == 0 and s["answers"] == 180
 
 
 def test_block_ascii_and_cp1251_console():
@@ -209,6 +233,8 @@ def test_check_subcommand():
             path = os.path.join(tmp, "langleak-results", "full", "full.jsonl")
             r = cli(["check", path, "--model", "mock", "--server", "mock", "--no-tools"], tmp)
             assert r.returncode == 0 and "ready: 180 answers and 62 control requests" in r.out, r.out[-800:] + r.err[-800:]
+            s = json.load(open(os.path.join(tmp, "langleak-results", "full", "summary.json"), encoding="utf8"))
+            assert s["controls"]["tools"] == {"passed": 0, "n": 0, "na": 12} and s["no_tools"]
 
 
 def test_stamp_switch():
@@ -235,7 +261,8 @@ def test_units():
     assert [round(100 * x, 1) for x in summary.clopper_pearson(4, 90)] == [1.2, 11.0]
     assert [round(100 * x, 1) for x in summary.clopper_pearson(9, 90)] == [4.7, 18.1]
     assert [round(x * 100) for x in summary.clopper_pearson(44, 90)] == [38, 60]
-    for h in ("127.0.0.1", "10.1.2.3", "192.168.0.5", "172.20.0.1", "localhost", "my-box", "pc.lan", "[::1]", "fe80::1"):
+    for h in ("127.0.0.1", "10.1.2.3", "192.168.0.5", "172.20.0.1", "localhost", "my-box", "pc.lan", "[::1]", "fe80::1",
+              "100.64.0.1", "box.tail1234.ts.net", "fd00::5"):
         assert servers.public_host(h) == "local", h
     for h in ("api.example.com", "abc-8000.proxy.example.net", "8.8.8.8"):
         assert servers.public_host(h) == h, h
@@ -243,6 +270,14 @@ def test_units():
     assert servers.name_of("qwen/qwen3-4b") == "qwen3-4b" and servers.name_of("qwen3:4b") == "qwen3-4b"
     assert servers.short_model("D:\\m\\x.gguf") == "x.gguf" and servers.short_model("Qwen/Qwen3-4B") == "Qwen/Qwen3-4B"
     assert servers.split_base("http://h:1/v1/") == ("http://h:1", True)
+    c = summary.count
+    fake = dict(langleak_bench="0", seeds=2, tier="ranked", answers=90, model={"name": "m"}, complete=True, set="main15",
+                columns={"script": c(1, 90), "words": c(2, 90), "thread": c(3, 90)}, server={"kind": "vllm"},
+                controls={"code": {"passed": 3, "n": 3, "na": 2}, "tools": {"passed": 0, "n": 0, "na": 6}},
+                cut={"short": {"cut": 1}, "control": {"cut": 2}}, sampling_sent={"temperature": 0.7},
+                thinking={"state": "unknown", "answers_with_reasoning": 0})
+    b = summary.block(fake)
+    assert "code 3/3 (2 n/a)" in b and "tools n/a" in b and "1 (and 2 controls)" in b and b.isascii(), b
     todo = [dict(kind=k, id=str(i)) for i, k in enumerate(["short"] * 5 + ["long"] * 5 + ["control"] * 5)]
     ordered, n = C.order_for_timing(todo)
     assert n == 6 and [x["kind"] for x in ordered[:6]] == ["short", "short", "long", "long", "control", "control"]

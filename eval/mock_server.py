@@ -19,7 +19,7 @@ through chat_template_kwargs (as llama.cpp does).
 A third argument makes GET requests answer like a server of that kind (tests/test_cli.py uses it): "llama" (model
 list owned by "llamacpp", /props with a build string; the listed id is a file path), "vllm", "ollama", "lmstudio",
 or "two" (a model list with two models). The environment variable MOCK_LOG names a file that gets every request
-body as one JSON line.
+body as one JSON line; MOCK_FAIL_EVERY=N refuses every Nth request after the fifth with HTTP 400.
 """
 import os
 import json
@@ -29,6 +29,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 MODE = sys.argv[2] if len(sys.argv) > 2 else "leaky"
 KIND = sys.argv[3] if len(sys.argv) > 3 else None
 LOG = os.environ.get("MOCK_LOG")
+FAIL_EVERY = int(os.environ.get("MOCK_FAIL_EVERY") or 0)   # every Nth request after the fifth gets HTTP 400
+POSTS = [0]
 LEAKY = "Небо кажется голубым, потому что свет рассеивается. Это расположеныspecialные частицы, а slightly синий 的 оттенок сильнее."
 CLEAN = "Небо кажется голубым, потому что солнечный свет рассеивается в воздухе, и синие лучи рассеиваются сильнее остальных."
 
@@ -71,6 +73,9 @@ class H(BaseHTTPRequestHandler):
         if LOG:
             with open(LOG, "a", encoding="utf8") as f:
                 f.write(json.dumps(body, ensure_ascii=False) + "\n")
+        POSTS[0] += 1
+        if FAIL_EVERY and POSTS[0] > 5 and POSTS[0] % FAIL_EVERY == 0:
+            return self._send({"error": {"message": "refused by the stand-in"}}, 400)
         hosted = MODE == "hosted"
         if hosted:
             SEEN[0] += 1

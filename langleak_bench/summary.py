@@ -93,11 +93,12 @@ def read_rows(path):
 
 
 def seeds_present(rows, P):
-    """The number of seeds every prompt of the main set has answered (the smallest over prompts), counting only
-    the lowest seeds: 6 when every prompt has six answers, 1 when some prompt has only one."""
+    """The number of seeds every prompt of the main set was asked with (the smallest over prompts): 6 when every
+    prompt has six rows, 1 when some prompt has only one. A failed request counts as asked: the summary then says
+    the run is not complete."""
     have = collections.defaultdict(set)
     for r in rows:
-        if r.get("kind") in ("short", "long") and "error" not in r:
+        if r.get("kind") in ("short", "long"):   # failed requests too: they make the run partial, not smaller
             have[r["id"]].add(r.get("seed"))
     ids = {f"{lang}_{pid}" for lang, ps in P["languages"].items() for pid in ps}
     ids &= set(have) or ids
@@ -177,7 +178,7 @@ def summarise(path, P, prompts_path, tier=None, no_tools=False, run_records=None
     # complete: every request of the tier is there, over all languages
     langs = sorted({r["lang"] for r in rows})
     want = expected(P, seeds)
-    got = {(r["id"], r.get("seed")) for r in loaded if "error" not in r}
+    got = {(r["id"], r.get("seed")) for r in loaded}   # asked; the failed ones are counted in errors
     missing = sorted(want - got)
     # reasoning that came back: in its own field, or as a think block in the text
     reasoning = sum(1 for r in loaded if r.get("reasoning") or ("text" in r and detect.strip_reasoning(r["text"]) != r["text"]))
@@ -186,7 +187,8 @@ def summarise(path, P, prompts_path, tier=None, no_tools=False, run_records=None
     last = (run_records or [{}])[-1]
     switched = last.get("thinking_off_sent")
     thinking = {"switched_off": switched, "answers_with_reasoning": reasoning,
-                "state": "on" if reasoning else ("off" if switched else "unknown")}
+                "state": "on" if reasoning else ("off" if switched is True else
+                                                 "switch-sent" if switched == "extra" else "unknown")}
     variant = sorted({r.get("variant") for r in rows})
     bench = rows[0].get("bench")
     with open(os.path.join(ROOT, "eval", "prompts.json"), "rb") as f:
@@ -251,10 +253,15 @@ def block(summary):
             f"   model: {_ascii(name)}")
     ctl = []
     for g, v in s["controls"].items():
-        ctl.append(f"{g} {v['passed']}/{v['n']}" if v["n"] else f"{g} n/a")
+        if not v["n"]:
+            ctl.append(f"{g} n/a")
+        else:
+            ctl.append(f"{g} {v['passed']}/{v['n']}" + (f" ({v['na']} n/a)" if v["na"] else ""))
     cut = sum(v["cut"] for k, v in s["cut"].items() if k != "control")
+    cut_ctl = (s["cut"].get("control") or {}).get("cut", 0)
     th = s["thinking"]
     think = {"off": "off", "on": f"ON ({th['answers_with_reasoning']} answers with reasoning)",
+             "switch-sent": "switch sent with --extra; no reasoning seen",
              "unknown": "not switched off; no reasoning seen"}[th["state"]]
     server = s.get("server") or {}
     sent = s["sampling_sent"]
@@ -265,7 +272,7 @@ def block(summary):
         _line("+ foreign words", s["columns"]["words"]),
         _line("thread rule", s["columns"]["thread"]),
         "  controls   " + "  ".join(_ascii(x) for x in ctl),
-        f"  cut by the token limit   {cut}        thinking: {think}",
+        f"  cut by the token limit   {cut}" + (f" (and {cut_ctl} controls)" if cut_ctl else "") + f"        thinking: {think}",
         f"  server: {_ascii(server.get('kind', 'unknown'))}   sent: {_ascii(sent_txt)}",
         "  ranges: exact 95%, answers taken as independent (at least this wide)",
     ]

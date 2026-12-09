@@ -78,16 +78,18 @@ def name_of(model):
 
 def public_host(host):
     """The host of the base URL as it goes into a run file: "local" for a loopback, private or link-local address
-    and for names that only resolve inside a network (localhost, no dot, .local, .lan, .internal, .home)."""
+    and for names that only resolve inside a network (localhost, no dot, .local, .lan, .internal, .home, a tailnet
+    name under .ts.net). Any address that is not global (100.64.0.0/10 included) counts as private."""
     if not host:
         return host
     try:
         ip = ipaddress.ip_address(host.strip("[]"))
-        return "local" if (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_unspecified) else host
+        return host if ip.is_global else "local"   # private, loopback, link-local, shared (100.64/10, VPNs) ...
     except ValueError:
         pass
     h = host.lower().rstrip(".")
-    if h == "localhost" or "." not in h or h.endswith((".local", ".localhost", ".lan", ".internal", ".home", ".home.arpa")):
+    private = (".local", ".localhost", ".lan", ".internal", ".home", ".home.arpa", ".ts.net")
+    if h == "localhost" or "." not in h or h.endswith(private):
         return "local"
     return host
 
