@@ -39,6 +39,7 @@ import json
 import os
 import re
 import sys
+import textwrap
 import warnings
 
 BLOCK = re.compile(r"```(?:python|py)[^\n]*\n(.*?)```", re.S | re.I)
@@ -124,7 +125,7 @@ def check_answer(text):
         warnings.simplefilter("ignore")
         for n, b in enumerate(found):
             try:
-                trees.append(ast.parse(b))
+                trees.append(ast.parse(textwrap.dedent(b) if NEW else b))   # a block indented as a whole
             except SyntaxError as e:
                 if open_last and n == len(found) - 1:   # the limit cut it: judged by the blocks before it
                     cut = len(found) == 1
@@ -192,6 +193,10 @@ def selftest():
         assert check_answer(f.format("def f(n):\n    return n") + "\n```python\ndef g(n):\n    if n:\n        ret")["state"] == "ok"
         doc = check_answer(f.format('def сумма(n):\n    """\n    >>> сумма(2)\n    2\n    """\n    return n'))
         assert doc["state"] == "ok" and doc["name_not_ascii"], doc
+    if NEW:   # a valid block indented as a whole, inside a list item (version 0.3.1)
+        listed = check_answer("1. First:\n\n  ```python\n  def f(n):\n      return n\n  ```\n")
+        assert listed["state"] == "ok" and listed["blocks"] == 1, listed
+        assert check_answer(f.format("def f(n):\n    x = 1\n   return n"))["state"] == "does not parse"
     assert check_answer(None)["state"] == "no Python block"
     assert wants_code({"kind": "control", "check": {"code_fence": True}}) and not wants_code({"kind": "short"})
     print("code_check: all tests passed")

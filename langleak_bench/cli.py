@@ -492,24 +492,11 @@ def find_result(path):
 
 
 def report_with_parse_check(rows):
-    """detect.report() with the control check of the tables: a control that asks for code also has to parse
-    (tables.check_control). detect.report() alone checks only the expected words, so a code answer with an
-    indentation error would pass there and fail in summary.json and the block."""
-    import detect
+    """The detector's report (eval/report.py) with the control check of the tables: a control that asks for code
+    also has to parse (tables.check_control), as in summary.json and the block."""
+    import report
     import tables
-    plain = detect.check_control
-
-    def with_parse(row):
-        detect.check_control = plain          # tables.check_control calls detect.check_control itself
-        try:
-            return tables.check_control(row)
-        finally:
-            detect.check_control = with_parse
-    detect.check_control = with_parse
-    try:
-        return detect.report(rows)
-    finally:
-        detect.check_control = plain
+    return report.report(rows, check=tables.check_control)
 
 
 def score(path, tier=None, no_tools=False, quiet=False):

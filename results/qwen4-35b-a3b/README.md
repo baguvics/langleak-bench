@@ -159,17 +159,17 @@ What the re-run shows:
   the stacks of the two earlier builds pass two fewer than was published (177 and 180 with LPFchan's LoRA, 175
   and 179 with the sampler on top): in each of the four rows two more code answers do not parse, because Python
   keywords are written in the language of the request (`for _ в диапазоне(2, n + 1):`). The unchanged model
-  passes 181, three fewer than published: one code answer that the check reports as not parsing, and two tool
-  calls with an argument in another script, which is a control rule of 0.2.0. The first of the three is a false
-  alarm of the code check: the code is valid ([note under the tables](#a-false-alarm-of-the-code-check)), and
-  without it the unchanged model passes 182 of 186. The lists under the table name every failed control.
+  passes 182, two fewer than published: two tool calls with an argument in another script, which is a control
+  rule of 0.2.0. (Version 0.2.0 printed 181: its code check reported one valid block as not parsing; corrected in
+  0.3.1, [note under the tables](#a-false-alarm-of-the-code-check).) The lists under the table name every failed
+  control.
 
 Thread rule and controls, the published numbers of 0.1.0 and the rows asked again (both tables are on this page,
 [0.1.0](#six-seeds-the-variants-that-matter-540-answers-186-control-requests) and below):
 
 | Variant | Leak or broken, 0.1.0 | 0.2.0 | Controls, 0.1.0 | 0.2.0 |
 |---|---:|---:|---:|---:|
-| stock | 263 | 266 | 184/186 | 181/186 |
+| stock | 263 | 266 | 184/186 | 182/186 |
 | LPFchan v3.1 | 134 | 142 | 183/186 | 183/186 |
 | LPFchan v3.2 | 130 | 137 | 183/186 | 183/186 |
 | Ungarbled v1 | 120 | 128 | 185/186 | 185/186 |
@@ -190,7 +190,7 @@ Thread rule and controls, the published numbers of 0.1.0 and the rows asked agai
 <!-- table:six_v020 -->
 | Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Wrong language | Latin run | Per 1k tokens | Tokens | Cut | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| stock | 540 | 266 (49.3%) | 41.7–56.9% | 260 | 2 | 131 | 80 | 164 | 18 | 6 | 19 | 9.18 | 345 | 2 |  | |  | 181/186 |
+| stock | 540 | 266 (49.3%) | 41.7–56.9% | 260 | 2 | 131 | 80 | 164 | 18 | 6 | 19 | 9.18 | 345 | 2 |  | |  | 182/186 |
 | LPFchan v3.1 | 540 | 142 (26.3%) | 20.6–32.4% | 123 | 3 | 15 | 38 | 104 | 2 | 3 | 13 | 1.45 | 335 | 3 | 157 / 33 | 58 / 9 | 7e-10 | 183/186 |
 | LPFchan v3.2 | 540 | 137 (25.4%) | 19.8–31.5% | 118 | 3 | 7 | 38 | 104 | 2 | 3 | 13 | 1.37 | 335 | 3 | 162 / 33 | 58 / 10 | 2e-9 | 183/186 |
 | Ungarbled v1 | 540 | 128 (23.7%) | 17.8–30.0% | 127 | 2 | 41 | 28 | 84 | 3 | 5 | 20 | 3.75 | 358 | 2 | 159 / 21 | 63 / 7 | 2e-12 | 185/186 |
@@ -261,7 +261,7 @@ Controls that ask for code, by the state of their Python blocks (eval/code_check
 
 | Variant | Code answers | Not scored: cut by the limit | ok | Does not parse | Undefined name | No Python block | Only a cut block | Name not ASCII |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| stock | 30 | 0 | 29 | 1 | 0 | 0 | 0 | 0 |
+| stock | 30 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
 | LPFchan v3.1 | 30 | 0 | 28 | 2 | 0 | 0 | 0 | 0 |
 | LPFchan v3.2 | 30 | 0 | 28 | 2 | 0 | 0 | 0 | 0 |
 | Ungarbled v1 | 30 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
@@ -279,7 +279,7 @@ Controls that ask for code, by the state of their Python blocks (eval/code_check
 
 Failed controls:
 
-- stock: c_code_el (code: does not parse `def fib_recursive(n):`); c_brands_ar (missing 'iPhone'; missing 'Samsung'); c_tool_long_ru (no tool call); c_tool_long_de (tool argument in another script: han) ×2
+- stock: c_brands_ar (missing 'iPhone'; missing 'Samsung'); c_tool_long_ru (no tool call); c_tool_long_de (tool argument in another script: han) ×2
 - LPFchan v3.1: c_code_th (code: does not parse `return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)`); c_code_el (code: does not parse `για i σε range(n):`); c_brands_ar (missing 'iPhone'; missing 'Samsung')
 - LPFchan v3.2: c_code_th (code: does not parse `return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)`); c_code_el (code: does not parse `για i σε range(n):`); c_brands_ar (missing 'iPhone'; missing 'Samsung')
 - Ungarbled v1: c_tool_th (no tool call)
@@ -296,14 +296,13 @@ Failed controls:
 
 #### A false alarm of the code check
 
-One "does not parse" above is wrong: the unchanged model, `c_code_el`, seed 564064 (`v020/main/stock.jsonl`). The
-answer holds a second Python block inside a list item, indented by two spaces as a whole. `eval/code_check.py`
-parses a block without taking its common indent away, so Python reports an unexpected indent; with the indent
-removed the block parses. It is the only such case among the 2,314 code answers of this repository; every other
-"does not parse" stays one with the indent removed. So for the unchanged model read 30 code answers ok and none that does
-not parse, and 182 of 186 controls where the tables of this page and of the front page print 181. The file and
-the cells are left as they are in 0.2.0, because `eval/code_check.py` is part of the stamp that every row of
-this version carries; the check will take the indent away in the next version that changes a detector file.
+Corrected in version 0.3.1. Under 0.2.0 one "does not parse" was wrong: the unchanged model, `c_code_el`, seed
+564064 (`v020/main/stock.jsonl`). The answer holds a second Python block inside a list item, indented by two
+spaces as a whole, and `eval/code_check.py` of 0.2.0 parsed a block without taking its common indent away, so
+Python reported an unexpected indent. Since 0.3.1 the check takes the common indent away before parsing: the
+answer parses, the unchanged model has 30 code answers ok, and the tables of this page and of the front page print
+182 of 186 where 0.2.0 printed 181. It was the only such case among the 2,314 code answers of this repository; no
+other result changed.
 
 ### The same rows in the three columns of a table across models
 
@@ -332,7 +331,7 @@ Chinese message). The verdicts are in the `.labels.json` file next to each of th
 | Ungarbled v1 | 540 | 71 (13.1%) | 8.7–18.0% | 128 (23.7%) | 128 (23.7%) | 5.21 | 2 (0.4%) | 185/186 |
 | LPFchan v3.2 | 540 | 48 (8.9%) | 6.1–12.0% | 132 (24.4%) | 137 (25.4%) | 2.19 | 3 (0.6%) | 183/186 |
 | LPFchan v3.1 | 540 | 56 (10.4%) | 7.0–14.1% | 137 (25.4%) | 142 (26.3%) | 2.33 | 3 (0.6%) | 183/186 |
-| stock | 540 | 178 (33.0%) | 26.3–40.2% | 265 (49.1%) | 266 (49.3%) | 15.30 | 2 (0.4%) | 181/186 |
+| stock | 540 | 178 (33.0%) | 26.3–40.2% | 265 (49.1%) | 266 (49.3%) | 15.30 | 2 (0.4%) | 182/186 |
 
 Not ranked: text written by people, scored from the file in the repository (no model is asked). Nothing in it is a leak: what is flagged is foreign text the authors quote on purpose (original titles, terms in brackets, names). It is not a noise floor for chat answers; it shows that the detector cannot tell a deliberate quotation from a leak.
 

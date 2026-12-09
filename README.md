@@ -108,9 +108,9 @@ row of the first table, the row of the controls, one line of flagged fragments.
 `cut by the token limit` too: a model whose answers are cut is not measured fairly. Then read some of the flagged
 fragments before you believe the number. The [table across models](#results-across-models) splits the same count
 into three columns, the strictest first, and its controls also parse the code that was asked for
-(`eval/code_check.py`), which is why it says 181 of 186 for this file. That one extra failure is a false alarm
-of the code check (a valid block that is indented as a whole inside a list item); without it the unchanged
-model passes 182 of 186
+(`eval/code_check.py`). Both say 182 of 186 for this file. Version 0.2.0 printed 181 there: the code check reported
+a valid block that is indented as a whole inside a list item as not parsing; 0.3.1 takes the common indent away
+before parsing
 ([the note](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#a-false-alarm-of-the-code-check)).
 
 **Before you trust a number:** a rate errs in both directions: the detector misses some leaks (estimated recall
@@ -188,7 +188,7 @@ rules were revised on their answers.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Gemma 3 12B it QAT, UD-Q4_K_XL (development row, no tool calls) | 540 | 4 / 4 (0.7%) | 0.2–1.5% | 10 / 9 (1.9%) | 16 / 9 (3.0%) | 0.17 | 0 (0.0%) | 150/150 (36 n/a) |
 | Qwen3-4B-Instruct-2507, Q4_K_M (development row) | 540 | 28 (5.2%) | 2.4–8.5% | 31 (5.7%) | 31 (5.7%) | 0.29 | 7 (1.3%) | 182/186 |
-| Qwen4-35B-A3B, UD-IQ4_XS | 540 | 178 (33.0%) | 26.3–40.2% | 265 (49.1%) | 266 (49.3%) | 15.30 | 2 (0.4%) | 181/186 |
+| Qwen4-35B-A3B, UD-IQ4_XS | 540 | 178 (33.0%) | 26.3–40.2% | 265 (49.1%) | 266 (49.3%) | 15.30 | 2 (0.4%) | 182/186 |
 
 Not ranked: text written by people, scored from the file in the repository (no model is asked). Nothing in it is a leak: what is flagged is foreign text the authors quote on purpose (original titles, terms in brackets, names). It is not a noise floor for chat answers; it shows that the detector cannot tell a deliberate quotation from a leak.
 
@@ -268,13 +268,13 @@ by the second column, as on the page of one model:
 | with the trunk adapter v1.0 | 540 | 45 (8.3%) | 5.6–11.3% | 76 (14.1%) | 76 (14.1%) | 1.27 | 0 (0.0%) | 185/186 |
 | with Cold-ServeLabs' Ungarbled LoRA v2 | 540 | 60 (11.1%) | 6.7–16.5% | 112 (20.7%) | 113 (20.9%) | 3.33 | 0 (0.0%) | 183/186 |
 | with LPFchan's LoRA v3.1 | 540 | 56 (10.4%) | 7.0–14.1% | 137 (25.4%) | 142 (26.3%) | 2.33 | 3 (0.6%) | 183/186 |
-| Qwen4-35B-A3B, unchanged | 540 | 178 (33.0%) | 26.3–40.2% | 265 (49.1%) | 266 (49.3%) | 15.30 | 2 (0.4%) | 181/186 |
+| Qwen4-35B-A3B, unchanged | 540 | 178 (33.0%) | 26.3–40.2% | 265 (49.1%) | 266 (49.3%) | 15.30 | 2 (0.4%) | 182/186 |
 
 A cell with two counts is "flagged / confirmed": the row's thread-rule rate is under 5%, so every flagged answer was read and the second count is the answers that hold a real leak (labels next to the result file).
 <!-- /table:front_v020 -->
 
-The control column includes the parse check of the code answers; one of the five failures of the unchanged model
-is a false alarm of that check (182 of 186 without it, see the quick start above). All fifteen rows of this set,
+The control column includes the parse check of the code answers (182 of 186 for the unchanged model; 0.2.0
+printed 181 because of a false alarm of that check, corrected in 0.3.1). All fifteen rows of this set,
 the tests between them and the failed controls are on the
 [Qwen4-35B-A3B page](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#version-020-the-six-seed-table-asked-again); the same page
 is the record of version 0.1.0, where the same five variants read 263, 134, 111, 75 and 21 answers with a leak or

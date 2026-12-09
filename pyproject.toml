@@ -53,6 +53,7 @@ packages = ["langleak_bench"]
 "eval/detect.py" = "langleak_bench/eval/detect.py"
 "eval/intervals.py" = "langleak_bench/eval/intervals.py"
 "eval/prompts.json" = "langleak_bench/eval/prompts.json"
+"eval/report.py" = "langleak_bench/eval/report.py"
 "eval/result_row.schema.json" = "langleak_bench/eval/result_row.schema.json"
 "eval/run_any.py" = "langleak_bench/eval/run_any.py"
 "eval/run_eval.py" = "langleak_bench/eval/run_eval.py"
@@ -70,6 +71,7 @@ include = [
     "/eval/intervals.py",
     "/eval/mock_server.py",
     "/eval/prompts.json",
+    "/eval/report.py",
     "/eval/result_row.schema.json",
     "/eval/run_any.py",
     "/eval/run_eval.py",
