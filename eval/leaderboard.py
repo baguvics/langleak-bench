@@ -24,9 +24,11 @@ Boards (lists of row ids in leaderboard.json):
              standard sampling when there is such a row, else the llama.cpp sampling fields
   fixes      per model: its stock rows and every adapter or merged row, each fix with the stock row of the same
              engine and sampling next to it (field "stock_row")
-  engines    per model: the rows of one configuration asked on more than one engine
-  sampling   per model: the rows of one configuration asked with more than one sampling policy
+  engines    per model: the same weights and sampling on more than one engine (usual drafter only)
+  sampling   per model: one configuration with more than one sampling policy
+  drafters   per model: one configuration with more than one speculative-decoding setting
   quants     per model: official weights on one engine at more than one quant
+Each comparison board varies one field and holds the others; its entries carry a group number.
   variants   weights modified by someone else; the Space hides this board until it is switched on
 Rows that are not comparable with the current benchmark (another prompt set or detector, a partial run) are in
 "rows" with "comparable": false and on no board.
@@ -101,6 +103,8 @@ def score_row(entry, base, models, P, prompts_path):
     row.update({k: v for k, v in entry.items()})
     row.setdefault("status", "ranked")
     row.setdefault("picked_on_main_set", False)
+    row.setdefault("drafter", "not recorded")
+    row["drafter_default"] = row["drafter"] == models.get(entry["model"], {}).get("drafter")
     row["hidden"] = row.get("weights") == "modified"
     summ = S.summarise(path, P, prompts_path, SHARED_TIER, no_tools, runs)
     row["file"] = entry["file"].replace("\\", "/")
@@ -145,18 +149,31 @@ def rank_ranges(rows, col):
 
 
 def reference_row(rows):
-    """The reference configuration of one model, or None."""
+    """The reference configuration of one model, or None: the model's usual drafter before other drafter settings."""
     cand = [r for r in rows if all(r.get(k) == v for k, v in REFERENCE.items())]
     for s in SAMPLING_PREFERENCE:
         pick = [r for r in cand if r.get("sampling") == s]
         if pick:
-            return max(pick, key=lambda r: (r["seeds_in_file"], r["id"]))
+            return max(pick, key=lambda r: (r["drafter_default"], r["seeds_in_file"], r["id"]))
     return None
 
 
-def config_key(r):
-    """What a row is apart from engine, sampling and quant: the weights and the fix."""
-    return (r["model"], r["weights"], r.get("fix") or "")
+def engine_family(r):
+    return r["engine"].split(" ")[0]
+
+
+def vary(rows, dim, hold):
+    """Comparison boards: rows grouped by the fields in hold, groups kept where dim takes more than one value.
+    Each entry carries its group number, so a table can draw the groups apart."""
+    groups = {}
+    for r in rows:
+        groups.setdefault(tuple(str(r.get(h)) for h in hold), []).append(r)
+    out = []
+    for g in groups.values():
+        if len({str(dim(x)) for x in g}) > 1:
+            n = len({e["group"] for e in out})
+            out += [{"id": r["id"], "group": n} for r in sorted(g, key=lambda r: (str(dim(r)), r["id"]))]
+    return out
 
 
 def boards(rows, col):
@@ -164,7 +181,7 @@ def boards(rows, col):
     by_model = {}
     for r in shown:
         by_model.setdefault(r["model"], []).append(r)
-    out = {"main": [], "fixes": {}, "engines": {}, "sampling": {}, "quants": {}, "variants": []}
+    out = {"main": [], "fixes": {}, "engines": {}, "sampling": {}, "drafters": {}, "quants": {}, "variants": []}
     refs = [reference_row(rs) for rs in by_model.values()]
     out["main"] = rank_ranges([r for r in refs if r], col)
     for model, rs in by_model.items():
@@ -172,30 +189,21 @@ def boards(rows, col):
         fixed = [r for r in rs if r["weights"] in ("lora", "merged")]
         if fixed:
             for r in fixed:
-                same = [s for s in stock if s["engine"].split(" ")[0] == r["engine"].split(" ")[0]
-                        and s["sampling"] == r["sampling"]]
-                r["stock_row"] = max(same, key=lambda s: s["seeds_in_file"])["id"] if same else None
+                same = [s for s in stock if engine_family(s) == engine_family(r) and s["sampling"] == r["sampling"]]
+                r["stock_row"] = max(same, key=lambda s: (s["drafter_default"], s["seeds_in_file"]))["id"] if same else None
             out["fixes"][model] = rank_ranges(stock + fixed, col)
-        groups = {}
-        for r in rs:
-            groups.setdefault(config_key(r), []).append(r)
-        eng = [r for g in groups.values() if len({x["engine"] for x in g}) > 1 for r in g]
-        # a merged fix is one configuration across engines even when the engine needs another storage type
-        merged = [r for r in rs if r["weights"] == "merged"]
-        if len({r["engine"] for r in merged}) > 1:
-            eng += [r for r in merged if r not in eng]
-        if eng:
-            out["engines"][model] = [{"id": r["id"]} for r in sorted(eng, key=lambda r: (r["weights"], r["engine"], r["id"]))]
-        samp = [r for g in groups.values() if len({x["sampling"] for x in g if x["engine"] == "llama.cpp"}) > 1
-                for r in g if r["engine"] == "llama.cpp"]
-        if samp:
-            out["sampling"][model] = [{"id": r["id"]} for r in sorted(samp, key=lambda r: (r["sampling"], r["id"]))]
-        q = {}
-        for r in stock:
-            q.setdefault((r["engine"], r["sampling"]), []).append(r)
-        ladder = [r for g in q.values() if len({x["quant"] for x in g}) > 1 for r in g]
-        if ladder:
-            out["quants"][model] = rank_ranges(ladder, col)
+        # one field varies, the others are held: engine (the merged fix counts as one configuration across engines
+        # even when an engine needs another storage type; rows with a non-default drafter are left out)
+        usual = [r for r in rs if r["drafter_default"] or r["drafter"] == "not recorded"]
+        boards_of = {
+            "engines": vary(usual, engine_family, ("weights", "sampling")),
+            "sampling": vary(rs, lambda r: r["sampling"], ("weights", "fix", "engine", "drafter")),
+            "drafters": vary(rs, lambda r: r["drafter"], ("weights", "fix", "engine", "sampling")),
+            "quants": vary(stock, lambda r: r["quant"], ("engine", "sampling", "drafter")),
+        }
+        for name, entries in boards_of.items():
+            if entries:
+                out[name][model] = entries
     out["variants"] = rank_ranges([r for r in rows if r["comparable"] and r["hidden"]], col)
     return out
 
@@ -204,7 +212,7 @@ def flat(row):
     """One CSV line."""
     rk = row["ranked"]
     d = {k: row.get(k) for k in ("id", "model", "family", "params_total_b", "params_active_b", "config", "weights", "fix",
-                                 "quant", "engine", "engine_version", "thinking", "sampling", "bench_version", "stamp",
+                                 "quant", "engine", "engine_version", "drafter", "thinking", "sampling", "bench_version", "stamp",
                                  "tier", "seeds_in_file", "status", "picked_on_main_set", "comparable", "hidden")}
     for c in COLUMNS:
         v = rk["columns"][c]

@@ -5,17 +5,20 @@
   "sampling": "standard: temperature 0.7, top-p 0.8 and nothing else (the policy of ranked rows); llama: the same plus top_k 20 and min_p 0 (llama.cpp fields; the published Qwen4 rows)",
   "status": "ranked: an independent row; development: the detector's rules were tuned on this model's answers, shown but not an independent measurement",
   "picked_on_main_set": "true for a fix that was chosen or tuned while looking at the main set: its main-set numbers flatter it",
+  "drafter": "speculative decoding: none, MTP (the model's own head; draft n = tokens drafted a step) or a separate drafter model; 'not recorded' when the run does not say",
   "recorded": "true when the engine, sampling and thinking come from the run record in the .meta.json; false when they are declared here (files made before the run record existed)"
  },
  "models": {
-  "Qwen4-35B-A3B": {"family": "Qwen4", "params_total_b": 35, "params_active_b": 3, "quant": "UD-IQ4_XS", "weights_source": "unsloth/Qwen4-35B-A3B-GGUF"},
-  "Qwen3-4B-Instruct-2507": {"family": "Qwen3", "params_total_b": 4, "params_active_b": 4, "quant": "Q4_K_M", "weights_source": "unsloth"},
-  "Gemma 3 12B it QAT": {"family": "Gemma 3", "params_total_b": 12, "params_active_b": 12, "quant": "UD-Q4_K_XL", "weights_source": "unsloth"}
+  "Qwen4-35B-A3B": {"family": "Qwen4", "params_total_b": 35, "params_active_b": 3, "quant": "UD-IQ4_XS", "weights_source": "unsloth/Qwen4-35B-A3B-GGUF", "drafter": "MTP, draft 1"},
+  "Qwen3-4B-Instruct-2507": {"family": "Qwen3", "params_total_b": 4, "params_active_b": 4, "quant": "Q4_K_M", "weights_source": "unsloth", "drafter": "none"},
+  "Gemma 3 12B it QAT": {"family": "Gemma 3", "params_total_b": 12, "params_active_b": 12, "quant": "UD-Q4_K_XL", "weights_source": "unsloth", "drafter": "none"}
  },
  "rows": [
   {"id": "qwen4-stock-llama-6s", "file": "qwen4-35b-a3b/v020/main/stock.jsonl", "model": "Qwen4-35B-A3B", "config": "stock", "weights": "official", "fix": null, "engine": "llama.cpp", "thinking": "off", "sampling": "llama", "recorded": false},
   {"id": "qwen4-stock-standard", "file": "qwen4-35b-a3b/v030/stock-standard.jsonl", "model": "Qwen4-35B-A3B", "config": "stock", "weights": "official", "fix": null, "engine": "llama.cpp", "thinking": "off", "sampling": "standard", "recorded": true},
-  {"id": "qwen4-strata-stock", "file": "qwen4-35b-a3b/v030/strata-stock.jsonl", "model": "Qwen4-35B-A3B", "config": "stock", "weights": "official", "fix": null, "engine": "Strata", "thinking": "off", "sampling": "llama", "recorded": true},
+  {"id": "qwen4-stock-nospec", "file": "qwen4-35b-a3b/v020/spec/none/stock.jsonl", "model": "Qwen4-35B-A3B", "config": "stock", "weights": "official", "fix": null, "engine": "llama.cpp", "thinking": "off", "sampling": "llama", "drafter": "none", "recorded": false},
+  {"id": "qwen4-stock-dflash3", "file": "qwen4-35b-a3b/v020/spec/dflash3/stock.jsonl", "model": "Qwen4-35B-A3B", "config": "stock", "weights": "official", "fix": null, "engine": "llama.cpp", "thinking": "off", "sampling": "llama", "drafter": "DFlash2 drafter, draft 3", "recorded": false},
+  {"id": "qwen4-strata-stock", "file": "qwen4-35b-a3b/v030/strata-stock.jsonl", "model": "Qwen4-35B-A3B", "config": "stock", "weights": "official", "fix": null, "engine": "Strata", "thinking": "off", "sampling": "llama", "drafter": "not recorded", "recorded": true},
 
   {"id": "qwen4-lpfchan31", "file": "qwen4-35b-a3b/v020/main/lora_lpfchan31.jsonl", "model": "Qwen4-35B-A3B", "config": "LPFchan LoRA v3.1", "weights": "lora", "fix": "LPFchan Multilingual-Fix LoRA v3.1 (output matrix)", "engine": "llama.cpp", "thinking": "off", "sampling": "llama", "recorded": false},
   {"id": "qwen4-lpfchan32", "file": "qwen4-35b-a3b/v020/lpfchan_v32/lora_lpfchan31.jsonl", "model": "Qwen4-35B-A3B", "config": "LPFchan LoRA v3.2", "weights": "lora", "fix": "LPFchan Multilingual-Fix LoRA v3.2 (output matrix)", "engine": "llama.cpp", "thinking": "off", "sampling": "llama", "recorded": false},
@@ -33,7 +36,7 @@
   {"id": "qwen4-fix-second+lpf31+guard", "file": "qwen4-35b-a3b/v020/main/lora_orpo2_lora_lpfchan31_script_guard.jsonl", "model": "Qwen4-35B-A3B", "config": "second adapter + LPFchan v3.1 + script-guard sampler", "weights": "lora", "fix": "qwen4-langleak-fix second build + LPFchan v3.1 + script-guard sampler (patched llama.cpp build)", "engine": "llama.cpp (sampler build)", "thinking": "off", "sampling": "llama", "recorded": false, "picked_on_main_set": true},
 
   {"id": "qwen4-merged-v1-f16", "file": "qwen4-35b-a3b/v030/merged-v1.0.jsonl", "model": "Qwen4-35B-A3B", "config": "adapter v1.0 merged (F16 tensors)", "weights": "merged", "fix": "qwen4-langleak-fix v1.0 merged into the GGUF, touched tensors F16", "quant": "UD-IQ4_XS + F16 fix tensors", "engine": "llama.cpp", "thinking": "off", "sampling": "llama", "recorded": true, "picked_on_main_set": true},
-  {"id": "qwen4-strata-merged-v1-q8", "file": "qwen4-35b-a3b/v030/strata-q8m.jsonl", "model": "Qwen4-35B-A3B", "config": "adapter v1.0 merged (Q8_0 tensors)", "weights": "merged", "fix": "qwen4-langleak-fix v1.0 merged into the GGUF, touched tensors Q8_0", "quant": "UD-IQ4_XS + Q8_0 fix tensors", "engine": "Strata", "thinking": "off", "sampling": "llama", "recorded": true, "picked_on_main_set": true},
+  {"id": "qwen4-strata-merged-v1-q8", "file": "qwen4-35b-a3b/v030/strata-q8m.jsonl", "model": "Qwen4-35B-A3B", "config": "adapter v1.0 merged (Q8_0 tensors)", "weights": "merged", "fix": "qwen4-langleak-fix v1.0 merged into the GGUF, touched tensors Q8_0", "quant": "UD-IQ4_XS + Q8_0 fix tensors", "engine": "Strata", "thinking": "off", "sampling": "llama", "drafter": "not recorded", "recorded": true, "picked_on_main_set": true},
 
   {"id": "qwen3-4b", "file": "qwen3-4b/qwen3-4b.jsonl", "model": "Qwen3-4B-Instruct-2507", "config": "stock", "weights": "official", "fix": null, "engine": "llama.cpp", "thinking": "off", "sampling": "llama", "recorded": true, "status": "development"},
   {"id": "gemma3-12b", "file": "gemma3-12b/gemma3-12b.jsonl", "model": "Gemma 3 12B it QAT", "config": "stock", "weights": "official", "fix": null, "engine": "llama.cpp", "thinking": "off", "sampling": "llama", "recorded": true, "status": "development"}

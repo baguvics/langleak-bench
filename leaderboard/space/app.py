@@ -74,6 +74,7 @@ def config_columns(r):
         "Quant": r.get("quant", ""),
         "Engine": r["engine"] + (f" {r['engine_version']}" if r.get("engine_version") else ""),
         "Sampling": SAMPLING.get(r["sampling"], r["sampling"]),
+        "Drafter": r.get("drafter", ""),
         "Thinking": r["thinking"],
     }
 
@@ -92,7 +93,7 @@ def score_columns(r):
     }
 
 
-def table(entries, extra=None):
+def table(entries, extra=None, lead=()):
     """One flat DataFrame for a board: entries are {"id", optional "rank"}; extra(row) adds columns.
     Order: rank, what the row is, its counts, then the rest of the configuration."""
     lines = []
@@ -104,6 +105,8 @@ def table(entries, extra=None):
             d["Rank"] = e["rank"]
         d["Model"] = cfg.pop("Model") + (" (dev)" if r.get("status") == "development" else "")
         d["Configuration"] = cfg.pop("Configuration") + (" †" if r.get("picked_on_main_set") else "")
+        for k in lead:                       # the field a comparison board varies, next to the configuration
+            d[k] = cfg.pop(k)
         sc = score_columns(r)
         for k in (COLS["script"], COLS["words"], COLS["thread"], "Controls"):
             d[k] = sc.pop(k)
@@ -169,9 +172,12 @@ def six_seeds():
     return pd.DataFrame(lines)
 
 
+LEAD = {"engines": ("Engine",), "sampling": ("Sampling",), "drafters": ("Drafter",), "quants": ("Quant",)}
+
+
 def flat_board(name):
     entries = [e for m in LB["boards"][name].values() for e in m]
-    return table(entries)
+    return table(entries, lead=LEAD.get(name, ()))
 
 
 HOW_TO = f"""
@@ -196,6 +202,8 @@ Hebrew, Hindi, Thai, Korean, Japanese, Simplified and Traditional Chinese) are c
   (empty or looping) answer;
 - **{COLS['words']}**: the first column, or a foreign word;
 - **{COLS['thread']}**: the rule of the first results pages, broken answers included.
+
+A row is a configuration: model, weights, quant, engine, sampling, drafter (speculative decoding), thinking.
 
 Each cell is *answers flagged / answers* · share (95% range). Lower is better. **Controls** are requests where
 switching language, writing code, keeping a name or calling a tool is the right answer: a fix that makes a model
@@ -243,11 +251,18 @@ def build():
                     gr.Markdown(f"### {model}")
                     show(df, "")
             with gr.Tab("Engines"):
-                gr.Markdown("The same weights on more than one engine.")
+                gr.Markdown("The same weights and sampling on more than one engine. The merged fix is stored F16 on "
+                            "llama.cpp and Q8_0 on Strata (Strata cannot read F16 attention weights). Strata runs do "
+                            "not record a drafter.")
                 show(flat_board("engines"), "No configuration on more than one engine yet.")
             with gr.Tab("Sampling"):
                 gr.Markdown("The same model with standard fields only, and with the llama.cpp fields top_k and min_p.")
                 show(flat_board("sampling"), "No configuration with two sampling policies yet.")
+            with gr.Tab("Drafters"):
+                gr.Markdown("The same configuration with other speculative-decoding settings (native MTP head, no "
+                            "speculation, a separate drafter). Each setting changes which answer a seed gives, so "
+                            "rows are samples, not copies.")
+                show(flat_board("drafters"), "No configuration with two drafter settings yet.")
             with gr.Tab("Quant ladder"):
                 gr.Markdown("Official weights of one model at several quants, same engine.")
                 show(flat_board("quants"), "*Waiting for data:* quant ladders (BF16 / Q8 / Q6 / Q4 / Q3) come with "

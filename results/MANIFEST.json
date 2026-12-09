@@ -40,7 +40,7 @@
    "sha256": "edfc5aa76358e41a180e8ffdc2b21da52fc7c65b7185a3908c1cbe09e489d2d0"
   },
   "results/leaderboard_rows.json": {
-   "sha256": "d17461274523bcc59b6c141798819e135c8bcf3f7d2ac123e1bb1416e6e9b917"
+   "sha256": "53cb7370ade842c3d087dd83761edc0a3b3df41025bc398b64324ca030560118"
   },
   "results/qwen3-4b/qwen3-4b.jsonl": {
    "sha256": "667c0fe8e876ad66364963e43c8d81a72b2bd8c1c042351572567dac86b291f1",
@@ -2076,6 +2076,37 @@
    "sha256": "99796c5d189428f21aa52833a0dca95b348b8a63dd0ba9218f34dc30fa677010",
    "rows": 726,
    "rows_with_bench_stamp": 726,
+   "bench_version": [
+    "0.2.0"
+   ],
+   "variants": [
+    "stock"
+   ],
+   "sampling": [
+    "t07"
+   ]
+  },
+  "results/qwen4-35b-a3b/v020/spec/WHAT.txt": {
+   "sha256": "a4b67a7dcfe57f3f6e3b942d0bdd573ada1f0fbbe088b6bbf5655d2a8ffe9387"
+  },
+  "results/qwen4-35b-a3b/v020/spec/dflash3/stock.jsonl": {
+   "sha256": "43642e5dfe5b481adb0c0e1ac66f972a6c439f66c54a93034ed785710c52b5a9",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "0.2.0"
+   ],
+   "variants": [
+    "stock"
+   ],
+   "sampling": [
+    "t07"
+   ]
+  },
+  "results/qwen4-35b-a3b/v020/spec/none/stock.jsonl": {
+   "sha256": "caa584c8f5164fa30a5204e7d33833a292380dd441c973f54c5037690449300c",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
    "bench_version": [
     "0.2.0"
    ],

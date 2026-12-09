@@ -7,7 +7,7 @@ Three variants, each as PNG and SVG:
 
   debates   one dot with its 95% range per configuration, grouped by the questions people argue about: the engine,
             the sampling fields, the quant, fixes, other models. Groups fill themselves from the boards of
-            leaderboard.json (engines, sampling, quants, main); a group with no rows yet says what is coming.
+            leaderboard.json (engines, sampling, quants, main); a group with no rows yet says so.
   languages heatmap: configurations x the 15 languages, leaking answers of the 12 per language and row.
   dumbbell  per language: the unchanged model, then the fix (default: the merged adapter on llama.cpp).
 
@@ -58,10 +58,12 @@ def short_model(r):
 
 
 def label(r, with_model=False):
-    parts = [short_model(r)] if with_model else []
+    parts = [short_model(r) + (f" {r['quant']}" if r.get("_quant") else "")] if with_model else []
     parts.append("stock" if r["weights"] == "official" else r["config"])
     eng = r["engine"].split(" ")[0]
     extra = [eng]
+    if r.get("_drafter"):
+        extra.append({"none": "no speculation"}.get(r["drafter"], r["drafter"]))
     if r["sampling"] == "standard":
         extra.append("standard sampling")
     elif r["sampling"] == "llama":
@@ -76,9 +78,10 @@ def label(r, with_model=False):
 
 def footer(fig, lb, column, extra="", ranges=True):
     v = sorted({r["bench_version"] for r in lb["rows"]})
-    lines = [f"langleak-bench {' / '.join(v)} (same prompts and detector) · thinking off · every row: 180 answers = "
-             f"15 languages × 6 prompts × 2 seeds · counted: {lb['column_names'][column]}"
-             + (" · lines: exact 95% range (answers taken as independent: at least this wide)" if ranges else ""),
+    lines = [f"langleak-bench {' / '.join(v)} (same prompts and detector) · Qwen4-35B-A3B: UD-IQ4_XS GGUF · "
+             "thinking off · every row: 180 answers = 15 languages × 6 prompts × 2 seeds",
+             f"counted: {lb['column_names'][column]}"
+             + (" · lines: exact 95% range (answers taken as independent, so at least this wide)" if ranges else ""),
              "† fix tuned or picked on this prompt set (flatters it; see the held-out sets in the repo)   "
              "* development row: the detector's rules were tuned on this model" + extra,
              f"Measure your model: {COMMAND}      {SITE}"]
@@ -95,29 +98,27 @@ def pct(c):
 def debate_groups(lb):
     rows = {r["id"]: r for r in lb["rows"]}
     b = lb["boards"]
-    groups = []
-    eng = [rows[x["id"]] for m in b["engines"].values() for x in m]
-    # one sampling per pair: keep the rows whose weights and sampling were asked on more than one engine
-    pairs = {}
-    for r in eng:
-        pairs.setdefault((r["model"], r["weights"], r["sampling"]), []).append(r)
-    order = {"official": 0, "lora": 1, "merged": 2, "modified": 3}
-    eng = sorted([r for g in pairs.values() if len({x["engine"] for x in g}) > 1 for r in g],
-                 key=lambda r: (r["model"], order[r["weights"]], r["engine"] != "llama.cpp"))
-    groups.append(("Is it the engine?", "llama.cpp vs Strata, same weights", eng,
-                   "vLLM, LM Studio, Ollama rows come with the next model wave"))
-    samp = [rows[x["id"]] for m in b["sampling"].values() for x in m]
-    groups.append(("Is it the sampling settings?", "the same model with and without top_k/min_p", samp, None))
-    quant = [rows[x["id"]] for m in b["quants"].values() for x in m]
-    groups.append(("Is it the quant?", "BF16 / Q8 / Q6 / Q4 / Q3 of one model", quant,
-                   "quant ladder: coming with the next model wave"))
-    groups.append(("Is it the drafter (MTP / DFlash)?", "", [], "coming with the next model wave"))
+
+    def board(name, **flags):
+        out = []
+        for entries in b[name].values():
+            for e in sorted(entries, key=lambda e: (e["group"], rows[e["id"]]["engine"] != "llama.cpp")):
+                out.append(dict(rows[e["id"]], **flags))
+        return out
+
+    groups = [
+        ("Is it the engine?", "same GGUF on llama.cpp and Strata; the merged fix is F16 on llama.cpp, Q8_0 on Strata",
+         board("engines"), "vLLM, LM Studio, Ollama: no rows yet"),
+        ("Is it the sampling settings?", "same model, engine and drafter, with and without top_k / min_p", board("sampling"), None),
+        ("Is it the drafter?", "native MTP head, no speculation, DFlash2 drafter (draft 3)",
+         board("drafters", _drafter=1), "no rows yet"),
+        ("Is it the quant?", "BF16 / Q8 / Q6 / Q4 / Q3 of one model", board("quants"), "no quant ladder yet"),
+    ]
     stock = rows.get("qwen4-stock-llama-6s")
     fixes = ([stock] if stock else []) + [rows[i] for i in FIX_PICKS if i in rows]
     groups.append(("Do the fixes work?", "Qwen4-35B-A3B, llama.cpp", fixes, None))
-    others = [rows[x["id"]] for x in b["main"]]
-    groups.append(("Is it just Qwen4?", "one row per model: official weights, llama.cpp", [dict(r, _model=1) for r in others],
-                   "more model families come with the next wave"))
+    others = [dict(rows[x["id"]], _model=1, _quant=1) for x in b["main"]]
+    groups.append(("Is it just Qwen4?", "one row per model: official weights, llama.cpp", others, "one family so far"))
     return groups
 
 
@@ -183,7 +184,7 @@ def chart_debates(lb, column, out):
                     transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=9.3, color=INK)
     fig.text(0.012, 1 - 0.35 / h, headline(lb, column), fontsize=17, weight="bold", color=INK, va="top")
     fig.text(0.012, 1 - 0.80 / h, f"Share of answers with a leak ({lb['column_names'][column]}), dot = measured, "
-             "line = 95% range. Overlapping lines: no measurable difference.", fontsize=10.5, color=INK2, va="top")
+             "line = 95% range. Lines that do not overlap differ clearly.", fontsize=10.5, color=INK2, va="top")
     handles = [plt.Line2D([], [], marker="o", ls="", markersize=8, markerfacecolor=SERIES[w],
                           markeredgecolor=SURFACE, label=WEIGHT_NAMES[w]) for w in SERIES if w in used]
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.005, 1 - 1.02 / h), frameon=False, fontsize=9,

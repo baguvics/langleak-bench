@@ -42,23 +42,33 @@ results/leaderboard_rows.json          one entry per row: the file and its confi
 results/<model>/.../<name>.jsonl       the answers, one JSON object per request
 results/<model>/.../<name>.meta.json   written by `langleak-bench check`: model, server, hashes, run record
 results/<model>/.../<name>.labels.json optional: flagged answers read by a person or an assistant
+results/<model>/.../WHAT.txt           what the files of a folder are, when the file names do not say it
+results/<model>/README.md              the model's results page from the benchmark repository
 leaderboard/leaderboard.json           built by eval/leaderboard.py from the two above
 leaderboard/leaderboard.csv            the same, one line per row (the viewer of this dataset)
 leaderboard/charts/                    the pictures, built by eval/leaderboard_chart.py
 ```
 
 A row is a **configuration**: model, weights (official, an adapter loaded at run time, an adapter merged into the
-weights, or weights modified by someone else), quant, engine, sampling, thinking, benchmark version and tier. The
+weights, or weights modified by someone else), quant, engine, sampling, drafter (speculative decoding), thinking,
+benchmark version and tier. The
 fields are described at the top of `leaderboard_rows.json`; the row format of the answer files in
 [SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md#the-row-format).
 
 ## The rows so far
 
-- **Qwen4-35B-A3B** (UD-IQ4_XS GGUF): the unchanged model on llama.cpp (six seeds, and a ranked run with standard
-  sampling) and on Strata; 14 fix configurations (adapters, their stacks, a sampler), six seeds each; the merged adapter on llama.cpp (F16
-  tensors) and on Strata (Q8_0 tensors).
+- **Qwen4-35B-A3B** (UD-IQ4_XS GGUF): the unchanged model on llama.cpp (six seeds; a ranked run with standard
+  sampling; two-seed runs without speculative decoding and with the DFlash2 drafter) and on Strata; 14 fix
+  configurations (adapters, their stacks, a sampler), six seeds each; the merged adapter on llama.cpp (F16 tensors)
+  and on Strata (Q8_0 tensors).
 - **Qwen3-4B-Instruct-2507** and **Gemma 3 12B it QAT**: *development rows*. The detector's rules were tuned while
   reading these two models' answers, so they are shown but are not independent measurements.
+
+**Which files have a `.meta.json`.** The rows made with benchmark 0.3.0 (`v030/`) and the two development rows carry
+the description `check` wrote. The Qwen4 rows of 0.2.0 (`v020/`) were made before that description existed, and
+`check` of 0.3.0 refuses files with an older stamp; their model files, adapters and server arguments are in
+`WHAT.txt` and on the Qwen4 results page, and they are scored here from the answers like every other row (0.2.0 and
+0.3.0 share prompts and detector). New submissions need the `.meta.json`.
 
 The fixes of [qwen4-langleak-fix](https://github.com/baguvics/qwen4-langleak-fix) were chosen while looking at the
 main prompt set; their numbers on held-out prompts are on the

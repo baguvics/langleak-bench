@@ -7,7 +7,8 @@ Steps: build leaderboard.json and leaderboard.csv (eval/leaderboard.py), draw th
 (eval/leaderboard_chart.py, needs matplotlib), then copy:
 
   dataset/  README.md (the card), results/leaderboard_rows.json, every answer file the rows name with its
-            .meta.json and .labels.json, the WHAT.txt of its folder, and leaderboard/ (json, csv, charts)
+            .meta.json and .labels.json, the WHAT.txt of its folder and the folders above, the README.md of its
+            model folder, and leaderboard/ (json, csv, charts)
   space/    app.py, README.md, requirements.txt, leaderboard.json, hero-debates.png
 
 The folders are rebuilt from scratch each time. Upload them with `huggingface-cli upload` once they are approved.
@@ -56,9 +57,17 @@ def main(argv=None):
             if os.path.exists(os.path.join(ROOT, "results", stem + ext)):
                 copy(os.path.join(ROOT, "results", stem + ext), os.path.join(ds, "results", stem + ext))
                 n += 1
-        what = os.path.join(os.path.dirname(src), "WHAT.txt")
-        if os.path.exists(what):
-            copy(what, os.path.join(ds, "results", os.path.dirname(r["file"]), "WHAT.txt"))
+        # the WHAT.txt of the file's folder and of every folder above it up to results/
+        rel = os.path.dirname(r["file"])
+        while rel:
+            what = os.path.join(ROOT, "results", rel, "WHAT.txt")
+            if os.path.exists(what):
+                copy(what, os.path.join(ds, "results", rel, "WHAT.txt"))
+            rel = os.path.dirname(rel)
+    for model_dir in sorted({r["file"].split("/")[0] for r in rows}):
+        readme = os.path.join(ROOT, "results", model_dir, "README.md")
+        if os.path.exists(readme):
+            copy(readme, os.path.join(ds, "results", model_dir, "README.md"))
     for name in ("leaderboard.json", "leaderboard.csv"):
         copy(os.path.join(build, name), os.path.join(ds, "leaderboard", name))
     shutil.copytree(os.path.join(build, "charts"), os.path.join(ds, "leaderboard", "charts"))

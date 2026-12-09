@@ -20,6 +20,8 @@ RANKED = {
     "qwen4-merged-v1-f16": ((14, 27, 27), (62, 62)),
     "qwen4-strata-stock": ((68, 94, 94), (62, 62)),
     "qwen4-strata-merged-v1-q8": ((16, 35, 35), (61, 62)),
+    "qwen4-stock-nospec": ((64, 86, 87), (62, 62)),
+    "qwen4-stock-dflash3": ((48, 78, 78), (61, 62)),
 }
 # id: (script, words, thread) at six seeds, controls passed/n, n/a
 FULL = {
@@ -59,6 +61,15 @@ def main():
             s = rows[r["stock_row"]]
             assert s["weights"] == "official" and s["sampling"] == r["sampling"], (r["id"], s["id"])
     assert rows["qwen4-strata-merged-v1-q8"]["stock_row"] == "qwen4-strata-stock"
+    assert rows["qwen4-fix-v1"]["stock_row"] == "qwen4-stock-llama-6s"   # the usual drafter, not the speculation runs
+    # comparison boards: one field varies, the others are held
+    q = "Qwen4-35B-A3B"
+    ids = lambda name: sorted(e["id"] for e in lb["boards"][name][q])  # noqa: E731
+    assert ids("sampling") == ["qwen4-stock-llama-6s", "qwen4-stock-standard"], ids("sampling")
+    assert ids("drafters") == ["qwen4-stock-dflash3", "qwen4-stock-llama-6s", "qwen4-stock-nospec"], ids("drafters")
+    assert ids("engines") == ["qwen4-merged-v1-f16", "qwen4-stock-llama-6s", "qwen4-strata-merged-v1-q8",
+                              "qwen4-strata-stock"], ids("engines")
+    assert lb["boards"]["quants"] == {}
     # rank ranges: a row whose range lies wholly below another's ranks before it, overlapping rows share ranks
     fx = {b["id"]: b for b in lb["boards"]["fixes"]["Qwen4-35B-A3B"]}
     assert fx["qwen4-stock-standard"]["rank_best"] > fx["qwen4-merged-v1-f16"]["rank_worst"]
