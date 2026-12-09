@@ -11,7 +11,7 @@ the text. Example from the first model measured (German answer, unchanged model)
 ### One command
 
 With [uv](https://docs.astral.sh/uv/) and a running server with an OpenAI-compatible chat API (llama.cpp, vLLM,
-Ollama, LM Studio, a hosted API):
+Ollama, LM Studio, Strata, a hosted API):
 
 ```
 uvx langleak-bench --base-url http://127.0.0.1:8080 --quick
@@ -56,6 +56,15 @@ for the ranked tier. With thinking on the same tier can take several times as lo
   chooses. Thinking has to be off: the token limits leave no room for reasoning and the detector scores the answer
   text only. For servers other than llama.cpp switch it off on the server or with `--extra`; the command says so
   when answers come back with reasoning. The fields sent are printed before the first request and recorded.
+- **Sampling of ranked rows.** The policy for ranked rows is standard fields only (temperature 0.7, top-p 0.8) with
+  thinking off. Until one comparison run of the unchanged Qwen4 model under it is done, llama.cpp still gets `top_k`
+  and `min_p` as the published rows did; `--standard-sampling` sends the policy now, `--llama-sampling` the old
+  request. Every row records which.
+- **Strata** is recognised from its model list and treated like llama.cpp (it takes the same fields and switches
+  thinking off through `chat_template_kwargs`). When its reasoning recovery is on, a looping answer is asked again
+  inside the server at a higher temperature and presence penalty, and only the second answer comes back; a row from
+  Strata may then hold such answers. Say so in the row's notes (the server's status counts them as
+  `reasoning_recoveries`).
 - `--model` where the server lists several models, `--key-env NAME` for a hosted API (the key is read from that
   environment variable and written nowhere), `--no-tools` for a model without tool calls, `--langs ru,de` for a
   partial run (marked partial, never ranked). `langleak-bench --help` lists the rest.

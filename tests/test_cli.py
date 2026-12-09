@@ -8,7 +8,7 @@ Also runs under pytest. What is checked:
 
   - the request of every item equals the one eval/run_any.py sends with the same options (--llama or not);
   - quick is 121 requests; ranked after quick asks exactly the 121 missing ones, and the name stays the same;
-  - llama.cpp is recognised and gets thinking off; an Ollama-like server gets its one listed model; a server
+  - llama.cpp and Strata are recognised and get thinking off; --standard-sampling leaves top_k and min_p out; an Ollama-like server gets its one listed model; a server
     that lists two models needs --model;
   - answers with reasoning are reported, in the output and in summary.json;
   - private hosts are written as "local"; the key of a hosted API is in no file;
@@ -156,6 +156,24 @@ def test_servers_and_names():
             s = json.load(open(os.path.join(folder, "summary.json"), encoding="utf8"))
             assert not s["complete"] and s["missing_requests"] > 0 and s["thinking"]["state"] == "unknown"
             assert "PARTIAL" in r.out
+        log2 = os.path.join(tmp, "strata.log")
+        with Mock(kind="strata", log=log2) as m:
+            r = cli(["--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0"], tmp)
+            assert r.returncode == 0, r.err[-800:]
+            assert "server: strata" in r.out and '"enable_thinking": false' in r.out, r.out[:600]
+            assert os.path.exists(os.path.join(tmp, "langleak-results", "Mock-35B", "Mock-35B.jsonl"))
+            # the sampling policy for ranked rows: thinking off, no top_k / min_p
+            r = cli(["run", "--base-url", m.url, "--quick", "--langs", "de", "--pause", "0", "--standard-sampling",
+                     "--name", "std"], tmp)
+            assert r.returncode == 0, r.err[-800:]
+        sent = rows(log2)
+        old = [b for b in sent if "top_k" in b and "min_p" in b]   # the first run: the request of the published rows
+        std = rows(os.path.join(tmp, "langleak-results", "std", "std.jsonl"))
+        assert old and all(b["chat_template_kwargs"] == {"enable_thinking": False} for b in sent)
+        assert all(x["sent"] == {"temperature": 0.7, "top_p": 0.8} for x in std)
+        assert sum("top_k" not in b for b in sent) == len(std)
+        rec = json.load(open(os.path.join(tmp, "langleak-results", "std", "std.run.json"), encoding="utf8"))[0]
+        assert rec["llama_fields"] and rec["llama_sampling"] is False and rec["server"]["kind"] == "strata"
         with Mock(kind="two") as m:
             r = cli(["--base-url", m.url, "--quick", "--pause", "0"], tmp)
             assert r.returncode != 0 and "--model" in r.err and "mock-a" in r.err

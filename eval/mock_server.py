@@ -17,7 +17,8 @@ another API ("MAX_TOKENS"); a request for code gets an answer that stops inside 
 through chat_template_kwargs (as llama.cpp does).
 
 A third argument makes GET requests answer like a server of that kind (tests/test_cli.py uses it): "llama" (model
-list owned by "llamacpp", /props with a build string; the listed id is a file path), "vllm", "ollama", "lmstudio",
+list owned by "llamacpp", /props with a build string; the listed id is a file path), "strata" (owned by
+"strata", /props too, an alias and an image model in the list), "vllm", "ollama", "lmstudio",
 or "two" (a model list with two models). The environment variable MOCK_LOG names a file that gets every request
 body as one JSON line; MOCK_FAIL_EVERY=N refuses every Nth request after the fifth with HTTP 400.
 """
@@ -53,12 +54,18 @@ class H(BaseHTTPRequestHandler):
         self.wfile.write(b)
 
     def do_GET(self):
-        owner = {"llama": "llamacpp", "vllm": "vllm", "ollama": "library", "lmstudio": "organization_owner",
+        owner = {"llama": "llamacpp", "strata": "strata", "vllm": "vllm", "ollama": "library", "lmstudio": "organization_owner",
                  "two": "someone"}.get(KIND)
         if self.path.startswith("/v1/models") and owner:
             ids = ["/models/Mock-4B-Q4_K_M.gguf"] if KIND == "llama" else ["mock-a", "mock-b"] if KIND == "two" else ["mock:4b"]
-            return self._send({"object": "list", "data": [{"id": i, "object": "model", "owned_by": owner} for i in ids]})
-        if self.path.startswith("/props") and KIND == "llama":
+            data = [{"id": i, "object": "model", "owned_by": owner} for i in ids]
+            if KIND == "strata":   # an alias of the chat model and an image model are listed too
+                data = [{"id": "Mock-35B", "object": "model", "owned_by": owner},
+                        {"id": "mock-alias", "object": "model", "owned_by": owner, "alias_of": "Mock-35B"},
+                        {"id": "mock-image", "object": "model", "owned_by": owner,
+                         "architecture": {"input_modalities": ["text"], "output_modalities": ["image"]}}]
+            return self._send({"object": "list", "data": data})
+        if self.path.startswith("/props") and KIND in ("llama", "strata"):
             return self._send({"default_generation_settings": {}, "build_info": "b0000-mock"})
         if self.path.startswith("/version") and KIND == "vllm":
             return self._send({"version": "0.0.0-mock"})

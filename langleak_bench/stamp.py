@@ -10,8 +10,10 @@ and not one score changed. Stamp 2 leaves out the version number and the code of
 
   request   what goes out, computed from the runner rather than read from its files: the bytes of the prompts file
             (prompts, token limits, controls, tool definitions), the (id, seed) pairs of every request of the full
-            tier (so a change of the seed rule shows), the sampling presets, and the settings of a request body for
-            each server mode with the prompt, seed and model left out
+            tier (so a change of the seed rule shows), and the fixed fields of a request body for each server mode
+            (prompt, seed, model, token limit and sampling values left out). The sampling presets of
+            eval/variants.json are not in it: a new preset must not change the stamp of every row, and the
+            sampling a row used is in its own field "sent"
   score     sha256 of each file that decides a score: eval/detect.py, lfcore.py, han_forms.txt, eval/code_check.py,
             common_words.txt (the same files as stamp 1)
 
@@ -43,18 +45,17 @@ def request_part(prompts_path=None):
     prompts_path = prompts_path or os.path.join(EVAL, "prompts.json")
     with open(prompts_path, encoding="utf8") as f:
         P = json.load(f)
-    with open(os.path.join(EVAL, "variants.json"), encoding="utf8") as f:
-        presets = json.load(f)["sampling"]
+    preset = {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0}   # any values: sampling keys are taken out
     langs = list(dict.fromkeys(list(P["languages"]) + ["en"] + [c["lang"] for c in P["controls"]]))
     items = R.build_items(P, langs, ["short", "long", "control"], 6, False)
     seeds = sorted(f"{it['id']} {R.seed_of(it)}" for it in items)
     probe = dict(items[0], tools=None)
     shapes = {}
-    for mode in ("llama", "openai"):
-        body = cli.request_body(probe, P, presets["t07"], mode, "max_tokens", None, None, {})
-        shapes[mode] = {k: v for k, v in body.items() if k not in ("messages", "seed", "model", "max_tokens")}
-    return {"prompts": benchver.sha256(prompts_path), "seeds": _h(seeds), "presets": _h(presets),
-            "body": _h(shapes)}
+    for mode, llama_sampling in (("llama", True), ("llama", False), ("openai", False)):
+        body = cli.request_body(probe, P, preset, mode, "max_tokens", None, None, {}, llama_sampling)
+        shapes[f"{mode}{'+sampling' if llama_sampling else ''}"] = {
+            k: v for k, v in body.items() if k not in ("messages", "seed", "model", "max_tokens") and k not in preset}
+    return {"prompts": benchver.sha256(prompts_path), "seeds": _h(seeds), "body": _h(shapes)}
 
 
 def score_part():

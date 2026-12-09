@@ -14,7 +14,8 @@ printed; above about 20 minutes the command asks before it continues (--yes skip
 
 The server: llama.cpp is recognised (or chosen with --server llama); the request then carries what the published
 rows carried: top_k and min_p of the preset, cache_prompt off and thinking switched off through
-chat_template_kwargs. Any other server (--server openai) gets the standard fields only; thinking is not switched
+chat_template_kwargs (Strata, which takes the same fields, is treated alike). --standard-sampling leaves top_k and
+min_p out: the sampling policy for ranked rows, which becomes the default after one comparison run. Any other server (--server openai) gets the standard fields only; thinking is not switched
 off for it unless you send the switch with --extra. The fields that go out are printed before the first request
 and recorded in every row. When answers come back with reasoning, the command says so: the token limits leave no
 room for reasoning, and the score is of the answer text only.
@@ -43,6 +44,12 @@ TIER_SEEDS = {"quick": 1, "ranked": 2, "full": 6}
 WARN_MINUTES = float(os.environ.get("LANGLEAK_WARN_MINUTES", "20"))   # the variable is for the tests
 PROBE_PER_KIND = 2       # requests of each kind asked first, to time them
 LLAMA_FIELDS = {"cache_prompt": False, "chat_template_kwargs": {"enable_thinking": False}}
+LLAMA_KINDS = ("llama.cpp", "strata")   # servers that take the llama.cpp fields; mode "llama" for them
+# The sampling policy of ranked rows (decided 2026-12-09): standard fields only (temperature, top_p), thinking off.
+# Until the comparison run of the unchanged Qwen4 model under that policy is done, mode "llama" still sends top_k
+# and min_p of the preset, as the published rows did. After that run this switches to False; --llama-sampling
+# keeps the old request, --standard-sampling the new one, whatever the default.
+LLAMA_SAMPLING_DEFAULT = True
 
 
 def utf8_console():
@@ -54,14 +61,22 @@ def utf8_console():
             pass
 
 
-def request_body(it, P, preset, mode, max_tokens_field, model, system, extra):
-    """The request for one item, as eval/run_any.py builds it (mode "llama" = its --llama)."""
+def sent_fields(preset, mode, llama_sampling=None):
+    """The sampling fields of the preset that go out: the standard ones always, top_k and min_p only in mode
+    "llama" with the llama sampling (the request of the published rows)."""
+    llama_sampling = LLAMA_SAMPLING_DEFAULT if llama_sampling is None else llama_sampling
+    return {k: v for k, v in preset.items() if k in A.STANDARD or (mode == "llama" and llama_sampling)}
+
+
+def request_body(it, P, preset, mode, max_tokens_field, model, system, extra, llama_sampling=None):
+    """The request for one item, as eval/run_any.py builds it (mode "llama" with the llama sampling = its --llama).
+    Mode "llama" with llama_sampling False: the same without top_k and min_p (the policy for ranked rows)."""
     messages = [{"role": "user", "content": it["prompt"]}]
     if system:
         messages.insert(0, {"role": "system", "content": system.replace("{language}", R.lfcore.LANGS[it["lang"]]["name"])})
     body = dict(stream=False, seed=R.seed_of(it), messages=messages)
     body[max_tokens_field] = it.get("max_tokens") or P["max_tokens"][it["kind"]]
-    body.update({k: v for k, v in preset.items() if mode == "llama" or k in A.STANDARD})
+    body.update(sent_fields(preset, mode, llama_sampling))
     if mode == "llama":
         body.update(json.loads(json.dumps(LLAMA_FIELDS)))
     if model:
@@ -146,8 +161,16 @@ def run_args(ap):
                     help="quick = 1 seed (121 requests), ranked = 2 (242), full = 6 (726); default ranked")
     ap.add_argument("--quick", action="store_true", help="the same as --tier quick")
     ap.add_argument("--server", choices=["auto", "llama", "openai"], default="auto",
-                    help="llama: also send top_k, min_p, cache_prompt off, thinking off (llama.cpp); openai: standard "
-                         "fields only; auto (default): llama when the server is recognised as llama.cpp")
+                    help="llama: also send cache_prompt off and thinking off through chat_template_kwargs (llama.cpp, "
+                         "Strata); openai: standard fields only; auto (default): llama when the server is recognised "
+                         "as llama.cpp or Strata")
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--llama-sampling", dest="llama_sampling", action="store_true", default=None,
+                   help="in mode llama also send top_k and min_p of the preset, as the published rows were made"
+                        + (" (the default for now)" if LLAMA_SAMPLING_DEFAULT else ""))
+    g.add_argument("--standard-sampling", dest="llama_sampling", action="store_false",
+                   help="in mode llama send temperature and top_p only: the sampling policy for ranked rows"
+                        + ("" if LLAMA_SAMPLING_DEFAULT else " (the default)"))
     ap.add_argument("--sampling", default="t07", help="a preset of eval/variants.json (default t07)")
     ap.add_argument("--extra", default="{}", help="JSON merged into every request; recorded in the run file, so no secrets")
     ap.add_argument("--max-tokens-field", default="max_tokens", help="for example max_completion_tokens")
@@ -173,7 +196,7 @@ def run(a):
     if cut_v1:
         print(f"   base URL taken as {base} (the path {a.path} is added)")
     srv = servers.probe(base, key)
-    mode = a.server if a.server != "auto" else ("llama" if srv["kind"] == "llama.cpp" else "openai")
+    mode = a.server if a.server != "auto" else ("llama" if srv["kind"] in LLAMA_KINDS else "openai")
     model = a.model
     if not model and mode == "openai" and len(srv["models"]) == 1:
         model = srv["models"][0]          # servers such as vLLM and Ollama want the field
@@ -215,9 +238,11 @@ def run(a):
                     done.add((r["id"], r["seed"]))
     todo = [it for it in items if (it["id"], R.seed_of(it)) not in done]
     todo, n_probe = order_for_timing(todo)
-    sent = {k: v for k, v in preset.items() if mode == "llama" or k in A.STANDARD}
+    llama_sampling = LLAMA_SAMPLING_DEFAULT if a.llama_sampling is None else a.llama_sampling
+    sent = sent_fields(preset, mode, llama_sampling)
     sent.update({k: v for k, v in extra.items() if k in preset or k in A.STANDARD})
-    probe_body = request_body(dict(items[0]), P, preset, mode, a.max_tokens_field, model, a.system, extra)
+    probe_body = request_body(dict(items[0]), P, preset, mode, a.max_tokens_field, model, a.system, extra,
+                              llama_sampling)
     switch = {k: probe_body[k] for k in ("chat_template_kwargs", "reasoning_effort", "think", "reasoning") if k in probe_body}
     # True only for the switch whose meaning is known (enable_thinking false); "extra" for any other field sent with
     # --extra, whose effect on that server is not known here
@@ -229,7 +254,7 @@ def run(a):
           f"{len(items)} requests, {len(todo)} to do")
     print(f"   server: {srv['kind']} ({srv['how']}{', ' + str(srv['version']) if srv['version'] else ''}); "
           f"mode {mode}" + (" (chosen)" if a.server != "auto" else ""))
-    example = request_body(dict(items[0]), P, preset, mode, a.max_tokens_field, model, a.system, extra)
+    example = probe_body
     shown = {k: v for k, v in example.items() if k not in ("messages", "tools", "seed", a.max_tokens_field)}
     print("   fields sent with every request: " + json.dumps(shown, ensure_ascii=True))
     if not thinking_off:
@@ -246,7 +271,8 @@ def run(a):
                    tier=a.tier, seeds=seeds, langs=langs or "all",
                    sampling=a.sampling, sampling_sent=sent, sampling_not_sent=sorted(k for k in preset if k not in sent),
                    thinking_off_sent=thinking_off, thinking_switch=switch or None,
-                   llama_fields=mode == "llama", extra=extra, system=a.system, max_tokens_field=a.max_tokens_field,
+                   llama_fields=mode == "llama", llama_sampling=mode == "llama" and llama_sampling, extra=extra,
+                   system=a.system, max_tokens_field=a.max_tokens_field,
                    no_tools=a.no_tools, quick=a.tier == "quick", retries=a.retries, bench=bench,
                    requests=len(todo), failed=0, skipped=0, response_models={}, system_fingerprints={}, finish_reasons={},
                    answers_with_reasoning=0, request_example=None)
@@ -270,7 +296,7 @@ def run(a):
                         if not a.yes and not ask_yes("   continue now?"):
                             stopped = "stopped after the timing requests"
                             break
-                body = request_body(it, P, preset, mode, a.max_tokens_field, model, a.system, extra)
+                body = request_body(it, P, preset, mode, a.max_tokens_field, model, a.system, extra, llama_sampling)
                 if run_rec["request_example"] is None:
                     run_rec["request_example"] = {k: v for k, v in body.items() if k not in ("messages", "tools")}
                 base_row = dict(variant=name, lang=it["lang"], id=it["id"], kind=it["kind"], seed=R.seed_of(it),

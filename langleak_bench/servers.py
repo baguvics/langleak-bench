@@ -3,7 +3,8 @@
 The probe only reads: GET /v1/models, and GET /props (llama.cpp), /version (vLLM) and /api/version (Ollama) for a
 version string. Every request is allowed to fail; nothing is guessed from a failure except "unknown".
 
-Only llama.cpp changes what is sent (see cli.py, --server). For the other servers the kind is recorded and
+Only llama.cpp and Strata change what is sent (see cli.py, --server): both take top_k, min_p and
+chat_template_kwargs. Strata answers /props as well, so the owner of its model list is read first. For the other servers the kind is recorded and
 printed; how each of them switches thinking off is not assumed here, so a reasoning model there is caught by the
 warning when its answers come back with reasoning.
 """
@@ -15,7 +16,8 @@ import urllib.error
 import urllib.request
 
 # owned_by of /v1/models as each server spells it
-OWNED_BY = {"llamacpp": "llama.cpp", "vllm": "vllm", "library": "ollama", "organization_owner": "lm-studio"}
+OWNED_BY = {"llamacpp": "llama.cpp", "strata": "strata", "vllm": "vllm", "library": "ollama",
+            "organization_owner": "lm-studio"}
 
 
 def get_json(url, key=None, timeout=5):
@@ -34,7 +36,9 @@ def probe(base, key=None):
     listed = get_json(base + "/v1/models", key)
     data = (listed or {}).get("data") if isinstance(listed, dict) else None
     if isinstance(data, list):
-        out["models"] = [str(m.get("id")) for m in data if isinstance(m, dict) and m.get("id")]
+        # chat models only: not an alias of a listed model, not a model that writes images (Strata lists both)
+        out["models"] = [str(m.get("id")) for m in data if isinstance(m, dict) and m.get("id") and not m.get("alias_of")
+                         and "text" in ((m.get("architecture") or {}).get("output_modalities") or ["text"])]
         owners = {str(m.get("owned_by")) for m in data if isinstance(m, dict)}
         for o in sorted(owners):
             if o in OWNED_BY:

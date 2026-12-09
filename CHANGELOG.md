@@ -14,10 +14,16 @@ Added
   default), full (6 seeds, 726). They nest: a bigger tier in the same folder asks only what is missing.
 - Timing: the first requests of each kind are asked first and timed; the expected time is printed, and above about
   20 minutes the command asks before it goes on (`--yes` does not ask; without a terminal it goes on).
-- Server recognition from `/v1/models` and version endpoints: llama.cpp, vLLM, Ollama, LM Studio. llama.cpp gets the
-  fields of the published rows (`top_k`, `min_p`, `cache_prompt` off, thinking off through
-  `chat_template_kwargs`); other servers get standard fields only. `--server llama|openai` chooses. The fields sent
+- Server recognition from `/v1/models` and version endpoints: llama.cpp, Strata, vLLM, Ollama, LM Studio (aliases
+  and image models in the list are skipped). llama.cpp and Strata get the fields of the published rows (`top_k`,
+  `min_p`, `cache_prompt` off, thinking off through `chat_template_kwargs`); other servers get standard fields only. `--server llama|openai` chooses. The fields sent
   are printed and recorded. Answers that come back with reasoning are reported during the run and in the summary.
+- `--standard-sampling` / `--llama-sampling`: the sampling policy for ranked rows (standard fields only, thinking
+  off) or the request of the published rows (also `top_k`, `min_p`). The default stays the published request until
+  one comparison run of the unchanged Qwen4 model under the policy is done (`LLAMA_SAMPLING_DEFAULT` in
+  `langleak_bench/cli.py`).
+- Strata: a looping answer may be asked again inside the server (its reasoning recovery, at temperature >= 1.0 and
+  presence penalty >= 1.5) when that is switched on; such rows say so in their notes.
 - The model name and the label of the row default to the model the server lists; a local file path is cut to its
   file name.
 - `summary.json`: counts with n and an exact 95% range (Clopper-Pearson) for the three columns (`script`, `words`,
@@ -29,11 +35,11 @@ Added
 - Output in `./langleak-results/<name>/` in the current folder. The run file writes loopback and private hosts as
   `local`.
 - `langleak_bench/stamp.py`: a second form of the stamp that hashes what decides the request (prompts file, seeds,
-  presets, the request body of each server mode) and what decides the score (the detector files), without the
-  version number and the code of the runners. Off unless `LANGLEAK_STAMP=2`.
+  the fixed fields of the request body of each server mode; not the sampling presets, which each row records in
+  `sent`) and what decides the score (the detector files), without the version number and the code of the runners. Off unless `LANGLEAK_STAMP=2`.
 - `tests/test_cli.py` against the stand-in server, and two workflows: `tests.yml` (tests from the checkout and from
   the built wheel, Linux and Windows) and `publish.yml` (PyPI by Trusted Publishing on a version tag).
-- `eval/mock_server.py`: answers GET like llama.cpp, vLLM, Ollama or LM Studio; a mode that sends reasoning unless
+- `eval/mock_server.py`: answers GET like llama.cpp, Strata, vLLM, Ollama or LM Studio; a mode that sends reasoning unless
   thinking is switched off; a log of the request bodies.
 
 Unchanged
@@ -45,7 +51,7 @@ Known
 - Under the default stamp, files of 0.3.0 and of 0.2.0 differ in the version field only; `eval/check_submission.py`
   of one version does not take files of the other. Rows are scored again from their text, so the tables are not
   affected.
-- Tried against the stand-in server only. llama.cpp, vLLM, Ollama and LM Studio have not been tried with the
+- Tried against the stand-in server only. llama.cpp, Strata, vLLM, Ollama and LM Studio have not been tried with the
   package yet; how each of the last three switches thinking off is not assumed.
 
 ## 0.2.0

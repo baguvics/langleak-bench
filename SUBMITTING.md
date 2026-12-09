@@ -20,6 +20,11 @@ uvx langleak-bench check langleak-results/<name>/<name>.jsonl --model "Some-Mode
   `cache_prompt` off, thinking off). Other servers get standard fields only; switch thinking off on the server or
   with `--extra`, and check that the block at the end says `thinking: off`. The fields sent are in every row and in
   the run file.
+- Ranked rows use one sampling policy: standard fields only (temperature 0.7, top-p 0.8), thinking off. Until it
+  becomes the default, add `--standard-sampling` on llama.cpp and Strata for a new row; `--llama-sampling` reproduces
+  the published Qwen4 rows. A vendor's own setting can be sent as a second, labelled row.
+- Strata with its reasoning recovery on retries looping answers inside the server at another temperature; say so in
+  `--notes`.
 - A run with `--langs` is partial (`"complete": false` in `summary.json`) and goes only into per-language tables.
 - Send the answer file, its `.run.json` and the `.meta.json` that `check` writes (step 4). `summary.json` is for you:
   the tables are made from the answers, so a number computed on your machine is not taken over.
