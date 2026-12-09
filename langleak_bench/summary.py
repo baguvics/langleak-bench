@@ -139,8 +139,13 @@ def summarise(path, P, prompts_path, tier=None, no_tools=False, run_records=None
     # controls by group: passed, counted, n/a
     groups = collections.defaultdict(lambda: {"passed": 0, "n": 0, "na": 0})
     failed_controls = []
+    refused = 0
     for r in loaded:
         if r.get("kind") != "control":
+            continue
+        if refused_tools(r):   # the server, not the model: not applicable
+            groups[detect.control_group(r["id"])]["na"] += 1
+            refused += 1
             continue
         answered = "text" in r or r.get("tool_calls") or "skipped" in r
         passed, why = tables.check_control(r) if answered else (False, [r.get("error", "no answer")])
@@ -174,7 +179,7 @@ def summarise(path, P, prompts_path, tier=None, no_tools=False, run_records=None
         c["answers"] += 1
         c["cut"] += detect.is_cut(r)
     # requests that failed and were not answered later
-    errors = sum(1 for r in loaded if "error" in r and "text" not in r)
+    errors = sum(1 for r in loaded if "error" in r and "text" not in r and not refused_tools(r))
     # complete: every request of the tier is there, over all languages
     langs = sorted({r["lang"] for r in rows})
     want = expected(P, seeds)
@@ -222,10 +227,27 @@ def summarise(path, P, prompts_path, tier=None, no_tools=False, run_records=None
         "cut": cut,
         "broken": s["broken"],
         "controls": {k: v for k, v in sorted(groups.items())},
+        "tools_refused_by_server": refused,
         "failed_controls": failed_controls,
         "per_language": {k: per[k] for k in sorted(per)},
         "per_1k_words": round(1000 * s["items2"] / max(1, s["words"]), 2),
     }
+
+
+def refused_tools(r):
+    """A tool control that the server refused (not the model): written by the command as skipped with
+    refused_by_server, or, in files of earlier builds, a failed request with such an HTTP error."""
+    if r.get("refused_by_server"):
+        return True
+    err = r.get("error") or ""
+    if "text" in r or not (r.get("check") or {}).get("tool_call") or not err.startswith("HTTP "):
+        return False
+    try:
+        code = int(err.split()[1])
+    except (IndexError, ValueError):
+        return False
+    from langleak_bench import servers
+    return servers.tools_refused(code, err)
 
 
 # ---- the block ------------------------------------------------------------------------------------------------------
@@ -276,6 +298,9 @@ def block(summary):
         f"  server: {_ascii(server.get('kind', 'unknown'))}   sent: {_ascii(sent_txt)}",
         "  ranges: exact 95%, answers taken as independent (at least this wide)",
     ]
+    if s.get("tools_refused_by_server"):
+        lines.append(f"  tools: {s['tools_refused_by_server']} requests refused by the server (n/a, not a model failure); "
+                     "not a submission until tools are on or --no-tools is meant")
     if not s["complete"]:
         lines.append(f"  PARTIAL: {s['missing_requests']} requests missing, {s['failed_requests']} failed; not comparable with full rows")
     if s["set"] != "main15":

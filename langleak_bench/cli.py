@@ -279,9 +279,9 @@ def run(a):
                    system=a.system, max_tokens_field=a.max_tokens_field,
                    no_tools=a.no_tools, quick=a.tier == "quick", retries=a.retries, bench=bench,
                    requests=len(todo), failed=0, skipped=0, response_models={}, system_fingerprints={}, finish_reasons={},
-                   answers_with_reasoning=0, request_example=None)
+                   answers_with_reasoning=0, tools_refused_by_server=0, request_example=None)
     models, prints, reasons = collections.Counter(), collections.Counter(), collections.Counter()
-    errors = reasoning = 0
+    errors = reasoning = tools_refused = 0
     timed = []
     t_start = time.time()
     stopped = None
@@ -319,7 +319,20 @@ def run(a):
                         models[str(servers.short_model(r.get("model")))] += 1
                         prints[str(r.get("system_fingerprint"))] += 1
                 except urllib.error.HTTPError as e:
-                    res = {"error": servers.http_error_text(e.code, e.read().decode("utf8", "replace"))}
+                    body_text = e.read().decode("utf8", "replace")
+                    res = {"error": servers.http_error_text(e.code, body_text)}
+                    if it.get("tools") and servers.tools_refused(e.code, body_text):
+                        # the server cannot take tool calls: not applicable, like --no-tools, and marked so that
+                        # eval/check_submission.py does not take the row for a deliberate --no-tools run
+                        f.write(json.dumps(dict(base_row, skipped="no-tools", refused_by_server=res["error"]),
+                                           ensure_ascii=False) + "\n")
+                        f.flush()
+                        run_rec["skipped"] += 1
+                        tools_refused += 1
+                        if tools_refused == 1:
+                            clear_line()
+                            print("   NOTE: " + servers.TOOLS_HINT)
+                        continue
                 except (OSError, KeyError, ValueError, IndexError, TypeError) as e:
                     res = {"error": f"{type(e).__name__} {e}"[:300]}
                 errors += "error" in res
@@ -346,6 +359,7 @@ def run(a):
     clear_line()
     run_rec.update(failed=errors, response_models=dict(models), system_fingerprints=dict(prints),
                    finish_reasons=dict(reasons), answers_with_reasoning=reasoning, stopped=stopped,
+                   tools_refused_by_server=tools_refused,
                    minutes=round((time.time() - t_start) / 60, 2),
                    finished=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     cut, lines = R.cut_report(out_path, P["max_tokens"])
@@ -356,6 +370,8 @@ def run(a):
         print(line)
     if errors:
         print(f"   {errors} requests failed; run the same command again to repeat only those")
+    if tools_refused:
+        print(f"   {tools_refused} tool controls refused by the server: " + servers.TOOLS_HINT)
     if stopped:
         print(f"   {stopped}: the same command continues where this run stopped")
     return out_path, stopped
@@ -411,7 +427,9 @@ def score(path, tier=None, no_tools=False, quiet=False):
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf8", newline="\n") as f:
         f.write(json.dumps(summ, ensure_ascii=False, indent=1) + "\n")
     detect.NO_TOOLS = no_tools
-    rep = report_with_parse_check(detect.load([path], summ["seeds"]))
+    rows = [dict({k: v for k, v in r.items() if k != "error"}, skipped="no-tools", refused_by_server=r["error"])
+            if "error" in r and S.refused_tools(r) else r for r in detect.load([path], summ["seeds"])]
+    rep = report_with_parse_check(rows)   # a tool request the server refused is n/a there too, as in summary.json
     with open(os.path.join(out_dir, "REPORT.md"), "w", encoding="utf8", newline="\n") as f:
         f.write(f"Report of the detector for {os.path.basename(path)}, {summ['tier']} tier ({summ['seeds']} seed(s)). "
                 "A control that asks for code passes only when its Python also parses (eval/code_check.py), as in the "

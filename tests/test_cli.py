@@ -17,6 +17,8 @@ Also runs under pytest. What is checked:
   - the 20-minute question does not block a run without a terminal;
   - --out DIR writes to DIR/<name>/; REPORT.md counts code controls with the parse check, like summary.json;
   - every request sends User-Agent langleak-bench/<version>; a 403 "error code: 1010" is explained;
+  - a server that refuses tool calls (vLLM without its tool options): tool controls n/a, check refuses the run
+    unless --no-tools is said, and turning tools on asks only them;
   - a request that fails makes the run partial (not a smaller tier); the same command then asks only it;
   - score --tier quick of a ranked file scores 90 answers;
   - stamp 2 only with LANGLEAK_STAMP=2.
@@ -232,6 +234,32 @@ def test_user_agent():
             r = cli(["--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--name", "b"], tmp)
             assert r.returncode != 0 and "Cloudflare error 1010" in r.err, r.err[-600:]
             assert "/v1/models refused" in r.out, r.out[:600]
+
+
+def test_server_refuses_tools():
+    """vLLM without its tool options answers every tool request with HTTP 400: the tool controls are n/a, the run
+    says why, check refuses it unless --no-tools is said, and with tools on the same command asks only them."""
+    with tempfile.TemporaryDirectory() as tmp:
+        with Mock(kind="vllm", MOCK_NO_TOOLS="1") as m:
+            r = cli(["--base-url", m.url, "--pause", "0", "--name", "v"], tmp)
+            assert r.returncode == 0, r.err[-800:]
+            assert "refused tool calls" in r.out and "--enable-auto-tool-choice" in r.out and "requests failed" not in r.out
+        folder = os.path.join(tmp, "langleak-results", "v")
+        s = json.load(open(os.path.join(folder, "summary.json"), encoding="utf8"))
+        assert s["controls"]["tools"] == {"passed": 0, "n": 0, "na": 12} and s["tools_refused_by_server"] == 12
+        assert s["complete"] and s["failed_requests"] == 0 and "refused by the server" in r.out
+        path = os.path.join(folder, "v.jsonl")
+        c = cli(["check", path, "--model", "m", "--server", "vllm"], tmp)
+        assert c.returncode != 0 and "refused by the server" in c.out, c.out[-600:]
+        c = cli(["check", path, "--model", "m", "--server", "vllm", "--no-tools"], tmp)
+        assert c.returncode == 0, c.out[-600:]
+        with Mock(kind="vllm") as m:   # tools turned on: only the 12 tool controls are asked
+            r = cli(["--base-url", m.url, "--pause", "0", "--name", "v"], tmp)
+            assert r.returncode == 0 and "242 requests, 12 to do" in r.out, r.out[:400]
+        s = json.load(open(os.path.join(folder, "summary.json"), encoding="utf8"))
+        assert s["controls"]["tools"]["n"] == 12 and s["tools_refused_by_server"] == 0
+        c = cli(["check", path, "--model", "m", "--server", "vllm"], tmp)
+        assert c.returncode == 0, c.out[-600:]
 
 
 def test_failed_requests_make_partial():

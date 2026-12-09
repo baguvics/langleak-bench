@@ -34,6 +34,10 @@ Added
   tables, `summary.json` and the block do.
 - A short block at the end, pure ASCII: counts with ranges, controls as k/n, version, tier, thinking state, the
   server and the fields sent.
+- A server that refuses tool calls (vLLM started without `--enable-auto-tool-choice --tool-call-parser ...` answers
+  HTTP 400): the tool controls are "n/a", not failed; the run prints why and how to turn tools on, and
+  `eval/check_submission.py` refuses such a file unless `--no-tools` is given. With tools turned on, the same command
+  asks only those controls; a skipped control answered later counts once.
 - Every request (the server probe too) sends `User-Agent: langleak-bench/<version>`: Cloudflare in front of a
   rented pod refuses the default Python agent with HTTP 403 "error code: 1010", which the error message now explains.
 - Output in `./langleak-results/<name>/` in the current folder (`--out DIR`: `DIR/<name>/`, one folder per name). The run file writes loopback and private hosts as

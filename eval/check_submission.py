@@ -162,6 +162,15 @@ def main():
                 problems.append(f"line {n}: missing or wrong type: {', '.join(bad)}")
                 continue
             rows.append(r)
+    # a control that was skipped and asked again later (tools turned on, or a run without --no-tools after one
+    # with it): the answer counts, the skipped row does not
+    asked = {(r["id"], r["seed"]) for r in rows if "skipped" not in r}
+    rows = [r for r in rows if "skipped" not in r or (r["id"], r["seed"]) not in asked]
+    refused = [r for r in rows if r.get("refused_by_server")]
+    if refused and not a.no_tools:
+        problems.append(f"{len(refused)} tool controls were refused by the server ({refused[0]['refused_by_server'][:120]}). "
+                        "Turn tool calls on in the server (vLLM: --enable-auto-tool-choice --tool-call-parser hermes) "
+                        "and run the same command again, or give --no-tools here if this model is run without tools")
     answered = {(r["id"], r["seed"]) for r in rows}
     problems += [f"line {n}: a failed request ({i}) that was not answered later; run the same command again to repeat it"
                  for n, i, sd in failed if (i, sd) not in answered]

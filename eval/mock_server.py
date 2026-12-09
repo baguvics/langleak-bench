@@ -22,7 +22,8 @@ list owned by "llamacpp", /props with a build string; the listed id is a file pa
 or "two" (a model list with two models). The environment variable MOCK_LOG names a file that gets every request
 body as one JSON line; MOCK_FAIL_EVERY=N refuses every Nth request after the fifth with HTTP 400; MOCK_UA_LOG
 names a file that gets the method, path and User-Agent of every request; MOCK_BLOCK_UA=prefix refuses every
-request whose User-Agent starts with it, with HTTP 403 and "error code: 1010", as Cloudflare does.
+request whose User-Agent starts with it, with HTTP 403 and "error code: 1010", as Cloudflare does; MOCK_NO_TOOLS=1
+refuses every request with tools with HTTP 400, as vLLM started without --enable-auto-tool-choice does.
 """
 import os
 import json
@@ -33,6 +34,7 @@ MODE = sys.argv[2] if len(sys.argv) > 2 else "leaky"
 KIND = sys.argv[3] if len(sys.argv) > 3 else None
 LOG = os.environ.get("MOCK_LOG")
 UA_LOG = os.environ.get("MOCK_UA_LOG")   # a file that gets the User-Agent of every request, one per line
+NO_TOOLS = os.environ.get("MOCK_NO_TOOLS")   # refuse requests with tools as vLLM does without its tool options
 BLOCK_UA = os.environ.get("MOCK_BLOCK_UA")   # refuse requests whose User-Agent starts with this, as Cloudflare does
 FAIL_EVERY = int(os.environ.get("MOCK_FAIL_EVERY") or 0)   # every Nth request after the fifth gets HTTP 400
 POSTS = [0]
@@ -102,6 +104,10 @@ class H(BaseHTTPRequestHandler):
         if LOG:
             with open(LOG, "a", encoding="utf8") as f:
                 f.write(json.dumps(body, ensure_ascii=False) + "\n")
+        if NO_TOOLS and body.get("tools"):
+            return self._send({"error": {"message": '"auto" tool choice requires --enable-auto-tool-choice and '
+                                                    '--tool-call-parser to be set', "type": "BadRequestError",
+                                         "code": 400}}, 400)
         POSTS[0] += 1
         if FAIL_EVERY and POSTS[0] > 5 and POSTS[0] % FAIL_EVERY == 0:
             return self._send({"error": {"message": "refused by the stand-in"}}, 400)

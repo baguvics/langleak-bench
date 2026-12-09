@@ -44,6 +44,17 @@ def http_error_text(code, body):
     return text
 
 
+TOOLS_HINT = ("the server refused tool calls; the tool controls are not applicable (neither passed nor failed). "
+              "Turn tool calls on in the server (vLLM: --enable-auto-tool-choice --tool-call-parser hermes) and run "
+              "the same command again to ask only them, or run with --no-tools if the model has no tool calls")
+
+
+def tools_refused(code, body):
+    """A request with tools was answered with a client error that is about tools: the server, not the model,
+    cannot take tool calls (vLLM without --enable-auto-tool-choice: HTTP 400 '"auto" tool choice requires ...')."""
+    return code in (400, 404, 422, 501) and "tool" in str(body).lower()
+
+
 LAST_ERRORS = {}   # path -> why the probe got no answer there; printed when no server kind was found
 
 
