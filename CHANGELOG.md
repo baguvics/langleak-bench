@@ -1,0 +1,58 @@
+# Changelog
+
+The version in `VERSION` is the version of the benchmark and of the package. The section "Versions" of the README
+says what a version change means for the comparability of results.
+
+## 0.3.0
+
+The benchmark as a package with one command. Prompts, seeds, token limits and detector are those of 0.2.0.
+
+Added
+- `langleak-bench` (PyPI name `langleak-bench`; `uvx langleak-bench --base-url URL --quick`). The bare command asks
+  and scores; `run`, `score` and `check` do one step each. `check` is `eval/check_submission.py`.
+- Tiers by seed over all 90 prompts of the main set: quick (1 seed, 121 requests), ranked (2 seeds, 242, the
+  default), full (6 seeds, 726). They nest: a bigger tier in the same folder asks only what is missing.
+- Timing: the first requests of each kind are asked first and timed; the expected time is printed, and above about
+  20 minutes the command asks before it goes on (`--yes` does not ask; without a terminal it goes on).
+- Server recognition from `/v1/models` and version endpoints: llama.cpp, vLLM, Ollama, LM Studio. llama.cpp gets the
+  fields of the published rows (`top_k`, `min_p`, `cache_prompt` off, thinking off through
+  `chat_template_kwargs`); other servers get standard fields only. `--server llama|openai` chooses. The fields sent
+  are printed and recorded. Answers that come back with reasoning are reported during the run and in the summary.
+- The model name and the label of the row default to the model the server lists; a local file path is cut to its
+  file name.
+- `summary.json`: counts with n and an exact 95% range (Clopper-Pearson) for the three columns (`script`, `words`,
+  `thread`), `cut`, `broken`, controls by group (passed, n, n/a), `per_language`, `bench`, `tier`, `set`,
+  `complete` (false with `--langs` or missing requests), `model`, `server`, `thinking`, `sampling_sent`. There is no
+  single leak rate.
+- A short block at the end, pure ASCII: counts with ranges, controls as k/n, version, tier, thinking state, the
+  server and the fields sent.
+- Output in `./langleak-results/<name>/` in the current folder. The run file writes loopback and private hosts as
+  `local`.
+- `langleak_bench/stamp.py`: a second form of the stamp that hashes what decides the request (prompts file, seeds,
+  presets, the request body of each server mode) and what decides the score (the detector files), without the
+  version number and the code of the runners. Off unless `LANGLEAK_STAMP=2`.
+- `tests/test_cli.py` against the stand-in server, and two workflows: `tests.yml` (tests from the checkout and from
+  the built wheel, Linux and Windows) and `publish.yml` (PyPI by Trusted Publishing on a version tag).
+- `eval/mock_server.py`: answers GET like llama.cpp, vLLM, Ollama or LM Studio; a mode that sends reasoning unless
+  thinking is switched off; a log of the request bodies.
+
+Unchanged
+- `eval/run_any.py`, `eval/run_eval.py`, `eval/detect.py` and the other scripts; the command builds the same
+  request as `eval/run_any.py` for the same options (tested request by request). `eval/run_any.py --quick` keeps its
+  old meaning (two prompts per language).
+
+Known
+- Under the default stamp, files of 0.3.0 and of 0.2.0 differ in the version field only; `eval/check_submission.py`
+  of one version does not take files of the other. Rows are scored again from their text, so the tables are not
+  affected.
+- Tried against the stand-in server only. llama.cpp, vLLM, Ollama and LM Studio have not been tried with the
+  package yet; how each of the last three switches thinking off is not assumed.
+
+## 0.2.0
+
+A revised detector and runner after an independent audit, token limits 1,000 / 3,300 / 2,100 (were 500 / 1,100 /
+700), and a table across models with three columns. See "Version 0.2.0" in the README.
+
+## 0.1.0
+
+First release: 15 languages, 90 prompts, 31 controls, the detector, the first model measured (Qwen4-35B-A3B).

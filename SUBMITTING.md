@@ -6,6 +6,28 @@ somebody typed.
 
 ## 1. Run
 
+### With the command `langleak-bench`
+
+```
+uvx langleak-bench --base-url http://127.0.0.1:8080 --tier ranked
+uvx langleak-bench check langleak-results/<name>/<name>.jsonl --model "Some-Model-8B, Q4_K_M" --server "llama.cpp b1234"
+```
+
+- The ranked tier (two seeds, 242 requests) is the least a submission needs; `--tier full` (six seeds) is welcome.
+  A quick run is for a first look and is not accepted: `check` asks for two repeats per prompt. A quick run can be
+  completed later: the same command with `--tier ranked` in the same folder asks only the missing seed.
+- The command recognises llama.cpp and then sends the fields the published rows were made with (`top_k`, `min_p`,
+  `cache_prompt` off, thinking off). Other servers get standard fields only; switch thinking off on the server or
+  with `--extra`, and check that the block at the end says `thinking: off`. The fields sent are in every row and in
+  the run file.
+- A run with `--langs` is partial (`"complete": false` in `summary.json`) and goes only into per-language tables.
+- Send the answer file, its `.run.json` and the `.meta.json` that `check` writes (step 4). `summary.json` is for you:
+  the tables are made from the answers, so a number computed on your machine is not taken over.
+- Everything below holds for the command as well: it builds the same requests as `eval/run_any.py` and takes the
+  same options (`--model`, `--key-env`, `--no-tools`, `--system`, `--extra`, `--max-tokens-field`, `--path`).
+
+### With the scripts of this repository
+
 Against any server that speaks the OpenAI chat API:
 
 ```

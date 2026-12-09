@@ -7,6 +7,67 @@ the text. Example from the first model measured (German answer, unchanged model)
 
 ## Quick start
 
+<!-- package: start -->
+### One command
+
+With [uv](https://docs.astral.sh/uv/) and a running server with an OpenAI-compatible chat API (llama.cpp, vLLM,
+Ollama, LM Studio, a hosted API):
+
+```
+uvx langleak-bench --base-url http://127.0.0.1:8080 --quick
+```
+
+It asks the quick tier, scores it and prints a short block to share:
+
+```
+langleak-bench 0.3.0  quick (90 answers, 1 seed)   model: my-model
+  script-level or broken       4 / 90   (1.2-11.0%)
+  + foreign words              9 / 90   (4.7-18.1%)
+  thread rule                 12 / 90   (7.1-22.1%)
+  controls   code 5/5  language 15/15  names 5/5  tools 6/6
+  cut by the token limit   0        thinking: off
+  server: llama.cpp   sent: min_p 0, temperature 0.7, top_k 20, top_p 0.8
+  ranges: exact 95%, answers taken as independent (at least this wide)
+  quick tier: wide range. Two seeds (--tier ranked) for a row that can be ranked.
+```
+
+(The numbers above show the format; they are not a measured model.) Everything goes to
+`./langleak-results/<name>/` in the current folder: the answers, the run record, `summary.json` (counts and ranges
+per column, controls by group, per language) and the detector's full report.
+
+| Tier | Seeds | Requests | What it is for |
+|---|---:|---:|---|
+| `--quick` (`--tier quick`) | 1 | 121 (90 answers, 31 controls) | a first look; the range is wide |
+| `--tier ranked` (default) | 2 | 242 | a row that can be [submitted](SUBMITTING.md) and compared |
+| `--tier full` | 6 | 726 | the six-seed tables |
+
+The tiers nest: the seed of a request depends only on the prompt and the repeat, so `--tier ranked` after a quick
+run in the same folder asks only the 121 requests of seed 2.
+
+**Quick means fewer requests, not a fixed time.** The time depends on the model's size, the hardware, the length of
+the answers and whether the model thinks. The command times its first requests and prints the expected time; above
+about 20 minutes it asks before it goes on (`--yes` does not ask). For scale: Qwen4-35B-A3B (IQ4_XS, one consumer
+GPU, thinking off) writes about 44 thousand tokens for the quick tier, about 7 minutes there, and about 14 minutes
+for the ranked tier. With thinking on the same tier can take several times as long.
+
+- **The server.** llama.cpp is recognised from its model list; the request then carries what the published rows
+  carried: `top_k` and `min_p`, `cache_prompt` off and thinking switched off through `chat_template_kwargs`. Every
+  other server gets the standard fields only (temperature 0.7, top-p 0.8); `--server llama` or `--server openai`
+  chooses. Thinking has to be off: the token limits leave no room for reasoning and the detector scores the answer
+  text only. For servers other than llama.cpp switch it off on the server or with `--extra`; the command says so
+  when answers come back with reasoning. The fields sent are printed before the first request and recorded.
+- `--model` where the server lists several models, `--key-env NAME` for a hosted API (the key is read from that
+  environment variable and written nowhere), `--no-tools` for a model without tool calls, `--langs ru,de` for a
+  partial run (marked partial, never ranked). `langleak-bench --help` lists the rest.
+- `langleak-bench run`, `langleak-bench score <folder>` and `langleak-bench check <file> --model ... --server ...`
+  do one step each; `check` is the submission check of [SUBMITTING.md](SUBMITTING.md).
+- Without uv: `pip install langleak-bench`, then the same command without `uvx`. From a clone of this repository:
+  `python -m langleak_bench ...`.
+- The run file writes a loopback or private host as `local`. Nothing is sent anywhere but to the server you name.
+<!-- package: end -->
+
+### From a clone, without installing anything
+
 You need Python 3 and a running server with an OpenAI-compatible chat API. Nothing is installed.
 
 ```
@@ -22,7 +83,7 @@ python -X utf8 eval/detect.py out/my-model/*.jsonl --show 2
   (the two development rows below) and the stand-in server of this repository; no other server was tried.
 - `--quick` sends 91 requests and is a smoke test: its numbers do not compare with anything. Without it the run
   sends 242 requests (about 15 minutes for the first model measured) and can be [sent in](SUBMITTING.md).
-- A one-command install (`pip`, `uvx`) is planned and does not exist yet.
+- The command `langleak-bench` above does the same in one step, with the tiers instead of this `--quick`.
 
 What comes out, here for the published file of the unchanged first model (six repeats, version 0.2.0): the last
 row of the first table, the row of the controls, one line of flagged fragments.
@@ -230,6 +291,7 @@ settings, a second detector, side effects of the fixes, limits, and how each num
 | `eval/make_reference.py`, `results/reference/` | the reference row: text written by people (Wikipedia) in the format of a result file, and the script that fetches it | Python |
 | `eval/code_check.py` | the parse check for answers that were asked for code; part of the control score in the tables | Python |
 | `eval/run_any.py` | the runner for any OpenAI-compatible server | a running server |
+| `langleak_bench/`, `pyproject.toml`, `tests/test_cli.py` | the command `langleak-bench` (run, score, check, tiers, `summary.json`) around the runner and the detector, its package build and its test against the stand-in server; the wheel holds the files of the stamp unchanged and no results | a running server |
 | `eval/mock_server.py`, `eval/test_runner.py`, `eval/test_columns.py` | a stand-in server and the test of the runner against it (retries, a model without tools, what a hosted API returns, cut answers); the test of the three columns and of the cut code control | Python |
 | `eval/run_eval.py`, `eval/variants.json` | the runner behind the Qwen4 results: starts one llama-server per variant from `local.json` | llama.cpp |
 | `eval/tables.py`, `eval/tables.json`, `eval/intervals.py`, `eval/by_topic.py` | tables from result files, with intervals by prompt and paired tests; the same answers by topic and by language | Python |
@@ -259,6 +321,16 @@ One thing changed inside 0.1.0: since 2026-12-08 the table step counts a control
 if its Python parses (`eval/code_check.py`). The prompts, the seeds and the detector are the same, so the stamp and
 every leak number are unchanged, and the published answers were counted again from their text. Control counts
 printed before that date are not comparable with those printed now.
+
+### Version 0.3.0
+
+The benchmark as a package: `uvx langleak-bench --base-url ... --quick`. The prompts, the seeds, the token limits
+and the detector are those of 0.2.0, and so is every request for the same options. The tiers are new (quick, ranked,
+full by the number of seeds) and so are `summary.json` and the block. The stamp still holds the version number
+and the hashes of the runner files, so a file of 0.3.0 and one of 0.2.0 carry different stamps although nothing
+that decides a request or a score changed; `eval/check_submission.py` therefore takes 0.3.0 files only. A form of the
+stamp that hashes only what decides the request and the score is in `langleak_bench/stamp.py`, switched off
+(`LANGLEAK_STAMP=2`). [CHANGELOG.md](CHANGELOG.md) lists the changes.
 
 ### Version 0.2.0
 
