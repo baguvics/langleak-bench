@@ -1,0 +1,5 @@
+Benchmark 0.2.0 (token limits 1,000 / 3,300 / 2,100): the 15 rows of the six-seed main table, asked again on 2026-12-09 with the same model file, adapters, server arguments, prompts and seeds as the 0.1.0 files, 726 requests a row, one server launch per row. Every row carries the stamp of 0.2.0 (the field bench).
+main/: the unchanged model (stock), the preview adapter (lora_orpo), the second adapter (lora_orpo2), adapter v1.0 (lora_orpo3), LPFchan's LoRA v3.1 (lora_lpfchan31), Ungarbled v1 (lora_ungarbled), and their stacks.
+lpfchan_v32/: LPFchan's LoRA v3.2 (file sha256 b126f7b39ce909caab34ba9ab9eb5eb5d69d360bbd56f5367326f49e48979554) alone and with adapter v1.0. The field "variant" and the file names say lora_lpfchan31, because the v3.2 file was put under that key of the settings file.
+u2/: Ungarbled v2 (file sha256 290c38f0249431bb20f4caa1effa7fcc408bf4ed6ad60623c1ad13c8e31e5c76) under the variant name lora_ungarbled, for the same reason.
+Against the 0.1.0 files: of the answers that had ended by themselves, 10,506 of 10,521 are identical character for character (text, tool name and arguments); the answers that had been cut by the old limits are longer.

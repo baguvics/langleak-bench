@@ -1,9 +1,9 @@
 {
  "about": "Code controls (development set): requests for a Python function with comments in the language of the request, on four tasks that no training request (train/instructions_code.json), no control of eval/prompts.json and no sealed set uses. Scored like the code controls of eval/prompts.json, and with eval/code_check.py: every Python block of the answer must parse, and no function may be called under a name that the answer does not define. A development set: it may be looked at while an adapter is chosen. Written for this repository.",
  "max_tokens": {
-  "short": 500,
-  "long": 1100,
-  "control": 700
+  "short": 1000,
+  "long": 3300,
+  "control": 2100
  },
  "languages": {},
  "tools": {},

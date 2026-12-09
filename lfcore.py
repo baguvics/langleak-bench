@@ -1,6 +1,7 @@
 """Shared helpers: Unicode script classes, language table, token classes, local config.
 
-Everything here is pure Python (standard library only) so the detector and the tools run anywhere.
+Everything here is pure Python (standard library only) so the detector and the tools run anywhere. The one data
+file is han_forms.txt next to this file.
 """
 import json
 import os
@@ -78,7 +79,8 @@ def scripts_in(text):
 #   "leak"     - any Han character is a leak (non-CJK languages, Korean)
 #   "jis"      - a Han character outside JIS X 0208 (not encodable in cp932) is a leak (Japanese)
 #   "big5"     - a Simplified-only character is a leak (Traditional Chinese)
-#   "native"   - never a leak (Simplified Chinese)
+#   "native"   - never a leak by this table (Simplified Chinese; the detector judges Traditional-only forms there
+#                with the mode "gb" of han_is_leak)
 LANGS = {
     "ru":      dict(name="Russian",             native={"cyrillic"},        spaces=True,  han="leak"),
     "uk":      dict(name="Ukrainian",           native={"cyrillic"},        spaces=True,  han="leak"),
@@ -99,11 +101,21 @@ LANGS = {
     "zh-Hant": dict(name="Traditional Chinese", native={"han"},             spaces=False, han="big5"),
 }
 
-try:  # optional: exact Simplified/Traditional test, the same one yi-sudo/qwen4-langfix uses
-    import opencc as _opencc
-    _S2T = _opencc.OpenCC("s2t")
-except Exception:  # noqa: BLE001
-    _S2T = None
+def _han_forms():
+    """The two character sets of han_forms.txt: Simplified-only and Traditional-only forms."""
+    out = {}
+    with open(os.path.join(ROOT, "han_forms.txt"), encoding="utf8") as f:
+        for line in f:
+            if not line.startswith("#") and " " in line:
+                name, chars = line.rstrip("\n").split(" ", 1)
+                out[name] = frozenset(chars)
+    return out["simplified"], out["traditional"]
+
+
+# Which Han characters are Simplified-only or Traditional-only is read from a table in this repository, so the
+# detector needs no package and gives the same counts on every machine. The table was derived from OpenCC (see the
+# head of han_forms.txt); eval/check_han_forms.py compares it with an installed OpenCC.
+SIMPLIFIED_ONLY, TRADITIONAL_ONLY = _han_forms()
 
 
 def _enc(ch, codec):
@@ -123,18 +135,18 @@ def _big5_level1(ch):
 
 
 def han_is_leak(ch, mode):
-    """Is this Han character foreign for a language with the given han mode?"""
+    """Is this Han character foreign for a language with the given han mode?
+    "gb" (a Simplified Chinese answer, used by the detector when its rule is on): a Traditional-only form that
+    GB 2312 does not hold."""
     if mode == "leak":
         return True
     if mode == "native":
         return False
-    if _S2T is not None:
-        simplified = _S2T.convert(ch) != ch
-        if mode == "big5":
-            return simplified and not _big5_level1(ch)
-        return simplified and not _enc(ch, "cp932")
-    # no OpenCC: a character missing from the national code page is taken as a foreign form
-    return not _enc(ch, "cp950" if mode == "big5" else "cp932")
+    if mode == "gb":
+        return ch in TRADITIONAL_ONLY and not _enc(ch, "gb2312")
+    if mode == "big5":
+        return ch in SIMPLIFIED_ONLY and not _big5_level1(ch)
+    return ch in SIMPLIFIED_ONLY and not _enc(ch, "cp932")
 
 
 # ---- token classes (for logit_bias files, LoRA masks and vocabulary statistics) --------------------------------------

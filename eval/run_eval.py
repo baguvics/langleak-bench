@@ -98,6 +98,53 @@ def build_items(P, langs, kinds, seeds, quick):
 
 
 THINK_EXTRA_TOKENS = 4000
+CUT_SHARE_LOUD = 0.02    # more than this share of the answers of a kind ended at the token limit: say so loudly
+CUT_SPELLINGS = ("length", "max_tokens", "max_output_tokens", "model_length")
+
+
+def norm_finish(reason):
+    """finish_reason as the scripts read it: every spelling of "the token limit ended the answer" becomes "length"."""
+    return "length" if str(reason or "").lower() in CUT_SPELLINGS else reason
+
+
+def cut_report(path, limits=None):
+    """Answers of a result file that ended at the token limit, per kind. Returns (dict for the run record, lines to
+    print). The lines are a banner when more than CUT_SHARE_LOUD of the answers of a kind were cut: the limits of
+    this version then do not fit the model's tokeniser (or the model does not stop), and the row must say so."""
+    last = {}
+    with open(path, encoding="utf8") as f:
+        for line in f:
+            if line.strip():
+                r = json.loads(line)
+                if "error" not in r and "skipped" not in r:
+                    last[(r["id"], r["seed"])] = r
+    n, cut, langs = {}, {}, {}
+    for r in last.values():
+        k = r["kind"]
+        n[k] = n.get(k, 0) + 1
+        if norm_finish(r.get("finish_reason")) == "length":
+            cut[k] = cut.get(k, 0) + 1
+            langs.setdefault(k, {})
+            langs[k][r["lang"]] = langs[k].get(r["lang"], 0) + 1
+    rec = {k: dict(answers=n[k], cut=cut.get(k, 0), by_language=langs.get(k, {})) for k in sorted(n)}
+    loud = [k for k in rec if rec[k]["cut"] > CUT_SHARE_LOUD * rec[k]["answers"]]
+    lines = []
+    if loud:
+        bar = "!" * 100
+        lines += [bar, "!!  ANSWERS CUT BY THE TOKEN LIMIT"]
+        for k in loud:
+            where = ", ".join(f"{lang} {c}" for lang, c in sorted(rec[k]["by_language"].items(), key=lambda x: -x[1]))
+            lines.append(f"!!  {k}: {rec[k]['cut']} of {rec[k]['answers']} ({100 * rec[k]['cut'] / rec[k]['answers']:.1f}%)"
+                         + (f", limit {limits[k]} tokens" if limits and k in limits else "") + f"; by language: {where}")
+        lines += [f"!!  More than {100 * CUT_SHARE_LOUD:.0f}% of the answers of a kind did not end by themselves. Either this "
+                  "model's tokeniser needs",
+                  "!!  more tokens per word than the limits of this version allow for, or the model does not stop. A cut "
+                  "answer is scored as it",
+                  "!!  is, and a cut control that asks for code is not scored. Say so next to the row; do not compare it "
+                  "silently.", bar]
+    elif any(v["cut"] for v in rec.values()):
+        lines.append("   cut by the token limit: " + ", ".join(f"{k} {v['cut']}/{v['answers']}" for k, v in rec.items() if v["cut"]))
+    return rec, lines
 
 
 def lead_messages(v, lang, shots):
@@ -135,7 +182,8 @@ def ask(base, item, P, sampling, extra, think, lead=()):
     m = ch["message"]
     tm = r.get("timings") or {}
     return dict(text=m.get("content") or "", reasoning=m.get("reasoning_content") or "", tool_calls=m.get("tool_calls") or [],
-                finish_reason=ch.get("finish_reason"), n_tokens=tm.get("predicted_n") or (r.get("usage") or {}).get("completion_tokens"),
+                finish_reason=norm_finish(ch.get("finish_reason")),
+                n_tokens=tm.get("predicted_n") or (r.get("usage") or {}).get("completion_tokens"),
                 tok_s=tm.get("predicted_per_second"), secs=round(time.time() - t0, 2))
 
 
@@ -254,6 +302,8 @@ def main():
                         f.flush()
                         print(f"   {n}/{len(todo)} {it['id']} {r.get('error') or str(r.get('n_tokens')) + ' tok'}", end="\r")
                 print()
+                for line in cut_report(out_path, None if a.think else P["max_tokens"])[1]:
+                    print(line)
         finally:
             if proc and proc.poll() is None:
                 gpu_now, ram = gpu_used_mib(), process_ram_mib(proc.pid)

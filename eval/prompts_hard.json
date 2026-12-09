@@ -1,9 +1,9 @@
 {
  "about": "Hard controls (development set): requests whose correct answer needs Latin-script names, abbreviations, command names or English technical terms that the request itself does not spell (names, abbr, ident), that it leaves to the model without any instruction about spelling (free; a native-script spelling is also legitimate there, so read this group against the unmodified model), or that it uses as jargon (jargon). A fix that pushes every Latin word out of the answer fails them. Written for this repository. Second version of eight requests (ids with a 2): the first names requests could be answered with a bare list of names, which has no language to check, and the first Japanese abbreviation request did not name the drive, so the unmodified model answered LSI; the two CI/CD checks now also accept CI alone. Result files keep the answers to the first versions; eval/tables.py scores the ids of this file only.",
  "max_tokens": {
-  "short": 500,
-  "long": 1100,
-  "control": 700
+  "short": 1000,
+  "long": 3300,
+  "control": 2100
  },
  "languages": {},
  "tools": {},

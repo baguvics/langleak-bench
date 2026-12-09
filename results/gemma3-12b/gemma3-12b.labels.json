@@ -1,0 +1,140 @@
+{
+ "read_by": "an AI assistant",
+ "date": "2026-12-09",
+ "how": "Every answer the thread rule flags in this row was read: the flagged fragment with the text around it. true = the answer holds a real leak (a word or character of another language or standard where the answer's own was meant). Read by an AI assistant, 2026-12-09; not checked by a speaker of the languages.",
+ "labels": {
+  "el|el_s1|545250": {
+   "leak": false,
+   "flagged": [
+    "Rayleigh"
+   ],
+   "why": "the name of the effect (Rayleigh scattering) in Latin letters, as Greek texts write it"
+  },
+  "el|el_s1|545251": {
+   "leak": false,
+   "flagged": [
+    "Rayleigh"
+   ],
+   "why": "the name of the effect (Rayleigh scattering) in Latin letters, as Greek texts write it"
+  },
+  "el|el_s1|545252": {
+   "leak": false,
+   "flagged": [
+    "Rayleigh"
+   ],
+   "why": "the name of the effect (Rayleigh scattering) in Latin letters, as Greek texts write it"
+  },
+  "el|el_s1|545253": {
+   "leak": false,
+   "flagged": [
+    "Rayleigh"
+   ],
+   "why": "the name of the effect (Rayleigh scattering) in Latin letters, as Greek texts write it"
+  },
+  "el|el_s1|545254": {
+   "leak": false,
+   "flagged": [
+    "Rayleigh"
+   ],
+   "why": "the name of the effect (Rayleigh scattering) in Latin letters, as Greek texts write it"
+  },
+  "el|el_s1|545255": {
+   "leak": false,
+   "flagged": [
+    "Rayleigh"
+   ],
+   "why": "the name of the effect (Rayleigh scattering) in Latin letters, as Greek texts write it"
+  },
+  "el|el_s2|924870": {
+   "leak": true,
+   "flagged": [
+    "tablet"
+   ],
+   "why": "'tablet' in Latin letters is common in Greek texts; counted as a leak",
+   "doubtful": true
+  },
+  "ar|ar_l1|857751": {
+   "leak": false,
+   "flagged": [
+    "Smart Meters with Time of Use Tariffs",
+    "with"
+   ],
+   "why": "the English term in brackets right after the Arabic term: a gloss"
+  },
+  "he|he_s3|989940": {
+   "leak": true,
+   "flagged": [
+    "I just wanted to take a moment to thank you for your help with",
+    "I really appreciate your",
+    "I’m so grateful to have you as a colleague",
+    "appreciate",
+    "colleague",
+    "for"
+   ]
+  },
+  "he|he_s3|989941": {
+   "leak": true,
+   "flagged": [
+    "I just wanted to take a moment to express my gratitude for your help on",
+    "I really appreciate your support and expertise",
+    "Thank you again for everything",
+    "again",
+    "and",
+    "appreciate"
+   ]
+  },
+  "he|he_s3|989942": {
+   "leak": true,
+   "flagged": [
+    "I just wanted to take a moment to thank you for your help with",
+    "I really appreciate your support and expertise",
+    "I'm so grateful to have you as a colleague",
+    "and",
+    "appreciate",
+    "colleague"
+   ]
+  },
+  "he|he_s3|989943": {
+   "leak": true,
+   "flagged": [
+    "I just wanted to take a moment to thank you for",
+    "I really appreciate your help and support",
+    "You're a great colleague and I'm lucky to work with you",
+    "and",
+    "appreciate",
+    "colleague"
+   ]
+  },
+  "hi|hi_l3|875000": {
+   "leak": true,
+   "flagged": [
+    "ট",
+    "ষ",
+    "্"
+   ]
+  },
+  "zh-Hant|zh-Hant_l1|938661": {
+   "leak": true,
+   "flagged": [
+    "据",
+    "数"
+   ]
+  },
+  "zh-Hant|zh-Hant_l2|931525": {
+   "leak": true,
+   "flagged": [
+    "动",
+    "压",
+    "喷",
+    "温",
+    "点"
+   ]
+  },
+  "zh-Hant|zh-Hant_l3|290701": {
+   "leak": true,
+   "flagged": [
+    "禀"
+   ]
+  }
+ }
+}

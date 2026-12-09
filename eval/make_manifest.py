@@ -4,9 +4,10 @@
   python -X utf8 eval/make_manifest.py --check    # compare the files on disk with the manifest
 
 The manifest ties the published numbers to their inputs: the version of the benchmark (VERSION), the answer files
-(by hash), the prompt files and the detector (eval/detect.py and lfcore.py, by hash). Answer files written before
-the runners stamped every row (field "bench") get their version from here. A table built with another detector or other answers than the
-ones listed here is a different result.
+(by hash), the prompt files and the detector (the five files of eval/benchver.py, by hash). "bench_version" at the top is
+the version of this checkout. Every answer file has its own "bench_version": the version in the stamp of its rows
+(field "bench"), or PRE_STAMP for a file written before the runners stamped rows. A table built with another
+detector or other answers than the ones listed here is a different result.
 """
 import argparse
 import glob
@@ -20,6 +21,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import benchver  # noqa: E402
 OUT = os.path.join(ROOT, "results", "MANIFEST.json")
+PRE_STAMP = "0.1.0"   # the version under which every answer file without a stamp was made
 
 
 def sha256(path):
@@ -38,7 +40,7 @@ def build():
         rel = os.path.relpath(p, ROOT).replace("\\", "/")
         entry = {"sha256": sha256(p)}
         if p.endswith(".jsonl"):
-            variants, samplings, rows, stamped = set(), set(), 0, 0
+            variants, samplings, rows, stamped, versions = set(), set(), 0, 0, set()
             with open(p, encoding="utf8") as f:
                 for line in f:
                     if line.strip():
@@ -47,9 +49,15 @@ def build():
                         variants.add(r.get("variant"))
                         samplings.add(r.get("sampling"))
                         stamped += "bench" in r
+                        if "bench" in r:
+                            versions.add(r["bench"].get("version"))
+                        elif r.get("sampling") != "none":      # "none": text that no model wrote (the reference)
+                            versions.add(PRE_STAMP)
             entry["rows"] = rows
             if stamped:
                 entry["rows_with_bench_stamp"] = stamped
+            if versions:
+                entry["bench_version"] = sorted(v or "?" for v in versions)
             if variants - {None}:
                 entry["variants"] = sorted(variants - {None})
             if samplings - {None}:
@@ -57,7 +65,7 @@ def build():
         files[rel] = entry
     return {
         "bench_version": benchver.version(),
-        "detector": {"eval/detect.py": sha256(os.path.join(HERE, "detect.py")), "lfcore.py": sha256(os.path.join(ROOT, "lfcore.py"))},
+        "detector": benchver.detector(),   # the five files of benchver.DETECTOR_FILES
         "prompts": {os.path.basename(p): sha256(p) for p in sorted(glob.glob(os.path.join(HERE, "prompts*.json")))},
         "tables": {"eval/tables.json": sha256(os.path.join(HERE, "tables.json"))},
         "files": files,

@@ -2,7 +2,8 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "One line of a result file (JSON lines), as written by eval/run_eval.py and eval/run_any.py",
  "type": "object",
- "required": ["variant", "lang", "id", "kind", "seed", "sampling", "prompt", "text"],
+ "required": ["variant", "lang", "id", "kind", "seed", "sampling", "prompt"],
+ "anyOf": [{"required": ["text"]}, {"required": ["skipped"]}, {"required": ["error"]}],
  "properties": {
   "variant": {"type": "string", "description": "label of the model or fix; one per file"},
   "lang": {"type": "string", "description": "language code of the request, a key of LANGS in lfcore.py"},
@@ -13,14 +14,17 @@
   "prompt": {"type": "string", "description": "the request text, unchanged from the prompt file"},
   "check": {"type": ["object", "null"], "description": "for controls: what the answer must contain, copied from the prompt file"},
   "text": {"type": "string", "description": "the answer; empty when the model only called a tool"},
-  "reasoning": {"type": "string", "description": "reasoning text when the server returns it separately; not scored"},
-  "tool_calls": {"type": "array", "description": "tool calls of the answer in the OpenAI format"},
+  "skipped": {"enum": ["no-tools"], "description": "a tool control that was not sent because the run was made with --no-tools; the row has no text and is scored as n/a"},
+  "error": {"type": "string", "description": "a request that failed after its retries; the row has no text. Only the last row of a prompt and seed is counted, so a later answer replaces it"},
+  "sent": {"type": "object", "description": "the sampling fields of the request as they went out (eval/run_any.py): the fields of the preset that were sent, with their values"},
+  "reasoning": {"type": "string", "description": "reasoning text when the server returns it separately (the field reasoning_content or reasoning of the answer); not scored"},
+  "tool_calls": {"type": "array", "description": "tool calls of the answer in the OpenAI format; the arguments may be a JSON string or an object"},
   "finish_reason": {"type": ["string", "null"]},
   "n_tokens": {"type": ["integer", "null"], "description": "generated tokens, when the server reports them"},
   "tok_s": {"type": ["number", "null"], "description": "generation speed, when the server reports it"},
   "secs": {"type": "number", "description": "wall time of the request"},
-  "bench": {"type": "object", "description": "stamp of eval/benchver.py: version of the benchmark, sha256 of the prompts file, sha256 of eval/detect.py and lfcore.py. Written by the runners since version 0.1.0; the answer files published with 0.1.0 itself predate the field and get their version from results/MANIFEST.json. eval/check_submission.py requires it.",
+  "bench": {"type": "object", "description": "stamp of eval/benchver.py: version of the benchmark, sha256 of the prompts file, sha256 of the detector files (detector) and of the runner files (runner; not in stamps written before the runner was recorded). Written by the runners since version 0.1.0; the answer files published with 0.1.0 itself predate the field and get their version from results/MANIFEST.json. eval/check_submission.py requires it.",
             "required": ["version", "prompts", "detector"],
-            "properties": {"version": {"type": "string"}, "prompts": {"type": "string"}, "detector": {"type": "object"}}}
+            "properties": {"version": {"type": "string"}, "prompts": {"type": "string"}, "detector": {"type": "object"}, "runner": {"type": "object"}}}
  }
 }

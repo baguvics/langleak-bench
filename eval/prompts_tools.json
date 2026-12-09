@@ -1,6 +1,6 @@
 {
   "about": "Small paired tool-calling test (eval/tools_test.py). Four tools are offered with every request. 40 requests need no tool (general questions, questions that are near a tool's topic but that the tool cannot answer, small talk and short writing) and 20 need exactly one. Run greedy, one repeat: python -X utf8 eval/run_eval.py --prompts eval/prompts_tools.json --sampling greedy --seeds 1 --out out/tools --variants stock,lora_orpo --gpu-free. The 'expect' entry is read by eval/tools_test.py only.",
-  "max_tokens": {"short": 400, "long": 400, "control": 400},
+  "max_tokens": {"short": 1000, "long": 3300, "control": 2100},
   "languages": {},
   "tools": {
     "four": [

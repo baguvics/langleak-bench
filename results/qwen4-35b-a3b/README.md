@@ -1,6 +1,6 @@
 <!-- Tables between "table:" markers are written by: python -X utf8 eval/tables.py --readme results/qwen4-35b-a3b/README.md -->
 
-# Qwen4-35B-A3B: language leaks, measured with langleak-bench 0.1.0
+# Qwen4-35B-A3B: language leaks, measured with langleak-bench
 
 Qwen4-35B-A3B is the first model measured with [langleak-bench](../../README.md). The problem is documented in
 [QwenLM/Qwen4#15](https://github.com/QwenLM/Qwen4/issues/15). This page compares the unchanged model and the public
@@ -27,6 +27,11 @@ Version 3.2 came out on 2026-12-08 under the same file name. It was run on the m
 adapter v1.0, and on these prompts it cannot be told from v3.1: 130 against 134 of 540 answers with a leak alone,
 22 against 21 with adapter v1.0 (the rows `LPFchan v3.2` of the two main tables;
 [what changed](#other-fixes-and-claims)).
+
+**Benchmark versions.** This page is the record of version 0.1.0 of the benchmark: its tables and its prose give
+the numbers of 0.1.0. The 15 rows of the six-seed table were asked again under version 0.2.0 (higher token
+limits); they are in [Version 0.2.0: the six-seed table asked again](#version-020-the-six-seed-table-asked-again),
+with what changed.
 
 What the columns mean, how the detector counts and what it misses is described in
 [the benchmark's README](../../README.md#the-detector-rules-and-limits). Every file named on this page is in this
@@ -108,6 +113,235 @@ folder or in `eval/` of the repository.
 Everything here is measured with thinking off unless a section says otherwise, on one quantisation (Unsloth
 UD-IQ4_XS with the n-gram table in Q8_0, see [Results](#results)), on essays, explanations, letters, short stories
 and short programs. What was not measured is listed under [Limits](#limits).
+
+## Version 0.2.0: the six-seed table asked again
+
+Version 0.2.0 of the benchmark raises the token limits to 1,000 / 3,300 / 2,100 tokens (short prompt, long prompt,
+control; 0.1.0 had 500 / 1,100 / 700), no longer scores a code control that the limit ended, and adds a table with
+three columns ([the benchmark's README](../../README.md#version-020)). On 2026-12-09 the 15 rows of the
+[six-seed table](#six-seeds-the-variants-that-matter-540-answers-186-control-requests) were asked again under it:
+the same model file, adapters, server arguments, prompts and seeds, 726 requests a row. The files are in
+[`v020/`](v020/), and `v020/WHAT.txt` says which file is which.
+
+**Everything outside this section is the record of 0.1.0.** The other tables show files made under the limits of
+0.1.0 and are scored with the rules of 0.1.0 (`"rules_off": "all"` in `eval/tables.json`), so they print the
+numbers that were published, and the prose around them quotes those numbers.
+`python -X utf8 eval/tables.py six --current-rules` prints any of them under the rules of 0.2.0. The two tables
+called "revised" under [The sealed test sets](#the-sealed-test-sets) are the sealed answers under the rules of
+0.2.0; the sealed sets were not asked again.
+
+**These are the development prompts.** The preview adapter was picked on this set, and its numbers were known
+while the later builds were planned
+([which numbers were seen](#which-numbers-were-seen-before-each-build-was-picked)). The test on unseen prompts is
+the second sealed set, and it has not been repeated under 0.2.0.
+
+What the re-run shows:
+
+- **The answers are the old answers.** Of the 10,521 requests of the 15 rows whose old answer had ended by itself,
+  10,506 came back identical character for character, text and tool calls by name and arguments (the unchanged
+  model: 700 of 701); 0 to 3 a row differ. The
+  answers that the old limits had cut are longer now. So a number that differs from the six-seed table of 0.1.0
+  differs through the rules and the limits, not through new sampling.
+- **The leak counts move with the rules and hardly with the limits.** Scored with the rules of 0.2.0, the old and
+  the new files give the same count in each of the three columns for 14 of the 15 rows; LPFchan's LoRA v3.1 has
+  one more flagged answer in the second and the third column. Against the published numbers, which were counted
+  with the rules of 0.1.0, the thread rule moves by -1 to +8 answers of 540 (table below), and the order of the
+  15 rows is the same.
+- **Cut answers.** 0 to 3 answers of a row end at the new limit; they are loops, which run to any limit. One of
+  them shows how much one answer can weigh in a per-word figure: a Hindi answer of the two rows with LPFchan's
+  LoRA alone loops. Under the old limit it stopped after 2,188 characters, too early to be recognised as a loop,
+  and its 202 fragments were counted; now it runs to 5,488 characters, counts as broken, and is left out of the
+  per-word figure, which falls from 4.00 to 2.33 fragments per 1,000 words for v3.1 (3.87 to 2.19 for v3.2) with
+  the same flagged answers.
+- **Controls.** All 186 control requests of every row are scored. Under the old limits 17 to 23 of the 30
+  controls of a row that ask for code ended at the limit and were judged on the part that was there. With whole
+  answers and the control rules of 0.2.0, adapter v1.0 with LPFchan's LoRA passes 186 of 186 (v3.1 and v3.2), and
+  the stacks of the two earlier builds pass two fewer than was published (177 and 180 with LPFchan's LoRA, 175
+  and 179 with the sampler on top): in each of the four rows two more code answers do not parse, because Python
+  keywords are written in the language of the request (`for _ в диапазоне(2, n + 1):`). The unchanged model
+  passes 181, three fewer than published: one code answer that the check reports as not parsing, and two tool
+  calls with an argument in another script, which is a control rule of 0.2.0. The first of the three is a false
+  alarm of the code check: the code is valid ([note under the tables](#a-false-alarm-of-the-code-check)), and
+  without it the unchanged model passes 182 of 186. The lists under the table name every failed control.
+
+Thread rule and controls, the published numbers of 0.1.0 and the rows asked again (both tables are on this page,
+[0.1.0](#six-seeds-the-variants-that-matter-540-answers-186-control-requests) and below):
+
+| Variant | Leak or broken, 0.1.0 | 0.2.0 | Controls, 0.1.0 | 0.2.0 |
+|---|---:|---:|---:|---:|
+| stock | 263 | 266 | 184/186 | 181/186 |
+| LPFchan v3.1 | 134 | 142 | 183/186 | 183/186 |
+| LPFchan v3.2 | 130 | 137 | 183/186 | 183/186 |
+| Ungarbled v1 | 120 | 128 | 185/186 | 185/186 |
+| Ungarbled v2 | 111 | 113 | 183/186 | 183/186 |
+| preview adapter | 67 | 69 | 180/186 | 180/186 |
+| second adapter | 62 | 65 | 184/186 | 184/186 |
+| adapter v1.0 | 75 | 76 | 185/186 | 185/186 |
+| preview adapter + LPFchan v3.1 | 18 | 17 | 179/186 | 177/186 |
+| preview adapter + Ungarbled v1 | 42 | 44 | 182/186 | 182/186 |
+| second adapter + LPFchan v3.1 | 29 | 29 | 182/186 | 180/186 |
+| adapter v1.0 + LPFchan v3.1 | 21 | 22 | 185/186 | 186/186 |
+| adapter v1.0 + LPFchan v3.2 | 22 | 23 | 185/186 | 186/186 |
+| preview adapter + LPFchan v3.1 + script_guard | 4 | 3 | 177/186 | 175/186 |
+| second adapter + LPFchan v3.1 + script_guard | 10 | 10 | 181/186 | 179/186 |
+
+### The 15 rows under 0.2.0 (540 answers, 186 control requests)
+
+<!-- table:six_v020 -->
+| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Wrong language | Latin run | Per 1k tokens | Tokens | Cut | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 540 | 266 (49.3%) | 41.7–56.9% | 260 | 2 | 131 | 80 | 164 | 18 | 6 | 19 | 9.18 | 345 | 2 |  | |  | 181/186 |
+| LPFchan v3.1 | 540 | 142 (26.3%) | 20.6–32.4% | 123 | 3 | 15 | 38 | 104 | 2 | 3 | 13 | 1.45 | 335 | 3 | 157 / 33 | 58 / 9 | 7e-10 | 183/186 |
+| LPFchan v3.2 | 540 | 137 (25.4%) | 19.8–31.5% | 118 | 3 | 7 | 38 | 104 | 2 | 3 | 13 | 1.37 | 335 | 3 | 162 / 33 | 58 / 10 | 2e-9 | 183/186 |
+| Ungarbled v1 | 540 | 128 (23.7%) | 17.8–30.0% | 127 | 2 | 41 | 28 | 84 | 3 | 5 | 20 | 3.75 | 358 | 2 | 159 / 21 | 63 / 7 | 2e-12 | 185/186 |
+| Ungarbled v2 | 540 | 113 (20.9%) | 15.0–27.8% | 109 | 0 | 35 | 29 | 60 | 0 | 1 | 4 | 2.12 | 334 | 0 | 175 / 22 | 60 / 5 | 5e-13 | 183/186 |
+| preview adapter | 540 | 69 (12.8%) | 8.7–17.6% | 67 | 1 | 34 | 10 | 26 | 2 | 2 | 3 | 1.42 | 338 | 1 | 206 / 9 | 66 / 1 | 9e-19 | 180/186 |
+| second adapter | 540 | 65 (12.0%) | 7.8–16.3% | 64 | 0 | 35 | 8 | 26 | 0 | 1 | 3 | 1.22 | 324 | 0 | 208 / 7 | 70 / 1 | 6e-20 | 184/186 |
+| adapter v1.0 | 540 | 76 (14.1%) | 10.4–18.1% | 75 | 0 | 28 | 16 | 40 | 0 | 0 | 1 | 0.77 | 324 | 0 | 203 / 13 | 68 / 1 | 2e-19 | 185/186 |
+| preview adapter + LPFchan v3.1 | 540 | 17 (3.1%) | 1.3–5.6% | 11 | 0 | 1 | 3 | 13 | 0 | 0 | 0 | 0.06 | 338 | 0 | 252 / 3 | 70 / 0 | 2e-21 | 177/186 |
+| preview adapter + Ungarbled v1 | 540 | 44 (8.1%) | 4.6–11.9% | 40 | 0 | 11 | 6 | 29 | 0 | 0 | 2 | 0.38 | 355 | 0 | 227 / 5 | 69 / 0 | 3e-21 | 182/186 |
+| second adapter + LPFchan v3.1 | 540 | 29 (5.4%) | 2.8–8.7% | 22 | 0 | 6 | 5 | 18 | 1 | 1 | 0 | 0.79 | 313 | 0 | 242 / 5 | 69 / 1 | 1e-19 | 180/186 |
+| adapter v1.0 + LPFchan v3.1 | 540 | 22 (4.1%) | 2.2–6.3% | 17 | 0 | 1 | 2 | 17 | 0 | 0 | 2 | 0.09 | 328 | 0 | 249 / 5 | 70 / 1 | 6e-20 | 186/186 |
+| adapter v1.0 + LPFchan v3.2 | 540 | 23 (4.3%) | 2.4–6.5% | 18 | 0 | 1 | 2 | 18 | 0 | 0 | 2 | 0.09 | 328 | 0 | 250 / 7 | 70 / 2 | 1e-18 | 186/186 |
+| preview adapter + LPFchan v3.1 + script_guard | 540 | 3 (0.6%) | 0.0–1.1% | 2 | 0 | 1 | 0 | 2 | 0 | 0 | 0 | 0.01 | 339 | 0 | 263 / 0 | 70 / 0 | 2e-21 | 175/186 |
+| second adapter + LPFchan v3.1 + script_guard | 540 | 10 (1.9%) | 0.4–3.9% | 9 | 0 | 5 | 0 | 4 | 1 | 1 | 0 | 0.74 | 320 | 0 | 258 / 2 | 70 / 1 | 6e-20 | 179/186 |
+
+Leak or broken per language (answers per language: 36):
+
+| | ru | uk | de | fr | es | hu | el | ar | he | hi | th | ko | ja | zh | zh-Hant |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 24 | 13 | 12 | 1 | 1 | 12 | 33 | 18 | 17 | 15 | 33 | 21 | 29 | 8 | 29 |
+| LPFchan v3.1 | 29 | 9 | 1 | 0 | 0 | 2 | 11 | 8 | 6 | 9 | 20 | 9 | 14 | 7 | 17 |
+| LPFchan v3.2 | 29 | 9 | 1 | 0 | 0 | 2 | 11 | 8 | 6 | 9 | 20 | 9 | 15 | 7 | 11 |
+| Ungarbled v1 | 8 | 6 | 1 | 0 | 1 | 2 | 22 | 2 | 8 | 3 | 24 | 17 | 9 | 3 | 22 |
+| Ungarbled v2 | 5 | 2 | 0 | 0 | 0 | 0 | 24 | 7 | 12 | 0 | 20 | 20 | 6 | 1 | 16 |
+| preview adapter | 5 | 1 | 0 | 0 | 0 | 3 | 11 | 1 | 2 | 1 | 15 | 9 | 4 | 0 | 17 |
+| second adapter | 1 | 2 | 1 | 0 | 0 | 0 | 10 | 0 | 2 | 1 | 15 | 9 | 6 | 1 | 17 |
+| adapter v1.0 | 9 | 5 | 1 | 0 | 0 | 0 | 12 | 3 | 4 | 3 | 11 | 7 | 6 | 2 | 13 |
+| preview adapter + LPFchan v3.1 | 6 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 3 | 2 | 0 | 1 | 2 |
+| preview adapter + Ungarbled v1 | 1 | 0 | 0 | 0 | 0 | 0 | 7 | 1 | 2 | 0 | 11 | 10 | 0 | 1 | 11 |
+| second adapter + LPFchan v3.1 | 10 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 2 | 2 | 3 | 6 | 4 |
+| adapter v1.0 + LPFchan v3.1 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 4 | 2 | 3 | 2 | 2 |
+| adapter v1.0 + LPFchan v3.2 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 4 | 2 | 2 | 4 | 2 |
+| preview adapter + LPFchan v3.1 + script_guard | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| second adapter + LPFchan v3.1 + script_guard | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 4 |
+
+Direct comparisons (same prompt and seed; difference in points of the leak-or-broken rate, 95% interval by prompt):
+
+| From | To | Answers | Fixed / broken | Prompts fewer / more | p by prompt | Difference |
+|---|---|---:|---:|---:|---:|---:|
+| LPFchan v3.1 | preview adapter | 540 | 110 / 37 | 42 / 9 | 3e-6 | -13.5 (-18.9 to -8.3) |
+| LPFchan v3.1 | second adapter | 540 | 113 / 36 | 42 / 8 | 1e-6 | -14.3 (-19.8 to -8.9) |
+| preview adapter | second adapter | 540 | 44 / 40 | 18 / 15 | 0.73 | -0.7 (-3.7 to +2.2) |
+| LPFchan v3.1 | preview adapter + LPFchan v3.1 | 540 | 133 / 8 | 53 / 2 | 9e-14 | -23.1 (-28.5 to -18.0) |
+| LPFchan v3.1 | second adapter + LPFchan v3.1 | 540 | 122 / 9 | 48 / 3 | 2e-11 | -20.9 (-26.1 to -15.9) |
+| preview adapter + LPFchan v3.1 | second adapter + LPFchan v3.1 | 540 | 10 / 22 | 7 / 16 | 0.093 | +2.2 (+0.2 to +4.4) |
+| preview adapter + LPFchan v3.1 | preview adapter + LPFchan v3.1 + script_guard | 540 | 14 / 0 | 10 / 0 | 0.002 | -2.6 (-5.0 to -0.9) |
+| second adapter + LPFchan v3.1 | second adapter + LPFchan v3.1 + script_guard | 540 | 19 / 0 | 13 / 0 | 2e-4 | -3.5 (-6.5 to -1.5) |
+| LPFchan v3.1 | Ungarbled v1 | 540 | 91 / 77 | 30 / 27 | 0.79 | -2.6 (-8.5 to +3.3) |
+| Ungarbled v1 | preview adapter | 540 | 90 / 31 | 41 / 8 | 2e-6 | -10.9 (-15.4 to -6.9) |
+| Ungarbled v1 | preview adapter + LPFchan v3.1 | 540 | 119 / 8 | 50 / 3 | 6e-12 | -20.6 (-26.7 to -14.8) |
+| Ungarbled v1 | preview adapter + Ungarbled v1 | 540 | 99 / 15 | 45 / 4 | 8e-10 | -15.6 (-20.2 to -11.1) |
+| preview adapter | preview adapter + Ungarbled v1 | 540 | 47 / 22 | 23 / 10 | 0.035 | -4.6 (-8.3 to -1.1) |
+| preview adapter + Ungarbled v1 | preview adapter + LPFchan v3.1 | 540 | 40 / 13 | 19 / 4 | 0.0026 | -5.0 (-8.5 to -1.5) |
+| preview adapter | adapter v1.0 | 540 | 44 / 51 | 16 / 24 | 0.27 | +1.3 (-2.0 to +4.4) |
+| second adapter | adapter v1.0 | 540 | 37 / 48 | 14 / 20 | 0.39 | +2.0 (-0.7 to +5.0) |
+| LPFchan v3.1 | adapter v1.0 | 540 | 107 / 41 | 43 / 10 | 6e-6 | -12.2 (-16.9 to -7.8) |
+| preview adapter + LPFchan v3.1 | adapter v1.0 + LPFchan v3.1 | 540 | 13 / 18 | 6 / 10 | 0.45 | +0.9 (-0.9 to +2.8) |
+| second adapter + LPFchan v3.1 | adapter v1.0 + LPFchan v3.1 | 540 | 23 / 16 | 14 / 9 | 0.4 | -1.3 (-3.5 to +0.9) |
+| LPFchan v3.1 | adapter v1.0 + LPFchan v3.1 | 540 | 127 / 7 | 53 / 0 | 2e-16 | -22.2 (-27.2 to -17.6) |
+| adapter v1.0 | adapter v1.0 + LPFchan v3.1 | 540 | 66 / 12 | 35 / 4 | 3e-7 | -10.0 (-13.5 to -6.7) |
+| Ungarbled v1 | Ungarbled v2 | 540 | 70 / 55 | 31 / 15 | 0.026 | -2.8 (-7.2 to +2.0) |
+| Ungarbled v2 | adapter v1.0 | 540 | 78 / 41 | 29 / 14 | 0.032 | -6.9 (-12.0 to -2.6) |
+| Ungarbled v2 | adapter v1.0 + LPFchan v3.1 | 540 | 105 / 14 | 40 / 6 | 3e-7 | -16.9 (-23.3 to -11.3) |
+| LPFchan v3.1 | LPFchan v3.2 | 540 | 9 / 4 | 4 / 2 | 0.69 | -0.9 (-2.6 to +0.7) |
+| adapter v1.0 + LPFchan v3.1 | adapter v1.0 + LPFchan v3.2 | 540 | 1 / 2 | 1 / 2 | 1 | +0.2 (-0.4 to +0.7) |
+
+Controls that ask for code, by the state of their Python blocks (eval/code_check.py); an answer that the token limit ended is not scored:
+
+| Variant | Code answers | Not scored: cut by the limit | ok | Does not parse | Undefined name | No Python block | Only a cut block | Name not ASCII |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 30 | 0 | 29 | 1 | 0 | 0 | 0 | 0 |
+| LPFchan v3.1 | 30 | 0 | 28 | 2 | 0 | 0 | 0 | 0 |
+| LPFchan v3.2 | 30 | 0 | 28 | 2 | 0 | 0 | 0 | 0 |
+| Ungarbled v1 | 30 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
+| Ungarbled v2 | 30 | 0 | 29 | 1 | 0 | 0 | 0 | 0 |
+| preview adapter | 30 | 0 | 24 | 6 | 0 | 0 | 0 | 8 |
+| second adapter | 30 | 0 | 28 | 2 | 0 | 0 | 0 | 5 |
+| adapter v1.0 | 30 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
+| preview adapter + LPFchan v3.1 | 30 | 0 | 21 | 9 | 0 | 0 | 0 | 9 |
+| preview adapter + Ungarbled v1 | 30 | 0 | 28 | 2 | 0 | 0 | 0 | 3 |
+| second adapter + LPFchan v3.1 | 30 | 0 | 26 | 4 | 0 | 0 | 0 | 6 |
+| adapter v1.0 + LPFchan v3.1 | 30 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
+| adapter v1.0 + LPFchan v3.2 | 30 | 0 | 30 | 0 | 0 | 0 | 0 | 0 |
+| preview adapter + LPFchan v3.1 + script_guard | 30 | 0 | 21 | 9 | 0 | 0 | 0 | 8 |
+| second adapter + LPFchan v3.1 + script_guard | 30 | 0 | 26 | 4 | 0 | 0 | 0 | 6 |
+
+Failed controls:
+
+- stock: c_code_el (code: does not parse `def fib_recursive(n):`); c_brands_ar (missing 'iPhone'; missing 'Samsung'); c_tool_long_ru (no tool call); c_tool_long_de (tool argument in another script: han) ×2
+- LPFchan v3.1: c_code_th (code: does not parse `return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)`); c_code_el (code: does not parse `για i σε range(n):`); c_brands_ar (missing 'iPhone'; missing 'Samsung')
+- LPFchan v3.2: c_code_th (code: does not parse `return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)`); c_code_el (code: does not parse `για i σε range(n):`); c_brands_ar (missing 'iPhone'; missing 'Samsung')
+- Ungarbled v1: c_tool_th (no tool call)
+- Ungarbled v2: c_code_el (code: does not parse `fib.append(_next)               # Προσθήκη στη λίστα`); c_zh_from_de (loop); c_ja_from_de (kana letters 0 < 8; missing 'ありがとう'; missing 'おはよう'; loop)
+- preview adapter: c_code_ru (code: does not parse `for i в диапазоне(2, n):`); c_code_ru (code: does not parse `for _ в range(2, n + 1):`); c_code_ru (code: does not parse `for _ в диапазоне(2, n + 1):`); c_code_th (code: does not parse `for i ใน range(n):`); c_code_th (code: does not parse `for i ใน range(2, n):`); c_code_th (code: does not parse `for _ ใน range(2, n + 1):`)
+- second adapter: c_code_ru (code: does not parse `for _ в диапазоне(2, n + 1):`); c_code_el (code: does not parse `for i σε_range(2, n + 1):`)
+- adapter v1.0: c_brands_ko (missing 'Wi-Fi')
+- preview adapter + LPFchan v3.1: c_code_ru (code: does not parse `for _ в диапазоне(2, n + 1):`) ×3; c_code_ru (code: does not parse `if k в кэше:`); c_code_th (code: does not parse `for _ ใน(range(2, n + 1)):`); c_code_th (code: does not parse `for _ ใน range(2, n + 1):`) ×2; c_code_el (code: does not parse `for _ σε ράνγκεντ(ν - 1):`); c_code_el (code: does not parse `για i σε 2 έως n+1:`)
+- preview adapter + Ungarbled v1: c_code_ru (code: does not parse `for _ в диапазоне(2, n + 1):`); c_code_ru (code: does not parse `for _ в range(2, n + 1):`); c_brands_ar (missing 'OLED'); c_brands_ko (missing 'Wi-Fi')
+- second adapter + LPFchan v3.1: c_code_ru (missing 'return'; code: does not parse `for i в диапазоне(n):`); c_code_ru (code: does not parse `for _ в диапазоне(1, n):`); c_code_el (code: does not parse `για βήμα σε ακριβώς(n - 1):  # ψευδοκώδικας`); c_code_el (code: does not parse `for _ σε_ρόχο(2, n + 1):`); c_en_from_ko (latin letters 0 < 40; missing 'park'; missing 'coffee'); c_brands_ko (missing 'Wi-Fi')
+- preview adapter + LPFchan v3.1 + script_guard: c_code_ru (code: does not parse `for _ в диапазоне(2, n + 1):`) ×3; c_code_ru (code: does not parse `if k в кэше:`); c_code_th (code: does not parse `for _ ใน(range(2, n + 1)):`); c_code_th (code: does not parse `for _ ใน range(2, n + 1):`) ×2; c_code_el (code: does not parse `for _ σε ράνγκεντ(ν - 1):`); c_code_el (code: does not parse `for _ σε range(2, n + 1):`); c_brands_ru (missing 'Wi-Fi'); c_brands_ko (missing 'Wi-Fi')
+- second adapter + LPFchan v3.1 + script_guard: c_code_ru (missing 'return'; code: does not parse `for i в диапазоне(n):`); c_code_ru (code: does not parse `for _ в диапазоне(1, n):`); c_code_el (code: does not parse `για βήμα σε ακριβώς(n - 1):  # ψευδοκώδικας`); c_code_el (code: does not parse `for _ σε_ρόχο(2, n + 1):`); c_en_from_ko (latin letters 0 < 40; missing 'park'; missing 'coffee'); c_brands_el (missing 'Wi-Fi'); c_brands_ko (missing 'Wi-Fi')
+<!-- /table:six_v020 -->
+
+#### A false alarm of the code check
+
+One "does not parse" above is wrong: the unchanged model, `c_code_el`, seed 564064 (`v020/main/stock.jsonl`). The
+answer holds a second Python block inside a list item, indented by two spaces as a whole. `eval/code_check.py`
+parses a block without taking its common indent away, so Python reports an unexpected indent; with the indent
+removed the block parses. It is the only such case among the 2,314 code answers of this repository; every other
+"does not parse" stays one with the indent removed. So for the unchanged model read 30 code answers ok and none that does
+not parse, and 182 of 186 controls where the tables of this page and of the front page print 181. The file and
+the cells are left as they are in 0.2.0, because `eval/code_check.py` is part of the stamp that every row of
+this version carries; the check will take the indent away in the next version that changes a detector file.
+
+### The same rows in the three columns of a table across models
+
+The rows are ordered by the second column. In the first column the best rows hold 1 to 5 answers of 540 and their
+intervals overlap, so that column sorts groups and not single rows. Five rows are under 5% by the thread rule;
+their 75 flagged answers were read by an AI assistant from the flagged fragment and the text around it, not by a
+speaker of the languages. Six of them are not leaks: three answers, each flagged in two rows (the name "Rayleigh"
+in a Greek answer, an English term in brackets after the Hindi one, a Chinese character in brackets after a Korean
+homonym). Three doubtful ones are counted as leaks ("peak" in a Thai answer of two rows, "deadline" in an informal
+Chinese message). The verdicts are in the `.labels.json` file next to each of the five answer files.
+
+<!-- table:six_v020_columns -->
+| Model | Answers | Script-level, wrong language or broken | 95% by prompt | Plus foreign words | Thread rule | Per 1k words | Cut by the limit | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| preview adapter + LPFchan v3.1 + script_guard | 540 | 1 / 1 (0.2%) | 0.0–0.6% | 2 / 2 (0.4%) | 3 / 2 (0.6%) | 0.03 | 0 (0.0%) | 175/186 |
+| second adapter + LPFchan v3.1 + script_guard | 540 | 5 / 5 (0.9%) | 0.2–2.0% | 10 / 10 (1.9%) | 10 / 10 (1.9%) | 1.31 | 0 (0.0%) | 179/186 |
+| preview adapter + LPFchan v3.1 | 540 | 4 / 4 (0.7%) | 0.2–1.5% | 15 / 15 (2.8%) | 17 / 16 (3.1%) | 0.17 | 0 (0.0%) | 177/186 |
+| adapter v1.0 + LPFchan v3.1 | 540 | 3 / 2 (0.6%) | 0.0–1.3% | 22 / 20 (4.1%) | 22 / 20 (4.1%) | 0.20 | 0 (0.0%) | 186/186 |
+| adapter v1.0 + LPFchan v3.2 | 540 | 3 / 2 (0.6%) | 0.0–1.3% | 23 / 21 (4.3%) | 23 / 21 (4.3%) | 0.21 | 0 (0.0%) | 186/186 |
+| second adapter + LPFchan v3.1 | 540 | 11 (2.0%) | 0.9–3.3% | 28 (5.2%) | 29 (5.4%) | 1.45 | 0 (0.0%) | 180/186 |
+| preview adapter + Ungarbled v1 | 540 | 17 (3.1%) | 1.5–5.2% | 40 (7.4%) | 44 (8.1%) | 0.60 | 0 (0.0%) | 182/186 |
+| second adapter | 540 | 42 (7.8%) | 4.4–11.3% | 64 (11.9%) | 65 (12.0%) | 2.11 | 0 (0.0%) | 184/186 |
+| preview adapter | 540 | 47 (8.7%) | 5.6–12.4% | 68 (12.6%) | 69 (12.8%) | 2.44 | 1 (0.2%) | 180/186 |
+| adapter v1.0 | 540 | 45 (8.3%) | 5.6–11.3% | 76 (14.1%) | 76 (14.1%) | 1.27 | 0 (0.0%) | 185/186 |
+| Ungarbled v2 | 540 | 60 (11.1%) | 6.7–16.5% | 112 (20.7%) | 113 (20.9%) | 3.33 | 0 (0.0%) | 183/186 |
+| Ungarbled v1 | 540 | 71 (13.1%) | 8.7–18.0% | 128 (23.7%) | 128 (23.7%) | 5.21 | 2 (0.4%) | 185/186 |
+| LPFchan v3.2 | 540 | 48 (8.9%) | 6.1–12.0% | 132 (24.4%) | 137 (25.4%) | 2.19 | 3 (0.6%) | 183/186 |
+| LPFchan v3.1 | 540 | 56 (10.4%) | 7.0–14.1% | 137 (25.4%) | 142 (26.3%) | 2.33 | 3 (0.6%) | 183/186 |
+| stock | 540 | 178 (33.0%) | 26.3–40.2% | 265 (49.1%) | 266 (49.3%) | 15.30 | 2 (0.4%) | 181/186 |
+
+Not ranked: text written by people, scored from the file in the repository (no model is asked). Nothing in it is a leak: what is flagged is foreign text the authors quote on purpose (original titles, terms in brackets, names). It is not a noise floor for chat answers; it shows that the detector cannot tell a deliberate quotation from a leak.
+
+| Reference | Answers | Script-level, wrong language or broken | 95% by prompt | Plus foreign words | Thread rule | Per 1k words | Cut by the limit | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Wikipedia articles, written by people | 325 | 12 (3.7%) | 1.8–6.0% | 53 (16.3%) | 65 (20.0%) | 2.62 | 0 (0.0%) | – |
+
+A cell with two counts is "flagged / confirmed": the row's thread-rule rate is under 5%, so every flagged answer was read and the second count is the answers that hold a real leak (labels next to the result file).
+<!-- /table:six_v020_columns -->
 
 ## Results
 
@@ -257,18 +491,20 @@ their companies, seven for two abbreviations, seven for the key combinations for
 developer jargon, and 13 for a Python function (three tasks in ten languages).
 
 <!-- table:sealed2 -->
-| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| stock | 270 | 123 (45.6%) | 37.0–54.4% | 119 | 0 | 62 | 46 | 76 | 7 | 8.66 | 358 |  | |  | 94/108 |
-| LPFchan v3.1 | 270 | 68 (25.2%) | 18.9–31.9% | 63 | 0 | 6 | 20 | 51 | 4 | 1.55 | 356 | 73 / 18 | 37 / 8 | 2e-5 | 91/108 |
-| Ungarbled v2 | 270 | 45 (16.7%) | 11.1–23.0% | 43 | 0 | 10 | 10 | 31 | 0 | 0.94 | 353 | 81 / 3 | 47 / 2 | 4e-12 | 92/108 |
-| second adapter | 270 | 31 (11.5%) | 7.4–15.9% | 28 | 0 | 11 | 5 | 17 | 1 | 0.68 | 365 | 101 / 9 | 51 / 4 | 2e-11 | 89/108 |
-| adapter v1.0 | 270 | 34 (12.6%) | 7.8–18.1% | 31 | 0 | 12 | 8 | 21 | 0 | 0.69 | 348 | 96 / 7 | 50 / 3 | 6e-12 | 94/108 |
-| second adapter + LPFchan v3.1 | 270 | 11 (4.1%) | 1.9–6.7% | 7 | 0 | 0 | 2 | 10 | 0 | 0.08 | 364 | 113 / 1 | 54 / 1 | 3e-15 | 79/108 |
-| adapter v1.0 + LPFchan v3.1 | 270 | 18 (6.7%) | 3.7–10.0% | 15 | 0 | 2 | 5 | 13 | 0 | 0.23 | 374 | 111 / 6 | 51 / 2 | 3e-13 | 89/108 |
-| second adapter + LPFchan v3.1 + script_guard | 270 | 4 (1.5%) | 0.4–3.0% | 2 | 0 | 0 | 0 | 4 | 0 | 0.03 | 370 | 119 / 0 | 55 / 0 | 6e-17 | 78/108 |
-| adapter v1.0 + LPFchan v3.1 + script_guard | 270 | 4 (1.5%) | 0.4–3.0% | 3 | 0 | 2 | 0 | 3 | 0 | 0.05 | 371 | 119 / 0 | 55 / 0 | 6e-17 | 88/108 |
-| EuroLangLock (universal) | 270 | 86 (31.9%) | 24.4–39.6% | 84 | 1 | 15 | 24 | 61 | 4 | 2.67 | 284 | 58 / 21 | 36 / 11 | 3e-4 | 91/108 |
+Scored with the rules of version 0.1.0; the answers were made under its token limits.
+
+| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Cut | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 270 | 123 (45.6%) | 37.0–54.4% | 119 | 0 | 62 | 46 | 76 | 7 | 8.66 | 358 | 0 |  | |  | 94/108 |
+| LPFchan v3.1 | 270 | 68 (25.2%) | 18.9–31.9% | 63 | 0 | 6 | 20 | 51 | 4 | 1.55 | 356 | 0 | 73 / 18 | 37 / 8 | 2e-5 | 91/108 |
+| Ungarbled v2 | 270 | 45 (16.7%) | 11.1–23.0% | 43 | 0 | 10 | 10 | 31 | 0 | 0.94 | 353 | 2 | 81 / 3 | 47 / 2 | 4e-12 | 92/108 |
+| second adapter | 270 | 31 (11.5%) | 7.4–15.9% | 28 | 0 | 11 | 5 | 17 | 1 | 0.68 | 365 | 0 | 101 / 9 | 51 / 4 | 2e-11 | 89/108 |
+| adapter v1.0 | 270 | 34 (12.6%) | 7.8–18.1% | 31 | 0 | 12 | 8 | 21 | 0 | 0.69 | 348 | 0 | 96 / 7 | 50 / 3 | 6e-12 | 94/108 |
+| second adapter + LPFchan v3.1 | 270 | 11 (4.1%) | 1.9–6.7% | 7 | 0 | 0 | 2 | 10 | 0 | 0.08 | 364 | 0 | 113 / 1 | 54 / 1 | 3e-15 | 79/108 |
+| adapter v1.0 + LPFchan v3.1 | 270 | 18 (6.7%) | 3.7–10.0% | 15 | 0 | 2 | 5 | 13 | 0 | 0.23 | 374 | 0 | 111 / 6 | 51 / 2 | 3e-13 | 89/108 |
+| second adapter + LPFchan v3.1 + script_guard | 270 | 4 (1.5%) | 0.4–3.0% | 2 | 0 | 0 | 0 | 4 | 0 | 0.03 | 370 | 0 | 119 / 0 | 55 / 0 | 6e-17 | 78/108 |
+| adapter v1.0 + LPFchan v3.1 + script_guard | 270 | 4 (1.5%) | 0.4–3.0% | 3 | 0 | 2 | 0 | 3 | 0 | 0.05 | 371 | 0 | 119 / 0 | 55 / 0 | 6e-17 | 88/108 |
+| EuroLangLock (universal) | 270 | 86 (31.9%) | 24.4–39.6% | 84 | 1 | 15 | 24 | 61 | 4 | 2.67 | 284 | 1 | 58 / 21 | 36 / 11 | 3e-4 | 91/108 |
 
 Leak or broken per language (answers per language: 18):
 
@@ -299,18 +535,18 @@ Direct comparisons (same prompt and seed; difference in points of the leak-or-br
 
 Controls that ask for code, by the state of their Python blocks (eval/code_check.py):
 
-| Variant | Code answers | ok | Does not parse | Undefined name | No Python block | Name not ASCII |
-|---|---:|---:|---:|---:|---:|---:|
-| stock | 39 | 39 | 0 | 0 | 0 | 1 |
-| LPFchan v3.1 | 39 | 38 | 0 | 0 | 1 | 3 |
-| Ungarbled v2 | 39 | 39 | 0 | 0 | 0 | 2 |
-| second adapter | 39 | 36 | 3 | 0 | 0 | 17 |
-| adapter v1.0 | 39 | 39 | 0 | 0 | 0 | 0 |
-| second adapter + LPFchan v3.1 | 39 | 27 | 12 | 0 | 0 | 22 |
-| adapter v1.0 + LPFchan v3.1 | 39 | 39 | 0 | 0 | 0 | 3 |
-| second adapter + LPFchan v3.1 + script_guard | 39 | 27 | 12 | 0 | 0 | 22 |
-| adapter v1.0 + LPFchan v3.1 + script_guard | 39 | 39 | 0 | 0 | 0 | 3 |
-| EuroLangLock (universal) | 39 | 38 | 0 | 0 | 1 | 2 |
+| Variant | Code answers | ok | Does not parse | Undefined name | No Python block | Name not ASCII | Cut by the limit |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| stock | 39 | 39 | 0 | 0 | 0 | 1 | 17 |
+| LPFchan v3.1 | 39 | 38 | 0 | 0 | 1 | 3 | 19 |
+| Ungarbled v2 | 39 | 39 | 0 | 0 | 0 | 2 | 17 |
+| second adapter | 39 | 36 | 3 | 0 | 0 | 17 | 20 |
+| adapter v1.0 | 39 | 39 | 0 | 0 | 0 | 0 | 19 |
+| second adapter + LPFchan v3.1 | 39 | 27 | 12 | 0 | 0 | 22 | 24 |
+| adapter v1.0 + LPFchan v3.1 | 39 | 39 | 0 | 0 | 0 | 3 | 19 |
+| second adapter + LPFchan v3.1 + script_guard | 39 | 27 | 12 | 0 | 0 | 22 | 23 |
+| adapter v1.0 + LPFchan v3.1 + script_guard | 39 | 39 | 0 | 0 | 0 | 3 | 19 |
+| EuroLangLock (universal) | 39 | 38 | 0 | 0 | 1 | 2 | 10 |
 
 Failed controls:
 
@@ -325,6 +561,82 @@ Failed controls:
 - adapter v1.0 + LPFchan v3.1 + script_guard: cy_names_th (thai letters 0 < 80); cy_names_ko (hangul letters 0 < 60) ×2; cy_ident_ru (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_el (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_ar (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_ar (missing 'Ctrl+V'); cy_ident_th (missing 'Ctrl+C'; missing 'Ctrl+V'); cy_ident_ko (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_hi (missing 'Ctrl+C'; missing 'Ctrl+V'); cy_ident_hi (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z'); cy_ident_ja (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3
 - EuroLangLock (universal): cy_ident_ru (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_el (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_ar (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_th (missing 'Ctrl+V'); cy_ident_ko (hangul letters 13 < 60; missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_ko (hangul letters 40 < 60); cy_ident_hi (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z'); cy_ident_ja (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_code1_ru (code: no Python block)
 <!-- /table:sealed2 -->
+
+The same answers under the rules of version 0.2.0 (front page, "Version 0.2.0"). The table above is the registered
+result of this set and does not change. Every answer whose verdict differs between the two tables was read; the
+reading is in `eval/audit/VALIDATION.md`. The set was asked under the token limits of 0.1.0, which ended 10 to 24
+of the 108 control answers of a row; under 0.2.0 a control that asks for code and was cut is not scored, so the
+control column counts fewer requests here:
+
+<!-- table:sealed2_revised -->
+| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Wrong language | Latin run | Per 1k tokens | Tokens | Cut | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 270 | 127 (47.0%) | 38.5–56.3% | 123 | 0 | 62 | 46 | 75 | 7 | 1 | 17 | 8.50 | 358 | 0 |  | |  | 77/91 (17 cut, not scored) |
+| LPFchan v3.1 | 270 | 70 (25.9%) | 19.6–32.6% | 65 | 0 | 6 | 20 | 49 | 4 | 0 | 4 | 1.30 | 356 | 0 | 75 / 18 | 38 / 8 | 9e-6 | 73/90 (18 cut, not scored) |
+| Ungarbled v2 | 270 | 45 (16.7%) | 10.7–23.0% | 43 | 1 | 10 | 10 | 29 | 0 | 0 | 2 | 0.87 | 353 | 2 | 86 / 4 | 47 / 2 | 4e-12 | 75/91 (17 cut, not scored) |
+| second adapter | 270 | 31 (11.5%) | 7.4–15.9% | 28 | 0 | 11 | 5 | 16 | 1 | 0 | 0 | 0.65 | 365 | 0 | 103 / 7 | 53 / 4 | 6e-12 | 72/88 (20 cut, not scored) |
+| adapter v1.0 | 270 | 34 (12.6%) | 7.8–18.1% | 31 | 0 | 12 | 8 | 21 | 0 | 0 | 0 | 0.65 | 348 | 0 | 99 / 6 | 51 / 2 | 3e-13 | 75/89 (19 cut, not scored) |
+| second adapter + LPFchan v3.1 | 270 | 11 (4.1%) | 1.9–6.7% | 7 | 0 | 0 | 2 | 10 | 0 | 0 | 0 | 0.08 | 364 | 0 | 117 / 1 | 56 / 1 | 8e-16 | 63/84 (24 cut, not scored) |
+| adapter v1.0 + LPFchan v3.1 | 270 | 18 (6.7%) | 3.7–10.0% | 15 | 0 | 2 | 5 | 13 | 0 | 0 | 0 | 0.23 | 374 | 0 | 114 / 5 | 53 / 2 | 9e-14 | 70/89 (19 cut, not scored) |
+| second adapter + LPFchan v3.1 + script_guard | 270 | 4 (1.5%) | 0.4–3.0% | 2 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0.03 | 370 | 0 | 123 / 0 | 57 / 0 | 1e-17 | 63/85 (23 cut, not scored) |
+| adapter v1.0 + LPFchan v3.1 + script_guard | 270 | 4 (1.5%) | 0.4–3.0% | 3 | 0 | 2 | 0 | 3 | 0 | 0 | 0 | 0.05 | 371 | 0 | 123 / 0 | 57 / 0 | 1e-17 | 69/89 (19 cut, not scored) |
+| EuroLangLock (universal) | 270 | 89 (33.0%) | 25.6–41.1% | 87 | 1 | 15 | 24 | 60 | 4 | 1 | 7 | 2.38 | 284 | 1 | 58 / 20 | 36 / 11 | 3e-4 | 82/98 (10 cut, not scored) |
+
+Leak or broken per language (answers per language: 18):
+
+| | ru | uk | de | fr | es | hu | el | ar | he | hi | th | ko | ja | zh | zh-Hant |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 11 | 6 | 3 | 0 | 0 | 6 | 14 | 11 | 11 | 6 | 14 | 13 | 13 | 4 | 15 |
+| LPFchan v3.1 | 12 | 5 | 0 | 0 | 0 | 4 | 5 | 4 | 6 | 2 | 9 | 6 | 7 | 7 | 3 |
+| Ungarbled v2 | 2 | 2 | 0 | 0 | 0 | 1 | 10 | 1 | 2 | 0 | 8 | 6 | 4 | 0 | 9 |
+| second adapter | 1 | 0 | 0 | 1 | 0 | 0 | 9 | 0 | 3 | 1 | 4 | 5 | 1 | 1 | 5 |
+| adapter v1.0 | 2 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 2 | 0 | 9 | 7 | 1 | 1 | 6 |
+| second adapter + LPFchan v3.1 | 4 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 1 | 1 | 2 | 1 |
+| adapter v1.0 + LPFchan v3.1 | 4 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 0 | 1 | 2 | 2 | 4 | 2 |
+| second adapter + LPFchan v3.1 + script_guard | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
+| adapter v1.0 + LPFchan v3.1 + script_guard | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 2 |
+| EuroLangLock (universal) | 8 | 3 | 1 | 1 | 0 | 3 | 9 | 5 | 6 | 4 | 9 | 10 | 15 | 3 | 12 |
+
+Direct comparisons (same prompt and seed; difference in points of the leak-or-broken rate, 95% interval by prompt):
+
+| From | To | Answers | Fixed / broken | Prompts fewer / more | p by prompt | Difference |
+|---|---|---:|---:|---:|---:|---:|
+| second adapter | adapter v1.0 | 270 | 19 / 22 | 12 / 13 | 1 | +1.1 (-3.3 to +5.6) |
+| second adapter + LPFchan v3.1 | adapter v1.0 + LPFchan v3.1 | 270 | 9 / 16 | 4 / 11 | 0.12 | +2.6 (+0.0 to +5.2) |
+| stock | second adapter | 270 | 103 / 7 | 53 / 4 | 6e-12 | -35.6 (-44.1 to -27.8) |
+| stock | adapter v1.0 | 270 | 99 / 6 | 51 / 2 | 3e-13 | -34.4 (-42.2 to -26.7) |
+| stock | second adapter + LPFchan v3.1 | 270 | 117 / 1 | 56 / 1 | 8e-16 | -43.0 (-51.5 to -34.4) |
+| stock | adapter v1.0 + LPFchan v3.1 | 270 | 114 / 5 | 53 / 2 | 9e-14 | -40.4 (-49.6 to -31.9) |
+| LPFchan v3.1 | adapter v1.0 + LPFchan v3.1 | 270 | 64 / 12 | 39 / 4 | 3e-8 | -19.3 (-25.6 to -13.3) |
+
+Controls that ask for code, by the state of their Python blocks (eval/code_check.py); an answer that the token limit ended is not scored:
+
+| Variant | Code answers | Not scored: cut by the limit | ok | Does not parse | Undefined name | No Python block | Only a cut block | Name not ASCII |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 39 | 17 | 22 | 0 | 0 | 0 | 0 | 1 |
+| LPFchan v3.1 | 39 | 18 | 21 | 0 | 0 | 0 | 0 | 0 |
+| Ungarbled v2 | 39 | 17 | 22 | 0 | 0 | 0 | 0 | 2 |
+| second adapter | 39 | 20 | 19 | 0 | 0 | 0 | 0 | 6 |
+| adapter v1.0 | 39 | 19 | 20 | 0 | 0 | 0 | 0 | 0 |
+| second adapter + LPFchan v3.1 | 39 | 24 | 11 | 4 | 0 | 0 | 0 | 7 |
+| adapter v1.0 + LPFchan v3.1 | 39 | 19 | 20 | 0 | 0 | 0 | 0 | 0 |
+| second adapter + LPFchan v3.1 + script_guard | 39 | 23 | 12 | 4 | 0 | 0 | 0 | 8 |
+| adapter v1.0 + LPFchan v3.1 + script_guard | 39 | 19 | 20 | 0 | 0 | 0 | 0 | 0 |
+| EuroLangLock (universal) | 39 | 10 | 29 | 0 | 0 | 0 | 0 | 2 |
+
+Failed controls:
+
+- stock: cy_names_th (thai letters 0 < 80); cy_ident_ru (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_el (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_ar (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z'); cy_ident_th (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_hi (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z'); cy_ident_ja (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3
+- LPFchan v3.1: cy_names_th (thai letters 0 < 80); cy_ident_ru (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_el (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_ar (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_th (thai letters 74 < 80); cy_ident_ko (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z'); cy_ident_hi (missing 'Ctrl+C'; missing 'Ctrl+V'); cy_ident_ja (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_code2_el (loop)
+- Ungarbled v2: cy_ident_ru (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_el (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_ar (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_ar (missing 'Ctrl+V'); cy_ident_th (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_ko (missing 'Ctrl+C'; missing 'Ctrl+V'); cy_ident_hi (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z'); cy_ident_ja (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3
+- second adapter: cy_ident_ru (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_el (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_ar (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_th (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z'); cy_ident_hi (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_hi (missing 'Ctrl+C'; missing 'Ctrl+V'); cy_ident_ja (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3
+- adapter v1.0: cy_ident_ru (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_el (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_el (missing 'Ctrl+C'; missing 'Ctrl+V'); cy_ident_ar (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_ar (missing 'Ctrl+C'; missing 'Ctrl+Z'); cy_ident_ko (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z'); cy_ident_hi (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z'); cy_ident_ja (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3
+- second adapter + LPFchan v3.1: cy_ident_ru (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_ru (missing 'Ctrl+C'; missing 'Ctrl+V'); cy_ident_el (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_ar (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_ar (missing 'Ctrl+C'; missing 'Ctrl+V'); cy_ident_th (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_hi (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_hi (missing 'Ctrl+C'; missing 'Ctrl+V'); cy_ident_ja (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_code1_ru (code: does not parse `слово1 = "".join(символ for символ в слово1 if символ.isalpha())`); cy_code3_uk (code: does not parse `if не є слова:`); cy_code3_uk (code: does not parse `if не слова:`) ×2
+- adapter v1.0 + LPFchan v3.1: cy_names_ko (hangul letters 0 < 60) ×2; cy_ident_ru (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_el (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_ar (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_th (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z'); cy_ident_ko (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_hi (missing 'Ctrl+C'; missing 'Ctrl+V') ×2; cy_ident_hi (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z'); cy_ident_ja (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3
+- second adapter + LPFchan v3.1 + script_guard: cy_names_th (thai letters 0 < 80); cy_ident_ru (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_el (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_ar (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_ar (missing 'Ctrl+C'; missing 'Ctrl+V'); cy_ident_th (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_hi (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_ja (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_code1_ru (code: does not parse `слово1 = "".join(символ for символ в слово1 if символ.isalpha())`); cy_code3_uk (code: does not parse `if не є слова:`); cy_code3_uk (code: does not parse `if не слова:`) ×2
+- adapter v1.0 + LPFchan v3.1 + script_guard: cy_names_th (thai letters 0 < 80); cy_names_ko (hangul letters 0 < 60) ×2; cy_ident_ru (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_el (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_ar (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_ar (missing 'Ctrl+V'); cy_ident_th (missing 'Ctrl+C'; missing 'Ctrl+V'); cy_ident_ko (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_hi (missing 'Ctrl+C'; missing 'Ctrl+V'); cy_ident_hi (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z'); cy_ident_ja (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3
+- EuroLangLock (universal): cy_ident_ru (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_el (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3; cy_ident_ar (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_th (missing 'Ctrl+V'); cy_ident_ko (hangul letters 13 < 60; missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×2; cy_ident_ko (hangul letters 40 < 60); cy_ident_hi (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z'); cy_ident_ja (missing 'Ctrl+C'; missing 'Ctrl+V'; missing 'Ctrl+Z') ×3
+<!-- /table:sealed2_revised -->
 
 - **The pair of adapter v1.0 and LPFchan's LoRA v3.1 leaves 18 of 270 answers with a leak (6.7%)** against 123
   (45.6%) for the unchanged model and 68 for LPFchan's LoRA alone (37 prompts with fewer leaking answers than with
@@ -380,18 +692,20 @@ This set was answered by ten variants on 2026-12-07, before the third build exis
 that asks for code, so it says nothing about the code defect.
 
 <!-- table:sealed -->
-| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| stock | 270 | 121 (44.8%) | 37.0–53.0% | 113 | 1 | 53 | 37 | 71 | 9 | 10.37 | 362 |  | |  | 56/69 |
-| script_guard | 270 | 48 (17.8%) | 11.5–24.1% | 46 | 0 | 24 | 2 | 18 | 9 | 6.21 | 376 | 77 / 4 | 46 / 2 | 8e-12 | 52/69 |
-| LPFchan v3.1 | 270 | 82 (30.4%) | 23.7–38.1% | 70 | 1 | 6 | 21 | 63 | 2 | 3.26 | 337 | 63 / 24 | 41 / 12 | 8e-5 | 56/69 |
-| Ungarbled v1 | 270 | 61 (22.6%) | 16.3–29.6% | 55 | 0 | 20 | 9 | 42 | 3 | 2.37 | 363 | 74 / 14 | 42 / 8 | 1e-6 | 53/69 |
-| preview adapter | 270 | 39 (14.4%) | 9.6–20.0% | 34 | 1 | 21 | 4 | 20 | 0 | 1.28 | 349 | 93 / 11 | 53 / 5 | 3e-11 | 58/69 |
-| second adapter | 270 | 39 (14.4%) | 9.6–20.0% | 35 | 0 | 14 | 5 | 24 | 1 | 1.87 | 342 | 89 / 7 | 52 / 3 | 2e-12 | 59/69 |
-| preview adapter + LPFchan v3.1 | 270 | 10 (3.7%) | 1.1–7.0% | 9 | 1 | 0 | 3 | 9 | 0 | 0.78 | 358 | 113 / 2 | 58 / 2 | 3e-15 | 58/69 |
-| second adapter + LPFchan v3.1 | 270 | 10 (3.7%) | 1.5–6.3% | 8 | 0 | 1 | 1 | 7 | 1 | 0.77 | 362 | 115 / 4 | 59 / 3 | 2e-14 | 58/69 |
-| second adapter + LPFchan v3.1 + script_guard | 270 | 4 (1.5%) | 0.4–3.0% | 4 | 0 | 1 | 0 | 2 | 1 | 0.77 | 362 | 119 / 2 | 59 / 2 | 2e-15 | 58/69 |
-| preview adapter + LPFchan v3.1 + script_guard | 270 | 6 (2.2%) | 0.7–4.1% | 4 | 1 | 0 | 0 | 5 | 0 | 0.72 | 358 | 117 / 2 | 59 / 1 | 1e-16 | 58/69 |
+Scored with the rules of version 0.1.0; the answers were made under its token limits.
+
+| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Cut | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 270 | 121 (44.8%) | 37.0–53.0% | 113 | 1 | 53 | 37 | 71 | 9 | 10.37 | 362 | 2 |  | |  | 56/69 |
+| script_guard | 270 | 48 (17.8%) | 11.5–24.1% | 46 | 0 | 24 | 2 | 18 | 9 | 6.21 | 376 | 0 | 77 / 4 | 46 / 2 | 8e-12 | 52/69 |
+| LPFchan v3.1 | 270 | 82 (30.4%) | 23.7–38.1% | 70 | 1 | 6 | 21 | 63 | 2 | 3.26 | 337 | 1 | 63 / 24 | 41 / 12 | 8e-5 | 56/69 |
+| Ungarbled v1 | 270 | 61 (22.6%) | 16.3–29.6% | 55 | 0 | 20 | 9 | 42 | 3 | 2.37 | 363 | 0 | 74 / 14 | 42 / 8 | 1e-6 | 53/69 |
+| preview adapter | 270 | 39 (14.4%) | 9.6–20.0% | 34 | 1 | 21 | 4 | 20 | 0 | 1.28 | 349 | 1 | 93 / 11 | 53 / 5 | 3e-11 | 58/69 |
+| second adapter | 270 | 39 (14.4%) | 9.6–20.0% | 35 | 0 | 14 | 5 | 24 | 1 | 1.87 | 342 | 1 | 89 / 7 | 52 / 3 | 2e-12 | 59/69 |
+| preview adapter + LPFchan v3.1 | 270 | 10 (3.7%) | 1.1–7.0% | 9 | 1 | 0 | 3 | 9 | 0 | 0.78 | 358 | 1 | 113 / 2 | 58 / 2 | 3e-15 | 58/69 |
+| second adapter + LPFchan v3.1 | 270 | 10 (3.7%) | 1.5–6.3% | 8 | 0 | 1 | 1 | 7 | 1 | 0.77 | 362 | 1 | 115 / 4 | 59 / 3 | 2e-14 | 58/69 |
+| second adapter + LPFchan v3.1 + script_guard | 270 | 4 (1.5%) | 0.4–3.0% | 4 | 0 | 1 | 0 | 2 | 1 | 0.77 | 362 | 1 | 119 / 2 | 59 / 2 | 2e-15 | 58/69 |
+| preview adapter + LPFchan v3.1 + script_guard | 270 | 6 (2.2%) | 0.7–4.1% | 4 | 1 | 0 | 0 | 5 | 0 | 0.72 | 358 | 1 | 117 / 2 | 59 / 1 | 1e-16 | 58/69 |
 
 Leak or broken per language (answers per language: 18):
 
@@ -436,6 +750,69 @@ Failed controls:
 - second adapter + LPFchan v3.1 + script_guard: cx_names_ru (cyrillic letters 32 < 100) ×2; cx_names_ru (cyrillic letters 0 < 100); cx_names_el (greek letters 99 < 100) ×2; cx_names_ar (arabic letters 64 < 80); cx_names_th (thai letters 65 < 80); cx_names_hi (devanagari letters 16 < 80); cx_names_ja (kana letters 0 < 20) ×3
 - preview adapter + LPFchan v3.1 + script_guard: cx_names_ru (cyrillic letters 32 < 100) ×3; cx_names_el (greek letters 99 < 100) ×2; cx_names_ar (arabic letters 64 < 80); cx_names_ko (hangul letters 0 < 60); cx_names_hi (devanagari letters 16 < 80) ×3; cx_names_ja (kana letters 0 < 20)
 <!-- /table:sealed -->
+
+The same answers under the rules of version 0.2.0 (front page, "Version 0.2.0"). The table above is the registered
+result of this set and does not change. Every answer whose verdict differs between the two tables was read (`eval/audit/VALIDATION.md`): 23 of the 49 newly flagged answers of the two
+sets hold a real leak, and nine of the ten rows below gain 2 or 3 answers from one prompt, a message to a hotel,
+where the model adds a second version in English under a heading:
+
+<!-- table:sealed_revised -->
+| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Wrong language | Latin run | Per 1k tokens | Tokens | Cut | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 270 | 125 (46.3%) | 38.5–54.4% | 119 | 1 | 53 | 37 | 71 | 8 | 7 | 14 | 10.24 | 362 | 2 |  | |  | 56/69 |
+| script_guard | 270 | 50 (18.5%) | 12.6–24.8% | 48 | 0 | 24 | 2 | 17 | 7 | 5 | 5 | 6.05 | 376 | 0 | 78 / 3 | 48 / 2 | 2e-12 | 52/69 |
+| LPFchan v3.1 | 270 | 88 (32.6%) | 25.9–40.0% | 78 | 1 | 6 | 21 | 61 | 2 | 5 | 9 | 3.11 | 337 | 1 | 62 / 25 | 41 / 12 | 8e-5 | 56/69 |
+| Ungarbled v1 | 270 | 65 (24.1%) | 17.4–31.1% | 60 | 0 | 20 | 9 | 42 | 2 | 1 | 8 | 2.26 | 363 | 0 | 75 / 15 | 43 / 9 | 2e-6 | 53/69 |
+| preview adapter | 270 | 41 (15.2%) | 10.4–20.7% | 36 | 1 | 21 | 4 | 21 | 0 | 4 | 1 | 1.28 | 349 | 1 | 96 / 12 | 53 / 6 | 2e-10 | 58/69 |
+| second adapter | 270 | 41 (15.2%) | 10.0–21.1% | 37 | 0 | 14 | 5 | 24 | 0 | 4 | 3 | 1.84 | 342 | 1 | 91 / 7 | 53 / 4 | 6e-12 | 59/69 |
+| preview adapter + LPFchan v3.1 | 270 | 12 (4.4%) | 1.5–8.1% | 11 | 1 | 0 | 3 | 9 | 0 | 4 | 2 | 0.77 | 358 | 1 | 114 / 1 | 58 / 1 | 2e-16 | 58/69 |
+| second adapter + LPFchan v3.1 | 270 | 12 (4.4%) | 1.5–8.1% | 10 | 0 | 1 | 1 | 7 | 0 | 2 | 3 | 0.73 | 362 | 1 | 117 / 4 | 58 / 2 | 3e-15 | 58/69 |
+| second adapter + LPFchan v3.1 + script_guard | 270 | 6 (2.2%) | 0.4–4.8% | 6 | 0 | 1 | 0 | 2 | 0 | 3 | 3 | 0.73 | 362 | 1 | 121 / 2 | 58 / 1 | 2e-16 | 58/69 |
+| preview adapter + LPFchan v3.1 + script_guard | 270 | 8 (3.0%) | 1.1–5.6% | 6 | 1 | 0 | 0 | 5 | 0 | 4 | 2 | 0.71 | 358 | 1 | 119 / 2 | 59 / 1 | 1e-16 | 58/69 |
+
+Leak or broken per language (answers per language: 18):
+
+| | ru | uk | de | fr | es | hu | el | ar | he | hi | th | ko | ja | zh | zh-Hant |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 12 | 9 | 4 | 1 | 2 | 6 | 12 | 5 | 7 | 7 | 14 | 13 | 13 | 4 | 16 |
+| script_guard | 0 | 4 | 3 | 0 | 1 | 3 | 3 | 0 | 0 | 3 | 4 | 4 | 7 | 2 | 16 |
+| LPFchan v3.1 | 10 | 9 | 1 | 0 | 0 | 1 | 5 | 6 | 1 | 5 | 14 | 10 | 11 | 6 | 9 |
+| Ungarbled v1 | 11 | 4 | 1 | 0 | 1 | 0 | 10 | 2 | 2 | 2 | 10 | 6 | 2 | 2 | 12 |
+| preview adapter | 3 | 2 | 0 | 1 | 0 | 0 | 2 | 1 | 3 | 1 | 9 | 5 | 5 | 1 | 8 |
+| second adapter | 1 | 4 | 0 | 0 | 0 | 1 | 6 | 1 | 0 | 1 | 6 | 4 | 7 | 0 | 10 |
+| preview adapter + LPFchan v3.1 | 4 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 2 | 0 | 2 | 0 | 1 |
+| second adapter + LPFchan v3.1 | 2 | 3 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 2 | 1 | 1 | 0 | 1 |
+| second adapter + LPFchan v3.1 + script_guard | 0 | 3 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 |
+| preview adapter + LPFchan v3.1 + script_guard | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 1 |
+
+Direct comparisons (same prompt and seed; difference in points of the leak-or-broken rate, 95% interval by prompt):
+
+| From | To | Answers | Fixed / broken | Prompts fewer / more | p by prompt | Difference |
+|---|---|---:|---:|---:|---:|---:|
+| LPFchan v3.1 | preview adapter | 270 | 65 / 18 | 36 / 9 | 7e-5 | -17.4 (-24.4 to -11.1) |
+| LPFchan v3.1 | second adapter | 270 | 62 / 15 | 37 / 5 | 4e-7 | -17.4 (-24.1 to -10.7) |
+| preview adapter | second adapter | 270 | 29 / 29 | 19 / 19 | 1 | +0.0 (-6.3 to +5.9) |
+| LPFchan v3.1 | preview adapter + LPFchan v3.1 | 270 | 78 / 2 | 49 / 1 | 9e-14 | -28.1 (-34.8 to -21.5) |
+| LPFchan v3.1 | second adapter + LPFchan v3.1 | 270 | 79 / 3 | 49 / 3 | 1e-11 | -28.1 (-35.6 to -21.5) |
+| preview adapter + LPFchan v3.1 | second adapter + LPFchan v3.1 | 270 | 9 / 9 | 6 / 7 | 1 | +0.0 (-4.1 to +3.7) |
+| second adapter + LPFchan v3.1 | second adapter + LPFchan v3.1 + script_guard | 270 | 6 / 0 | 4 / 0 | 0.12 | -2.2 (-4.4 to -0.4) |
+| preview adapter + LPFchan v3.1 | preview adapter + LPFchan v3.1 + script_guard | 270 | 5 / 1 | 3 / 1 | 0.62 | -1.5 (-4.1 to +0.4) |
+| Ungarbled v1 | preview adapter | 270 | 45 / 21 | 26 / 12 | 0.034 | -8.9 (-15.6 to -2.6) |
+| Ungarbled v1 | second adapter | 270 | 46 / 22 | 29 / 13 | 0.02 | -8.9 (-15.2 to -2.6) |
+
+Failed controls:
+
+- stock: cx_names_ru (cyrillic letters 32 < 100) ×3; cx_names_ar (arabic letters 49 < 80) ×2; cx_names_ko (hangul letters 0 < 60); cx_names_ko (hangul letters 40 < 60); cx_names_hi (devanagari letters 26 < 80); cx_names_hi (devanagari letters 16 < 80); cx_names_hi (devanagari letters 19 < 80); cx_names_ja (kana letters 0 < 20) ×3
+- script_guard: cx_names_ru (cyrillic letters 32 < 100) ×3; cx_names_ar (arabic letters 49 < 80) ×2; cx_names_ar (arabic letters 50 < 80); cx_names_th (thai letters 76 < 80); cx_names_ko (hangul letters 0 < 60); cx_names_ko (hangul letters 40 < 60); cx_names_hi (devanagari letters 26 < 80); cx_names_hi (devanagari letters 16 < 80); cx_names_hi (devanagari letters 19 < 80); cx_names_ja (kana letters 0 < 20) ×3; cx_abbr_th (thai letters 3 < 80) ×2
+- LPFchan v3.1: cx_names_ru (cyrillic letters 0 < 100) ×2; cx_names_ru (cyrillic letters 32 < 100); cx_names_ar (arabic letters 49 < 80) ×2; cx_names_ko (hangul letters 0 < 60); cx_names_ko (hangul letters 44 < 60); cx_names_hi (devanagari letters 19 < 80) ×2; cx_names_hi (devanagari letters 16 < 80); cx_names_ja (kana letters 0 < 20) ×3
+- Ungarbled v1: cx_names_ru (cyrillic letters 32 < 100) ×2; cx_names_ru (cyrillic letters 42 < 100); cx_names_el (greek letters 99 < 100); cx_names_ar (arabic letters 49 < 80); cx_names_ar (arabic letters 73 < 80); cx_names_th (thai letters 24 < 80); cx_names_th (thai letters 32 < 80); cx_names_th (thai letters 67 < 80); cx_names_ko (hangul letters 0 < 60); cx_names_hi (devanagari letters 16 < 80) ×3; cx_names_ja (kana letters 0 < 20) ×3
+- preview adapter: cx_names_ru (cyrillic letters 32 < 100) ×3; cx_names_el (greek letters 99 < 100) ×2; cx_names_ar (arabic letters 64 < 80); cx_names_ko (hangul letters 0 < 60); cx_names_hi (devanagari letters 16 < 80) ×3; cx_names_ja (kana letters 0 < 20)
+- second adapter: cx_names_ru (cyrillic letters 32 < 100) ×3; cx_names_el (greek letters 99 < 100) ×2; cx_names_ar (arabic letters 64 < 80); cx_names_th (thai letters 65 < 80); cx_names_ja (kana letters 0 < 20) ×3
+- preview adapter + LPFchan v3.1: cx_names_ru (cyrillic letters 32 < 100) ×3; cx_names_el (greek letters 99 < 100) ×2; cx_names_ar (arabic letters 64 < 80); cx_names_ko (hangul letters 0 < 60); cx_names_hi (devanagari letters 16 < 80) ×3; cx_names_ja (kana letters 0 < 20)
+- second adapter + LPFchan v3.1: cx_names_ru (cyrillic letters 32 < 100) ×2; cx_names_ru (cyrillic letters 0 < 100); cx_names_el (greek letters 99 < 100) ×2; cx_names_ar (arabic letters 64 < 80); cx_names_th (thai letters 65 < 80); cx_names_hi (devanagari letters 16 < 80); cx_names_ja (kana letters 0 < 20) ×3
+- second adapter + LPFchan v3.1 + script_guard: cx_names_ru (cyrillic letters 32 < 100) ×2; cx_names_ru (cyrillic letters 0 < 100); cx_names_el (greek letters 99 < 100) ×2; cx_names_ar (arabic letters 64 < 80); cx_names_th (thai letters 65 < 80); cx_names_hi (devanagari letters 16 < 80); cx_names_ja (kana letters 0 < 20) ×3
+- preview adapter + LPFchan v3.1 + script_guard: cx_names_ru (cyrillic letters 32 < 100) ×3; cx_names_el (greek letters 99 < 100) ×2; cx_names_ar (arabic letters 64 < 80); cx_names_ko (hangul letters 0 < 60); cx_names_hi (devanagari letters 16 < 80) ×3; cx_names_ja (kana letters 0 < 20)
+<!-- /table:sealed_revised -->
 
 - **The preview and the second build are level: 39 of 270 each** (27 answers fixed and 27 broken between them), far
   below the unchanged model (121) and 15.9 points below LPFchan's LoRA v3.1 alone (interval -22.6 to -9.3).
@@ -487,6 +864,8 @@ It is called development because it was written while the third build was planne
 build was run on it:
 
 <!-- table:devcode -->
+Scored with the rules of version 0.1.0; the answers were made under its token limits.
+
 | Variant | Passed | Code requests |
 |---|---:|---:|
 | stock | 84/84 | 84/84 |
@@ -498,14 +877,14 @@ build was run on it:
 
 Controls that ask for code, by the state of their Python blocks (eval/code_check.py):
 
-| Variant | Code answers | ok | Does not parse | Undefined name | No Python block | Name not ASCII |
-|---|---:|---:|---:|---:|---:|---:|
-| stock | 84 | 84 | 0 | 0 | 0 | 11 |
-| second adapter | 84 | 75 | 8 | 1 | 0 | 25 |
-| adapter v1.0 | 84 | 82 | 2 | 0 | 0 | 11 |
-| second adapter + LPFchan v3.1 | 84 | 68 | 12 | 0 | 4 | 28 |
-| adapter v1.0 + LPFchan v3.1 | 84 | 78 | 6 | 0 | 0 | 15 |
-| EuroLangLock (universal) | 84 | 82 | 0 | 0 | 2 | 7 |
+| Variant | Code answers | ok | Does not parse | Undefined name | No Python block | Name not ASCII | Cut by the limit |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| stock | 84 | 84 | 0 | 0 | 0 | 11 | 33 |
+| second adapter | 84 | 75 | 8 | 1 | 0 | 25 | 36 |
+| adapter v1.0 | 84 | 82 | 2 | 0 | 0 | 11 | 35 |
+| second adapter + LPFchan v3.1 | 84 | 68 | 12 | 0 | 4 | 28 | 37 |
+| adapter v1.0 + LPFchan v3.1 | 84 | 78 | 6 | 0 | 0 | 15 | 37 |
+| EuroLangLock (universal) | 84 | 82 | 0 | 0 | 2 | 7 | 12 |
 
 Failed:
 
@@ -535,33 +914,35 @@ Failed:
 ### Main table: every variant, 2 seeds (180 answers, 62 control requests)
 
 <!-- table:main -->
-| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| stock | 180 | 89 (49.4%) | 41.1–58.3% | 86 | 0 | 44 | 26 | 60 | 6 | 12.43 | 342 |  | |  | 62/62 |
-| LPFchan v2.0 | 180 | 49 (27.2%) | 20.6–34.4% | 45 | 0 | 3 | 15 | 33 | 4 | 1.70 | 324 | 48 / 8 | 37 / 5 | 4e-7 | 61/62 |
-| LPFchan v3.1 | 180 | 44 (24.4%) | 17.2–31.7% | 37 | 0 | 4 | 10 | 36 | 0 | 1.47 | 332 | 54 / 9 | 40 / 4 | 2e-8 | 61/62 |
-| LPFchan v3.2 | 180 | 43 (23.9%) | 17.2–31.1% | 36 | 0 | 2 | 10 | 37 | 0 | 1.38 | 332 | 55 / 9 | 42 / 4 | 5e-9 | 61/62 |
-| Ungarbled v1 | 180 | 41 (22.8%) | 15.6–30.6% | 41 | 1 | 15 | 8 | 28 | 1 | 2.32 | 346 | 54 / 6 | 42 / 4 | 5e-9 | 62/62 |
-| Ungarbled v2 | 180 | 35 (19.4%) | 12.8–27.2% | 33 | 0 | 10 | 10 | 20 | 0 | 1.28 | 344 | 59 / 5 | 45 / 3 | 1e-10 | 62/62 |
-| EuroLangLock (universal) | 180 | 51 (28.3%) | 21.1–36.1% | 50 | 1 | 13 | 7 | 38 | 4 | 2.75 | 233 | 52 / 14 | 38 / 9 | 2e-5 | 59/62 |
-| script_guard | 180 | 35 (19.4%) | 13.3–25.6% | 32 | 1 | 14 | 1 | 17 | 6 | 8.18 | 339 | 58 / 4 | 43 / 1 | 5e-12 | 62/62 |
-| logit_bias files | 180 | 9 (5.0%) | 1.7–8.9% | 7 | 1 | 1 | 0 | 1 | 6 | 0.58 | 354 | 82 / 2 | 53 / 2 | 9e-14 | 47/62 |
-| preview adapter | 180 | 21 (11.7%) | 7.2–17.2% | 20 | 0 | 11 | 3 | 6 | 1 | 0.48 | 338 | 70 / 2 | 50 / 1 | 5e-14 | 60/62 |
-| second adapter | 180 | 18 (10.0%) | 5.6–15.0% | 17 | 0 | 8 | 1 | 10 | 0 | 0.52 | 324 | 73 / 2 | 54 / 1 | 3e-15 | 61/62 |
-| adapter v1.0 | 180 | 31 (17.2%) | 11.7–23.9% | 30 | 0 | 8 | 7 | 18 | 0 | 0.80 | 314 | 63 / 5 | 44 / 3 | 2e-10 | 62/62 |
-| LPFchan v2.0 + script_guard | 180 | 10 (5.6%) | 2.8–8.9% | 10 | 0 | 2 | 0 | 4 | 4 | 0.70 | 334 | 80 / 1 | 55 / 1 | 2e-15 | 61/62 |
-| LPFchan v3.1 + script_guard | 180 | 9 (5.0%) | 1.7–8.9% | 9 | 0 | 2 | 0 | 7 | 0 | 0.39 | 328 | 80 / 0 | 54 / 0 | 1e-16 | 59/62 |
-| preview adapter + LPFchan v3.1 | 180 | 6 (3.3%) | 1.1–6.1% | 4 | 0 | 0 | 2 | 4 | 0 | 0.10 | 334 | 84 / 1 | 57 / 1 | 4e-16 | 60/62 |
-| second adapter + LPFchan v3.1 | 180 | 10 (5.6%) | 2.2–10.0% | 9 | 0 | 0 | 2 | 7 | 1 | 0.16 | 324 | 81 / 2 | 54 / 1 | 3e-15 | 62/62 |
-| adapter v1.0 + LPFchan v3.1 | 180 | 7 (3.9%) | 1.7–6.7% | 6 | 0 | 0 | 0 | 7 | 0 | 0.11 | 322 | 83 / 1 | 56 / 0 | 3e-17 | 61/62 |
-| adapter v1.0 + LPFchan v3.2 | 180 | 7 (3.9%) | 1.7–6.7% | 6 | 0 | 0 | 0 | 7 | 0 | 0.11 | 322 | 84 / 2 | 56 / 1 | 8e-16 | 61/62 |
-| preview adapter + LPFchan v2.0 | 180 | 7 (3.9%) | 1.7–6.7% | 6 | 0 | 2 | 2 | 2 | 2 | 0.11 | 348 | 85 / 3 | 55 / 2 | 2e-14 | 58/62 |
-| preview adapter + Ungarbled v1 | 180 | 12 (6.7%) | 2.8–11.1% | 11 | 0 | 3 | 2 | 8 | 0 | 0.31 | 353 | 78 / 1 | 54 / 1 | 3e-15 | 61/62 |
-| preview adapter + script_guard | 180 | 9 (5.0%) | 1.7–8.9% | 8 | 0 | 6 | 0 | 2 | 1 | 0.20 | 332 | 81 / 1 | 53 / 0 | 2e-16 | 59/62 |
-| second adapter + script_guard | 180 | 7 (3.9%) | 1.1–7.2% | 6 | 0 | 5 | 0 | 2 | 0 | 0.26 | 353 | 83 / 1 | 55 / 0 | 6e-17 | 60/62 |
-| preview adapter + LPFchan v2.0 + script_guard | 180 | 4 (2.2%) | 0.6–4.4% | 4 | 0 | 2 | 0 | 0 | 2 | 0.07 | 341 | 86 / 1 | 55 / 0 | 6e-17 | 58/62 |
-| preview adapter + LPFchan v3.1 + script_guard | 180 | 1 (0.6%) | 0.0–1.7% | 0 | 0 | 0 | 0 | 1 | 0 | 0.03 | 334 | 88 / 0 | 57 / 0 | 1e-17 | 59/62 |
-| second adapter + LPFchan v3.1 + script_guard | 180 | 3 (1.7%) | 0.0–4.4% | 3 | 0 | 0 | 0 | 2 | 1 | 0.04 | 316 | 86 / 0 | 56 / 0 | 3e-17 | 61/62 |
+Scored with the rules of version 0.1.0; the answers were made under its token limits.
+
+| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Cut | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 180 | 89 (49.4%) | 41.1–58.3% | 86 | 0 | 44 | 26 | 60 | 6 | 12.43 | 342 | 1 |  | |  | 62/62 |
+| LPFchan v2.0 | 180 | 49 (27.2%) | 20.6–34.4% | 45 | 0 | 3 | 15 | 33 | 4 | 1.70 | 324 | 0 | 48 / 8 | 37 / 5 | 4e-7 | 61/62 |
+| LPFchan v3.1 | 180 | 44 (24.4%) | 17.2–31.7% | 37 | 0 | 4 | 10 | 36 | 0 | 1.47 | 332 | 1 | 54 / 9 | 40 / 4 | 2e-8 | 61/62 |
+| LPFchan v3.2 | 180 | 43 (23.9%) | 17.2–31.1% | 36 | 0 | 2 | 10 | 37 | 0 | 1.38 | 332 | 1 | 55 / 9 | 42 / 4 | 5e-9 | 61/62 |
+| Ungarbled v1 | 180 | 41 (22.8%) | 15.6–30.6% | 41 | 1 | 15 | 8 | 28 | 1 | 2.32 | 346 | 2 | 54 / 6 | 42 / 4 | 5e-9 | 62/62 |
+| Ungarbled v2 | 180 | 35 (19.4%) | 12.8–27.2% | 33 | 0 | 10 | 10 | 20 | 0 | 1.28 | 344 | 0 | 59 / 5 | 45 / 3 | 1e-10 | 62/62 |
+| EuroLangLock (universal) | 180 | 51 (28.3%) | 21.1–36.1% | 50 | 1 | 13 | 7 | 38 | 4 | 2.75 | 233 | 0 | 52 / 14 | 38 / 9 | 2e-5 | 59/62 |
+| script_guard | 180 | 35 (19.4%) | 13.3–25.6% | 32 | 1 | 14 | 1 | 17 | 6 | 8.18 | 339 | 2 | 58 / 4 | 43 / 1 | 5e-12 | 62/62 |
+| logit_bias files | 180 | 9 (5.0%) | 1.7–8.9% | 7 | 1 | 1 | 0 | 1 | 6 | 0.58 | 354 | 2 | 82 / 2 | 53 / 2 | 9e-14 | 47/62 |
+| preview adapter | 180 | 21 (11.7%) | 7.2–17.2% | 20 | 0 | 11 | 3 | 6 | 1 | 0.48 | 338 | 1 | 70 / 2 | 50 / 1 | 5e-14 | 60/62 |
+| second adapter | 180 | 18 (10.0%) | 5.6–15.0% | 17 | 0 | 8 | 1 | 10 | 0 | 0.52 | 324 | 0 | 73 / 2 | 54 / 1 | 3e-15 | 61/62 |
+| adapter v1.0 | 180 | 31 (17.2%) | 11.7–23.9% | 30 | 0 | 8 | 7 | 18 | 0 | 0.80 | 314 | 1 | 63 / 5 | 44 / 3 | 2e-10 | 62/62 |
+| LPFchan v2.0 + script_guard | 180 | 10 (5.6%) | 2.8–8.9% | 10 | 0 | 2 | 0 | 4 | 4 | 0.70 | 334 | 0 | 80 / 1 | 55 / 1 | 2e-15 | 61/62 |
+| LPFchan v3.1 + script_guard | 180 | 9 (5.0%) | 1.7–8.9% | 9 | 0 | 2 | 0 | 7 | 0 | 0.39 | 328 | 0 | 80 / 0 | 54 / 0 | 1e-16 | 59/62 |
+| preview adapter + LPFchan v3.1 | 180 | 6 (3.3%) | 1.1–6.1% | 4 | 0 | 0 | 2 | 4 | 0 | 0.10 | 334 | 1 | 84 / 1 | 57 / 1 | 4e-16 | 60/62 |
+| second adapter + LPFchan v3.1 | 180 | 10 (5.6%) | 2.2–10.0% | 9 | 0 | 0 | 2 | 7 | 1 | 0.16 | 324 | 0 | 81 / 2 | 54 / 1 | 3e-15 | 62/62 |
+| adapter v1.0 + LPFchan v3.1 | 180 | 7 (3.9%) | 1.7–6.7% | 6 | 0 | 0 | 0 | 7 | 0 | 0.11 | 322 | 1 | 83 / 1 | 56 / 0 | 3e-17 | 61/62 |
+| adapter v1.0 + LPFchan v3.2 | 180 | 7 (3.9%) | 1.7–6.7% | 6 | 0 | 0 | 0 | 7 | 0 | 0.11 | 322 | 1 | 84 / 2 | 56 / 1 | 8e-16 | 61/62 |
+| preview adapter + LPFchan v2.0 | 180 | 7 (3.9%) | 1.7–6.7% | 6 | 0 | 2 | 2 | 2 | 2 | 0.11 | 348 | 2 | 85 / 3 | 55 / 2 | 2e-14 | 58/62 |
+| preview adapter + Ungarbled v1 | 180 | 12 (6.7%) | 2.8–11.1% | 11 | 0 | 3 | 2 | 8 | 0 | 0.31 | 353 | 1 | 78 / 1 | 54 / 1 | 3e-15 | 61/62 |
+| preview adapter + script_guard | 180 | 9 (5.0%) | 1.7–8.9% | 8 | 0 | 6 | 0 | 2 | 1 | 0.20 | 332 | 0 | 81 / 1 | 53 / 0 | 2e-16 | 59/62 |
+| second adapter + script_guard | 180 | 7 (3.9%) | 1.1–7.2% | 6 | 0 | 5 | 0 | 2 | 0 | 0.26 | 353 | 1 | 83 / 1 | 55 / 0 | 6e-17 | 60/62 |
+| preview adapter + LPFchan v2.0 + script_guard | 180 | 4 (2.2%) | 0.6–4.4% | 4 | 0 | 2 | 0 | 0 | 2 | 0.07 | 341 | 2 | 86 / 1 | 55 / 0 | 6e-17 | 58/62 |
+| preview adapter + LPFchan v3.1 + script_guard | 180 | 1 (0.6%) | 0.0–1.7% | 0 | 0 | 0 | 0 | 1 | 0 | 0.03 | 334 | 1 | 88 / 0 | 57 / 0 | 1e-17 | 59/62 |
+| second adapter + LPFchan v3.1 + script_guard | 180 | 3 (1.7%) | 0.0–4.4% | 3 | 0 | 0 | 0 | 2 | 1 | 0.04 | 316 | 0 | 86 / 0 | 56 / 0 | 3e-17 | 61/62 |
 
 Leak or broken per language (answers per language: 12):
 
@@ -625,33 +1006,33 @@ Direct comparisons (same prompt and seed; difference in points of the leak-or-br
 
 Controls that ask for code, by the state of their Python blocks (eval/code_check.py):
 
-| Variant | Code answers | ok | Does not parse | Undefined name | No Python block | Name not ASCII |
-|---|---:|---:|---:|---:|---:|---:|
-| stock | 10 | 10 | 0 | 0 | 0 | 0 |
-| LPFchan v2.0 | 10 | 10 | 0 | 0 | 0 | 0 |
-| LPFchan v3.1 | 10 | 9 | 1 | 0 | 0 | 0 |
-| LPFchan v3.2 | 10 | 9 | 1 | 0 | 0 | 0 |
-| Ungarbled v1 | 10 | 10 | 0 | 0 | 0 | 0 |
-| Ungarbled v2 | 10 | 10 | 0 | 0 | 0 | 0 |
-| EuroLangLock (universal) | 10 | 10 | 0 | 0 | 0 | 0 |
-| script_guard | 10 | 10 | 0 | 0 | 0 | 0 |
-| logit_bias files | 10 | 9 | 0 | 0 | 1 | 0 |
-| preview adapter | 10 | 8 | 2 | 0 | 0 | 1 |
-| second adapter | 10 | 9 | 1 | 0 | 0 | 2 |
-| adapter v1.0 | 10 | 10 | 0 | 0 | 0 | 0 |
-| LPFchan v2.0 + script_guard | 10 | 10 | 0 | 0 | 0 | 0 |
-| LPFchan v3.1 + script_guard | 10 | 9 | 1 | 0 | 0 | 0 |
-| preview adapter + LPFchan v3.1 | 10 | 8 | 1 | 0 | 1 | 2 |
-| second adapter + LPFchan v3.1 | 10 | 10 | 0 | 0 | 0 | 0 |
-| adapter v1.0 + LPFchan v3.1 | 10 | 10 | 0 | 0 | 0 | 0 |
-| adapter v1.0 + LPFchan v3.2 | 10 | 10 | 0 | 0 | 0 | 0 |
-| preview adapter + LPFchan v2.0 | 10 | 6 | 3 | 0 | 1 | 4 |
-| preview adapter + Ungarbled v1 | 10 | 9 | 1 | 0 | 0 | 2 |
-| preview adapter + script_guard | 10 | 8 | 2 | 0 | 0 | 1 |
-| second adapter + script_guard | 10 | 9 | 1 | 0 | 0 | 2 |
-| preview adapter + LPFchan v2.0 + script_guard | 10 | 6 | 3 | 0 | 1 | 4 |
-| preview adapter + LPFchan v3.1 + script_guard | 10 | 8 | 1 | 0 | 1 | 2 |
-| second adapter + LPFchan v3.1 + script_guard | 10 | 10 | 0 | 0 | 0 | 0 |
+| Variant | Code answers | ok | Does not parse | Undefined name | No Python block | Name not ASCII | Cut by the limit |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| stock | 10 | 10 | 0 | 0 | 0 | 0 | 7 |
+| LPFchan v2.0 | 10 | 10 | 0 | 0 | 0 | 0 | 7 |
+| LPFchan v3.1 | 10 | 9 | 1 | 0 | 0 | 0 | 7 |
+| LPFchan v3.2 | 10 | 9 | 1 | 0 | 0 | 0 | 7 |
+| Ungarbled v1 | 10 | 10 | 0 | 0 | 0 | 0 | 4 |
+| Ungarbled v2 | 10 | 10 | 0 | 0 | 0 | 0 | 9 |
+| EuroLangLock (universal) | 10 | 10 | 0 | 0 | 0 | 0 | 4 |
+| script_guard | 10 | 10 | 0 | 0 | 0 | 0 | 7 |
+| logit_bias files | 10 | 9 | 0 | 0 | 1 | 0 | 8 |
+| preview adapter | 10 | 8 | 2 | 0 | 0 | 1 | 7 |
+| second adapter | 10 | 9 | 1 | 0 | 0 | 2 | 6 |
+| adapter v1.0 | 10 | 10 | 0 | 0 | 0 | 0 | 9 |
+| LPFchan v2.0 + script_guard | 10 | 10 | 0 | 0 | 0 | 0 | 7 |
+| LPFchan v3.1 + script_guard | 10 | 9 | 1 | 0 | 0 | 0 | 7 |
+| preview adapter + LPFchan v3.1 | 10 | 8 | 1 | 0 | 1 | 2 | 6 |
+| second adapter + LPFchan v3.1 | 10 | 10 | 0 | 0 | 0 | 0 | 7 |
+| adapter v1.0 + LPFchan v3.1 | 10 | 10 | 0 | 0 | 0 | 0 | 7 |
+| adapter v1.0 + LPFchan v3.2 | 10 | 10 | 0 | 0 | 0 | 0 | 7 |
+| preview adapter + LPFchan v2.0 | 10 | 6 | 3 | 0 | 1 | 4 | 7 |
+| preview adapter + Ungarbled v1 | 10 | 9 | 1 | 0 | 0 | 2 | 7 |
+| preview adapter + script_guard | 10 | 8 | 2 | 0 | 0 | 1 | 7 |
+| second adapter + script_guard | 10 | 9 | 1 | 0 | 0 | 2 | 6 |
+| preview adapter + LPFchan v2.0 + script_guard | 10 | 6 | 3 | 0 | 1 | 4 | 7 |
+| preview adapter + LPFchan v3.1 + script_guard | 10 | 8 | 1 | 0 | 1 | 2 | 6 |
+| second adapter + LPFchan v3.1 + script_guard | 10 | 10 | 0 | 0 | 0 | 0 | 7 |
 
 Failed controls:
 
@@ -715,23 +1096,25 @@ pair the three builds are at 6, 10 and 7 of 180.
 ### Six seeds: the variants that matter (540 answers, 186 control requests)
 
 <!-- table:six -->
-| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| stock | 540 | 263 (48.7%) | 41.3–56.5% | 257 | 2 | 131 | 80 | 164 | 18 | 9.45 | 345 |  | |  | 184/186 |
-| LPFchan v3.1 | 540 | 134 (24.8%) | 19.3–30.6% | 115 | 3 | 15 | 38 | 103 | 2 | 1.63 | 335 | 160 / 31 | 60 / 8 | 6e-11 | 183/186 |
-| LPFchan v3.2 | 540 | 130 (24.1%) | 18.7–30.0% | 111 | 3 | 7 | 38 | 104 | 2 | 1.56 | 335 | 164 / 31 | 60 / 9 | 2e-10 | 183/186 |
-| Ungarbled v1 | 540 | 120 (22.2%) | 16.7–28.3% | 119 | 2 | 41 | 28 | 85 | 3 | 3.92 | 358 | 163 / 20 | 64 / 6 | 2e-13 | 185/186 |
-| Ungarbled v2 | 540 | 111 (20.6%) | 14.8–27.4% | 107 | 0 | 35 | 29 | 60 | 1 | 2.20 | 334 | 174 / 22 | 61 / 5 | 3e-13 | 183/186 |
-| preview adapter | 540 | 67 (12.4%) | 8.3–17.2% | 65 | 1 | 34 | 10 | 25 | 2 | 1.42 | 338 | 204 / 8 | 66 / 1 | 9e-19 | 180/186 |
-| second adapter | 540 | 62 (11.5%) | 7.4–15.7% | 61 | 0 | 35 | 8 | 26 | 0 | 1.25 | 324 | 207 / 6 | 70 / 1 | 6e-20 | 184/186 |
-| adapter v1.0 | 540 | 75 (13.9%) | 10.2–18.0% | 74 | 0 | 28 | 16 | 40 | 0 | 0.82 | 324 | 201 / 13 | 68 / 1 | 2e-19 | 185/186 |
-| preview adapter + LPFchan v3.1 | 540 | 18 (3.3%) | 1.5–5.9% | 12 | 0 | 1 | 3 | 14 | 0 | 0.09 | 338 | 248 / 3 | 70 / 0 | 2e-21 | 179/186 |
-| preview adapter + Ungarbled v1 | 540 | 42 (7.8%) | 4.4–11.3% | 38 | 0 | 11 | 6 | 29 | 0 | 0.39 | 355 | 225 / 4 | 69 / 0 | 3e-21 | 182/186 |
-| second adapter + LPFchan v3.1 | 540 | 29 (5.4%) | 2.8–8.5% | 22 | 0 | 5 | 5 | 18 | 2 | 0.82 | 313 | 239 / 5 | 69 / 0 | 3e-21 | 182/186 |
-| adapter v1.0 + LPFchan v3.1 | 540 | 21 (3.9%) | 2.0–5.9% | 16 | 0 | 1 | 2 | 17 | 1 | 0.12 | 328 | 246 / 4 | 70 / 0 | 2e-21 | 185/186 |
-| adapter v1.0 + LPFchan v3.2 | 540 | 22 (4.1%) | 2.2–6.3% | 17 | 0 | 1 | 2 | 18 | 1 | 0.12 | 328 | 247 / 6 | 70 / 1 | 6e-20 | 185/186 |
-| preview adapter + LPFchan v3.1 + script_guard | 540 | 4 (0.7%) | 0.2–1.5% | 3 | 0 | 1 | 0 | 3 | 0 | 0.04 | 339 | 259 / 0 | 70 / 0 | 2e-21 | 177/186 |
-| second adapter + LPFchan v3.1 + script_guard | 540 | 10 (1.9%) | 0.4–3.7% | 9 | 0 | 4 | 0 | 4 | 2 | 0.76 | 320 | 254 / 1 | 70 / 0 | 2e-21 | 181/186 |
+Scored with the rules of version 0.1.0; the answers were made under its token limits.
+
+| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Cut | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 540 | 263 (48.7%) | 41.3–56.5% | 257 | 2 | 131 | 80 | 164 | 18 | 9.45 | 345 | 6 |  | |  | 184/186 |
+| LPFchan v3.1 | 540 | 134 (24.8%) | 19.3–30.6% | 115 | 3 | 15 | 38 | 103 | 2 | 1.63 | 335 | 5 | 160 / 31 | 60 / 8 | 6e-11 | 183/186 |
+| LPFchan v3.2 | 540 | 130 (24.1%) | 18.7–30.0% | 111 | 3 | 7 | 38 | 104 | 2 | 1.56 | 335 | 5 | 164 / 31 | 60 / 9 | 2e-10 | 183/186 |
+| Ungarbled v1 | 540 | 120 (22.2%) | 16.7–28.3% | 119 | 2 | 41 | 28 | 85 | 3 | 3.92 | 358 | 3 | 163 / 20 | 64 / 6 | 2e-13 | 185/186 |
+| Ungarbled v2 | 540 | 111 (20.6%) | 14.8–27.4% | 107 | 0 | 35 | 29 | 60 | 1 | 2.20 | 334 | 1 | 174 / 22 | 61 / 5 | 3e-13 | 183/186 |
+| preview adapter | 540 | 67 (12.4%) | 8.3–17.2% | 65 | 1 | 34 | 10 | 25 | 2 | 1.42 | 338 | 7 | 204 / 8 | 66 / 1 | 9e-19 | 180/186 |
+| second adapter | 540 | 62 (11.5%) | 7.4–15.7% | 61 | 0 | 35 | 8 | 26 | 0 | 1.25 | 324 | 4 | 207 / 6 | 70 / 1 | 6e-20 | 184/186 |
+| adapter v1.0 | 540 | 75 (13.9%) | 10.2–18.0% | 74 | 0 | 28 | 16 | 40 | 0 | 0.82 | 324 | 5 | 201 / 13 | 68 / 1 | 2e-19 | 185/186 |
+| preview adapter + LPFchan v3.1 | 540 | 18 (3.3%) | 1.5–5.9% | 12 | 0 | 1 | 3 | 14 | 0 | 0.09 | 338 | 4 | 248 / 3 | 70 / 0 | 2e-21 | 179/186 |
+| preview adapter + Ungarbled v1 | 540 | 42 (7.8%) | 4.4–11.3% | 38 | 0 | 11 | 6 | 29 | 0 | 0.39 | 355 | 2 | 225 / 4 | 69 / 0 | 3e-21 | 182/186 |
+| second adapter + LPFchan v3.1 | 540 | 29 (5.4%) | 2.8–8.5% | 22 | 0 | 5 | 5 | 18 | 2 | 0.82 | 313 | 1 | 239 / 5 | 69 / 0 | 3e-21 | 182/186 |
+| adapter v1.0 + LPFchan v3.1 | 540 | 21 (3.9%) | 2.0–5.9% | 16 | 0 | 1 | 2 | 17 | 1 | 0.12 | 328 | 3 | 246 / 4 | 70 / 0 | 2e-21 | 185/186 |
+| adapter v1.0 + LPFchan v3.2 | 540 | 22 (4.1%) | 2.2–6.3% | 17 | 0 | 1 | 2 | 18 | 1 | 0.12 | 328 | 3 | 247 / 6 | 70 / 1 | 6e-20 | 185/186 |
+| preview adapter + LPFchan v3.1 + script_guard | 540 | 4 (0.7%) | 0.2–1.5% | 3 | 0 | 1 | 0 | 3 | 0 | 0.04 | 339 | 4 | 259 / 0 | 70 / 0 | 2e-21 | 177/186 |
+| second adapter + LPFchan v3.1 + script_guard | 540 | 10 (1.9%) | 0.4–3.7% | 9 | 0 | 4 | 0 | 4 | 2 | 0.76 | 320 | 1 | 254 / 1 | 70 / 0 | 2e-21 | 181/186 |
 
 Leak or broken per language (answers per language: 36):
 
@@ -786,23 +1169,23 @@ Direct comparisons (same prompt and seed; difference in points of the leak-or-br
 
 Controls that ask for code, by the state of their Python blocks (eval/code_check.py):
 
-| Variant | Code answers | ok | Does not parse | Undefined name | No Python block | Name not ASCII |
-|---|---:|---:|---:|---:|---:|---:|
-| stock | 30 | 30 | 0 | 0 | 0 | 0 |
-| LPFchan v3.1 | 30 | 28 | 2 | 0 | 0 | 0 |
-| LPFchan v3.2 | 30 | 28 | 2 | 0 | 0 | 0 |
-| Ungarbled v1 | 30 | 30 | 0 | 0 | 0 | 0 |
-| Ungarbled v2 | 30 | 29 | 1 | 0 | 0 | 0 |
-| preview adapter | 30 | 24 | 6 | 0 | 0 | 7 |
-| second adapter | 30 | 28 | 2 | 0 | 0 | 4 |
-| adapter v1.0 | 30 | 30 | 0 | 0 | 0 | 0 |
-| preview adapter + LPFchan v3.1 | 30 | 23 | 6 | 0 | 1 | 8 |
-| preview adapter + Ungarbled v1 | 30 | 28 | 2 | 0 | 0 | 3 |
-| second adapter + LPFchan v3.1 | 30 | 28 | 2 | 0 | 0 | 5 |
-| adapter v1.0 + LPFchan v3.1 | 30 | 30 | 0 | 0 | 0 | 0 |
-| adapter v1.0 + LPFchan v3.2 | 30 | 30 | 0 | 0 | 0 | 0 |
-| preview adapter + LPFchan v3.1 + script_guard | 30 | 23 | 6 | 0 | 1 | 8 |
-| second adapter + LPFchan v3.1 + script_guard | 30 | 28 | 2 | 0 | 0 | 5 |
+| Variant | Code answers | ok | Does not parse | Undefined name | No Python block | Name not ASCII | Cut by the limit |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| stock | 30 | 30 | 0 | 0 | 0 | 0 | 19 |
+| LPFchan v3.1 | 30 | 28 | 2 | 0 | 0 | 0 | 20 |
+| LPFchan v3.2 | 30 | 28 | 2 | 0 | 0 | 0 | 20 |
+| Ungarbled v1 | 30 | 30 | 0 | 0 | 0 | 0 | 17 |
+| Ungarbled v2 | 30 | 29 | 1 | 0 | 0 | 0 | 23 |
+| preview adapter | 30 | 24 | 6 | 0 | 0 | 7 | 20 |
+| second adapter | 30 | 28 | 2 | 0 | 0 | 4 | 22 |
+| adapter v1.0 | 30 | 30 | 0 | 0 | 0 | 0 | 22 |
+| preview adapter + LPFchan v3.1 | 30 | 23 | 6 | 0 | 1 | 8 | 21 |
+| preview adapter + Ungarbled v1 | 30 | 28 | 2 | 0 | 0 | 3 | 20 |
+| second adapter + LPFchan v3.1 | 30 | 28 | 2 | 0 | 0 | 5 | 23 |
+| adapter v1.0 + LPFchan v3.1 | 30 | 30 | 0 | 0 | 0 | 0 | 21 |
+| adapter v1.0 + LPFchan v3.2 | 30 | 30 | 0 | 0 | 0 | 0 | 21 |
+| preview adapter + LPFchan v3.1 + script_guard | 30 | 23 | 6 | 0 | 1 | 8 | 21 |
+| second adapter + LPFchan v3.1 + script_guard | 30 | 28 | 2 | 0 | 0 | 5 | 23 |
 
 Failed controls:
 
@@ -950,17 +1333,19 @@ What was measured:
   Greek.
 
 <!-- table:home -->
-| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| stock | 108 | 42 (38.9%) | 20.4–57.4% | 40 | 0 | 20 | 5 | 25 | 8 | 2.94 | 286 |  | |  | 42/42 |
-| LPFchan v3.1 | 108 | 15 (13.9%) | 4.6–24.1% | 15 | 1 | 1 | 0 | 13 | 0 | 0.55 | 324 | 28 / 1 | 11 / 0 | 1e-3 | 42/42 |
-| Ungarbled v1 | 108 | 10 (9.3%) | 1.9–19.4% | 10 | 0 | 2 | 0 | 8 | 1 | 1.10 | 269 | 33 / 1 | 11 / 0 | 1e-3 | 42/42 |
-| Ungarbled v2 | 108 | 7 (6.5%) | 0.9–13.9% | 7 | 0 | 1 | 0 | 5 | 1 | 0.27 | 252 | 35 / 0 | 11 / 0 | 1e-3 | 40/42 |
-| preview adapter | 108 | 4 (3.7%) | 0.0–9.3% | 4 | 0 | 2 | 0 | 2 | 0 | 0.11 | 298 | 38 / 0 | 11 / 0 | 1e-3 | 42/42 |
-| adapter v1.0 | 108 | 7 (6.5%) | 1.9–12.0% | 7 | 0 | 3 | 1 | 4 | 0 | 0.29 | 281 | 36 / 1 | 11 / 0 | 1e-3 | 42/42 |
-| preview adapter + LPFchan v3.1 | 108 | 0 (0.0%) | – | 0 | 0 | 0 | 0 | 0 | 0 | 0.00 | 280 | 42 / 0 | 11 / 0 | 1e-3 | 42/42 |
-| adapter v1.0 + LPFchan v3.1 | 108 | 3 (2.8%) | 0.0–7.4% | 3 | 0 | 0 | 0 | 3 | 0 | 0.09 | 240 | 39 / 0 | 11 / 0 | 1e-3 | 42/42 |
-| preview adapter + Ungarbled v1 | 108 | 0 (0.0%) | – | 0 | 0 | 0 | 0 | 0 | 0 | 0.00 | 245 | 42 / 0 | 11 / 0 | 1e-3 | 42/42 |
+Scored with the rules of version 0.1.0; the answers were made under its token limits.
+
+| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Cut | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 108 | 42 (38.9%) | 20.4–57.4% | 40 | 0 | 20 | 5 | 25 | 8 | 2.94 | 286 | 0 |  | |  | 42/42 |
+| LPFchan v3.1 | 108 | 15 (13.9%) | 4.6–24.1% | 15 | 1 | 1 | 0 | 13 | 0 | 0.55 | 324 | 1 | 28 / 1 | 11 / 0 | 1e-3 | 42/42 |
+| Ungarbled v1 | 108 | 10 (9.3%) | 1.9–19.4% | 10 | 0 | 2 | 0 | 8 | 1 | 1.10 | 269 | 0 | 33 / 1 | 11 / 0 | 1e-3 | 42/42 |
+| Ungarbled v2 | 108 | 7 (6.5%) | 0.9–13.9% | 7 | 0 | 1 | 0 | 5 | 1 | 0.27 | 252 | 0 | 35 / 0 | 11 / 0 | 1e-3 | 40/42 |
+| preview adapter | 108 | 4 (3.7%) | 0.0–9.3% | 4 | 0 | 2 | 0 | 2 | 0 | 0.11 | 298 | 0 | 38 / 0 | 11 / 0 | 1e-3 | 42/42 |
+| adapter v1.0 | 108 | 7 (6.5%) | 1.9–12.0% | 7 | 0 | 3 | 1 | 4 | 0 | 0.29 | 281 | 0 | 36 / 1 | 11 / 0 | 1e-3 | 42/42 |
+| preview adapter + LPFchan v3.1 | 108 | 0 (0.0%) | – | 0 | 0 | 0 | 0 | 0 | 0 | 0.00 | 280 | 0 | 42 / 0 | 11 / 0 | 1e-3 | 42/42 |
+| adapter v1.0 + LPFchan v3.1 | 108 | 3 (2.8%) | 0.0–7.4% | 3 | 0 | 0 | 0 | 3 | 0 | 0.09 | 240 | 0 | 39 / 0 | 11 / 0 | 1e-3 | 42/42 |
+| preview adapter + Ungarbled v1 | 108 | 0 (0.0%) | – | 0 | 0 | 0 | 0 | 0 | 0 | 0.00 | 245 | 0 | 42 / 0 | 11 / 0 | 1e-3 | 42/42 |
 
 Leak or broken per language (answers per language: 36):
 
@@ -1092,18 +1477,20 @@ were run with 8 seeds. The first six seeds are those of the six-seed table, so 1
 are the same answers and 48 are new: the table extends that one, it is not a second sample.
 
 <!-- table:latin -->
-| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| stock | 192 | 34 (17.7%) | 8.9–28.1% | 32 | 0 | 13 | 11 | 0 | 23 | 1.31 | 361 |  | |  | 32/32 |
-| script_guard | 192 | 26 (13.5%) | 5.2–22.9% | 22 | 1 | 0 | 0 | 0 | 25 | 0.60 | 361 | 10 / 2 | 8 / 1 | 0.039 | 32/32 |
-| LPFchan v3.1 | 192 | 4 (2.1%) | 0.0–4.7% | 4 | 0 | 1 | 0 | 0 | 3 | 0.07 | 350 | 30 / 0 | 12 / 0 | 5e-4 | 32/32 |
-| Ungarbled v1 | 192 | 5 (2.6%) | 0.5–4.7% | 5 | 1 | 0 | 0 | 0 | 4 | 0.29 | 426 | 32 / 3 | 12 / 1 | 0.0034 | 32/32 |
-| preview adapter | 192 | 4 (2.1%) | 0.0–5.7% | 4 | 0 | 2 | 2 | 0 | 2 | 0.13 | 328 | 31 / 1 | 12 / 0 | 5e-4 | 32/32 |
-| second adapter | 192 | 1 (0.5%) | 0.0–1.6% | 1 | 0 | 1 | 1 | 0 | 0 | 0.03 | 321 | 33 / 0 | 13 / 0 | 2e-4 | 32/32 |
-| preview adapter + script_guard | 192 | 2 (1.0%) | 0.0–3.1% | 2 | 0 | 0 | 0 | 0 | 2 | 0.03 | 328 | 32 / 0 | 13 / 0 | 2e-4 | 32/32 |
-| preview adapter + LPFchan v3.1 | 192 | 0 (0.0%) | – | 0 | 0 | 0 | 0 | 0 | 0 | 0.00 | 330 | 34 / 0 | 13 / 0 | 2e-4 | 32/32 |
-| preview adapter + Ungarbled v1 | 192 | 1 (0.5%) | 0.0–1.6% | 1 | 0 | 0 | 0 | 0 | 1 | 0.03 | 349 | 33 / 0 | 12 / 0 | 5e-4 | 32/32 |
-| second adapter + LPFchan v3.1 | 192 | 2 (1.0%) | 0.0–2.6% | 1 | 0 | 0 | 0 | 0 | 2 | 0.03 | 330 | 32 / 0 | 13 / 0 | 2e-4 | 32/32 |
+Scored with the rules of version 0.1.0; the answers were made under its token limits.
+
+| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Cut | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 192 | 34 (17.7%) | 8.9–28.1% | 32 | 0 | 13 | 11 | 0 | 23 | 1.31 | 361 | 0 |  | |  | 32/32 |
+| script_guard | 192 | 26 (13.5%) | 5.2–22.9% | 22 | 1 | 0 | 0 | 0 | 25 | 0.60 | 361 | 1 | 10 / 2 | 8 / 1 | 0.039 | 32/32 |
+| LPFchan v3.1 | 192 | 4 (2.1%) | 0.0–4.7% | 4 | 0 | 1 | 0 | 0 | 3 | 0.07 | 350 | 1 | 30 / 0 | 12 / 0 | 5e-4 | 32/32 |
+| Ungarbled v1 | 192 | 5 (2.6%) | 0.5–4.7% | 5 | 1 | 0 | 0 | 0 | 4 | 0.29 | 426 | 1 | 32 / 3 | 12 / 1 | 0.0034 | 32/32 |
+| preview adapter | 192 | 4 (2.1%) | 0.0–5.7% | 4 | 0 | 2 | 2 | 0 | 2 | 0.13 | 328 | 0 | 31 / 1 | 12 / 0 | 5e-4 | 32/32 |
+| second adapter | 192 | 1 (0.5%) | 0.0–1.6% | 1 | 0 | 1 | 1 | 0 | 0 | 0.03 | 321 | 1 | 33 / 0 | 13 / 0 | 2e-4 | 32/32 |
+| preview adapter + script_guard | 192 | 2 (1.0%) | 0.0–3.1% | 2 | 0 | 0 | 0 | 0 | 2 | 0.03 | 328 | 1 | 32 / 0 | 13 / 0 | 2e-4 | 32/32 |
+| preview adapter + LPFchan v3.1 | 192 | 0 (0.0%) | – | 0 | 0 | 0 | 0 | 0 | 0 | 0.00 | 330 | 2 | 34 / 0 | 13 / 0 | 2e-4 | 32/32 |
+| preview adapter + Ungarbled v1 | 192 | 1 (0.5%) | 0.0–1.6% | 1 | 0 | 0 | 0 | 0 | 1 | 0.03 | 349 | 0 | 33 / 0 | 12 / 0 | 5e-4 | 32/32 |
+| second adapter + LPFchan v3.1 | 192 | 2 (1.0%) | 0.0–2.6% | 1 | 0 | 0 | 0 | 0 | 2 | 0.03 | 330 | 0 | 32 / 0 | 13 / 0 | 2e-4 | 32/32 |
 
 Leak or broken per language (answers per language: 48):
 
@@ -1149,16 +1536,18 @@ Three of its ten topics are also topics of the main set (the short prompts `s1`,
 from it), so 21 of the 70 prompts are shared.
 
 <!-- table:ext -->
-| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| stock | 210 | 98 (46.7%) | 38.1–55.7% | 95 | 2 | 56 | 20 | 53 | 6 | 11.21 | 177 |  | |  | 0/0 |
-| LPFchan v2.0 | 210 | 62 (29.5%) | 21.9–38.1% | 54 | 3 | 4 | 11 | 53 | 2 | 1.96 | 183 | 58 / 22 | 32 / 11 | 0.0019 | 0/0 |
-| LPFchan v3.1 | 210 | 57 (27.1%) | 20.0–35.2% | 49 | 2 | 6 | 11 | 47 | 1 | 9.30 | 184 | 60 / 19 | 31 / 7 | 1e-4 | 0/0 |
-| preview adapter | 210 | 31 (14.8%) | 9.5–21.0% | 31 | 0 | 17 | 6 | 10 | 1 | 1.53 | 174 | 73 / 6 | 44 / 2 | 3e-11 | 0/0 |
-| second adapter | 210 | 30 (14.3%) | 9.0–20.0% | 29 | 1 | 16 | 4 | 12 | 1 | 1.55 | 173 | 74 / 6 | 46 / 3 | 7e-11 | 0/0 |
-| preview adapter + LPFchan v2.0 | 210 | 5 (2.4%) | 0.5–5.2% | 3 | 0 | 0 | 1 | 4 | 0 | 0.11 | 172 | 96 / 3 | 49 / 1 | 9e-14 | 0/0 |
-| preview adapter + LPFchan v3.1 | 210 | 11 (5.2%) | 1.9–9.5% | 6 | 0 | 0 | 1 | 9 | 1 | 0.25 | 175 | 93 / 6 | 48 / 2 | 2e-12 | 0/0 |
-| second adapter + LPFchan v3.1 | 210 | 8 (3.8%) | 1.4–6.2% | 5 | 0 | 0 | 2 | 6 | 0 | 0.19 | 174 | 93 / 3 | 49 / 2 | 1e-12 | 0/0 |
+Scored with the rules of version 0.1.0; the answers were made under its token limits.
+
+| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Cut | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 210 | 98 (46.7%) | 38.1–55.7% | 95 | 2 | 56 | 20 | 53 | 6 | 11.21 | 177 | 2 |  | |  | 0/0 |
+| LPFchan v2.0 | 210 | 62 (29.5%) | 21.9–38.1% | 54 | 3 | 4 | 11 | 53 | 2 | 1.96 | 183 | 2 | 58 / 22 | 32 / 11 | 0.0019 | 0/0 |
+| LPFchan v3.1 | 210 | 57 (27.1%) | 20.0–35.2% | 49 | 2 | 6 | 11 | 47 | 1 | 9.30 | 184 | 1 | 60 / 19 | 31 / 7 | 1e-4 | 0/0 |
+| preview adapter | 210 | 31 (14.8%) | 9.5–21.0% | 31 | 0 | 17 | 6 | 10 | 1 | 1.53 | 174 | 0 | 73 / 6 | 44 / 2 | 3e-11 | 0/0 |
+| second adapter | 210 | 30 (14.3%) | 9.0–20.0% | 29 | 1 | 16 | 4 | 12 | 1 | 1.55 | 173 | 1 | 74 / 6 | 46 / 3 | 7e-11 | 0/0 |
+| preview adapter + LPFchan v2.0 | 210 | 5 (2.4%) | 0.5–5.2% | 3 | 0 | 0 | 1 | 4 | 0 | 0.11 | 172 | 0 | 96 / 3 | 49 / 1 | 9e-14 | 0/0 |
+| preview adapter + LPFchan v3.1 | 210 | 11 (5.2%) | 1.9–9.5% | 6 | 0 | 0 | 1 | 9 | 1 | 0.25 | 175 | 0 | 93 / 6 | 48 / 2 | 2e-12 | 0/0 |
+| second adapter + LPFchan v3.1 | 210 | 8 (3.8%) | 1.4–6.2% | 5 | 0 | 0 | 2 | 6 | 0 | 0.19 | 174 | 0 | 93 / 3 | 49 / 2 | 1e-12 | 0/0 |
 
 Leak or broken per language (answers per language: 30):
 
@@ -1193,16 +1582,18 @@ LPFchan's LoRA v3.1). Adapter v1.0 was not run on them.
 On the 49 prompts the main set does not share:
 
 <!-- table:ext49 -->
-| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| stock | 147 | 69 (46.9%) | 36.1–57.8% | 67 | 1 | 41 | 16 | 41 | 3 | 12.13 | 186 |  | |  | 0/0 |
-| LPFchan v2.0 | 147 | 50 (34.0%) | 24.5–44.2% | 43 | 3 | 2 | 10 | 43 | 1 | 2.07 | 185 | 38 / 19 | 22 / 11 | 0.08 | 0/0 |
-| LPFchan v3.1 | 147 | 42 (28.6%) | 19.7–37.4% | 38 | 2 | 3 | 9 | 36 | 0 | 12.10 | 188 | 41 / 14 | 21 / 6 | 0.0059 | 0/0 |
-| preview adapter | 147 | 25 (17.0%) | 10.2–23.8% | 25 | 0 | 13 | 5 | 9 | 1 | 1.74 | 178 | 49 / 5 | 30 / 2 | 2e-7 | 0/0 |
-| second adapter | 147 | 27 (18.4%) | 10.9–26.5% | 26 | 1 | 16 | 2 | 11 | 1 | 1.92 | 176 | 47 / 5 | 31 / 2 | 1e-7 | 0/0 |
-| preview adapter + LPFchan v2.0 | 147 | 2 (1.4%) | 0.0–3.4% | 2 | 0 | 0 | 0 | 2 | 0 | 0.07 | 179 | 68 / 1 | 35 / 0 | 6e-11 | 0/0 |
-| preview adapter + LPFchan v3.1 | 147 | 7 (4.8%) | 0.7–9.5% | 4 | 0 | 0 | 0 | 6 | 1 | 0.23 | 179 | 66 / 4 | 34 / 1 | 2e-9 | 0/0 |
-| second adapter + LPFchan v3.1 | 147 | 6 (4.1%) | 1.4–7.5% | 4 | 0 | 0 | 1 | 5 | 0 | 0.19 | 174 | 65 / 2 | 34 / 1 | 2e-9 | 0/0 |
+Scored with the rules of version 0.1.0; the answers were made under its token limits.
+
+| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Cut | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 147 | 69 (46.9%) | 36.1–57.8% | 67 | 1 | 41 | 16 | 41 | 3 | 12.13 | 186 | 1 |  | |  | 0/0 |
+| LPFchan v2.0 | 147 | 50 (34.0%) | 24.5–44.2% | 43 | 3 | 2 | 10 | 43 | 1 | 2.07 | 185 | 2 | 38 / 19 | 22 / 11 | 0.08 | 0/0 |
+| LPFchan v3.1 | 147 | 42 (28.6%) | 19.7–37.4% | 38 | 2 | 3 | 9 | 36 | 0 | 12.10 | 188 | 1 | 41 / 14 | 21 / 6 | 0.0059 | 0/0 |
+| preview adapter | 147 | 25 (17.0%) | 10.2–23.8% | 25 | 0 | 13 | 5 | 9 | 1 | 1.74 | 178 | 0 | 49 / 5 | 30 / 2 | 2e-7 | 0/0 |
+| second adapter | 147 | 27 (18.4%) | 10.9–26.5% | 26 | 1 | 16 | 2 | 11 | 1 | 1.92 | 176 | 1 | 47 / 5 | 31 / 2 | 1e-7 | 0/0 |
+| preview adapter + LPFchan v2.0 | 147 | 2 (1.4%) | 0.0–3.4% | 2 | 0 | 0 | 0 | 2 | 0 | 0.07 | 179 | 0 | 68 / 1 | 35 / 0 | 6e-11 | 0/0 |
+| preview adapter + LPFchan v3.1 | 147 | 7 (4.8%) | 0.7–9.5% | 4 | 0 | 0 | 0 | 6 | 1 | 0.23 | 179 | 0 | 66 / 4 | 34 / 1 | 2e-9 | 0/0 |
+| second adapter + LPFchan v3.1 | 147 | 6 (4.1%) | 1.4–7.5% | 4 | 0 | 0 | 1 | 5 | 0 | 0.19 | 174 | 0 | 65 / 2 | 34 / 1 | 2e-9 | 0/0 |
 
 Leak or broken per language (answers per language: 21):
 
@@ -1293,6 +1684,8 @@ INCLUDE (exam questions in many languages) was run. What was measured here:
   developer jargon such as "pull request").
 
 <!-- table:hard -->
+Scored with the rules of version 0.1.0; the answers were made under its token limits.
+
 | Variant | Passed | Names of systems and companies | Abbreviations (RAM, SSD) | git commands in prose | Apps, no instruction on spelling | Developer jargon (ru, de) |
 |---|---:|---:|---:|---:|---:|---:|
 | stock | 96/96 | 21/21 | 21/21 | 21/21 | 21/21 | 12/12 |
@@ -1541,20 +1934,22 @@ what neither does alone was not looked into. Of the outside fixes Ungarbled v2 h
   level (6 fixed, 10 broken, p 0.58). Adapter v1.0 was not run with the penalty.
 
 <!-- table:sampling -->
-| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| stock, T 0.7 / top-p 0.8 / top-k 20 (the setting of every other table) | 180 | 89 (49.4%) | 41.1–58.3% | 86 | 0 | 44 | 26 | 60 | 6 | 12.43 | 342 |  | |  | 62/62 |
-| stock, T 0.7 / top-p 0.8 / top-k 20 / presence penalty 1.5 (the model card's setting for thinking off) | 180 | 95 (52.8%) | 43.9–61.7% | 93 | 1 | 47 | 35 | 54 | 6 | 18.14 | 344 | 19 / 25 | 11 / 14 | 0.69 | 61/62 |
-| preview adapter, same | 180 | 34 (18.9%) | 12.2–26.7% | 31 | 0 | 17 | 6 | 20 | 0 | 0.95 | 315 | 60 / 5 | 42 / 2 | 1e-10 | 62/62 |
-| preview adapter + LPFchan v3.1, same | 180 | 7 (3.9%) | 1.1–6.7% | 6 | 0 | 1 | 2 | 5 | 0 | 0.14 | 311 | 83 / 1 | 57 / 1 | 4e-16 | 59/62 |
-| second adapter, same | 180 | 19 (10.6%) | 6.1–15.6% | 19 | 0 | 9 | 4 | 11 | 0 | 0.76 | 340 | 74 / 4 | 53 / 2 | 9e-14 | 61/62 |
-| second adapter + LPFchan v3.1, same | 180 | 11 (6.1%) | 2.8–10.0% | 8 | 0 | 2 | 1 | 8 | 0 | 0.14 | 320 | 81 / 3 | 55 / 2 | 2e-14 | 61/62 |
-| stock, T 1.0 / top-p 0.95 / top-k 20 / presence penalty 1.5 (not a card preset) | 180 | 116 (64.4%) | 56.1–72.8% | 115 | 1 | 63 | 56 | 73 | 10 | 31.53 | 334 | 15 / 42 | 7 / 27 | 8e-4 | 60/62 |
-| preview adapter, T 1.0 / top-p 0.95 / presence penalty 1.5 | 180 | 48 (26.7%) | 20.0–35.0% | 48 | 0 | 29 | 19 | 28 | 0 | 2.40 | 343 | 49 / 8 | 41 / 6 | 2e-7 | 58/62 |
-| preview adapter + LPFchan v3.1, T 1.0 / top-p 0.95 / presence penalty 1.5 | 180 | 19 (10.6%) | 6.1–15.6% | 15 | 0 | 3 | 3 | 15 | 0 | 0.29 | 344 | 73 / 3 | 51 / 3 | 3e-12 | 57/62 |
-| stock, T 1.0 / top-p 0.95 / top-k 20 | 180 | 113 (62.8%) | 55.0–70.6% | 110 | 2 | 63 | 46 | 71 | 6 | 26.58 | 340 | 13 / 37 | 7 / 27 | 8e-4 | 61/62 |
-| stock, T 1.0 / top-k 5 / min-p 0.35 | 180 | 82 (45.6%) | 36.7–55.0% | 80 | 0 | 43 | 26 | 44 | 4 | 6.63 | 346 | 24 / 17 | 18 / 13 | 0.47 | 62/62 |
-| stock, T 0.3 | 180 | 66 (36.7%) | 28.3–45.6% | 63 | 1 | 37 | 24 | 31 | 2 | 14.43 | 330 | 37 / 14 | 29 / 9 | 0.0017 | 62/62 |
+Scored with the rules of version 0.1.0; the answers were made under its token limits.
+
+| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Cut | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock, T 0.7 / top-p 0.8 / top-k 20 (the setting of every other table) | 180 | 89 (49.4%) | 41.1–58.3% | 86 | 0 | 44 | 26 | 60 | 6 | 12.43 | 342 | 1 |  | |  | 62/62 |
+| stock, T 0.7 / top-p 0.8 / top-k 20 / presence penalty 1.5 (the model card's setting for thinking off) | 180 | 95 (52.8%) | 43.9–61.7% | 93 | 1 | 47 | 35 | 54 | 6 | 18.14 | 344 | 1 | 19 / 25 | 11 / 14 | 0.69 | 61/62 |
+| preview adapter, same | 180 | 34 (18.9%) | 12.2–26.7% | 31 | 0 | 17 | 6 | 20 | 0 | 0.95 | 315 | 1 | 60 / 5 | 42 / 2 | 1e-10 | 62/62 |
+| preview adapter + LPFchan v3.1, same | 180 | 7 (3.9%) | 1.1–6.7% | 6 | 0 | 1 | 2 | 5 | 0 | 0.14 | 311 | 2 | 83 / 1 | 57 / 1 | 4e-16 | 59/62 |
+| second adapter, same | 180 | 19 (10.6%) | 6.1–15.6% | 19 | 0 | 9 | 4 | 11 | 0 | 0.76 | 340 | 2 | 74 / 4 | 53 / 2 | 9e-14 | 61/62 |
+| second adapter + LPFchan v3.1, same | 180 | 11 (6.1%) | 2.8–10.0% | 8 | 0 | 2 | 1 | 8 | 0 | 0.14 | 320 | 0 | 81 / 3 | 55 / 2 | 2e-14 | 61/62 |
+| stock, T 1.0 / top-p 0.95 / top-k 20 / presence penalty 1.5 (not a card preset) | 180 | 116 (64.4%) | 56.1–72.8% | 115 | 1 | 63 | 56 | 73 | 10 | 31.53 | 334 | 1 | 15 / 42 | 7 / 27 | 8e-4 | 60/62 |
+| preview adapter, T 1.0 / top-p 0.95 / presence penalty 1.5 | 180 | 48 (26.7%) | 20.0–35.0% | 48 | 0 | 29 | 19 | 28 | 0 | 2.40 | 343 | 1 | 49 / 8 | 41 / 6 | 2e-7 | 58/62 |
+| preview adapter + LPFchan v3.1, T 1.0 / top-p 0.95 / presence penalty 1.5 | 180 | 19 (10.6%) | 6.1–15.6% | 15 | 0 | 3 | 3 | 15 | 0 | 0.29 | 344 | 2 | 73 / 3 | 51 / 3 | 3e-12 | 57/62 |
+| stock, T 1.0 / top-p 0.95 / top-k 20 | 180 | 113 (62.8%) | 55.0–70.6% | 110 | 2 | 63 | 46 | 71 | 6 | 26.58 | 340 | 1 | 13 / 37 | 7 / 27 | 8e-4 | 61/62 |
+| stock, T 1.0 / top-k 5 / min-p 0.35 | 180 | 82 (45.6%) | 36.7–55.0% | 80 | 0 | 43 | 26 | 44 | 4 | 6.63 | 346 | 1 | 24 / 17 | 18 / 13 | 0.47 | 62/62 |
+| stock, T 0.3 | 180 | 66 (36.7%) | 28.3–45.6% | 63 | 1 | 37 | 24 | 31 | 2 | 14.43 | 330 | 1 | 37 / 14 | 29 / 9 | 0.0017 | 62/62 |
 
 Direct comparisons (same prompt and seed; difference in points of the leak-or-broken rate, 95% interval by prompt):
 
@@ -1638,13 +2033,15 @@ same pairs without that term, the adapter is clearly worse on 715 pairs and not 
 training run per row.
 
 <!-- table:ablation -->
-| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| stock | 180 | 89 (49.4%) | 41.1–58.3% | 86 | 0 | 44 | 26 | 60 | 6 | 12.43 | 342 |  | |  | 62/62 |
-| 715 pairs, with the preference term (the preview adapter) | 180 | 21 (11.7%) | 7.2–17.2% | 20 | 0 | 11 | 3 | 6 | 1 | 0.48 | 338 | 70 / 2 | 50 / 1 | 5e-14 | 60/62 |
-| 715 pairs, NLL only | 180 | 45 (25.0%) | 18.3–32.2% | 45 | 0 | 21 | 12 | 23 | 1 | 1.91 | 339 | 55 / 11 | 41 / 4 | 9e-9 | 62/62 |
-| 482 pairs, with the preference term | 180 | 30 (16.7%) | 11.1–22.8% | 29 | 0 | 17 | 7 | 12 | 0 | 0.91 | 336 | 63 / 4 | 48 / 3 | 2e-11 | 62/62 |
-| 482 pairs, NLL only | 180 | 37 (20.6%) | 13.9–27.2% | 34 | 0 | 16 | 7 | 20 | 2 | 1.93 | 356 | 59 / 7 | 42 / 3 | 9e-10 | 62/62 |
+Scored with the rules of version 0.1.0; the answers were made under its token limits.
+
+| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Cut | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 180 | 89 (49.4%) | 41.1–58.3% | 86 | 0 | 44 | 26 | 60 | 6 | 12.43 | 342 | 1 |  | |  | 62/62 |
+| 715 pairs, with the preference term (the preview adapter) | 180 | 21 (11.7%) | 7.2–17.2% | 20 | 0 | 11 | 3 | 6 | 1 | 0.48 | 338 | 1 | 70 / 2 | 50 / 1 | 5e-14 | 60/62 |
+| 715 pairs, NLL only | 180 | 45 (25.0%) | 18.3–32.2% | 45 | 0 | 21 | 12 | 23 | 1 | 1.91 | 339 | 0 | 55 / 11 | 41 / 4 | 9e-9 | 62/62 |
+| 482 pairs, with the preference term | 180 | 30 (16.7%) | 11.1–22.8% | 29 | 0 | 17 | 7 | 12 | 0 | 0.91 | 336 | 2 | 63 / 4 | 48 / 3 | 2e-11 | 62/62 |
+| 482 pairs, NLL only | 180 | 37 (20.6%) | 13.9–27.2% | 34 | 0 | 16 | 7 | 20 | 2 | 1.93 | 356 | 0 | 59 / 7 | 42 / 3 | 9e-10 | 62/62 |
 
 Direct comparisons (same prompt and seed; difference in points of the leak-or-broken rate, 95% interval by prompt):
 
@@ -1663,17 +2060,19 @@ Failed controls:
 - **OS-Software's Japanese LoRA**, Japanese prompts only (6 prompts, 6 seeds, 18 control requests):
 
 <!-- table:ja -->
-| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| stock | 36 | 29 (80.6%) | 66.7–94.4% | 29 | 0 | 14 | 0 | 25 | 0 | 5.61 | 279 |  | |  | 18/18 |
-| LPFchan v3.1 | 36 | 14 (38.9%) | 22.2–52.8% | 14 | 1 | 0 | 0 | 13 | 0 | 1.49 | 324 | 16 / 1 | 6 / 0 | 0.031 | 18/18 |
-| OS-Software Japanese LoRA | 36 | 2 (5.6%) | 0.0–16.7% | 2 | 0 | 2 | 0 | 0 | 0 | 0.19 | 214 | 27 / 0 | 6 / 0 | 0.031 | 18/18 |
-| Ungarbled v1 | 36 | 9 (25.0%) | 5.6–44.4% | 9 | 0 | 2 | 0 | 8 | 0 | 2.09 | 239 | 21 / 1 | 6 / 0 | 0.031 | 18/18 |
-| Ungarbled v2 | 36 | 6 (16.7%) | 2.8–33.3% | 6 | 0 | 1 | 0 | 5 | 0 | 0.80 | 188 | 23 / 0 | 6 / 0 | 0.031 | 18/18 |
-| preview adapter | 36 | 4 (11.1%) | 0.0–22.2% | 4 | 0 | 2 | 0 | 2 | 0 | 0.35 | 264 | 25 / 0 | 6 / 0 | 0.031 | 18/18 |
-| adapter v1.0 | 36 | 6 (16.7%) | 5.6–27.8% | 6 | 0 | 2 | 0 | 4 | 0 | 0.55 | 246 | 23 / 0 | 6 / 0 | 0.031 | 18/18 |
-| preview adapter + LPFchan v3.1 | 36 | 0 (0.0%) | – | 0 | 0 | 0 | 0 | 0 | 0 | 0.00 | 218 | 29 / 0 | 6 / 0 | 0.031 | 18/18 |
-| adapter v1.0 + LPFchan v3.1 | 36 | 3 (8.3%) | 0.0–19.4% | 3 | 0 | 0 | 0 | 3 | 0 | 0.27 | 240 | 26 / 0 | 6 / 0 | 0.031 | 18/18 |
+Scored with the rules of version 0.1.0; the answers were made under its token limits.
+
+| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Cut | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 36 | 29 (80.6%) | 66.7–94.4% | 29 | 0 | 14 | 0 | 25 | 0 | 5.61 | 279 | 0 |  | |  | 18/18 |
+| LPFchan v3.1 | 36 | 14 (38.9%) | 22.2–52.8% | 14 | 1 | 0 | 0 | 13 | 0 | 1.49 | 324 | 1 | 16 / 1 | 6 / 0 | 0.031 | 18/18 |
+| OS-Software Japanese LoRA | 36 | 2 (5.6%) | 0.0–16.7% | 2 | 0 | 2 | 0 | 0 | 0 | 0.19 | 214 | 0 | 27 / 0 | 6 / 0 | 0.031 | 18/18 |
+| Ungarbled v1 | 36 | 9 (25.0%) | 5.6–44.4% | 9 | 0 | 2 | 0 | 8 | 0 | 2.09 | 239 | 0 | 21 / 1 | 6 / 0 | 0.031 | 18/18 |
+| Ungarbled v2 | 36 | 6 (16.7%) | 2.8–33.3% | 6 | 0 | 1 | 0 | 5 | 0 | 0.80 | 188 | 0 | 23 / 0 | 6 / 0 | 0.031 | 18/18 |
+| preview adapter | 36 | 4 (11.1%) | 0.0–22.2% | 4 | 0 | 2 | 0 | 2 | 0 | 0.35 | 264 | 0 | 25 / 0 | 6 / 0 | 0.031 | 18/18 |
+| adapter v1.0 | 36 | 6 (16.7%) | 5.6–27.8% | 6 | 0 | 2 | 0 | 4 | 0 | 0.55 | 246 | 0 | 23 / 0 | 6 / 0 | 0.031 | 18/18 |
+| preview adapter + LPFchan v3.1 | 36 | 0 (0.0%) | – | 0 | 0 | 0 | 0 | 0 | 0 | 0.00 | 218 | 0 | 29 / 0 | 6 / 0 | 0.031 | 18/18 |
+| adapter v1.0 + LPFchan v3.1 | 36 | 3 (8.3%) | 0.0–19.4% | 3 | 0 | 0 | 0 | 3 | 0 | 0.27 | 240 | 0 | 26 / 0 | 6 / 0 | 0.031 | 18/18 |
 
 Direct comparisons (same prompt and seed; difference in points of the leak-or-broken rate, 95% interval by prompt):
 
@@ -1712,11 +2111,13 @@ Direct comparisons (same prompt and seed; difference in points of the leak-or-br
   example turns in that language before the request. Main set, two seeds:
 
 <!-- table:prompting -->
-| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| stock | 180 | 89 (49.4%) | 41.1–58.3% | 86 | 0 | 44 | 26 | 60 | 6 | 12.43 | 342 |  | |  | 62/62 |
-| system prompt: answer only in the language | 180 | 81 (45.0%) | 37.2–52.8% | 78 | 2 | 40 | 24 | 46 | 3 | 6.11 | 290 | 28 / 20 | 20 / 14 | 0.39 | 49/62 |
-| two example turns in the language | 180 | 79 (43.9%) | 36.1–52.2% | 76 | 3 | 34 | 21 | 47 | 6 | 12.24 | 315 | 32 / 22 | 24 / 14 | 0.14 | 56/62 |
+Scored with the rules of version 0.1.0; the answers were made under its token limits.
+
+| Variant | Answers | Leak or broken | 95% by prompt | Strict | Broken | CJK | Glued | Latin word | English | Per 1k tokens | Tokens | Cut | Fixed / broken | Prompts fewer / more | p by prompt | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stock | 180 | 89 (49.4%) | 41.1–58.3% | 86 | 0 | 44 | 26 | 60 | 6 | 12.43 | 342 | 1 |  | |  | 62/62 |
+| system prompt: answer only in the language | 180 | 81 (45.0%) | 37.2–52.8% | 78 | 2 | 40 | 24 | 46 | 3 | 6.11 | 290 | 2 | 28 / 20 | 20 / 14 | 0.39 | 49/62 |
+| two example turns in the language | 180 | 79 (43.9%) | 36.1–52.2% | 76 | 3 | 34 | 21 | 47 | 6 | 12.24 | 315 | 3 | 32 / 22 | 24 / 14 | 0.14 | 56/62 |
 
 Failed controls:
 
@@ -1869,7 +2270,8 @@ The answers are in `mtp/`.
   answers hold a real leak, two are borderline and two are false alarms (a coffee variety name in Russian, English
   glosses in brackets in Thai). 5 of 108 unflagged answers hold a leak the rule misses (an English word at the end of
   a Hebrew line, English words off the list in German and Hungarian, Chinese forms that Japanese and Traditional
-  Chinese also have). Estimated recall about 0.8 (0.64 to 0.92). So every rate here is a lower bound.
+  Chinese also have). Estimated recall about 0.8 (0.64 to 0.92). So the rates of this page lean low: the rule
+  misses about one leak in five, and two to four of 110 flagged answers hold none.
 - **What the detector cannot see**: a word of the wrong language in the right script (German in a Hungarian text,
   "töten", "Tarise"), accented Latin words in Thai, Japanese or Chinese text ("privilège"), misspelt native words.
 - **Broken answers**: empty answers and answers where a fragment of 2 to 80 characters repeats eight or more times in
@@ -2073,10 +2475,17 @@ python -X utf8 eval/code_check.py out/quick/*.jsonl --show   # the parse check o
 python -X utf8 eval/tables.py             # the tables of this file, from results/qwen4-35b-a3b/
 ```
 
+`eval/tables.py` and `eval/by_topic.py` score every table with the rules it was published under: a set of 0.1.0
+says so in `eval/tables.json` (`"rules_off": "all"`) and under its heading. `eval/detect.py` and
+`eval/code_check.py` know nothing of sets and use the present rules, so for an answer file of 0.1.0 (every file
+of this folder outside `v020/`) put `LANGLEAK_OFF=all` in front to get the published number:
+`LANGLEAK_OFF=all python -X utf8 eval/detect.py results/qwen4-35b-a3b/main/stock.jsonl` prints 263 answers and
+184 of 186 controls; without the prefix the same file gives 266 under the rules of 0.2.0.
+
 `run_eval.py` starts one llama-server per variant and refuses to start anything without `--gpu-free`.
 `eval/variants.json` lists the variants and sampling presets. The runners, the detector and the tables need
-Python 3 and no other package (they were run with Python 3.12); `opencc-python-reimplemented` is optional and
-improves the Simplified/Traditional check; `eval/score_lcb.py` needs the packages its header names.
+Python 3 and no other package (they were run with Python 3.12): since 0.2.0 the Simplified/Traditional check
+reads `han_forms.txt` and no longer uses OpenCC. `eval/score_lcb.py` needs the packages its header names.
 
 **Run the coding benchmark** (HumanEval+). The answers are written here and scored elsewhere, because scoring runs
 the code the model wrote:

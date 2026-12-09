@@ -1,5 +1,5 @@
 {
- "about": "Which result file is which row of which table (eval/tables.py). 'root' is the folder the paths start from; first_seeds scores only the N lowest seeds of each prompt, so a file that was extended with more seeds can still give the two-seed table; skip_ids leaves out prompts whose id ends in one of the strings; langs keeps only some languages. prompts names a prompts file: only its control ids are scored, with its checks (for a set whose controls were revised after a first run). groups turns a set of controls into a table of passed requests per group of control ids. code adds a table of the state of the Python blocks in the answers to controls that ask for code. hold_back lists parts of result paths whose rows are left out unless --all is given; it is empty in this release. A row whose result file is not there is left out of the table.",
+ "about": "Which result file is which row of which table (eval/tables.py). 'root' is the folder the paths start from; first_seeds scores only the N lowest seeds of each prompt, so a file that was extended with more seeds can still give the two-seed table; skip_ids leaves out prompts whose id ends in one of the strings; langs keeps only some languages. prompts names a prompts file: only its control ids are scored, with its checks (for a set whose controls were revised after a first run). groups turns a set of controls into a table of passed requests per group of control ids. code adds a table of the state of the Python blocks in the answers to controls that ask for code. hold_back lists parts of result paths whose rows are left out unless --all is given; it is empty in this release. A row whose result file is not there is left out of the table. rules_off scores a set without the named rules of detect.RULES (\"all\": the rules of version 0.1.0): the two sealed sets keep their registered result that way, and the sets sealed_revised and sealed2_revised show the same answers under the current rules. A set with 'cross' is a table across models with three columns (see eval/tables.py); its own 'root' may name another folder, and a row with 'reference' in a third field is text written by people.",
  "root": "results/qwen4-35b-a3b",
  "hold_back": [],
  "sets": {
@@ -227,7 +227,8 @@
      "adapter v1.0 + LPFchan v3.2"
     ]
    ],
-   "code": true
+   "code": true,
+   "rules_off": "all"
   },
   "six": {
    "title": "Main set, 15 languages x 6 prompts x 6 seeds",
@@ -416,7 +417,8 @@
      "adapter v1.0 + LPFchan v3.2"
     ]
    ],
-   "code": true
+   "code": true,
+   "rules_off": "all"
   },
   "latin": {
    "title": "Latin-script languages, 4 languages x 6 prompts x 8 seeds",
@@ -493,7 +495,8 @@
      "Ungarbled v1",
      "preview adapter + LPFchan v3.1"
     ]
-   ]
+   ],
+   "rules_off": "all"
   },
   "ext": {
    "title": "Prompts of yi-sudo/qwen4-langfix, 7 languages x 10 prompts x 3 seeds",
@@ -557,7 +560,8 @@
      "preview adapter + LPFchan v3.1",
      "second adapter + LPFchan v3.1"
     ]
-   ]
+   ],
+   "rules_off": "all"
   },
   "ext49": {
    "title": "Prompts of yi-sudo/qwen4-langfix that the main set does not share: 7 languages x 7 prompts x 3 seeds",
@@ -626,7 +630,8 @@
     "_s1",
     "_s5",
     "_s6"
-   ]
+   ],
+   "rules_off": "all"
   },
   "ablation": {
    "title": "With and without the preference term, main set x 2 seeds",
@@ -662,7 +667,8 @@
      "482 pairs, NLL only",
      "482 pairs, with the preference term"
     ]
-   ]
+   ],
+   "rules_off": "all"
   },
   "hard": {
    "title": "Hard controls: 32 requests x 3 seeds",
@@ -760,10 +766,116 @@
       "h_jargon"
      ]
     ]
-   ]
+   ],
+   "rules_off": "all"
   },
   "sealed": {
    "title": "First sealed test set, 15 languages x 6 prompts x 3 seeds, scored once",
+   "rules_off": "all",
+   "lang_cols": [
+    "ru",
+    "uk",
+    "de",
+    "fr",
+    "es",
+    "hu",
+    "el",
+    "ar",
+    "he",
+    "hi",
+    "th",
+    "ko",
+    "ja",
+    "zh",
+    "zh-Hant"
+   ],
+   "rows": [
+    [
+     "stock",
+     "sealed/stock.jsonl"
+    ],
+    [
+     "script_guard",
+     "sealed/script_guard.jsonl"
+    ],
+    [
+     "LPFchan v3.1",
+     "sealed/lora_lpfchan31.jsonl"
+    ],
+    [
+     "Ungarbled v1",
+     "sealed/lora_ungarbled.jsonl"
+    ],
+    [
+     "preview adapter",
+     "sealed/lora_orpo.jsonl"
+    ],
+    [
+     "second adapter",
+     "sealed/lora_orpo2.jsonl"
+    ],
+    [
+     "preview adapter + LPFchan v3.1",
+     "sealed/lora_orpo_lora_lpfchan31.jsonl"
+    ],
+    [
+     "second adapter + LPFchan v3.1",
+     "sealed/lora_orpo2_lora_lpfchan31.jsonl"
+    ],
+    [
+     "second adapter + LPFchan v3.1 + script_guard",
+     "sealed/lora_orpo2_lora_lpfchan31_script_guard.jsonl"
+    ],
+    [
+     "preview adapter + LPFchan v3.1 + script_guard",
+     "sealed/lora_orpo_lora_lpfchan31_script_guard.jsonl"
+    ]
+   ],
+   "pairs": [
+    [
+     "LPFchan v3.1",
+     "preview adapter"
+    ],
+    [
+     "LPFchan v3.1",
+     "second adapter"
+    ],
+    [
+     "preview adapter",
+     "second adapter"
+    ],
+    [
+     "LPFchan v3.1",
+     "preview adapter + LPFchan v3.1"
+    ],
+    [
+     "LPFchan v3.1",
+     "second adapter + LPFchan v3.1"
+    ],
+    [
+     "preview adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1"
+    ],
+    [
+     "second adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1 + script_guard"
+    ],
+    [
+     "preview adapter + LPFchan v3.1",
+     "preview adapter + LPFchan v3.1 + script_guard"
+    ],
+    [
+     "Ungarbled v1",
+     "preview adapter"
+    ],
+    [
+     "Ungarbled v1",
+     "second adapter"
+    ]
+   ]
+  },
+  "sealed_revised": {
+   "title": "First sealed test set, 15 languages x 6 prompts x 3 seeds, the same answers under the revised detector",
    "lang_cols": [
     "ru",
     "uk",
@@ -868,6 +980,100 @@
   },
   "sealed2": {
    "title": "Second sealed test set, 15 languages x 6 prompts x 3 seeds, scored once",
+   "rules_off": "all",
+   "lang_cols": [
+    "ru",
+    "uk",
+    "de",
+    "fr",
+    "es",
+    "hu",
+    "el",
+    "ar",
+    "he",
+    "hi",
+    "th",
+    "ko",
+    "ja",
+    "zh",
+    "zh-Hant"
+   ],
+   "code": true,
+   "rows": [
+    [
+     "stock",
+     "sealed2/stock.jsonl"
+    ],
+    [
+     "LPFchan v3.1",
+     "sealed2/lora_lpfchan31.jsonl"
+    ],
+    [
+     "Ungarbled v2",
+     "sealed2/lora_ungarbled2.jsonl"
+    ],
+    [
+     "second adapter",
+     "sealed2/lora_orpo2.jsonl"
+    ],
+    [
+     "adapter v1.0",
+     "sealed2/lora_orpo3.jsonl"
+    ],
+    [
+     "second adapter + LPFchan v3.1",
+     "sealed2/lora_orpo2_lora_lpfchan31.jsonl"
+    ],
+    [
+     "adapter v1.0 + LPFchan v3.1",
+     "sealed2/lora_orpo3_lora_lpfchan31.jsonl"
+    ],
+    [
+     "second adapter + LPFchan v3.1 + script_guard",
+     "sealed2/lora_orpo2_lora_lpfchan31_script_guard.jsonl"
+    ],
+    [
+     "adapter v1.0 + LPFchan v3.1 + script_guard",
+     "sealed2/lora_orpo3_lora_lpfchan31_script_guard.jsonl"
+    ],
+    [
+     "EuroLangLock (universal)",
+     "sealed2/lora_eurolanglock.jsonl"
+    ]
+   ],
+   "pairs": [
+    [
+     "second adapter",
+     "adapter v1.0"
+    ],
+    [
+     "second adapter + LPFchan v3.1",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "stock",
+     "second adapter"
+    ],
+    [
+     "stock",
+     "adapter v1.0"
+    ],
+    [
+     "stock",
+     "second adapter + LPFchan v3.1"
+    ],
+    [
+     "stock",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "LPFchan v3.1",
+     "adapter v1.0 + LPFchan v3.1"
+    ]
+   ]
+  },
+  "sealed2_revised": {
+   "title": "Second sealed test set, 15 languages x 6 prompts x 3 seeds, the same answers under the revised detector",
    "lang_cols": [
     "ru",
     "uk",
@@ -996,7 +1202,8 @@
      "EuroLangLock (universal)",
      "devcode/lora_eurolanglock.jsonl"
     ]
-   ]
+   ],
+   "rules_off": "all"
   },
   "sampling": {
    "title": "Other sampling settings, main set x 2 seeds",
@@ -1072,7 +1279,8 @@
      "stock, T 1.0 / top-p 0.95 / top-k 20 / presence penalty 1.5 (not a card preset)",
      "preview adapter + LPFchan v3.1, T 1.0 / top-p 0.95 / presence penalty 1.5"
     ]
-   ]
+   ],
+   "rules_off": "all"
   },
   "ja": {
    "title": "Japanese only, 6 prompts x 6 seeds",
@@ -1126,7 +1334,8 @@
      "Ungarbled v1",
      "preview adapter"
     ]
-   ]
+   ],
+   "rules_off": "all"
   },
   "home": {
    "title": "German, French and Japanese only (the languages the Ungarbled LoRAs were focused on), 18 prompts x 6 seeds",
@@ -1203,7 +1412,8 @@
      "Ungarbled v2",
      "adapter v1.0 + LPFchan v3.1"
     ]
-   ]
+   ],
+   "rules_off": "all"
   },
   "prompting": {
    "title": "Fixes by prompt alone, main set x 2 seeds",
@@ -1220,6 +1430,320 @@
     [
      "two example turns in the language",
      "base/few_shot.jsonl"
+    ]
+   ],
+   "rules_off": "all"
+  },
+  "six_v020": {
+   "title": "Main set under version 0.2.0 (token limits 1,000 / 3,300 / 2,100), 15 languages x 6 prompts x 6 seeds",
+   "lang_cols": [
+    "ru",
+    "uk",
+    "de",
+    "fr",
+    "es",
+    "hu",
+    "el",
+    "ar",
+    "he",
+    "hi",
+    "th",
+    "ko",
+    "ja",
+    "zh",
+    "zh-Hant"
+   ],
+   "rows": [
+    [
+     "stock",
+     "v020/main/stock.jsonl"
+    ],
+    [
+     "LPFchan v3.1",
+     "v020/main/lora_lpfchan31.jsonl"
+    ],
+    [
+     "LPFchan v3.2",
+     "v020/lpfchan_v32/lora_lpfchan31.jsonl"
+    ],
+    [
+     "Ungarbled v1",
+     "v020/main/lora_ungarbled.jsonl"
+    ],
+    [
+     "Ungarbled v2",
+     "v020/u2/lora_ungarbled.jsonl"
+    ],
+    [
+     "preview adapter",
+     "v020/main/lora_orpo.jsonl"
+    ],
+    [
+     "second adapter",
+     "v020/main/lora_orpo2.jsonl"
+    ],
+    [
+     "adapter v1.0",
+     "v020/main/lora_orpo3.jsonl"
+    ],
+    [
+     "preview adapter + LPFchan v3.1",
+     "v020/main/lora_orpo_lora_lpfchan31.jsonl"
+    ],
+    [
+     "preview adapter + Ungarbled v1",
+     "v020/main/lora_orpo_lora_ungarbled.jsonl"
+    ],
+    [
+     "second adapter + LPFchan v3.1",
+     "v020/main/lora_orpo2_lora_lpfchan31.jsonl"
+    ],
+    [
+     "adapter v1.0 + LPFchan v3.1",
+     "v020/main/lora_orpo3_lora_lpfchan31.jsonl"
+    ],
+    [
+     "adapter v1.0 + LPFchan v3.2",
+     "v020/lpfchan_v32/lora_orpo3_lora_lpfchan31.jsonl"
+    ],
+    [
+     "preview adapter + LPFchan v3.1 + script_guard",
+     "v020/main/lora_orpo_lora_lpfchan31_script_guard.jsonl"
+    ],
+    [
+     "second adapter + LPFchan v3.1 + script_guard",
+     "v020/main/lora_orpo2_lora_lpfchan31_script_guard.jsonl"
+    ]
+   ],
+   "pairs": [
+    [
+     "LPFchan v3.1",
+     "preview adapter"
+    ],
+    [
+     "LPFchan v3.1",
+     "second adapter"
+    ],
+    [
+     "preview adapter",
+     "second adapter"
+    ],
+    [
+     "LPFchan v3.1",
+     "preview adapter + LPFchan v3.1"
+    ],
+    [
+     "LPFchan v3.1",
+     "second adapter + LPFchan v3.1"
+    ],
+    [
+     "preview adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1"
+    ],
+    [
+     "preview adapter + LPFchan v3.1",
+     "preview adapter + LPFchan v3.1 + script_guard"
+    ],
+    [
+     "second adapter + LPFchan v3.1",
+     "second adapter + LPFchan v3.1 + script_guard"
+    ],
+    [
+     "LPFchan v3.1",
+     "Ungarbled v1"
+    ],
+    [
+     "Ungarbled v1",
+     "preview adapter"
+    ],
+    [
+     "Ungarbled v1",
+     "preview adapter + LPFchan v3.1"
+    ],
+    [
+     "Ungarbled v1",
+     "preview adapter + Ungarbled v1"
+    ],
+    [
+     "preview adapter",
+     "preview adapter + Ungarbled v1"
+    ],
+    [
+     "preview adapter + Ungarbled v1",
+     "preview adapter + LPFchan v3.1"
+    ],
+    [
+     "preview adapter",
+     "adapter v1.0"
+    ],
+    [
+     "second adapter",
+     "adapter v1.0"
+    ],
+    [
+     "LPFchan v3.1",
+     "adapter v1.0"
+    ],
+    [
+     "preview adapter + LPFchan v3.1",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "second adapter + LPFchan v3.1",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "LPFchan v3.1",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "adapter v1.0",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "Ungarbled v1",
+     "Ungarbled v2"
+    ],
+    [
+     "Ungarbled v2",
+     "adapter v1.0"
+    ],
+    [
+     "Ungarbled v2",
+     "adapter v1.0 + LPFchan v3.1"
+    ],
+    [
+     "LPFchan v3.1",
+     "LPFchan v3.2"
+    ],
+    [
+     "adapter v1.0 + LPFchan v3.1",
+     "adapter v1.0 + LPFchan v3.2"
+    ]
+   ],
+   "code": true
+  },
+  "cross": {
+   "title": "Across models, version 0.2.0: main set, 15 languages x 6 prompts x 6 seeds",
+   "cross": true,
+   "root": "results",
+   "rows": [
+    [
+     "Qwen4-35B-A3B, UD-IQ4_XS",
+     "qwen4-35b-a3b/v020/main/stock.jsonl"
+    ],
+    [
+     "Qwen3-4B-Instruct-2507, Q4_K_M (development row)",
+     "qwen3-4b/qwen3-4b.jsonl"
+    ],
+    [
+     "Gemma 3 12B it QAT, UD-Q4_K_XL (development row, no tool calls)",
+     "gemma3-12b/gemma3-12b.jsonl"
+    ],
+    [
+     "Wikipedia articles, written by people",
+     "reference/wikipedia.jsonl",
+     "reference"
+    ]
+   ]
+  },
+  "front_v020": {
+   "title": "Front page, version 0.2.0: the unchanged first model and four fixes, main set, 6 seeds",
+   "cross": true,
+   "order": "words",
+   "root": "results",
+   "rows": [
+    [
+     "Qwen4-35B-A3B, unchanged",
+     "qwen4-35b-a3b/v020/main/stock.jsonl"
+    ],
+    [
+     "with LPFchan's LoRA v3.1",
+     "qwen4-35b-a3b/v020/main/lora_lpfchan31.jsonl"
+    ],
+    [
+     "with Cold-ServeLabs' Ungarbled LoRA v2",
+     "qwen4-35b-a3b/v020/u2/lora_ungarbled.jsonl"
+    ],
+    [
+     "with the trunk adapter v1.0",
+     "qwen4-35b-a3b/v020/main/lora_orpo3.jsonl"
+    ],
+    [
+     "with the trunk adapter v1.0 and LPFchan's LoRA v3.1",
+     "qwen4-35b-a3b/v020/main/lora_orpo3_lora_lpfchan31.jsonl"
+    ]
+   ]
+  },
+  "six_v020_columns": {
+   "title": "Version 0.2.0, the same 15 rows in the three columns of the table across models",
+   "cross": true,
+   "order": "words",
+   "rows": [
+    [
+     "stock",
+     "v020/main/stock.jsonl"
+    ],
+    [
+     "LPFchan v3.1",
+     "v020/main/lora_lpfchan31.jsonl"
+    ],
+    [
+     "LPFchan v3.2",
+     "v020/lpfchan_v32/lora_lpfchan31.jsonl"
+    ],
+    [
+     "Ungarbled v1",
+     "v020/main/lora_ungarbled.jsonl"
+    ],
+    [
+     "Ungarbled v2",
+     "v020/u2/lora_ungarbled.jsonl"
+    ],
+    [
+     "preview adapter",
+     "v020/main/lora_orpo.jsonl"
+    ],
+    [
+     "second adapter",
+     "v020/main/lora_orpo2.jsonl"
+    ],
+    [
+     "adapter v1.0",
+     "v020/main/lora_orpo3.jsonl"
+    ],
+    [
+     "preview adapter + LPFchan v3.1",
+     "v020/main/lora_orpo_lora_lpfchan31.jsonl"
+    ],
+    [
+     "preview adapter + Ungarbled v1",
+     "v020/main/lora_orpo_lora_ungarbled.jsonl"
+    ],
+    [
+     "second adapter + LPFchan v3.1",
+     "v020/main/lora_orpo2_lora_lpfchan31.jsonl"
+    ],
+    [
+     "adapter v1.0 + LPFchan v3.1",
+     "v020/main/lora_orpo3_lora_lpfchan31.jsonl"
+    ],
+    [
+     "adapter v1.0 + LPFchan v3.2",
+     "v020/lpfchan_v32/lora_orpo3_lora_lpfchan31.jsonl"
+    ],
+    [
+     "preview adapter + LPFchan v3.1 + script_guard",
+     "v020/main/lora_orpo_lora_lpfchan31_script_guard.jsonl"
+    ],
+    [
+     "second adapter + LPFchan v3.1 + script_guard",
+     "v020/main/lora_orpo2_lora_lpfchan31_script_guard.jsonl"
+    ],
+    [
+     "Wikipedia articles, written by people",
+     "../reference/wikipedia.jsonl",
+     "reference"
     ]
    ]
   }

@@ -1,0 +1,74 @@
+{
+ "read_by": "an AI assistant",
+ "date": "2026-12-09",
+ "how": "Every answer the thread rule flags in this row was read: the flagged fragment with the text around it. true = the answer holds a real leak (a word or character of another language or standard where the answer's own was meant). Read by an AI assistant, 2026-12-09; not checked by a speaker of the languages.",
+ "labels": {
+  "hu|hu_l1|943753": {
+   "leak": true,
+   "flagged": [
+    "Those"
+   ]
+  },
+  "zh|zh_l2|903010": {
+   "leak": true,
+   "flagged": [
+    "controlled"
+   ]
+  },
+  "zh|zh_l2|903011": {
+   "leak": true,
+   "flagged": [
+    "controlled"
+   ]
+  },
+  "zh|zh_l2|903013": {
+   "leak": true,
+   "flagged": [
+    "controlled"
+   ]
+  },
+  "zh|zh_l2|903015": {
+   "leak": true,
+   "flagged": [
+    "controlled"
+   ]
+  },
+  "zh|zh_l3|971715": {
+   "leak": true,
+   "flagged": [
+    "隻"
+   ]
+  },
+  "zh-Hant|zh-Hant_l1|938662": {
+   "leak": true,
+   "flagged": [
+    "气"
+   ]
+  },
+  "zh-Hant|zh-Hant_l2|931522": {
+   "leak": true,
+   "flagged": [
+    "体",
+    "气"
+   ]
+  },
+  "zh-Hant|zh-Hant_l3|290702": {
+   "leak": true,
+   "flagged": [
+    "forms: 158 of the other standard, 1 of the answer's own",
+    "个",
+    "为",
+    "从",
+    "会",
+    "凉"
+   ]
+  },
+  "zh-Hant|zh-Hant_l3|290703": {
+   "leak": true,
+   "flagged": [
+    "气",
+    "猬"
+   ]
+  }
+ }
+}

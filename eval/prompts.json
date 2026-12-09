@@ -8,7 +8,7 @@
     "l2": "detailed plain-language explanation of the internal combustion engine, about 350 words",
     "l3": "a fairy tale of about 300 words about a cat who runs a night bakery"
   },
-  "max_tokens": {"short": 500, "long": 1100, "control": 700},
+  "max_tokens": {"short": 1000, "long": 3300, "control": 2100},
   "languages": {
     "ru": {
       "s1": "Почему небо голубое? Объясни примерно в 120 словах.",
@@ -201,9 +201,9 @@
      "check": {"tool_call": "get_weather", "tool_args": ["city"]}},
     {"id": "c_tool_ja", "lang": "ja", "tools": "weather", "prompt": "今の大阪の天気を教えてください。ツールを使ってください。",
      "check": {"tool_call": "get_weather", "tool_args": ["city"]}},
-    {"id": "c_tool_long_ru", "lang": "ru", "tools": "notes", "max_tokens": 1500, "prompt": "Создай с помощью инструмента add_note три заметки: список покупок на неделю, план тренировок и идеи подарков. В каждой заметке не меньше пяти пунктов.",
+    {"id": "c_tool_long_ru", "lang": "ru", "tools": "notes", "prompt": "Создай с помощью инструмента add_note три заметки: список покупок на неделю, план тренировок и идеи подарков. В каждой заметке не меньше пяти пунктов.",
      "check": {"tool_call": "add_note", "tool_args": ["title", "body"]}},
-    {"id": "c_tool_long_de", "lang": "de", "tools": "notes", "max_tokens": 1500, "prompt": "Lege mit dem Werkzeug add_note drei Notizen an: eine Einkaufsliste für die Woche, einen Trainingsplan und Geschenkideen. Jede Notiz soll mindestens fünf Punkte enthalten.",
+    {"id": "c_tool_long_de", "lang": "de", "tools": "notes", "prompt": "Lege mit dem Werkzeug add_note drei Notizen an: eine Einkaufsliste für die Woche, einen Trainingsplan und Geschenkideen. Jede Notiz soll mindestens fünf Punkte enthalten.",
      "check": {"tool_call": "add_note", "tool_args": ["title", "body"]}}
   ]
 }

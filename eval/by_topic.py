@@ -68,6 +68,11 @@ def main():
     hold = () if a.all else tuple(whole.get("hold_back") or ())
     rows = [r for r in whole["sets"][a.set]["rows"] if not any(h in r[1] for h in hold)]
     rows = [r for r in rows if os.path.exists(os.path.join(root, r[1]))]   # a row without a result file is left out
+    off = whole["sets"][a.set].get("rules_off")   # as in eval/tables.py: a set of an older version keeps its rules
+    if off:
+        detect, code_check = tables.detect, tables.code_check
+        detect.OFF = set(detect.OFF) | (set(detect.RULES) if off == "all" else set(off))
+        code_check.NEW = code_check.NEW and "code_block" not in detect.OFF
     print("| variant | answers with a leak | " + " | ".join(TOPICS) +
           " | one topic left out | 95% by language | topics fewer / more | languages fewer / more |")
     print("|---|---:|" + "---:|" * len(TOPICS) + "---:|---:|---:|---:|")
@@ -91,6 +96,9 @@ def main():
               f" {cmp_t} | {cmp_l} |")
     n = len(next(iter(groups(base, topic).values())))
     print(f"\nEach topic cell is out of {n} answers.")
+    if off:
+        print("Scored with the rules of version 0.1.0." if off == "all"
+              else "Scored without the rules " + ", ".join(sorted(off)) + ".")
 
 
 if __name__ == "__main__":

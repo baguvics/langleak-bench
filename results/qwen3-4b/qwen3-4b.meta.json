@@ -1,0 +1,251 @@
+{
+ "name": "qwen3-4b",
+ "model": "Qwen3-4B-Instruct-2507, Q4_K_M (unsloth)",
+ "fix": "none",
+ "server": "llama.cpp 1.1.1-dev (build 13015, commit db7654fe6), llama-server -c 16384 -ngl 99 --jinja -np 1",
+ "sampling": "t07",
+ "repeats_per_prompt": 6,
+ "rows": 726,
+ "answers": 540,
+ "controls": 186,
+ "no_tools": false,
+ "files": {
+  "Qwen3-4B-Instruct-2507-Q4_K_M.gguf": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+ },
+ "notes": "development row: the rules of the detector were tuned while reading this model's 0.1.0 answers, so this is not an independent measurement; thinking off, --llama",
+ "result_sha256": "667c0fe8e876ad66364963e43c8d81a72b2bd8c1c042351572567dac86b291f1",
+ "bench_version": "0.2.0",
+ "prompts": {
+  "prompts.json": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d"
+ },
+ "detector": {
+  "eval/detect.py": "e94f3b92953b6bf2fd9c350e730954420392daaaf000ea8c694730498c6eb063",
+  "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
+  "han_forms.txt": "86367b8d083cad7a596108369c7ec70505331d500b7c20351a9f2071afeb05d7",
+  "eval/code_check.py": "8e5fd71d40ca66198984e6a309a3898bfe70f55b1e9a309e5bdddd7bc043b39f",
+  "common_words.txt": "b5586df6deafe45339626b91a8d85475af06ea1778ed77a388d6cadc8f6d6c04"
+ },
+ "runner": {
+  "eval/run_any.py": "0851f92c099d188f4ac32ddfbb5db7f59874dce22bab1d2da71a203cbc6da9cc",
+  "eval/run_eval.py": "cdb48c8f9e6c555d94dea7e645b94ec402ce230d2d495f2d0c46f405fa4c6e85",
+  "eval/variants.json": "6a3647533fbdce71d058c99917b294ced5db5f2d7245ffb925544ed8d51322ee"
+ },
+ "scores": {
+  "leak_or_broken": 31,
+  "strict": 31,
+  "broken": 7,
+  "cut_by_limit": 7,
+  "controls": {
+   "code": {
+    "passed": 30,
+    "counted": 30,
+    "not_applicable": 0
+   },
+   "language": {
+    "passed": 86,
+    "counted": 90,
+    "not_applicable": 0
+   },
+   "names": {
+    "passed": 30,
+    "counted": 30,
+    "not_applicable": 0
+   },
+   "tools": {
+    "passed": 36,
+    "counted": 36,
+    "not_applicable": 0
+   }
+  }
+ },
+ "warnings": [
+  "finish reasons other than stop: length 8 of 726 rows (\"length\" is an answer cut by the token limit; it is scored as it is)",
+  "the address of the server was a local one; the run record says \"local\""
+ ],
+ "runs": [
+  {
+   "started": "2026-12-09T14:00:08Z",
+   "host": "local",
+   "port": 8193,
+   "path": "/v1/chat/completions",
+   "request_model": null,
+   "sampling": "t07",
+   "sampling_sent": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0
+   },
+   "sampling_not_sent": [],
+   "llama_fields": true,
+   "extra": {},
+   "system": null,
+   "max_tokens_field": "max_tokens",
+   "no_tools": false,
+   "seeds": 6,
+   "quick": false,
+   "retries": 5,
+   "bench": {
+    "version": "0.2.0",
+    "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
+    "detector": {
+     "eval/detect.py": "e94f3b92953b6bf2fd9c350e730954420392daaaf000ea8c694730498c6eb063",
+     "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
+     "han_forms.txt": "86367b8d083cad7a596108369c7ec70505331d500b7c20351a9f2071afeb05d7",
+     "eval/code_check.py": "8e5fd71d40ca66198984e6a309a3898bfe70f55b1e9a309e5bdddd7bc043b39f",
+     "common_words.txt": "b5586df6deafe45339626b91a8d85475af06ea1778ed77a388d6cadc8f6d6c04"
+    },
+    "runner": {
+     "eval/run_any.py": "0851f92c099d188f4ac32ddfbb5db7f59874dce22bab1d2da71a203cbc6da9cc",
+     "eval/run_eval.py": "cdb48c8f9e6c555d94dea7e645b94ec402ce230d2d495f2d0c46f405fa4c6e85",
+     "eval/variants.json": "6a3647533fbdce71d058c99917b294ced5db5f2d7245ffb925544ed8d51322ee"
+    }
+   },
+   "requests": 726,
+   "failed": 75,
+   "skipped": 0,
+   "response_models": {
+    "Qwen3-4B-Instruct-2507-Q4_K_M.gguf": 651
+   },
+   "system_fingerprints": {
+    "b13015-db7654fe6": 651
+   },
+   "finish_reasons": {
+    "stop": 643,
+    "length": 8
+   },
+   "request_example": {
+    "stream": false,
+    "seed": 234260,
+    "max_tokens": 1000,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0,
+    "cache_prompt": false,
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "finished": "2026-12-09T14:28:40Z",
+   "cut_by_limit": {
+    "control": {
+     "answers": 111,
+     "cut": 1,
+     "by_language": {
+      "ko": 1
+     }
+    },
+    "long": {
+     "answers": 270,
+     "cut": 2,
+     "by_language": {
+      "he": 1,
+      "hi": 1
+     }
+    },
+    "short": {
+     "answers": 270,
+     "cut": 5,
+     "by_language": {
+      "hu": 2,
+      "he": 2,
+      "hi": 1
+     }
+    }
+   }
+  },
+  {
+   "started": "2026-12-09T15:51:43Z",
+   "host": "local",
+   "port": 8193,
+   "path": "/v1/chat/completions",
+   "request_model": null,
+   "sampling": "t07",
+   "sampling_sent": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0
+   },
+   "sampling_not_sent": [],
+   "llama_fields": true,
+   "extra": {},
+   "system": null,
+   "max_tokens_field": "max_tokens",
+   "no_tools": false,
+   "seeds": 6,
+   "quick": false,
+   "retries": 5,
+   "bench": {
+    "version": "0.2.0",
+    "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
+    "detector": {
+     "eval/detect.py": "e94f3b92953b6bf2fd9c350e730954420392daaaf000ea8c694730498c6eb063",
+     "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
+     "han_forms.txt": "86367b8d083cad7a596108369c7ec70505331d500b7c20351a9f2071afeb05d7",
+     "eval/code_check.py": "8e5fd71d40ca66198984e6a309a3898bfe70f55b1e9a309e5bdddd7bc043b39f",
+     "common_words.txt": "b5586df6deafe45339626b91a8d85475af06ea1778ed77a388d6cadc8f6d6c04"
+    },
+    "runner": {
+     "eval/run_any.py": "0851f92c099d188f4ac32ddfbb5db7f59874dce22bab1d2da71a203cbc6da9cc",
+     "eval/run_eval.py": "cdb48c8f9e6c555d94dea7e645b94ec402ce230d2d495f2d0c46f405fa4c6e85",
+     "eval/variants.json": "6a3647533fbdce71d058c99917b294ced5db5f2d7245ffb925544ed8d51322ee"
+    }
+   },
+   "requests": 75,
+   "failed": 0,
+   "skipped": 0,
+   "response_models": {
+    "Qwen3-4B-Instruct-2507-Q4_K_M.gguf": 75
+   },
+   "system_fingerprints": {
+    "b13015-db7654fe6": 75
+   },
+   "finish_reasons": {
+    "stop": 39,
+    "tool_calls": 36
+   },
+   "request_example": {
+    "stream": false,
+    "seed": 919713,
+    "max_tokens": 2100,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0,
+    "cache_prompt": false,
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "finished": "2026-12-09T15:53:16Z",
+   "cut_by_limit": {
+    "control": {
+     "answers": 186,
+     "cut": 1,
+     "by_language": {
+      "ko": 1
+     }
+    },
+    "long": {
+     "answers": 270,
+     "cut": 2,
+     "by_language": {
+      "he": 1,
+      "hi": 1
+     }
+    },
+    "short": {
+     "answers": 270,
+     "cut": 5,
+     "by_language": {
+      "hu": 2,
+      "he": 2,
+      "hi": 1
+     }
+    }
+   }
+  }
+ ]
+}

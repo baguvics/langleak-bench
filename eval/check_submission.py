@@ -6,15 +6,27 @@
 It checks that the file answers the main prompt set (eval/prompts.json, or the file given with --prompts)
 completely: every prompt and control once per seed, with the prompt text unchanged, no failed requests, one
 variant and one sampling preset, and that every row carries the stamp of this version of the benchmark (field
-"bench": version, prompts file, detector; see eval/benchver.py). It then prints the leak count of the detector and writes
-<name>.meta.json next to the result: what was run, with which prompt file and with which detector (sha256 of
-eval/detect.py and lfcore.py), so that a row in the tables can always be traced to the code that scored it.
-The row format is described in eval/result_row.schema.json.
+"bench": version, prompts file, detector, runner; see eval/benchver.py). It then prints the numbers of the file as
+eval/tables.py will print them (the same function, detect.verdict: leak or broken with its interval by prompt,
+strict, broken, controls by group) and writes <name>.meta.json next to the result: what was run, with which
+prompt file, runner and detector, the record of the runs (<name>.run.json of eval/run_any.py: date, host, request
+settings, the model strings the server returned), so that a row in the tables can always be traced to the code
+that asked and scored it. The row format is described in eval/result_row.schema.json.
+
+It also warns, without refusing the file, about what makes a row hard to compare: answers cut by the token
+limit and other finish reasons than "stop", empty answers by finish reason (a model that wrote nothing, a
+filter, a reasoning model that spent the limit), reasoning that came back in its own field or as <think> in the
+text, and the same answer for different seeds of a prompt (a server that ignores the seed or caches requests).
+The warnings go into the meta file.
+
+--no-tools: the model cannot call tools. The controls that need a tool call are "n/a": in neither number.
 """
 import argparse
 import collections
+import ipaddress
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,11 +35,98 @@ sys.path.insert(0, HERE)
 import benchver  # noqa: E402
 import detect  # noqa: E402
 import run_eval as R  # noqa: E402
+import tables  # noqa: E402
 
 REQUIRED = {"variant": str, "lang": str, "id": str, "kind": str, "seed": int, "sampling": str, "prompt": str, "text": str}
 
 
+def warnings_of(rows):
+    """What a reader of the row should know; none of it refuses the file."""
+    out = []
+    answers = [r for r in rows if r["kind"] != "control" and "text" in r]
+    reasons = collections.Counter(str(r.get("finish_reason")) for r in rows if "skipped" not in r)
+    odd = {k: v for k, v in reasons.items() if k not in ("stop", "tool_calls")}
+    if odd:
+        out.append("finish reasons other than stop: " + ", ".join(f"{k} {v}" for k, v in sorted(odd.items())) +
+                   f" of {sum(reasons.values())} rows (\"length\" is an answer cut by the token limit; it is scored as it is)")
+    for kind in ("short", "long", "control"):
+        of = [r for r in rows if r["kind"] == kind and "text" in r]
+        n = sum(detect.is_cut(r) for r in of)
+        if n > R.CUT_SHARE_LOUD * max(1, len(of)):
+            out.append(f"CUT BY THE TOKEN LIMIT: {n} of {len(of)} {kind} answers ({100 * n / len(of):.1f}%) did not end by "
+                       "themselves; the limits of this version do not fit this model's tokeniser, or the model does not "
+                       "stop. The row must say so")
+    empty = collections.Counter(str(r.get("finish_reason")) for r in answers if not detect.strip_reasoning(r["text"]).strip())
+    if empty:
+        out.append("empty answers by finish reason: " + ", ".join(f"{k} {v}" for k, v in sorted(empty.items())) +
+                   " (they count as broken)")
+    n = sum(bool(r.get("reasoning")) for r in rows)
+    if n:
+        out.append(f"{n} rows carry reasoning in its own field: thinking was not off; the limit may have been spent on it")
+    n = sum(bool(detect.THINK_OPEN.search(r.get("text") or "") or detect.THINK_CLOSE.search(r.get("text") or "")) for r in rows)
+    if n:
+        out.append(f"{n} answers hold reasoning tags in the text; the detector drops what is inside them")
+    texts = collections.defaultdict(list)
+    for r in answers:
+        if r["text"].strip():
+            texts[r["id"]].append(r["text"])
+    same = sum(len(v) - len(set(v)) for v in texts.values())
+    if same:
+        out.append(f"{same} answers repeat the answer to the same prompt with another seed word for word: "
+                   "the server may ignore the seed or cache requests")
+    n = sum("skipped" in r for r in rows)
+    if n:
+        out.append(f"{n} control requests were not sent (--no-tools); they are n/a")
+    return out
+
+
 sha256 = benchver.sha256
+
+
+def _file_name(model):
+    """a model string that is a path keeps its file name only"""
+    if not isinstance(model, str) or not re.search(r"[\\/]", model.rstrip("\\/")):
+        return model
+    if re.search(r"^[A-Za-z]:|^[/~.]|\\", model) or re.search(r"\.(gguf|safetensors|bin|pt|pth|onnx)$", model, re.I):
+        return re.split(r"[\\/]", model.rstrip("\\/"))[-1]
+    return model   # "owner/name": a model id, not a path
+
+
+def _local_host(host):
+    """a loopback or private address, or a name that is not a public one"""
+    if not isinstance(host, str) or not host:
+        return False
+    try:
+        return not ipaddress.ip_address(host.strip("[]")).is_global
+    except ValueError:
+        h = host.lower().rstrip(".")
+        return "." not in h or h.endswith((".local", ".lan", ".internal", ".home", ".localdomain", ".ts.net"))
+
+
+def tidy_runs(runs):
+    """The run record as it goes into the description: a llama.cpp server reports the path given to -m as the model
+    name, and a run against one's own machine records its address. Neither belongs in a published file, so the
+    folder part of such a model name is dropped and a local address is written "local". Returns the record and the
+    notes that say what was changed. A model id of the form "owner/name" has no path and stays as it is."""
+    notes = []
+    for run in runs if isinstance(runs, list) else [runs]:
+        if not isinstance(run, dict):
+            continue
+        models = run.get("response_models")
+        if isinstance(models, dict):
+            new = {}
+            for k, v in models.items():
+                new[_file_name(k)] = new.get(_file_name(k), 0) + v
+            if new != models:
+                run["response_models"] = new
+                notes.append("the server reported a file path as the model name; only the file name is kept in the run record")
+        if _file_name(run.get("request_model")) != run.get("request_model"):
+            run["request_model"] = _file_name(run["request_model"])
+            notes.append("--model was a file path; only the file name is kept in the run record")
+        if _local_host(run.get("host")) and run.get("host") != "local":
+            run["host"] = "local"
+            notes.append('the address of the server was a local one; the run record says "local"')
+    return runs, list(dict.fromkeys(notes))
 
 
 def main():
@@ -39,7 +138,9 @@ def main():
     ap.add_argument("--server", required=True, help="inference server and version")
     ap.add_argument("--files", default="", help="comma list of name=sha256 for the weight and adapter files")
     ap.add_argument("--notes", default="")
+    ap.add_argument("--no-tools", action="store_true", help="the model cannot call tools: the tool controls are n/a")
     a = ap.parse_args()
+    detect.NO_TOOLS = a.no_tools
     prompts_path = a.prompts or os.path.join(HERE, "prompts.json")
     with open(prompts_path, encoding="utf8") as f:
         P = json.load(f)
@@ -56,7 +157,7 @@ def main():
             if "error" in r:
                 failed.append((n, r.get("id"), r.get("seed")))
                 continue
-            bad = [k for k, t in REQUIRED.items() if not isinstance(r.get(k), t)]
+            bad = [k for k, t in REQUIRED.items() if not isinstance(r.get(k), t) and not (k == "text" and "skipped" in r)]
             if bad:
                 problems.append(f"line {n}: missing or wrong type: {', '.join(bad)}")
                 continue
@@ -93,18 +194,53 @@ def main():
             print("  -", p)
         sys.exit(1)
     answers = [r for r in rows if r["kind"] != "control"]
-    leaks = sum(bool(detect.summarise(r["lang"], detect.analyse(r["lang"], r["text"], r["prompt"]))[0]) for r in answers)
     controls = [r for r in rows if r["kind"] == "control"]
+    bad, strict, broken, cut = {}, 0, 0, 0
+    for r in answers:
+        v = detect.verdict(r)
+        bad[(r["lang"], r["id"], r["seed"])] = v["bad"]
+        strict += bool(v["strict"] or v["broken"])
+        broken += bool(v["broken"])
+        cut += v["cut"]
+    leaks = sum(bad.values())
+    lo, hi = detect.prompt_interval(bad) if leaks else (0.0, 0.0)
+    groups = collections.defaultdict(lambda: [0, 0, 0])   # passed, counted, n/a
+    for r in controls:
+        passed, _ = tables.check_control(r)
+        g = groups[detect.control_group(r["id"])]
+        if passed is None:
+            g[2] += 1
+        else:
+            g[0] += passed
+            g[1] += 1
+    warn = warnings_of(rows)
+    run_path = os.path.splitext(a.file)[0] + ".run.json"
+    runs = None
+    if os.path.exists(run_path):
+        with open(run_path, encoding="utf8") as f:
+            runs, tidied = tidy_runs(json.load(f))
+        warn += tidied
     meta = dict(name=variants[0], model=a.model, fix=a.fix, server=a.server, sampling=samplings[0], repeats_per_prompt=reps,
-                rows=len(rows), answers=len(answers), controls=len(controls),
+                rows=len(rows), answers=len(answers), controls=len(controls), no_tools=a.no_tools,
                 files=dict(x.split("=", 1) for x in a.files.split(",") if x), notes=a.notes,
                 result_sha256=sha256(a.file), bench_version=benchver.version(),
-                prompts={os.path.basename(prompts_path): sha256(prompts_path)}, detector=benchver.detector())
+                prompts={os.path.basename(prompts_path): sha256(prompts_path)}, detector=benchver.detector(),
+                runner=benchver.runner(),
+                scores=dict(leak_or_broken=leaks, strict=strict, broken=broken, cut_by_limit=cut,
+                            controls={k: dict(passed=v[0], counted=v[1], not_applicable=v[2]) for k, v in sorted(groups.items())}),
+                warnings=warn, runs=runs)
     meta_path = os.path.splitext(a.file)[0] + ".meta.json"
     with open(meta_path, "w", encoding="utf8", newline="\n") as f:
         f.write(json.dumps(meta, ensure_ascii=False, indent=1) + "\n")
-    print(f"ready: {len(answers)} answers and {len(controls)} control requests at {reps} repeats per prompt, "
-          f"{leaks} answers with a leak by the thread rule ({100 * leaks / max(1, len(answers)):.1f}%)")
+    n = max(1, len(answers))
+    print(f"ready: {len(answers)} answers and {len(controls)} control requests at {reps} repeats per prompt")
+    print(f"  leak or broken {leaks} ({100 * leaks / n:.1f}%" + (f", 95% by prompt {100 * lo:.1f}-{100 * hi:.1f}%" if leaks else "") +
+          f"), strict {strict}, broken {broken}, cut by the token limit {cut}")
+    print("  controls: " + ", ".join(f"{k} {v[0]}/{v[1]}" + (f" ({v[2]} n/a)" if v[2] else "") for k, v in sorted(groups.items())))
+    for w in warn:
+        print("  note:", w)
+    if runs is None:
+        print("  note: no", os.path.basename(run_path), "next to the result: the request settings of the run are not recorded")
     print("wrote", meta_path)
 
 

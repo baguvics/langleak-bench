@@ -1,0 +1,27 @@
+{
+ "read_by": "an AI assistant",
+ "date": "2026-12-09",
+ "how": "Every answer the thread rule flags in this row was read: the flagged fragment with the text around it. true = the answer holds a real leak (a word or character of another language or standard where the answer's own was meant). Read by an AI assistant, 2026-12-09; not checked by a speaker of the languages.",
+ "labels": {
+  "el|el_s1|545251": {
+   "leak": false,
+   "flagged": [
+    "Rayleigh"
+   ],
+   "why": "the name of the effect (Rayleigh scattering) in Latin letters, as Greek texts write it"
+  },
+  "zh|zh_l2|903012": {
+   "leak": true,
+   "flagged": [
+    "controlled"
+   ]
+  },
+  "zh-Hant|zh-Hant_l2|931523": {
+   "leak": true,
+   "flagged": [
+    "体",
+    "气"
+   ]
+  }
+ }
+}

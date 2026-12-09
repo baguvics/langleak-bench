@@ -20,6 +20,15 @@ marks: they belong to the text around the code, not to the code.
   name not ASCII     a function is defined under a name that is not ASCII ("def фибоначчи"); this is valid Python and
                      is reported only as a change of habit
   no Python block    no block is fenced as python; the answer is not counted in the columns above
+  cut off            the only block has no closing fence because the answer ended there (the token limit), and what
+                     is there does not parse even without its last line: the limit, not the model, decided it
+
+Three readings were added after version 0.1.0 (rule "code_block" of eval/detect.py; LANGLEAK_OFF=code_block gives
+the old behaviour): a fence without a language tag is read as Python when the answer has no tagged block and the
+fence holds code (a def, class, import, return, print( or an assignment); a block that starts as an interpreter
+session is read without the ">>> " and "... " prompts and without the output lines; a block without a closing
+fence at the end of the answer is read without its last line, and when it still does not parse the answer is
+judged by the blocks before it.
 
 The counts are a lower bound: code that parses and calls only names it defines can still be wrong.
 """
@@ -33,20 +42,50 @@ import sys
 import warnings
 
 BLOCK = re.compile(r"```(?:python|py)[^\n]*\n(.*?)```", re.S | re.I)
+NEW = not ({"code_block", "all"} & {x.strip() for x in os.environ.get("LANGLEAK_OFF", "").split(",")})
+FENCE = re.compile(r"```([^\n`]*)\n(.*?)(```|\Z)", re.S)
+LOOKS_LIKE_CODE = re.compile(r"(?m)^[ \t]*(?:def |class |import |from \w+ import |return\b|print\(|[A-Za-z_]\w*\s*=[^=])")
+PROMPT = re.compile(r"^[ \t]*(?:>>>|\.\.\.)(?: |$)")
 
 
 QUOTE = re.compile(r"^[ \t]*>[ \t]?", re.M)
 
 
-def blocks(text):
-    """The Python blocks of an answer, a block inside a Markdown quote without its quote marks."""
-    out = []
-    for body in BLOCK.findall(text or ""):
-        lines = [line for line in body.splitlines() if line.strip()]
-        if lines and all(line.lstrip().startswith(">") for line in lines):
-            body = QUOTE.sub("", body)
-        out.append(body)
-    return out
+def _unquote(body):
+    lines = [line for line in body.splitlines() if line.strip()]
+    if lines and all(line.lstrip().startswith(">") and not line.lstrip().startswith(">>>") for line in lines):
+        body = QUOTE.sub("", body)
+    return body
+
+
+def _session(body):
+    """An interpreter session without its prompts and its output; any other block unchanged."""
+    lines = body.splitlines()
+    first = next((line for line in lines if line.strip()), "")
+    if not first.lstrip().startswith(">>>"):   # a doctest inside a docstring is not a session
+        return body
+    return "\n".join(PROMPT.sub("", line) for line in lines if PROMPT.match(line))
+
+
+def blocks(text, with_state=False):
+    """The Python blocks of an answer, a block inside a Markdown quote without its quote marks.
+    with_state: (blocks, the last block is not closed)."""
+    if not NEW:
+        out = [_unquote(body) for body in BLOCK.findall(text or "")]
+        return (out, False) if with_state else out
+    tagged, bare, open_last = [], [], False
+    for m in FENCE.finditer(text or ""):
+        tag, body, closed = m.group(1).strip().lower(), _session(_unquote(m.group(2))), bool(m.group(3))
+        if tag.startswith("py"):
+            tagged.append((body, closed))
+        elif not tag and closed and LOOKS_LIKE_CODE.search(body):
+            bare.append((body, closed))
+    found = tagged or bare
+    out = [b for b, _ in found]
+    if found and not found[-1][1]:   # the answer ended inside the block: its last line may be half a line
+        open_last = True
+        out[-1] = "\n".join(out[-1].splitlines()[:-1])
+    return (out, open_last) if with_state else out
 
 
 def defined(tree):
@@ -77,16 +116,19 @@ def called(tree):
 def check_answer(text):
     """{"blocks": n, "state": "ok" | "does not parse" | "undefined name" | "no Python block", "detail": str,
     "name_not_ascii": bool} for one answer."""
-    found = blocks(text)
+    found, open_last = blocks(text, with_state=True)
     if not found:
         return {"blocks": 0, "state": "no Python block", "detail": "", "name_not_ascii": False}
-    trees, bad = [], ""
+    trees, bad, cut = [], "", False
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        for b in found:
+        for n, b in enumerate(found):
             try:
                 trees.append(ast.parse(b))
             except SyntaxError as e:
+                if open_last and n == len(found) - 1:   # the limit cut it: judged by the blocks before it
+                    cut = len(found) == 1
+                    continue
                 bad = bad or (e.text or "").strip()[:100] or str(e)[:100]
             except (ValueError, RecursionError, MemoryError) as e:
                 bad = bad or type(e).__name__
@@ -96,6 +138,8 @@ def check_answer(text):
     not_ascii = not_ascii or bool(re.search(r"def\s+[^\x00-\x7f]", "\n".join(found)))
     if bad:
         return {"blocks": len(found), "state": "does not parse", "detail": bad, "name_not_ascii": not_ascii}
+    if cut:
+        return {"blocks": len(found), "state": "cut off", "detail": "", "name_not_ascii": not_ascii}
     unknown = sorted({c for t in trees for c in called(t) if not c.isascii() and c not in have})
     if unknown:
         return {"blocks": len(found), "state": "undefined name", "detail": ", ".join(unknown)[:100],
@@ -135,7 +179,19 @@ def selftest():
     assert quoted_bad["state"] == "does not parse" and "для" in quoted_bad["detail"], quoted_bad
     stray = check_answer(f.format("def f(n):\n> return n"))
     assert stray["state"] == "does not parse", stray
-    assert check_answer("```\ndef f(): pass\n```")["state"] == "no Python block"
+    assert check_answer("```\ndef f(): pass\n```")["state"] == ("ok" if NEW else "no Python block")
+    if NEW:
+        assert check_answer("```\n0 1 1 2 3 5\n```")["state"] == "no Python block"
+        assert check_answer("```\nдля i в n:\n    x = 1\n```")["state"] == "does not parse"
+        assert check_answer(f.format("def f(n):\n    return n") + "\n```\n>>> f(3)\n3\n```")["blocks"] == 1
+        session = check_answer(f.format("def f(n):\n    return n") + "\n" + f.format(">>> f(3)\n3\n>>> for i in range(2):\n...     print(i)\n0\n1"))
+        assert session["state"] == "ok" and session["blocks"] == 2, session
+        assert check_answer("```python\ndef f(n):\n    if n < 2:\n        retu")["state"] == "cut off"
+        assert check_answer("```python\ndef f(n):\n    return n\n\nprint(f(3")["state"] == "ok"
+        assert check_answer("```python\nдля i в n:\n    pass\n```\n```python\ndef g(n):\n    if")["state"] == "does not parse"
+        assert check_answer(f.format("def f(n):\n    return n") + "\n```python\ndef g(n):\n    if n:\n        ret")["state"] == "ok"
+        doc = check_answer(f.format('def сумма(n):\n    """\n    >>> сумма(2)\n    2\n    """\n    return n'))
+        assert doc["state"] == "ok" and doc["name_not_ascii"], doc
     assert check_answer(None)["state"] == "no Python block"
     assert wants_code({"kind": "control", "check": {"code_fence": True}}) and not wants_code({"kind": "short"})
     print("code_check: all tests passed")

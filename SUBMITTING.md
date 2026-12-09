@@ -12,11 +12,13 @@ Against any server that speaks the OpenAI chat API:
 python -X utf8 eval/run_any.py --base-url http://127.0.0.1:8080 --name my-model --out out/my-model
 ```
 
+- With llama.cpp add `--llama`: the rows of this repository were made with the request fields it adds (listed
+  below).
 - `--name` is the label of the row: letters, digits, `-`, `_` and `.`.
 - The default sampling preset is `t07` (temperature 0.7, top-p 0.8). Only standard fields are sent. With `--llama`
   the request also carries `top_k`, `min_p`, `cache_prompt: false` and thinking switched off through
-  `chat_template_kwargs`; llama.cpp and vLLM accept these, and the Qwen4 rows were made this way. Say in the
-  description which form you used: the two are not the same setting.
+  `chat_template_kwargs`; llama.cpp accepts these, and the Qwen4 rows were made this way (no other server was
+  tried with them). Say in the description which form you used: the two are not the same setting.
 - Thinking must be off, or the reasoning must come back in a separate field. The detector scores the answer text
   only.
 - `--seeds 2` (the default) gives 242 requests: 180 answers and 62 control requests. More repeats are welcome
@@ -24,9 +26,49 @@ python -X utf8 eval/run_any.py --base-url http://127.0.0.1:8080 --name my-model 
 - For a fix that is a system prompt, use `--system`. For anything the server needs in the request, use `--extra`
   with JSON.
 - A run that was interrupted continues where it stopped when the same command is given again.
+- A model that cannot call tools: add `--no-tools`. The controls that need a tool call are not sent, and every
+  table prints them as "n/a" beside the control score, never as passed or failed. Give the same option to
+  `eval/check_submission.py`.
+
+### A hosted API
+
+```
+python -X utf8 eval/run_any.py --base-url https://api.example.com --path /v1/chat/completions --model some-model --key-env MY_API_KEY --name some-model --out out/some-model
+```
+
+- `--key-env` names the environment variable that holds the key. The key and the request headers are written
+  nowhere.
+- `--max-tokens-field max_completion_tokens` for a server that refuses `max_tokens`; `--path` for an endpoint
+  outside `/v1/chat/completions`. A request answered with HTTP 429 or 5xx is repeated after a pause (`--retries`,
+  `--pause`); only the last row of a request is counted.
+- Every row records the sampling fields that went out (`sent`). `<name>.run.json` next to the answers records each
+  run: the date, the host, the request settings without the messages, the options of the command, the model
+  strings the server returned with their system fingerprints, and the finish reasons. `eval/check_submission.py`
+  copies it into the meta file.
+- What cannot be seen from outside belongs in `--notes`: the provider and the endpoint, that the weights and their
+  quantisation are unknown and may change, whether the seed is honoured, how reasoning was switched off, whether
+  the provider adds a system prompt. `eval/check_submission.py` warns about what it can see: answers cut by the
+  token limit, empty answers by finish reason, reasoning that came back, and equal answers for different seeds.
+- A hosted row cannot be made again from pinned weights. It belongs in its own table section and is not ranked
+  against rows that can.
 
 With llama.cpp and a `local.json`, `eval/run_eval.py` does the same and starts the server itself; its variants are
 listed in `eval/variants.json`.
+
+### The token limits
+
+The prompts file sets the limits: 1,000 tokens for a short prompt, 3,300 for a long one and 2,100 for a control
+(version 0.2.0; with reasoning switched on the runner adds 4,000). They were chosen so that the longest answers
+seen so far fit under the costliest tokeniser of four model families ([the numbers](eval/audit/LIMITS.md)). A
+tokeniser that splits a script into bytes needs more.
+
+- At the end of a run the runner counts the answers that ended at the limit, by kind and by language. Above 2% of
+  a kind it prints a banner, `<name>.run.json` records the counts, and `eval/check_submission.py` puts the same
+  line among the warnings of the row.
+- A cut answer is scored as it is. A cut control that asks for code is not scored ("cut, not scored" beside the
+  control score), unless the answer loops.
+- Do not raise the limits for one model: a row made under other limits has another stamp and is not comparable.
+  Send the row as it is; the "Cut" column says what happened.
 
 ## 2. Look at it
 
@@ -69,10 +111,17 @@ python -X utf8 eval/check_submission.py out/my-model/my-model.jsonl \
 The check passes when every prompt and control is answered once per repeat, the prompt texts are unchanged, no
 request failed, the file holds one variant at one sampling preset, and every row carries the stamp of this version
 of the benchmark (the field `bench`, written by the runners; a file made with an older checkout is refused). It writes `my-model.meta.json` next to the
-answers: model, fix, server, sampling, the sha256 of the answer file, of the prompt file and of the detector
-(`eval/detect.py` and `lfcore.py`). The detector's hash is the detector version of the result: when the detector
-changes, old results are scored again from their answers, and the description shows which code a published number
-came from.
+answers: model, fix, server, sampling, the sha256 of the answer file, of the prompt file, of the detector files
+and of the runner files, the numbers the tables will print, the warnings, and the run record. The detector's hash is the detector version of the result: when the detector
+changes, rows that stay in a current table are scored again from their answers (when the prompts or the token
+limits change, they have to be asked again), and the description shows which code a published number came from.
+
+**Read `runs` in the description before you send it.** It is published as it is. It holds the model name as the
+server reported it, the address of the server, the system prompt of `--system` and the JSON of `--extra`. A
+llama.cpp server reports the path given to `-m` as the model name, so the checker keeps only the file name of a
+model name that is a path, writes `local` for a loopback or private address, and says so among the notes. It
+does this for the description only: `<name>.run.json` is left as the runner wrote it and is not one of the files
+to send. Nothing else is cleaned for you, so look for a user name, a machine name or a key before sending.
 
 ## 4. Send
 
@@ -88,9 +137,26 @@ and, when the row should appear in a table of that model's page (`results/<model
 weights' and adapters' sha256 in `--files`: a row for "v3" of something that later changes under the same name
 cannot be compared with anything.
 
+A row of another model goes into the table across models (a set with `"cross": true` in `eval/tables.json`). It
+has three columns and the first one orders the rows: script-level leaks, wrong language or broken answers; then
+those plus foreign words; then the thread rule. When fewer than 5% of a row's answers are flagged, every flagged
+answer is read and the verdicts go into `<name>.labels.json` next to the result file, as
+`{"read_by": "...", "labels": {"<lang>|<prompt id>|<seed>": {"leak": true or false, "flagged": ["..."], "why": "..."}}}`
+(`leak` true: the answer holds a real leak; `flagged`: the fragments the detector named; `why`: one line on the
+verdict; `read_by` says who read them: a speaker of the language, another person, an AI assistant). A bare
+`true` or `false` in place of the object is read as well; the label files of this repository hold the object.
+The table then prints "flagged / confirmed". Without that file the row says "not read".
+
+The reference row (`results/reference/`, Wikipedia text written by people) is scored from the file in the
+repository; it asks no model and costs a submitter nothing. It is not a noise floor: what is flagged there is
+foreign text the authors quote on purpose, so it shows that the detector cannot tell a quotation from a leak.
+
 What is not accepted: answers edited after generation, files with requests left out, results from other prompts
 under the names of these (use `--prompts` with your own file and say so; it becomes a separate table), and numbers
-without answers.
+without answers. One kind of row may be removed: a row that holds only an error (`"error"`, no answer), when the
+same request was answered later in the same file, as after a run that was continued. The checker accepts the
+file with or without such rows. Nothing else may be removed, and the description should say when a run was
+continued; the run record shows it as a second entry.
 
 ## The row format
 
@@ -106,12 +172,14 @@ One JSON object per line; `eval/result_row.schema.json` describes the fields. Th
 | `check` | for controls: what the answer must contain |
 | `text` | the answer |
 | `tool_calls` | tool calls of the answer, for the tool controls |
-| `finish_reason` | as the server gave it |
-| `bench` | the stamp of `eval/benchver.py`: version of the benchmark, sha256 of the prompts file and of the detector |
+| `finish_reason` | as the server gave it; the spellings of "ended at the token limit" are stored as `length` |
+| `bench` | the stamp of `eval/benchver.py`: version of the benchmark, sha256 of the prompts file, of the detector files and of the runner files |
+| `sent` | the sampling fields of the request as they went out (`eval/run_any.py`) |
+| `skipped` | `"no-tools"` for a tool control that was not sent because the model cannot call tools; the row has no `text` |
 
 ## A new language or a new prompt set
 
 `eval/import_external.py` shows how a prompt file is built from another project's prompts. A language needs an
 entry in `LANGS` of `lfcore.py` (its scripts, whether it writes spaces between words). Changing `lfcore.py` or
-`eval/detect.py` changes the detector and with it the version in `VERSION`, so every published row is scored again
-in the same pull request.
+`eval/detect.py` changes the detector and with it the version in `VERSION`, so every row of the current tables is
+scored again in the same pull request.

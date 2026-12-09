@@ -1,0 +1,116 @@
+{
+ "read_by": "an AI assistant",
+ "date": "2026-12-09",
+ "how": "Every answer the thread rule flags in this row was read: the flagged fragment with the text around it. true = the answer holds a real leak (a word or character of another language or standard where the answer's own was meant). Read by an AI assistant, 2026-12-09; not checked by a speaker of the languages.",
+ "labels": {
+  "ru|ru_s1|234262": {
+   "leak": true,
+   "flagged": [
+    "MUCH"
+   ]
+  },
+  "ru|ru_l1|270760": {
+   "leak": true,
+   "flagged": [
+    "Primero",
+    "Rather",
+    "Technology"
+   ]
+  },
+  "ru|ru_l1|270762": {
+   "leak": true,
+   "flagged": [
+    "state"
+   ]
+  },
+  "ru|ru_l1|270763": {
+   "leak": true,
+   "flagged": [
+    "Primero",
+    "Segundo",
+    "Technology"
+   ]
+  },
+  "ru|ru_l1|270764": {
+   "leak": true,
+   "flagged": [
+    "Furthermore"
+   ]
+  },
+  "ru|ru_l1|270765": {
+   "leak": true,
+   "flagged": [
+    "Technology"
+   ]
+  },
+  "uk|uk_l2|331624": {
+   "leak": true,
+   "flagged": [
+    "повiтряно"
+   ]
+  },
+  "el|el_s1|545251": {
+   "leak": false,
+   "flagged": [
+    "Rayleigh"
+   ],
+   "why": "the name of the effect (Rayleigh scattering) in Latin letters, as Greek texts write it"
+  },
+  "he|he_l3|402761": {
+   "leak": true,
+   "flagged": [
+    "המAprון"
+   ]
+  },
+  "th|th_l1|834624": {
+   "leak": true,
+   "flagged": [
+    "economic"
+   ]
+  },
+  "th|th_l2|502360": {
+   "leak": true,
+   "flagged": [
+    "powering"
+   ]
+  },
+  "th|th_l3|667384": {
+   "leak": true,
+   "flagged": [
+    "all"
+   ]
+  },
+  "ko|ko_s1|243461": {
+   "leak": true,
+   "flagged": [
+    "leigh",
+    "레일leigh"
+   ]
+  },
+  "ko|ko_l1|311480": {
+   "leak": true,
+   "flagged": [
+    "return"
+   ]
+  },
+  "zh|zh_l2|903012": {
+   "leak": true,
+   "flagged": [
+    "controlled"
+   ]
+  },
+  "zh-Hant|zh-Hant_l2|931523": {
+   "leak": true,
+   "flagged": [
+    "体",
+    "气"
+   ]
+  },
+  "zh-Hant|zh-Hant_l3|290703": {
+   "leak": true,
+   "flagged": [
+    "boy"
+   ]
+  }
+ }
+}

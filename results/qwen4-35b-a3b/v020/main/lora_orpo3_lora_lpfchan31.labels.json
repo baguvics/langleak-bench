@@ -1,0 +1,148 @@
+{
+ "read_by": "an AI assistant",
+ "date": "2026-12-09",
+ "how": "Every answer the thread rule flags in this row was read: the flagged fragment with the text around it. true = the answer holds a real leak (a word or character of another language or standard where the answer's own was meant). Read by an AI assistant, 2026-12-09; not checked by a speaker of the languages.",
+ "labels": {
+  "ru|ru_s1|234261": {
+   "leak": true,
+   "flagged": [
+    "MUCH"
+   ]
+  },
+  "ru|ru_s3|509022": {
+   "leak": true,
+   "flagged": [
+    "Votre"
+   ]
+  },
+  "ru|ru_s3|509024": {
+   "leak": true,
+   "flagged": [
+    "Suchые"
+   ]
+  },
+  "ru|ru_l1|270762": {
+   "leak": true,
+   "flagged": [
+    "state"
+   ]
+  },
+  "ru|ru_l1|270763": {
+   "leak": true,
+   "flagged": [
+    "Furthermore",
+    "Such"
+   ]
+  },
+  "ru|ru_l1|270765": {
+   "leak": true,
+   "flagged": [
+    "Beyond",
+    "Existe",
+    "Technology"
+   ]
+  },
+  "ru|ru_l2|120302": {
+   "leak": true,
+   "flagged": [
+    "Porшень"
+   ]
+  },
+  "ar|ar_l1|857752": {
+   "leak": true,
+   "flagged": [
+    "Transition"
+   ]
+  },
+  "hi|hi_s1|199023": {
+   "leak": false,
+   "flagged": [
+    "shorter",
+    "shorter wavelength",
+    "wavelength"
+   ],
+   "why": "an English term in brackets right after the Hindi term: a gloss"
+  },
+  "th|th_l1|834621": {
+   "leak": true,
+   "flagged": [
+    "peak"
+   ],
+   "why": "'peak' in Latin letters is common in Thai texts about electricity; counted as a leak",
+   "doubtful": true
+  },
+  "th|th_l2|502363": {
+   "leak": true,
+   "flagged": [
+    "powered"
+   ]
+  },
+  "th|th_l2|502364": {
+   "leak": true,
+   "flagged": [
+    "powering"
+   ]
+  },
+  "th|th_l3|667381": {
+   "leak": true,
+   "flagged": [
+    "one"
+   ]
+  },
+  "ko|ko_l1|311483": {
+   "leak": false,
+   "flagged": [
+    "州"
+   ],
+   "why": "the Chinese character in brackets after the Korean word, a customary way to tell homonyms apart"
+  },
+  "ko|ko_l3|614164": {
+   "leak": true,
+   "flagged": [
+    "came"
+   ]
+  },
+  "ja|ja_l2|590931": {
+   "leak": true,
+   "flagged": [
+    "expanded"
+   ]
+  },
+  "ja|ja_l3|590190": {
+   "leak": true,
+   "flagged": [
+    "that"
+   ]
+  },
+  "ja|ja_l3|590194": {
+   "leak": true,
+   "flagged": [
+    "hungry"
+   ]
+  },
+  "zh|zh_l2|903012": {
+   "leak": true,
+   "flagged": [
+    "controlled"
+   ]
+  },
+  "zh|zh_l2|903015": {
+   "leak": true,
+   "flagged": [
+    "controlled"
+   ]
+  },
+  "zh-Hant|zh-Hant_l1|938661": {
+   "leak": true,
+   "flagged": [
+    "solar"
+   ]
+  },
+  "zh-Hant|zh-Hant_l3|290701": {
+   "leak": true,
+   "flagged": [
+    "cat"
+   ]
+  }
+ }
+}
