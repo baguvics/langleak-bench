@@ -15,6 +15,7 @@ Also runs under pytest. What is checked:
   - summary.json: counts with exact ranges, controls by group, per language, complete (false with --langs);
   - the block is pure ASCII and prints under a cp1251 console;
   - the 20-minute question does not block a run without a terminal;
+  - --out DIR writes to DIR/<name>/; REPORT.md counts code controls with the parse check, like summary.json;
   - a request that fails makes the run partial (not a smaller tier); the same command then asks only it;
   - score --tier quick of a ranked file scores 90 answers;
   - stamp 2 only with LANGLEAK_STAMP=2.
@@ -180,8 +181,13 @@ def test_servers_and_names():
         with Mock(kind="vllm") as m:
             r = cli(["run", "--base-url", m.url, "--quick", "--langs", "de", "--pause", "0", "--out", "v"], tmp)
             assert r.returncode == 0 and "server: vllm" in r.out, r.err[-500:]
-            assert os.path.exists(os.path.join(tmp, "v", "mock-4b.jsonl"))
-            assert not os.path.exists(os.path.join(tmp, "v", "summary.json"))   # run only asks
+            assert os.path.exists(os.path.join(tmp, "v", "mock-4b", "mock-4b.jsonl"))   # --out DIR: DIR/<name>/
+            assert not os.path.exists(os.path.join(tmp, "v", "mock-4b", "summary.json"))   # run only asks
+            # a second model into the same --out gets its own folder and its own summary
+            for name in ("one", "two"):
+                r = cli(["--base-url", m.url, "--quick", "--langs", "de", "--pause", "0", "--out", "v", "--name", name], tmp)
+                assert r.returncode == 0, r.err[-500:]
+            assert all(os.path.exists(os.path.join(tmp, "v", x, "summary.json")) for x in ("one", "two"))
 
 
 def test_reasoning_is_reported():
@@ -300,7 +306,19 @@ def test_units():
     ordered, n = C.order_for_timing(todo)
     assert n == 6 and [x["kind"] for x in ordered[:6]] == ["short", "short", "long", "long", "control", "control"]
     assert sorted(x["id"] for x in ordered) == sorted(x["id"] for x in todo)
-    assert C.estimate([("short", 1.0), ("long", 3.0)], [dict(kind="short"), dict(kind="long"), dict(kind="control")]) == 6.0
+    # the first request (model loading) is left out of the estimate
+    assert C.estimate([("short", 60.0), ("short", 1.0), ("long", 3.0)],
+                      [dict(kind="short"), dict(kind="long"), dict(kind="control")]) == 6.0
+    # REPORT.md counts a code control that does not parse as failed, like summary.json and the tables
+    code = "Δείτε:\n\n```python\ndef f(n):\n    a = [0, 1]\n    for i in range(n):\n       b = a[-1]\n        a.append(b)\n    return a\n```\n"
+    row = dict(variant="v", lang="el", id="c_code_el", kind="control", seed=1, sampling="t07", prompt="p",
+               check={"code_fence": True, "keywords": ["def ", "return"]}, text=code, finish_reason="stop")
+    import detect
+    import tables
+    assert detect.check_control(row)[0] is True and tables.check_control(row)[0] is False
+    rep = C.report_with_parse_check([row])
+    assert "| v | 0/1 |" in rep and "does not parse" in rep, rep[-600:]
+    assert detect.check_control(row)[0] is True   # the detector's own check is put back
 
 
 def main():

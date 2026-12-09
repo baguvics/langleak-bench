@@ -20,7 +20,7 @@ off for it unless you send the switch with --extra. The fields that go out are p
 and recorded in every row. When answers come back with reasoning, the command says so: the token limits leave no
 room for reasoning, and the score is of the answer text only.
 
-Output goes to ./langleak-results/<name>/ in the current folder (--out to change): <name>.jsonl (the answers),
+Output goes to ./langleak-results/<name>/ in the current folder (--out DIR: DIR/<name>/): <name>.jsonl (the answers),
 <name>.run.json (the record of each run: host, settings, the model strings the server returned; loopback and
 private hosts are written as "local"), summary.json (counts per column with their range, controls, per language),
 REPORT.md (the detector's full report). The key of a hosted API is read from the environment variable named by
@@ -115,9 +115,11 @@ def order_for_timing(todo):
 
 
 def estimate(timed, todo_rest):
-    """Seconds still to go: the mean time per request of each kind, times the requests of that kind left."""
+    """Seconds still to go: the mean time per request of each kind, times the requests of that kind left. The first
+    request is left out when there are others: a server that loads the model on demand (Ollama, LM Studio) spends
+    the loading time in it."""
     per = collections.defaultdict(list)
-    for kind, secs in timed:
+    for kind, secs in (timed[1:] if len(timed) > 1 else timed):
         per[kind].append(secs)
     every = [s for v in per.values() for s in v]
     mean_all = sum(every) / len(every) if every else 0
@@ -181,7 +183,8 @@ def run_args(ap):
     ap.add_argument("--system", help="a system prompt; {language} is replaced by the name of the request's language")
     ap.add_argument("--langs", default="", help="comma list of languages; such a run is partial and never ranked")
     ap.add_argument("--timeout", type=int, default=900, help="seconds per request")
-    ap.add_argument("--out", help="output folder; default ./langleak-results/<name>")
+    ap.add_argument("--out", help="parent folder of the output; the files go to <out>/<name>/ "
+                                  "(default ./langleak-results/<name>/)")
     ap.add_argument("--yes", action="store_true", help="do not ask before a run expected to take more than 20 minutes")
 
 
@@ -219,7 +222,8 @@ def run(a):
         sys.exit(f"--langs: unknown {bad}; the languages are {', '.join(all_langs)}")
     seeds = TIER_SEEDS[a.tier]
     items = R.build_items(P, [x for x in all_langs if not langs or x in langs], ["short", "long", "control"], seeds, False)
-    out_dir = os.path.abspath(a.out or os.path.join("langleak-results", name))
+    out_dir = os.path.abspath(os.path.join(a.out or "langleak-results", name))   # one folder per name: no two runs
+    # share a summary.json
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, name + ".jsonl")
     from langleak_bench import stamp as S
@@ -288,8 +292,9 @@ def run(a):
                     left = estimate(timed, todo[n_probe:])
                     done_min = (time.time() - t_start) / 60
                     clear_line()
-                    print(f"   timed {len(timed)} requests in {done_min:.1f} min; about {left / 60:.0f} more minutes for "
-                          f"the {len(todo) - n_probe} left at this speed")
+                    print(f"   {len(timed)} requests in {done_min:.1f} min; about {left / 60:.0f} more minutes for "
+                          f"the {len(todo) - n_probe} left at the speed of requests 2 to {len(timed)} (the first may "
+                          "include loading the model)")
                     if left / 60 >= WARN_MINUTES:
                         print(f"   this is more than {WARN_MINUTES:g} minutes (a big model, long answers or thinking on). "
                               "The answers so far are kept; the same command continues later.")
@@ -368,6 +373,27 @@ def find_result(path):
     return path
 
 
+def report_with_parse_check(rows):
+    """detect.report() with the control check of the tables: a control that asks for code also has to parse
+    (tables.check_control). detect.report() alone checks only the expected words, so a code answer with an
+    indentation error would pass there and fail in summary.json and the block."""
+    import detect
+    import tables
+    plain = detect.check_control
+
+    def with_parse(row):
+        detect.check_control = plain          # tables.check_control calls detect.check_control itself
+        try:
+            return tables.check_control(row)
+        finally:
+            detect.check_control = with_parse
+    detect.check_control = with_parse
+    try:
+        return detect.report(rows)
+    finally:
+        detect.check_control = plain
+
+
 def score(path, tier=None, no_tools=False, quiet=False):
     from langleak_bench import summary as S
     import detect
@@ -385,9 +411,11 @@ def score(path, tier=None, no_tools=False, quiet=False):
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf8", newline="\n") as f:
         f.write(json.dumps(summ, ensure_ascii=False, indent=1) + "\n")
     detect.NO_TOOLS = no_tools
-    rep = detect.report(detect.load([path], summ["seeds"]))
+    rep = report_with_parse_check(detect.load([path], summ["seeds"]))
     with open(os.path.join(out_dir, "REPORT.md"), "w", encoding="utf8", newline="\n") as f:
-        f.write(f"Report of the detector for {os.path.basename(path)}, {summ['tier']} tier ({summ['seeds']} seed(s)).\n" + rep + "\n")
+        f.write(f"Report of the detector for {os.path.basename(path)}, {summ['tier']} tier ({summ['seeds']} seed(s)). "
+                "A control that asks for code passes only when its Python also parses (eval/code_check.py), as in the "
+                "tables and summary.json.\n" + rep + "\n")
     text = S.block(summ)
     if not quiet:
         print()

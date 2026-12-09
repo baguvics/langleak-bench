@@ -30,9 +30,11 @@ Added
   `thread`), `cut`, `broken`, controls by group (passed, n, n/a), `per_language`, `bench`, `tier`, `set`,
   `complete` (false with `--langs` or missing requests), `model`, `server`, `thinking`, `sampling_sent`. There is no
   single leak rate.
+- `REPORT.md`, the detector's full report, counts a control that asks for code with the parse check, as the
+  tables, `summary.json` and the block do.
 - A short block at the end, pure ASCII: counts with ranges, controls as k/n, version, tier, thinking state, the
   server and the fields sent.
-- Output in `./langleak-results/<name>/` in the current folder. The run file writes loopback and private hosts as
+- Output in `./langleak-results/<name>/` in the current folder (`--out DIR`: `DIR/<name>/`, one folder per name). The run file writes loopback and private hosts as
   `local`.
 - `langleak_bench/stamp.py`: a second form of the stamp that hashes what decides the request (prompts file, seeds,
   the fixed fields of the request body of each server mode; not the sampling presets, which each row records in
