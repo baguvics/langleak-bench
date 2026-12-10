@@ -35,7 +35,7 @@ WEIGHT_NAMES = {"official": "Official weights", "lora": "Adapter loaded at run t
 INK, INK2, GRID, AXIS, SURFACE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#ffffff"
 SEQ = ["#ffffff", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 FONT = ["Segoe UI", "Helvetica Neue", "Arial", "DejaVu Sans"]
-SITE = "huggingface.co/spaces/Baguvics/langleak-leaderboard"
+SITE = "baguvics.github.io/langleak-bench"
 FOOT = 1.35   # inches below the plot: four footer lines
 COMMAND = "uvx langleak-bench --base-url http://127.0.0.1:8080 --tier ranked"
 

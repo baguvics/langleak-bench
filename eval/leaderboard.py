@@ -196,7 +196,8 @@ def boards(rows, col):
             for r in fixed:
                 same = [s for s in stock if engine_family(s) == engine_family(r) and s["sampling"] == r["sampling"]]
                 r["stock_row"] = max(same, key=lambda s: (s["drafter_default"], s["seeds_in_file"]))["id"] if same else None
-            out["fixes"][model] = rank_ranges(stock + fixed, col)
+            paired = {r["stock_row"] for r in fixed}   # the stock rows the fixes are compared with
+            out["fixes"][model] = rank_ranges([r for r in stock if r["id"] in paired] + fixed, col)
         # one field varies, the others are held: engine (the merged fix counts as one configuration across engines
         # even when an engine needs another storage type; rows with a non-default drafter are left out)
         usual = [r for r in rs if r["drafter_default"] or r["drafter"] == "not recorded"]

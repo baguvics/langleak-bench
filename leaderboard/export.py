@@ -1,6 +1,7 @@
-"""Assemble the Hugging Face dataset and Space folders from this checkout. Nothing is uploaded.
+"""Rebuild everything after new rows, in one command: leaderboard.json, charts, the static page for GitHub Pages
+(docs/, committed) and for the Hugging Face Space, and the dataset folder. Nothing is uploaded.
 
-  python -X utf8 leaderboard/export.py                 # -> out/hf/dataset/ and out/hf/space/
+  python -X utf8 leaderboard/export.py                 # -> docs/, out/hf/dataset/ and out/hf/space/
   python -X utf8 leaderboard/export.py --out DIR
 
 Steps: build leaderboard.json and leaderboard.csv (eval/leaderboard.py), draw the charts
@@ -9,9 +10,11 @@ Steps: build leaderboard.json and leaderboard.csv (eval/leaderboard.py), draw th
   dataset/  README.md (the card), results/leaderboard_rows.json, every answer file the rows name with its
             .meta.json and .labels.json, the WHAT.txt of its folder and the folders above, the README.md of its
             model folder, and leaderboard/ (json, csv, charts)
-  space/    app.py, README.md, requirements.txt, leaderboard.json, hero-debates.png
+  space/    the static page (sdk: static): index.html, README.md card with the main table, charts, leaderboard.json/.csv
+  docs/     the same page for GitHub Pages, with llms.txt, sitemap.xml and .nojekyll (leaderboard/build_site.py)
 
-The folders are rebuilt from scratch each time. Upload them with `huggingface-cli upload` once they are approved.
+The output folders are rebuilt each time. Upload out/hf/ with `huggingface-cli upload` and commit docs/ once they
+are approved.
 """
 import argparse
 import json
@@ -33,6 +36,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", default=os.path.join(ROOT, "out", "hf"))
     ap.add_argument("--column", default="words", help="the column the charts show")
+    ap.add_argument("--pages", default=os.path.join(ROOT, "docs"), help="the GitHub Pages folder (committed)")
     a = ap.parse_args(argv)
     build = os.path.join(a.out, "build")
     subprocess.run([sys.executable, "-X", "utf8", os.path.join(ROOT, "eval", "leaderboard.py"), "--out", build], check=True)
@@ -71,13 +75,13 @@ def main(argv=None):
     for name in ("leaderboard.json", "leaderboard.csv"):
         copy(os.path.join(build, name), os.path.join(ds, "leaderboard", name))
     shutil.copytree(os.path.join(build, "charts"), os.path.join(ds, "leaderboard", "charts"))
-    # space
-    for name in ("app.py", "README.md", "requirements.txt"):
-        copy(os.path.join(HERE, "space", name), os.path.join(sp, name))
-    copy(os.path.join(build, "leaderboard.json"), os.path.join(sp, "leaderboard.json"))
-    copy(os.path.join(build, "charts", "hero-debates.png"), os.path.join(sp, "hero-debates.png"))
+    # the page: GitHub Pages (docs/) and the static Space, from the same leaderboard.json
+    subprocess.run([sys.executable, "-X", "utf8", os.path.join(HERE, "build_site.py"), "--lb",
+                    os.path.join(build, "leaderboard.json"), "--charts", os.path.join(build, "charts"),
+                    "--pages", a.pages, "--space", sp], check=True)
     print(f"dataset: {ds} ({n} result files)")
-    print(f"space:   {sp}  (run: cd {sp} && python app.py)")
+    print(f"space:   {sp}  (static: open index.html)")
+    print(f"pages:   {a.pages}")
     return 0
 
 

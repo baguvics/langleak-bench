@@ -23,12 +23,17 @@ RANKED = {
     "qwen4-stock-nospec": ((64, 86, 87), (62, 62)),
     "qwen4-stock-dflash3": ((48, 78, 78), (61, 62)),
     "qwen4-q8_0-a40": ((58, 83, 84), (62, 62)),
+    "qwen3.6-35b-a3b": ((7, 11, 13), (58, 62)),
+    "gemma4-26b-a4b": ((9, 17, 17), (62, 62)),
+    "gemma4-31b": ((8, 24, 24), (62, 62)),
 }
 # id: (script, words, thread) at six seeds, controls passed/n, n/a
 FULL = {
     "qwen4-stock-llama-6s": ((178, 265, 266), (181, 186, 0)),
     "qwen3-4b": ((28, 31, 31), (182, 186, 0)),
     "gemma3-12b": ((4, 10, 16), (150, 150, 36)),
+    "qwen4-stock-nospec": ((180, 250, 251), (184, 186, 0)),
+    "qwen4-stock-dflash3": ((168, 247, 247), (183, 186, 0)),
 }
 
 
@@ -55,12 +60,14 @@ def main():
         assert r["full"] is None or r["seeds_in_file"] >= 6
     # one reference row per model, standard sampling where it exists
     main_ids = [b["id"] for b in lb["boards"]["main"]]
-    assert sorted(main_ids) == ["gemma3-12b", "qwen3-4b", "qwen4-stock-standard"], main_ids
+    assert sorted(main_ids) == ["gemma3-12b", "gemma4-26b-a4b", "gemma4-31b", "qwen3-4b", "qwen3.6-35b-a3b",
+                                "qwen4-stock-standard"], main_ids
     # ordered by + foreign words; development rows come after the ranked rows, without a rank
     assert lb["order_by"] == "words"
     ranks = {b["id"]: b["rank"] for b in lb["boards"]["main"]}
-    assert ranks == {"qwen4-stock-standard": "1", "gemma3-12b": "", "qwen3-4b": ""}, ranks
-    assert main_ids[0] == "qwen4-stock-standard"
+    assert ranks == {"qwen3.6-35b-a3b": "1-3", "gemma4-26b-a4b": "1-3", "gemma4-31b": "1-3",
+                     "qwen4-stock-standard": "4", "gemma3-12b": "", "qwen3-4b": ""}, ranks
+    assert main_ids[-2:] == ["gemma3-12b", "qwen3-4b"], main_ids
     # every fix row names a stock row of the same engine and sampling
     for r in lb["rows"]:
         if r["weights"] in ("lora", "merged"):
@@ -78,8 +85,9 @@ def main():
     assert ids("quants") == ["qwen4-q8_0-a40", "qwen4-stock-llama-6s"], ids("quants")
     # rank ranges: a row whose range lies wholly below another's ranks before it, overlapping rows share ranks
     fx = {b["id"]: b for b in lb["boards"]["fixes"]["Qwen4-35B-A3B"]}
-    assert fx["qwen4-stock-standard"]["rank_best"] > fx["qwen4-merged-v1-f16"]["rank_worst"]
-    assert fx["qwen4-stock-standard"]["rank"] == fx["qwen4-strata-stock"]["rank"]
+    assert sorted(i for i in fx if rows[i]["weights"] == "official") == ["qwen4-stock-llama-6s", "qwen4-strata-stock"]
+    assert fx["qwen4-stock-llama-6s"]["rank_best"] > fx["qwen4-merged-v1-f16"]["rank_worst"]
+    assert fx["qwen4-stock-llama-6s"]["rank"] == fx["qwen4-strata-stock"]["rank"]
     print("leaderboard: all checks passed")
 
 

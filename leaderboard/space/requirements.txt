@@ -1,3 +1,0 @@
-gradio==6.33.0
-pandas
-huggingface_hub

@@ -30,7 +30,7 @@ configs:
 
 # langleak-bench results
 
-The answer files behind the [langleak-bench leaderboard](https://huggingface.co/spaces/Baguvics/langleak-leaderboard).
+The answer files behind the [langleak-bench leaderboard](https://baguvics.github.io/langleak-bench/) (mirror: [Space](https://huggingface.co/spaces/Baguvics/langleak-leaderboard)).
 [langleak-bench](https://github.com/baguvics/langleak-bench) counts how often a language model puts foreign words or
 characters into answers in 15 languages. Every row of the leaderboard is one file of answers here, scored again
 from the answers by the benchmark's own detector: no number in the table rests on a number somebody typed.
