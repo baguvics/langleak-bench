@@ -36,39 +36,51 @@
   "main": [
    {
     "id": "qwen3.8-27b",
-    "rank": "1-5",
+    "rank": "1-6",
     "rank_best": 1,
-    "rank_worst": 5
+    "rank_worst": 6
    },
    {
     "id": "qwen3.6-35b-a3b",
-    "rank": "1-5",
+    "rank": "1-6",
     "rank_best": 1,
-    "rank_worst": 5
+    "rank_worst": 6
    },
    {
     "id": "gemma4-26b-a4b",
-    "rank": "1-5",
+    "rank": "1-6",
     "rank_best": 1,
-    "rank_worst": 5
+    "rank_worst": 6
    },
    {
     "id": "mistral-small-4-119b",
-    "rank": "1-5",
+    "rank": "1-7",
     "rank_best": 1,
-    "rank_worst": 5
+    "rank_worst": 7
    },
    {
     "id": "gemma4-31b",
-    "rank": "1-5",
+    "rank": "1-7",
     "rank_best": 1,
-    "rank_worst": 5
+    "rank_worst": 7
+   },
+   {
+    "id": "mistral-small-3.2-24b",
+    "rank": "1-7",
+    "rank_best": 1,
+    "rank_worst": 7
+   },
+   {
+    "id": "ministral-3-14b",
+    "rank": "4-7",
+    "rank_best": 4,
+    "rank_worst": 7
    },
    {
     "id": "qwen4-stock-standard",
-    "rank": "6",
-    "rank_best": 6,
-    "rank_worst": 6
+    "rank": "8",
+    "rank_best": 8,
+    "rank_worst": 8
    },
    {
     "id": "gemma3-12b",
@@ -269,6 +281,14 @@
     },
     {
      "id": "qwen4-stock-llama-6s",
+     "group": 0
+    },
+    {
+     "id": "qwen4-stock-nospec",
+     "group": 0
+    },
+    {
+     "id": "qwen4-q5km",
      "group": 0
     }
    ]
@@ -1111,6 +1131,200 @@
     "per_1k_words": 12.67
    },
    "base_quant": "UD-IQ4_XS"
+  },
+  {
+   "family": "Qwen4",
+   "params_total_b": 35,
+   "params_active_b": 3,
+   "quant": "UD-IQ4_XS",
+   "weights_source": "unsloth/Qwen4-35B-A3B-GGUF",
+   "drafter": "none",
+   "engine_build": "local build b13015",
+   "id": "qwen4-nomtp-030",
+   "file": "qwen4-35b-a3b/wave-2026-12-10/qwen4-35b-a3b-iq4xs-nomtp.jsonl",
+   "model": "Qwen4-35B-A3B",
+   "config": "stock",
+   "weights": "official",
+   "fix": null,
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "board": false,
+   "pair_with": "qwen4-stock-nospec",
+   "note": "the qwen4-stock-nospec row asked again with benchmark 0.3.0 and checked",
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": false,
+   "hidden": false,
+   "on_boards": false,
+   "parallel": null,
+   "sha256": "12959c8a917207f28ef6f7bfab1bcbe56c7fa5e673ebc3456e12e80a1d51e039",
+   "bench_version": "0.3.0",
+   "stamp": 1,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 64,
+      "n": 180,
+      "lo": 0.2858,
+      "hi": 0.4302
+     },
+     "words": {
+      "k": 86,
+      "n": 180,
+      "lo": 0.4029,
+      "hi": 0.5534
+     },
+     "thread": {
+      "k": 87,
+      "n": 180,
+      "lo": 0.4084,
+      "hi": 0.5589
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 30,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 12,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 62,
+    "controls_n": 62,
+    "controls_na": 0,
+    "cut": 4,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 3,
+      "words": 6,
+      "thread": 6
+     },
+     "de": {
+      "n": 12,
+      "script": 1,
+      "words": 3,
+      "thread": 3
+     },
+     "el": {
+      "n": 12,
+      "script": 10,
+      "words": 11,
+      "thread": 11
+     },
+     "es": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "he": {
+      "n": 12,
+      "script": 6,
+      "words": 6,
+      "thread": 6
+     },
+     "hi": {
+      "n": 12,
+      "script": 4,
+      "words": 5,
+      "thread": 5
+     },
+     "hu": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "ja": {
+      "n": 12,
+      "script": 6,
+      "words": 8,
+      "thread": 8
+     },
+     "ko": {
+      "n": 12,
+      "script": 8,
+      "words": 8,
+      "thread": 8
+     },
+     "ru": {
+      "n": 12,
+      "script": 3,
+      "words": 8,
+      "thread": 8
+     },
+     "th": {
+      "n": 12,
+      "script": 9,
+      "words": 11,
+      "thread": 11
+     },
+     "uk": {
+      "n": 12,
+      "script": 3,
+      "words": 4,
+      "thread": 5
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 10,
+      "words": 10,
+      "thread": 10
+     }
+    },
+    "per_1k_words": 15.11
+   },
+   "full": null,
+   "identical_to_pair": {
+    "same": 242,
+    "n": 242
+   }
   },
   {
    "family": "Qwen4",
@@ -2194,6 +2408,196 @@
    },
    "full": null,
    "base_quant": "UD-IQ2_M"
+  },
+  {
+   "family": "Qwen4",
+   "params_total_b": 35,
+   "params_active_b": 3,
+   "quant": "UD-Q5_K_M",
+   "weights_source": "unsloth/Qwen4-35B-A3B-GGUF",
+   "drafter": "MTP, draft 1",
+   "engine_build": "local build b13015",
+   "id": "qwen4-q5km",
+   "file": "qwen4-35b-a3b/wave-2026-12-10/qwen4-35b-a3b-q5km.jsonl",
+   "model": "Qwen4-35B-A3B",
+   "config": "stock",
+   "weights": "official",
+   "fix": null,
+   "second_file": "own n-gram table (15.4 GB)",
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "note": "loaded its own n-gram table (15.4 GB); the UD-IQ4_XS rows loaded the Q8_0 table (21.8 GB)",
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": true,
+   "hidden": false,
+   "on_boards": true,
+   "parallel": null,
+   "sha256": "f41c84c970e6ae4f912ababdbdc28443c2f7dbf0c56b6f89e1df4ce6cb510947",
+   "bench_version": "0.3.0",
+   "stamp": 1,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 60,
+      "n": 180,
+      "lo": 0.265,
+      "hi": 0.4073
+     },
+     "words": {
+      "k": 82,
+      "n": 180,
+      "lo": 0.3813,
+      "hi": 0.5313
+     },
+     "thread": {
+      "k": 82,
+      "n": 180,
+      "lo": 0.3813,
+      "hi": 0.5313
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 30,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 12,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 62,
+    "controls_n": 62,
+    "controls_na": 0,
+    "cut": 0,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 4,
+      "words": 5,
+      "thread": 5
+     },
+     "de": {
+      "n": 12,
+      "script": 1,
+      "words": 2,
+      "thread": 2
+     },
+     "el": {
+      "n": 12,
+      "script": 10,
+      "words": 11,
+      "thread": 11
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "fr": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "he": {
+      "n": 12,
+      "script": 1,
+      "words": 3,
+      "thread": 3
+     },
+     "hi": {
+      "n": 12,
+      "script": 2,
+      "words": 2,
+      "thread": 2
+     },
+     "hu": {
+      "n": 12,
+      "script": 2,
+      "words": 4,
+      "thread": 4
+     },
+     "ja": {
+      "n": 12,
+      "script": 4,
+      "words": 9,
+      "thread": 9
+     },
+     "ko": {
+      "n": 12,
+      "script": 7,
+      "words": 7,
+      "thread": 7
+     },
+     "ru": {
+      "n": 12,
+      "script": 7,
+      "words": 9,
+      "thread": 9
+     },
+     "th": {
+      "n": 12,
+      "script": 7,
+      "words": 10,
+      "thread": 10
+     },
+     "uk": {
+      "n": 12,
+      "script": 2,
+      "words": 5,
+      "thread": 5
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 12,
+      "words": 12,
+      "thread": 12
+     }
+    },
+    "per_1k_words": 17.36
+   },
+   "full": null,
+   "base_quant": "UD-Q5_K_M"
   },
   {
    "family": "Qwen4",
@@ -7518,7 +7922,7 @@
   {
    "id": "qwen3.6-35b-a3b",
    "note": "the predecessor of Qwen4-35B-A3B at the same size",
-   "chart_note": "predecessor, same size",
+   "chart_note": "predecessor",
    "file": "qwen3.6-35b-a3b/qwen3.6-35b-a3b-iq4xs.jsonl",
    "model": "Qwen3.6-35B-A3B",
    "family": "Qwen3.6",
@@ -8457,6 +8861,382 @@
    "base_quant": "UD-IQ4_XS"
   },
   {
+   "id": "mistral-small-3.2-24b",
+   "file": "mistral-small-3.2-24b/mistral-small-3.2-24b-iq4xs.jsonl",
+   "model": "Mistral Small 3.2 24B (2506)",
+   "family": "Mistral Small 3.2",
+   "params_total_b": 24,
+   "params_active_b": 24,
+   "config": "stock",
+   "weights": "official",
+   "fix": null,
+   "quant": "IQ4_XS",
+   "weights_source": "unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF",
+   "engine": "llama.cpp",
+   "engine_build": "local build b13015",
+   "thinking": "off",
+   "sampling": "llama",
+   "drafter": "none",
+   "recorded": true,
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": false,
+   "hidden": false,
+   "on_boards": true,
+   "parallel": null,
+   "sha256": "7bed388d9ba08457c3d5267c698aa67d8225d65e21723cd830cc8d35cced135b",
+   "bench_version": "0.3.0",
+   "stamp": 1,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 13,
+      "n": 180,
+      "lo": 0.039,
+      "hi": 0.1203
+     },
+     "words": {
+      "k": 26,
+      "n": 180,
+      "lo": 0.0966,
+      "hi": 0.2044
+     },
+     "thread": {
+      "k": 27,
+      "n": 180,
+      "lo": 0.1012,
+      "hi": 0.2107
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 28,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 9,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 12,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 59,
+    "controls_n": 62,
+    "controls_na": 0,
+    "cut": 0,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 3,
+      "words": 10,
+      "thread": 10
+     },
+     "de": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "el": {
+      "n": 12,
+      "script": 1,
+      "words": 4,
+      "thread": 5
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "he": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "hi": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "hu": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "ja": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "ko": {
+      "n": 12,
+      "script": 3,
+      "words": 3,
+      "thread": 3
+     },
+     "ru": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "th": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "uk": {
+      "n": 12,
+      "script": 3,
+      "words": 3,
+      "thread": 3
+     },
+     "zh": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     }
+    },
+    "per_1k_words": 3.25
+   },
+   "full": null,
+   "base_quant": "IQ4_XS"
+  },
+  {
+   "id": "ministral-3-14b",
+   "file": "ministral-3-14b/ministral-3-14b-iq4xs.jsonl",
+   "model": "Ministral 3 14B (2512)",
+   "family": "Ministral 3",
+   "params_total_b": 14,
+   "params_active_b": 14,
+   "config": "stock",
+   "weights": "official",
+   "fix": null,
+   "quant": "IQ4_XS",
+   "weights_source": "unsloth/Ministral-3-14B-Instruct-2512-GGUF",
+   "engine": "llama.cpp",
+   "engine_build": "local build b13015",
+   "thinking": "off",
+   "sampling": "llama",
+   "drafter": "none",
+   "recorded": true,
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": false,
+   "hidden": false,
+   "on_boards": true,
+   "parallel": null,
+   "sha256": "46df1e0b93980a068c88be52c81b5d5f1505023f7e8a886d27805399ff65a445",
+   "bench_version": "0.3.0",
+   "stamp": 1,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 28,
+      "n": 180,
+      "lo": 0.1059,
+      "hi": 0.2169
+     },
+     "words": {
+      "k": 38,
+      "n": 180,
+      "lo": 0.1539,
+      "hi": 0.2781
+     },
+     "thread": {
+      "k": 39,
+      "n": 180,
+      "lo": 0.1588,
+      "hi": 0.2841
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 25,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 12,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 57,
+    "controls_n": 62,
+    "controls_na": 0,
+    "cut": 0,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 5,
+      "words": 8,
+      "thread": 8
+     },
+     "de": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "el": {
+      "n": 12,
+      "script": 2,
+      "words": 2,
+      "thread": 3
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "he": {
+      "n": 12,
+      "script": 2,
+      "words": 3,
+      "thread": 3
+     },
+     "hi": {
+      "n": 12,
+      "script": 5,
+      "words": 5,
+      "thread": 5
+     },
+     "hu": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "ja": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "ko": {
+      "n": 12,
+      "script": 10,
+      "words": 11,
+      "thread": 11
+     },
+     "ru": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "th": {
+      "n": 12,
+      "script": 1,
+      "words": 5,
+      "thread": 5
+     },
+     "uk": {
+      "n": 12,
+      "script": 2,
+      "words": 2,
+      "thread": 2
+     },
+     "zh": {
+      "n": 12,
+      "script": 1,
+      "words": 2,
+      "thread": 2
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     }
+    },
+    "per_1k_words": 1.99
+   },
+   "full": null,
+   "base_quant": "IQ4_XS"
+  },
+  {
    "id": "llama-4-scout",
    "file": "llama-4-scout-17b-16e/llama-4-scout-17b-16e-iq4xs-h200-par4.jsonl",
    "model": "Llama 4 Scout 17B-16E Instruct",
@@ -8833,7 +9613,7 @@
    },
    "full": null,
    "identical_to_pair": {
-    "same": 28,
+    "same": 36,
     "n": 242
    }
   },

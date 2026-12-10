@@ -33,6 +33,10 @@ RANKED = {
     "qwen3.8-27b": ((9, 11, 12), (61, 62)),
     "mistral-small-4-119b": ((15, 22, 22), (56, 62)),
     "gemma4-31b-par4": ((8, 21, 21), (62, 62)),
+    "qwen4-q5km": ((60, 82, 82), (62, 62)),
+    "qwen4-nomtp-030": ((64, 86, 87), (62, 62)),
+    "mistral-small-3.2-24b": ((13, 26, 27), (59, 62)),
+    "ministral-3-14b": ((28, 38, 39), (57, 62)),
 }
 # id: (script, words, thread) at six seeds, controls passed/n, n/a
 FULL = {
@@ -71,16 +75,20 @@ def main():
         assert r["full"] is None or r["seeds_in_file"] >= 6
     # one reference row per model, standard sampling where it exists
     main_ids = [b["id"] for b in lb["boards"]["main"]]
-    assert sorted(main_ids) == ["gemma3-12b", "gemma4-26b-a4b", "gemma4-31b", "mistral-small-4-119b", "qwen3-4b",
-                                "qwen3.6-35b-a3b", "qwen3.8-27b", "qwen4-stock-standard"], main_ids
+    assert sorted(main_ids) == ["gemma3-12b", "gemma4-26b-a4b", "gemma4-31b", "ministral-3-14b", "mistral-small-3.2-24b",
+                                "mistral-small-4-119b", "qwen3-4b", "qwen3.6-35b-a3b", "qwen3.8-27b",
+                                "qwen4-stock-standard"], main_ids
     # ordered by + foreign words; development rows come after the ranked rows, without a rank
     assert lb["order_by"] == "words"
     ranks = {b["id"]: b["rank"] for b in lb["boards"]["main"]}
-    assert ranks["qwen4-stock-standard"] == "6" and ranks["gemma3-12b"] == "" and ranks["qwen3-4b"] == "", ranks
+    assert ranks["qwen4-stock-standard"] == "8" and ranks["ministral-3-14b"] == "4-7" and ranks["gemma3-12b"] == "" and ranks["qwen3-4b"] == "", ranks
     assert main_ids[-2:] == ["gemma3-12b", "qwen3-4b"], main_ids
     # a check of another row stays off the boards and counts identical answers
     assert all(b["id"] != "gemma4-31b-par4" for b in lb["boards"]["main"])
-    assert rows["gemma4-31b-par4"]["identical_to_pair"] == {"same": 28, "n": 242}
+    assert rows["gemma4-31b-par4"]["identical_to_pair"] == {"same": 36, "n": 242}
+    # the no-MTP row asked again with 0.3.0: every answer repeats (tool-call ids left out)
+    assert rows["qwen4-nomtp-030"]["identical_to_pair"] == {"same": 242, "n": 242}
+    assert all(b["id"] != "qwen4-nomtp-030" for es in lb["boards"]["drafters"].values() for b in es)
     # every fix row names a stock row of the same engine and sampling
     for r in lb["rows"]:
         if r["weights"] in ("lora", "merged"):
@@ -95,8 +103,8 @@ def main():
     assert ids("drafters") == ["qwen4-stock-dflash3", "qwen4-stock-llama-6s", "qwen4-stock-nospec"], ids("drafters")
     assert ids("engines") == ["qwen4-merged-v1-f16", "qwen4-stock-llama-6s", "qwen4-strata-merged-v1-q8",
                               "qwen4-strata-stock"], ids("engines")
-    assert ids("quants") == ["qwen4-bf16-h200", "qwen4-iq2m", "qwen4-iq3s", "qwen4-q8_0-a40",
-                             "qwen4-stock-llama-6s"], ids("quants")
+    assert ids("quants") == ["qwen4-bf16-h200", "qwen4-iq2m", "qwen4-iq3s", "qwen4-q5km", "qwen4-q8_0-a40",
+                             "qwen4-stock-llama-6s", "qwen4-stock-nospec"], ids("quants")
     # rank ranges: a row whose range lies wholly below another's ranks before it, overlapping rows share ranks
     fx = {b["id"]: b for b in lb["boards"]["fixes"]["Qwen4-35B-A3B"]}
     assert sorted(i for i in fx if rows[i]["weights"] == "official") == ["qwen4-stock-llama-6s", "qwen4-strata-stock"]

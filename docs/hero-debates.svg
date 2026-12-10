@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="1066.32pt" viewBox="0 0 864 1066.32" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="1164.24pt" viewBox="0 0 864 1164.24" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-10T08:59:58.177962</dc:date>
+    <dc:date>2026-12-10T10:20:30.278038</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,8 +21,8 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 1066.32 
-L 864 1066.32 
+   <path d="M 0 1164.24 
+L 864 1164.24 
 L 864 0 
 L 0 0 
 z
@@ -30,52 +30,52 @@ z
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 345.6 969.12 
-L 777.6 969.12 
+    <path d="M 345.6 1067.04 
+L 777.6 1067.04 
 L 777.6 118.8 
 L 345.6 118.8 
 z
 " style="fill: #ffffff"/>
    </g>
    <g id="line2d_1">
-    <path d="M 345.6 969.12 
+    <path d="M 345.6 1067.04 
 L 345.6 118.8 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
    </g>
    <g id="line2d_2">
-    <path d="M 407.314286 969.12 
+    <path d="M 407.314286 1067.04 
 L 407.314286 118.8 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
    </g>
    <g id="line2d_3">
-    <path d="M 469.028571 969.12 
+    <path d="M 469.028571 1067.04 
 L 469.028571 118.8 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
    </g>
    <g id="line2d_4">
-    <path d="M 530.742857 969.12 
+    <path d="M 530.742857 1067.04 
 L 530.742857 118.8 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
    </g>
    <g id="line2d_5">
-    <path d="M 592.457143 969.12 
+    <path d="M 592.457143 1067.04 
 L 592.457143 118.8 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
    </g>
    <g id="line2d_6">
-    <path d="M 654.171429 969.12 
+    <path d="M 654.171429 1067.04 
 L 654.171429 118.8 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
    </g>
    <g id="line2d_7">
-    <path d="M 715.885714 969.12 
+    <path d="M 715.885714 1067.04 
 L 715.885714 118.8 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
    </g>
    <g id="line2d_8">
-    <path d="M 777.6 969.12 
+    <path d="M 777.6 1067.04 
 L 777.6 118.8 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #e7e7e7; stroke-linecap: square"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -129,184 +129,204 @@ L 777.6 118.8
    </g>
    <g id="matplotlib.axis_2"/>
    <g id="line2d_17">
-    <path d="M 8.64 149.788338 
-L 777.6 149.788338 
+    <path d="M 8.64 149.747781 
+L 777.6 149.747781 
 " style="fill: none; stroke: #c2c2c2; stroke-width: 0.6; stroke-linecap: square"/>
    </g>
    <g id="line2d_18">
-    <path d="M 604.368 160.94414 
-L 697.248 160.94414 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 604.368 160.888982 
+L 697.248 160.888982 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_19">
-    <path d="M 621.216 185.73481 
-L 714.096 185.73481 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 621.216 185.647206 
+L 714.096 185.647206 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_20">
-    <path d="M 408.054857 210.525481 
-L 475.632 210.525481 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #00b894; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 408.054857 210.405431 
+L 475.632 210.405431 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #00b894; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_21">
-    <path d="M 431.568 235.316152 
-L 505.995429 235.316152 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #00b894; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 431.568 235.163655 
+L 505.995429 235.163655 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #00b894; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_22">
-    <path d="M 8.64 273.741691 
-L 777.6 273.741691 
+    <path d="M 8.64 273.538903 
+L 777.6 273.538903 
 " style="fill: none; stroke: #c2c2c2; stroke-width: 0.6; stroke-linecap: square"/>
    </g>
    <g id="line2d_23">
-    <path d="M 604.368 284.897493 
-L 697.248 284.897493 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 604.368 284.680104 
+L 697.248 284.680104 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_24">
-    <path d="M 604.368 309.688163 
-L 697.248 309.688163 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 604.368 309.438329 
+L 697.248 309.438329 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_25">
-    <path d="M 8.64 348.113703 
-L 777.6 348.113703 
+    <path d="M 8.64 347.813577 
+L 777.6 347.813577 
 " style="fill: none; stroke: #c2c2c2; stroke-width: 0.6; stroke-linecap: square"/>
    </g>
    <g id="line2d_26">
-    <path d="M 567.648 359.269504 
-L 659.787429 359.269504 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 567.648 358.954778 
+L 659.787429 358.954778 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_27">
-    <path d="M 604.368 384.060175 
-L 697.248 384.060175 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 604.368 383.713003 
+L 697.248 383.713003 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_28">
-    <path d="M 594.246857 408.850845 
-L 687.126857 408.850845 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 594.246857 408.471227 
+L 687.126857 408.471227 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_29">
-    <path d="M 8.64 447.276385 
-L 777.6 447.276385 
+    <path d="M 8.64 446.846475 
+L 777.6 446.846475 
 " style="fill: none; stroke: #c2c2c2; stroke-width: 0.6; stroke-linecap: square"/>
    </g>
    <g id="line2d_30">
-    <path d="M 587.581714 458.432187 
-L 680.338286 458.432187 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 587.581714 457.987676 
+L 680.338286 457.987676 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_31">
-    <path d="M 584.249143 483.222857 
-L 676.882286 483.222857 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 584.249143 482.745901 
+L 676.882286 482.745901 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_32">
-    <path d="M 604.368 508.013528 
-L 697.248 508.013528 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 580.916571 507.504125 
+L 673.488 507.504125 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_33">
-    <path d="M 521.979429 532.804198 
-L 611.094857 532.804198 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 604.368 532.26235 
+L 697.248 532.26235 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_34">
-    <path d="M 502.724571 557.594869 
-L 589.865143 557.594869 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 594.246857 557.020574 
+L 687.126857 557.020574 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_35">
-    <path d="M 8.64 596.020408 
-L 777.6 596.020408 
-" style="fill: none; stroke: #c2c2c2; stroke-width: 0.6; stroke-linecap: square"/>
+    <path d="M 521.979429 581.778799 
+L 611.094857 581.778799 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_36">
-    <path d="M 604.368 607.17621 
-L 697.248 607.17621 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 502.724571 606.537023 
+L 589.865143 606.537023 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_37">
-    <path d="M 458.907429 631.96688 
-L 539.321143 631.96688 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #f47230; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
-   </g>
-   <g id="line2d_38">
-    <path d="M 428.605714 656.757551 
-L 502.230857 656.757551 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #f47230; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
-   </g>
-   <g id="line2d_39">
-    <path d="M 422.681143 681.548222 
-L 494.701714 681.548222 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #f47230; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
-   </g>
-   <g id="line2d_40">
-    <path d="M 408.054857 706.338892 
-L 475.632 706.338892 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #00b894; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
-   </g>
-   <g id="line2d_41">
-    <path d="M 355.350857 731.129563 
-L 394.045714 731.129563 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #f47230; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
-   </g>
-   <g id="line2d_42">
-    <path d="M 8.64 769.555102 
-L 777.6 769.555102 
+    <path d="M 8.64 644.912272 
+L 777.6 644.912272 
 " style="fill: none; stroke: #c2c2c2; stroke-width: 0.6; stroke-linecap: square"/>
    </g>
+   <g id="line2d_38">
+    <path d="M 604.368 656.053473 
+L 697.248 656.053473 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_39">
+    <path d="M 458.907429 680.811697 
+L 539.321143 680.811697 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #f47230; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_40">
+    <path d="M 428.605714 705.569922 
+L 502.230857 705.569922 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #f47230; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_41">
+    <path d="M 422.681143 730.328146 
+L 494.701714 730.328146 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #f47230; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_42">
+    <path d="M 408.054857 755.086371 
+L 475.632 755.086371 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #00b894; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
    <g id="line2d_43">
-    <path d="M 364.669714 780.710904 
-L 411.449143 780.710904 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 355.350857 779.844595 
+L 394.045714 779.844595 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #f47230; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_44">
-    <path d="M 364.669714 805.501574 
-L 411.449143 805.501574 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 8.64 818.219843 
+L 777.6 818.219843 
+" style="fill: none; stroke: #c2c2c2; stroke-width: 0.6; stroke-linecap: square"/>
    </g>
    <g id="line2d_45">
-    <path d="M 380.16 830.292245 
-L 436.258286 830.292245 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 364.669714 829.361044 
+L 411.449143 829.361044 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_46">
-    <path d="M 393.860571 855.082915 
-L 456.192 855.082915 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 364.669714 854.119269 
+L 411.449143 854.119269 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_47">
-    <path d="M 399.476571 879.873586 
-L 464.029714 879.873586 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 380.16 878.877493 
+L 436.258286 878.877493 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_48">
-    <path d="M 604.368 904.664257 
-L 697.248 904.664257 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 393.860571 903.635718 
+L 456.192 903.635718 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_49">
-    <path d="M 355.350857 929.454927 
-L 394.045714 929.454927 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 399.476571 928.393943 
+L 464.029714 928.393943 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_50">
-    <path d="M 367.138286 954.245598 
-L 415.707429 954.245598 
-" clip-path="url(#p5cd0e093d8)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 405.216 953.152167 
+L 471.744 953.152167 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_51">
+    <path d="M 440.578286 977.910392 
+L 517.227429 977.910392 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_52">
+    <path d="M 604.368 1002.668616 
+L 697.248 1002.668616 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_53">
+    <path d="M 355.350857 1027.426841 
+L 394.045714 1027.426841 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_54">
+    <path d="M 367.138286 1052.185065 
+L 415.707429 1052.185065 
+" clip-path="url(#p629526cd20)" style="fill: none; stroke: #257de0; stroke-opacity: 0.55; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="text_9">
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="15.12" y="142.034795" transform="rotate(-0 15.12 142.034795)">Is it the engine?</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="15.12" y="142.008189" transform="rotate(-0 15.12 142.008189)">Is it the engine?</text>
    </g>
    <g id="text_10">
-    <text style="font-style: italic; font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="777.6" y="141.326397" transform="rotate(-0 777.6 141.326397)">same GGUF on llama.cpp and Strata; the merged fix is F16 on llama.cpp, Q8_0 on Strata</text>
+    <text style="font-style: italic; font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="777.6" y="141.299791" transform="rotate(-0 777.6 141.299791)">same GGUF on llama.cpp and Strata; the merged fix is F16 on llama.cpp, Q8_0 on Strata</text>
    </g>
    <g id="PathCollection_1">
     <defs>
-     <path id="m3c1ed1d649" d="M 0 3.807887 
+     <path id="mb034e859eb" d="M 0 3.807887 
 C 1.009863 3.807887 1.978501 3.406664 2.692582 2.692582 
 C 3.406664 1.978501 3.807887 1.009863 3.807887 0 
 C 3.807887 -1.009863 3.406664 -1.978501 2.692582 -2.692582 
@@ -318,30 +338,30 @@ C -1.978501 3.406664 -1.009863 3.807887 0 3.807887
 z
 " style="stroke: #ffffff; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="650.742857" y="160.94414" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="650.742857" y="160.888982" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_11">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="704.653714" y="163.273242" transform="rotate(-0 704.653714 163.273242)">89/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="704.653714" y="163.218083" transform="rotate(-0 704.653714 163.218083)">89/180</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="163.317093" transform="rotate(-0 25.92 163.317093)">stock  (llama.cpp, +top_k/min_p)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="163.261935" transform="rotate(-0 25.92 163.261935)">stock  (llama.cpp, +top_k/min_p)</text>
    </g>
    <g id="PathCollection_2">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="667.885714" y="185.73481" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="667.885714" y="185.647206" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_13">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="721.501714" y="188.063912" transform="rotate(-0 721.501714 188.063912)">94/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="721.501714" y="187.976308" transform="rotate(-0 721.501714 187.976308)">94/180</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="188.107764" transform="rotate(-0 25.92 188.107764)">stock  (Strata, +top_k/min_p)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="188.020159" transform="rotate(-0 25.92 188.020159)">stock  (Strata, +top_k/min_p)</text>
    </g>
    <g id="PathCollection_3">
     <defs>
-     <path id="mb82c90e730" d="M 0 3.807887 
+     <path id="mf89e6f5fcc" d="M 0 3.807887 
 C 1.009863 3.807887 1.978501 3.406664 2.692582 2.692582 
 C 3.406664 1.978501 3.807887 1.009863 3.807887 0 
 C 3.807887 -1.009863 3.406664 -1.978501 2.692582 -2.692582 
@@ -353,175 +373,197 @@ C -1.978501 3.406664 -1.009863 3.807887 0 3.807887
 z
 " style="stroke: #ffffff; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#mb82c90e730" x="438.171429" y="210.525481" style="fill: #00b894; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mf89e6f5fcc" x="438.171429" y="210.405431" style="fill: #00b894; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_15">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="483.037714" y="212.854583" transform="rotate(-0 483.037714 212.854583)">27/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="483.037714" y="212.734532" transform="rotate(-0 483.037714 212.734532)">27/180</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="212.873731" transform="rotate(-0 25.92 212.873731)">adapter v1.0 merged (F16 tensors)  (llama.cpp, +top_k/min_p) †</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="212.753681" transform="rotate(-0 25.92 212.753681)">adapter v1.0 merged (F16 tensors)  (llama.cpp, +top_k/min_p) †</text>
    </g>
    <g id="PathCollection_4">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#mb82c90e730" x="465.6" y="235.316152" style="fill: #00b894; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mf89e6f5fcc" x="465.6" y="235.163655" style="fill: #00b894; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_17">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="513.401143" y="237.645253" transform="rotate(-0 513.401143 237.645253)">35/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="513.401143" y="237.492757" transform="rotate(-0 513.401143 237.492757)">35/180</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="237.664402" transform="rotate(-0 25.92 237.664402)">adapter v1.0 merged (Q8_0 tensors)  (Strata, +top_k/min_p) †</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="237.511905" transform="rotate(-0 25.92 237.511905)">adapter v1.0 merged (Q8_0 tensors)  (Strata, +top_k/min_p) †</text>
    </g>
    <g id="text_19">
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="15.12" y="265.988148" transform="rotate(-0 15.12 265.988148)">Is it the sampling settings?</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="15.12" y="265.799312" transform="rotate(-0 15.12 265.799312)">Is it the sampling settings?</text>
    </g>
    <g id="text_20">
-    <text style="font-style: italic; font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="777.6" y="265.279749" transform="rotate(-0 777.6 265.279749)">same model, engine and drafter, with and without top_k / min_p</text>
+    <text style="font-style: italic; font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="777.6" y="265.090914" transform="rotate(-0 777.6 265.090914)">same model, engine and drafter, with and without top_k / min_p</text>
    </g>
    <g id="PathCollection_5">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="650.742857" y="284.897493" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="650.742857" y="284.680104" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_21">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="704.653714" y="287.226594" transform="rotate(-0 704.653714 287.226594)">89/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="704.653714" y="287.009206" transform="rotate(-0 704.653714 287.009206)">89/180</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="287.270446" transform="rotate(-0 25.92 287.270446)">stock  (llama.cpp, +top_k/min_p)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="287.053058" transform="rotate(-0 25.92 287.053058)">stock  (llama.cpp, +top_k/min_p)</text>
    </g>
    <g id="PathCollection_6">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="650.742857" y="309.688163" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="650.742857" y="309.438329" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_23">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="704.653714" y="312.017265" transform="rotate(-0 704.653714 312.017265)">89/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="704.653714" y="311.767431" transform="rotate(-0 704.653714 311.767431)">89/180</text>
    </g>
    <g id="text_24">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="312.036413" transform="rotate(-0 25.92 312.036413)">stock  (llama.cpp, standard sampling)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="311.786579" transform="rotate(-0 25.92 311.786579)">stock  (llama.cpp, standard sampling)</text>
    </g>
    <g id="text_25">
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="15.12" y="340.567811" transform="rotate(-0 15.12 340.567811)">Is it the drafter?</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="15.12" y="340.281637" transform="rotate(-0 15.12 340.281637)">Is it the drafter?</text>
    </g>
    <g id="text_26">
-    <text style="font-style: italic; font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="777.6" y="339.664378" transform="rotate(-0 777.6 339.664378)">native MTP head, no speculation, DFlash2 drafter (draft 3)</text>
+    <text style="font-style: italic; font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="777.6" y="339.378205" transform="rotate(-0 777.6 339.378205)">native MTP head, no speculation, DFlash2 drafter (draft 3)</text>
    </g>
    <g id="PathCollection_7">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="613.028571" y="359.269504" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="613.028571" y="358.954778" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_27">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="667.193143" y="361.598606" transform="rotate(-0 667.193143 361.598606)">78/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="667.193143" y="361.28388" transform="rotate(-0 667.193143 361.28388)">78/180</text>
    </g>
    <g id="text_28">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="361.691864" transform="rotate(-0 25.92 361.691864)">stock  (llama.cpp, DFlash2 drafter, draft 3, +top_k/min_p)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="361.377137" transform="rotate(-0 25.92 361.377137)">stock  (llama.cpp, DFlash2 drafter, draft 3, +top_k/min_p)</text>
    </g>
    <g id="PathCollection_8">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="650.742857" y="384.060175" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="650.742857" y="383.713003" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_29">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="704.653714" y="386.389276" transform="rotate(-0 704.653714 386.389276)">89/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="704.653714" y="386.042104" transform="rotate(-0 704.653714 386.042104)">89/180</text>
    </g>
    <g id="text_30">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="386.482534" transform="rotate(-0 25.92 386.482534)">stock  (llama.cpp, MTP, draft 1, +top_k/min_p)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="386.135362" transform="rotate(-0 25.92 386.135362)">stock  (llama.cpp, MTP, draft 1, +top_k/min_p)</text>
    </g>
    <g id="PathCollection_9">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="640.457143" y="408.850845" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="640.457143" y="408.471227" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_31">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="694.532571" y="411.179947" transform="rotate(-0 694.532571 411.179947)">86/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="694.532571" y="410.800329" transform="rotate(-0 694.532571 410.800329)">86/180</text>
    </g>
    <g id="text_32">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="411.223799" transform="rotate(-0 25.92 411.223799)">stock  (llama.cpp, no speculation, +top_k/min_p)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="410.84418" transform="rotate(-0 25.92 410.84418)">stock  (llama.cpp, no speculation, +top_k/min_p)</text>
    </g>
    <g id="text_33">
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="15.12" y="439.550693" transform="rotate(-0 15.12 439.550693)">Is it the quant?</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="15.12" y="439.134736" transform="rotate(-0 15.12 439.134736)">Is it the quant?</text>
    </g>
    <g id="text_34">
-    <text style="font-style: italic; font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="777.6" y="438.814443" transform="rotate(-0 777.6 438.814443)">‡ loaded its own smaller n-gram table (the others the Q8_0 table): not a clean quant effect yet</text>
+    <text style="font-style: italic; font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="777.6" y="438.398486" transform="rotate(-0 777.6 438.398486)">‡ loaded its own n-gram table (11.5 or 15.4 GB; the UD-IQ4_XS rows the Q8_0 table, 21.8 GB): not a clean quant effect yet</text>
    </g>
    <g id="PathCollection_10">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="633.6" y="458.432187" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="633.6" y="457.987676" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_35">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="687.744" y="460.761288" transform="rotate(-0 687.744 460.761288)">84/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="687.744" y="460.316778" transform="rotate(-0 687.744 460.316778)">84/180</text>
    </g>
    <g id="text_36">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="460.80514" transform="rotate(-0 25.92 460.80514)">stock BF16  (llama.cpp upstream b13119, rented H200, 4 at a time, +top_k/min_p)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="460.360629" transform="rotate(-0 25.92 460.360629)">stock BF16  (llama.cpp upstream b13119, rented H200, 4 at a time, +top_k/min_p)</text>
    </g>
    <g id="PathCollection_11">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="630.171429" y="483.222857" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="630.171429" y="482.745901" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_37">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="684.288" y="485.551959" transform="rotate(-0 684.288 485.551959)">83/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="684.288" y="485.075002" transform="rotate(-0 684.288 485.075002)">83/180</text>
    </g>
    <g id="text_38">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="485.59581" transform="rotate(-0 25.92 485.59581)">stock Q8_0  (llama.cpp upstream b13119, rented A40, +top_k/min_p)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="485.118854" transform="rotate(-0 25.92 485.118854)">stock Q8_0  (llama.cpp upstream b13119, rented A40, +top_k/min_p)</text>
    </g>
    <g id="PathCollection_12">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="650.742857" y="508.013528" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="626.742857" y="507.504125" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_39">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="704.653714" y="510.342629" transform="rotate(-0 704.653714 510.342629)">89/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="680.893714" y="509.833227" transform="rotate(-0 680.893714 509.833227)">82/180</text>
    </g>
    <g id="text_40">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="510.386481" transform="rotate(-0 25.92 510.386481)">stock UD-IQ4_XS  (llama.cpp local build b13015, +top_k/min_p)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="509.877078" transform="rotate(-0 25.92 509.877078)">stock UD-Q5_K_M  (llama.cpp local build b13015, +top_k/min_p) ‡</text>
    </g>
    <g id="PathCollection_13">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="565.028571" y="532.804198" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="650.742857" y="532.26235" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_41">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="618.500571" y="535.1333" transform="rotate(-0 618.500571 535.1333)">64/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="704.653714" y="534.591451" transform="rotate(-0 704.653714 534.591451)">89/180</text>
    </g>
    <g id="text_42">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="535.177151" transform="rotate(-0 25.92 535.177151)">stock UD-IQ3_S  (llama.cpp local build b13015, +top_k/min_p) ‡</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="534.635303" transform="rotate(-0 25.92 534.635303)">stock UD-IQ4_XS  (llama.cpp local build b13015, +top_k/min_p)</text>
    </g>
    <g id="PathCollection_14">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="544.457143" y="557.594869" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="640.457143" y="557.020574" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_43">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="597.270857" y="559.92397" transform="rotate(-0 597.270857 559.92397)">58/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="694.532571" y="559.349676" transform="rotate(-0 694.532571 559.349676)">86/180</text>
    </g>
    <g id="text_44">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="559.967822" transform="rotate(-0 25.92 559.967822)">stock UD-IQ2_M  (llama.cpp local build b13015, +top_k/min_p) ‡</text>
-   </g>
-   <g id="text_45">
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="15.12" y="588.474517" transform="rotate(-0 15.12 588.474517)">Do the fixes work?</text>
-   </g>
-   <g id="text_46">
-    <text style="font-style: italic; font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="777.6" y="587.523271" transform="rotate(-0 777.6 587.523271)">Qwen4-35B-A3B, llama.cpp</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="559.393528" transform="rotate(-0 25.92 559.393528)">stock UD-IQ4_XS  (llama.cpp local build b13015, no speculation, +top_k/min_p)</text>
    </g>
    <g id="PathCollection_15">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="650.742857" y="607.17621" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="565.028571" y="581.778799" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="618.500571" y="584.107901" transform="rotate(-0 618.500571 584.107901)">64/180</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="584.151752" transform="rotate(-0 25.92 584.151752)">stock UD-IQ3_S  (llama.cpp local build b13015, +top_k/min_p) ‡</text>
+   </g>
+   <g id="PathCollection_16">
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="544.457143" y="606.537023" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_47">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="704.653714" y="609.505311" transform="rotate(-0 704.653714 609.505311)">89/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="597.270857" y="608.866125" transform="rotate(-0 597.270857 608.866125)">58/180</text>
    </g>
    <g id="text_48">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="609.549163" transform="rotate(-0 25.92 609.549163)">stock  (llama.cpp, +top_k/min_p)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="608.909977" transform="rotate(-0 25.92 608.909977)">stock UD-IQ2_M  (llama.cpp local build b13015, +top_k/min_p) ‡</text>
    </g>
-   <g id="PathCollection_16">
+   <g id="text_49">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="15.12" y="637.380332" transform="rotate(-0 15.12 637.380332)">Do the fixes work?</text>
+   </g>
+   <g id="text_50">
+    <text style="font-style: italic; font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="777.6" y="636.429087" transform="rotate(-0 777.6 636.429087)">Qwen4-35B-A3B, llama.cpp</text>
+   </g>
+   <g id="PathCollection_17">
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="650.742857" y="656.053473" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="704.653714" y="658.382574" transform="rotate(-0 704.653714 658.382574)">89/180</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="658.426426" transform="rotate(-0 25.92 658.426426)">stock  (llama.cpp, +top_k/min_p)</text>
+   </g>
+   <g id="PathCollection_18">
     <defs>
-     <path id="m6f8fd338dd" d="M 0 3.807887 
+     <path id="maa36d19147" d="M 0 3.807887 
 C 1.009863 3.807887 1.978501 3.406664 2.692582 2.692582 
 C 3.406664 1.978501 3.807887 1.009863 3.807887 0 
 C 3.807887 -1.009863 3.406664 -1.978501 2.692582 -2.692582 
@@ -533,219 +575,199 @@ C -1.978501 3.406664 -1.009863 3.807887 0 3.807887
 z
 " style="stroke: #ffffff; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m6f8fd338dd" x="496.457143" y="631.96688" style="fill: #f47230; stroke: #ffffff; stroke-width: 2"/>
-    </g>
-   </g>
-   <g id="text_49">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="546.726857" y="634.295982" transform="rotate(-0 546.726857 634.295982)">44/180</text>
-   </g>
-   <g id="text_50">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="634.339834" transform="rotate(-0 25.92 634.339834)">LPFchan LoRA v3.2  (llama.cpp, +top_k/min_p)</text>
-   </g>
-   <g id="PathCollection_17">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m6f8fd338dd" x="462.171429" y="656.757551" style="fill: #f47230; stroke: #ffffff; stroke-width: 2"/>
-    </g>
-   </g>
-   <g id="text_51">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="509.636571" y="659.086653" transform="rotate(-0 509.636571 659.086653)">34/180</text>
-   </g>
-   <g id="text_52">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="659.105801" transform="rotate(-0 25.92 659.105801)">Ungarbled LoRA v2  (llama.cpp, +top_k/min_p)</text>
-   </g>
-   <g id="PathCollection_18">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m6f8fd338dd" x="455.314286" y="681.548222" style="fill: #f47230; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#maa36d19147" x="496.457143" y="680.811697" style="fill: #f47230; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_53">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="502.107429" y="683.877323" transform="rotate(-0 502.107429 683.877323)">32/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="546.726857" y="683.140799" transform="rotate(-0 546.726857 683.140799)">44/180</text>
    </g>
    <g id="text_54">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="683.945878" transform="rotate(-0 25.92 683.945878)">langleak-fix adapter v1.0  (llama.cpp, +top_k/min_p) †</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="683.18465" transform="rotate(-0 25.92 683.18465)">LPFchan LoRA v3.2  (llama.cpp, +top_k/min_p)</text>
    </g>
    <g id="PathCollection_19">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#mb82c90e730" x="438.171429" y="706.338892" style="fill: #00b894; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#maa36d19147" x="462.171429" y="705.569922" style="fill: #f47230; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_55">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="483.037714" y="708.667994" transform="rotate(-0 483.037714 708.667994)">27/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="509.636571" y="707.899023" transform="rotate(-0 509.636571 707.899023)">34/180</text>
    </g>
    <g id="text_56">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="708.687142" transform="rotate(-0 25.92 708.687142)">adapter v1.0 merged (F16 tensors)  (llama.cpp, +top_k/min_p) †</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="707.918172" transform="rotate(-0 25.92 707.918172)">Ungarbled LoRA v2  (llama.cpp, +top_k/min_p)</text>
    </g>
    <g id="PathCollection_20">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m6f8fd338dd" x="369.6" y="731.129563" style="fill: #f47230; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#maa36d19147" x="455.314286" y="730.328146" style="fill: #f47230; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_57">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="401.451429" y="733.458664" transform="rotate(-0 401.451429 733.458664)">7/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="502.107429" y="732.657248" transform="rotate(-0 502.107429 732.657248)">32/180</text>
    </g>
    <g id="text_58">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="733.502516" transform="rotate(-0 25.92 733.502516)">adapter v1.0 + LPFchan v3.2  (llama.cpp, +top_k/min_p) †</text>
-   </g>
-   <g id="text_59">
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="15.12" y="761.787184" transform="rotate(-0 15.12 761.787184)">Is it just Qwen4?</text>
-   </g>
-   <g id="text_60">
-    <text style="font-style: italic; font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="777.6" y="761.093161" transform="rotate(-0 777.6 761.093161)">one row per model: official weights, llama.cpp</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="732.725802" transform="rotate(-0 25.92 732.725802)">langleak-fix adapter v1.0  (llama.cpp, +top_k/min_p) †</text>
    </g>
    <g id="PathCollection_21">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="383.314286" y="780.710904" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mf89e6f5fcc" x="438.171429" y="755.086371" style="fill: #00b894; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="483.037714" y="757.415472" transform="rotate(-0 483.037714 757.415472)">27/180</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="757.434621" transform="rotate(-0 25.92 757.434621)">adapter v1.0 merged (F16 tensors)  (llama.cpp, +top_k/min_p) †</text>
+   </g>
+   <g id="PathCollection_22">
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#maa36d19147" x="369.6" y="779.844595" style="fill: #f47230; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_61">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="418.854857" y="783.040005" transform="rotate(-0 418.854857 783.040005)">11/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="401.451429" y="782.173697" transform="rotate(-0 401.451429 782.173697)">7/180</text>
    </g>
    <g id="text_62">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="783.083857" transform="rotate(-0 25.92 783.083857)">Qwen3.8-27B UD-IQ4_XS, stock  (llama.cpp, +top_k/min_p)</text>
-   </g>
-   <g id="PathCollection_22">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="383.314286" y="805.501574" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
-    </g>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="782.217548" transform="rotate(-0 25.92 782.217548)">adapter v1.0 + LPFchan v3.2  (llama.cpp, +top_k/min_p) †</text>
    </g>
    <g id="text_63">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="418.854857" y="807.830676" transform="rotate(-0 418.854857 807.830676)">11/180</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="15.12" y="810.465877" transform="rotate(-0 15.12 810.465877)">Is it just Qwen4?</text>
    </g>
    <g id="text_64">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="807.874527" transform="rotate(-0 25.92 807.874527)">Qwen3.6-35B-A3B UD-IQ4_XS, stock  (llama.cpp, +top_k/min_p) — predecessor, same size</text>
+    <text style="font-style: italic; font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="777.6" y="809.771854" transform="rotate(-0 777.6 809.771854)">one row per model: official weights, llama.cpp</text>
    </g>
    <g id="PathCollection_23">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="403.885714" y="830.292245" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="383.314286" y="829.361044" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_65">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="443.664" y="832.621346" transform="rotate(-0 443.664 832.621346)">17/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="418.854857" y="831.690146" transform="rotate(-0 418.854857 831.690146)">11/180</text>
    </g>
    <g id="text_66">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="832.665198" transform="rotate(-0 25.92 832.665198)">Gemma 4 26B-A4B it UD-IQ4_XS, stock  (llama.cpp, +top_k/min_p)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="831.733998" transform="rotate(-0 25.92 831.733998)">Qwen3.8-27B UD-IQ4_XS, stock  (llama.cpp, +top_k/min_p)</text>
    </g>
    <g id="PathCollection_24">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="421.028571" y="855.082915" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="383.314286" y="854.119269" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_67">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="463.597714" y="857.412017" transform="rotate(-0 463.597714 857.412017)">22/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="418.854857" y="856.44837" transform="rotate(-0 418.854857 856.44837)">11/180</text>
    </g>
    <g id="text_68">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="857.455869" transform="rotate(-0 25.92 857.455869)">Mistral Small 4 119B (2603) UD-IQ4_XS, stock  (llama.cpp, +top_k/min_p)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="856.492222" transform="rotate(-0 25.92 856.492222)">Qwen3.6-35B-A3B UD-IQ4_XS, stock  (llama.cpp, +top_k/min_p) — predecessor</text>
    </g>
    <g id="PathCollection_25">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="427.885714" y="879.873586" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="403.885714" y="878.877493" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_69">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="471.435429" y="882.202688" transform="rotate(-0 471.435429 882.202688)">24/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="443.664" y="881.206595" transform="rotate(-0 443.664 881.206595)">17/180</text>
    </g>
    <g id="text_70">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="882.246539" transform="rotate(-0 25.92 882.246539)">Gemma 4 31B it IQ4_XS, stock  (llama.cpp, +top_k/min_p)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="881.250447" transform="rotate(-0 25.92 881.250447)">Gemma 4 26B-A4B it UD-IQ4_XS, stock  (llama.cpp, +top_k/min_p)</text>
    </g>
    <g id="PathCollection_26">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="650.742857" y="904.664257" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="421.028571" y="903.635718" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_71">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="704.653714" y="906.993358" transform="rotate(-0 704.653714 906.993358)">89/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="463.597714" y="905.96482" transform="rotate(-0 463.597714 905.96482)">22/180</text>
    </g>
    <g id="text_72">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="907.012507" transform="rotate(-0 25.92 907.012507)">Qwen4-35B-A3B UD-IQ4_XS, stock  (llama.cpp, standard sampling)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="906.008671" transform="rotate(-0 25.92 906.008671)">Mistral Small 4 119B (2603) UD-IQ4_XS, stock  (llama.cpp, +top_k/min_p)</text>
    </g>
    <g id="PathCollection_27">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="369.6" y="929.454927" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="427.885714" y="928.393943" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_73">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="401.451429" y="931.784029" transform="rotate(-0 401.451429 931.784029)">7/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="471.435429" y="930.723044" transform="rotate(-0 471.435429 930.723044)">24/180</text>
    </g>
    <g id="text_74">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="931.82788" transform="rotate(-0 25.92 931.82788)">Gemma 3 12B UD-Q4_K_XL, stock  (llama.cpp, +top_k/min_p) (dev)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="930.766896" transform="rotate(-0 25.92 930.766896)">Gemma 4 31B it IQ4_XS, stock  (llama.cpp, +top_k/min_p)</text>
    </g>
    <g id="PathCollection_28">
-    <g clip-path="url(#p5cd0e093d8)">
-     <use xlink:href="#m3c1ed1d649" x="386.742857" y="954.245598" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="434.742857" y="953.152167" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_75">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="423.113143" y="956.574699" transform="rotate(-0 423.113143 956.574699)">12/180</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="479.149714" y="955.481269" transform="rotate(-0 479.149714 955.481269)">26/180</text>
    </g>
    <g id="text_76">
-    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="956.618551" transform="rotate(-0 25.92 956.618551)">Qwen3-4B-2507 Q4_K_M, stock  (llama.cpp, +top_k/min_p) (dev)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="955.52512" transform="rotate(-0 25.92 955.52512)">Mistral Small 3.2 24B (2506) IQ4_XS, stock  (llama.cpp, +top_k/min_p)</text>
    </g>
-  </g>
-  <g id="text_77">
-   <text style="font-weight: 700; font-size: 17px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="10.368" y="37.984531" transform="rotate(-0 10.368 37.984531)">Qwen4-35B-A3B leaks into 49% of its answers. Is it the engine, the settings, the quant?</text>
-  </g>
-  <g id="text_78">
-   <text style="font-size: 10.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #666666" x="10.368" y="65.484844" transform="rotate(-0 10.368 65.484844)">Share of answers with a leak (+ foreign words), dot = measured, line = 95% range. Lines that do not overlap differ clearly.</text>
-  </g>
-  <g id="text_79">
-   <text style="font-size: 8.2px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #666666" x="10.368" y="1005.84" transform="rotate(-0 10.368 1005.84)">langleak-bench 0.2.0 / 0.3.0 (same prompts and detector) · Qwen4-35B-A3B: UD-IQ4_XS GGUF unless a row names another quant · thinking off · every row: 180 answers = 15 languages × 6 prompts × 2 seeds</text>
-  </g>
-  <g id="text_80">
-   <text style="font-size: 8.2px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #666666" x="10.368" y="1023.12" transform="rotate(-0 10.368 1023.12)">counted: + foreign words · lines: exact 95% range (answers taken as independent, so at least this wide)</text>
-  </g>
-  <g id="text_81">
-   <text style="font-size: 8.2px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #666666" x="10.368" y="1040.4" transform="rotate(-0 10.368 1040.4)">† fix tuned or picked on this prompt set (flatters it; see the held-out sets in the repo)   (dev) development row: the detector's rules were tuned on this model, not ranked</text>
-  </g>
-  <g id="text_82">
-   <text style="font-weight: 700; font-size: 8.2px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="10.368" y="1057.68" transform="rotate(-0 10.368 1057.68)">Measure your model: uvx langleak-bench --base-url http://127.0.0.1:8080 --tier ranked      baguvics.github.io/langleak-bench</text>
-  </g>
-  <g id="legend_1">
-   <g id="line2d_51">
-    <defs>
-     <path id="mad962ec50d" d="M 0 4 
-C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
-C 3.578535 2.078319 4 1.060812 4 0 
-C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
-C 2.078319 -3.578535 1.060812 -4 0 -4 
-C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
-C -3.578535 -2.078319 -4 -1.060812 -4 0 
-C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
-C -2.078319 3.578535 -1.060812 4 0 4 
-z
-" style="stroke: #ffffff"/>
-    </defs>
-    <g>
-     <use xlink:href="#mad962ec50d" x="21.42" y="85.148437" style="fill: #257de0; stroke: #ffffff"/>
+   <g id="PathCollection_29">
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="475.885714" y="977.910392" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="text_77">
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="524.633143" y="980.239493" transform="rotate(-0 524.633143 980.239493)">38/180</text>
+   </g>
+   <g id="text_78">
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="980.283345" transform="rotate(-0 25.92 980.283345)">Ministral 3 14B (2512) IQ4_XS, stock  (llama.cpp, +top_k/min_p)</text>
+   </g>
+   <g id="PathCollection_30">
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="650.742857" y="1002.668616" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="text_79">
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="704.653714" y="1004.997718" transform="rotate(-0 704.653714 1004.997718)">89/180</text>
+   </g>
+   <g id="text_80">
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="1005.016866" transform="rotate(-0 25.92 1005.016866)">Qwen4-35B-A3B UD-IQ4_XS, stock  (llama.cpp, standard sampling)</text>
+   </g>
+   <g id="PathCollection_31">
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="369.6" y="1027.426841" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="text_81">
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="401.451429" y="1029.755942" transform="rotate(-0 401.451429 1029.755942)">7/180</text>
+   </g>
+   <g id="text_82">
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="1029.799794" transform="rotate(-0 25.92 1029.799794)">Gemma 3 12B UD-Q4_K_XL, stock  (llama.cpp, +top_k/min_p) (dev)</text>
+   </g>
+   <g id="PathCollection_32">
+    <g clip-path="url(#p629526cd20)">
+     <use xlink:href="#mb034e859eb" x="386.742857" y="1052.185065" style="fill: #257de0; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="text_83">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #666666" x="33.12" y="88.298437" transform="rotate(-0 33.12 88.298437)">Official weights</text>
-   </g>
-   <g id="line2d_52">
-    <defs>
-     <path id="m0e99eb3c75" d="M 0 4 
-C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
-C 3.578535 2.078319 4 1.060812 4 0 
-C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
-C 2.078319 -3.578535 1.060812 -4 0 -4 
-C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
-C -3.578535 -2.078319 -4 -1.060812 -4 0 
-C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
-C -2.078319 3.578535 -1.060812 4 0 4 
-z
-" style="stroke: #ffffff"/>
-    </defs>
-    <g>
-     <use xlink:href="#m0e99eb3c75" x="120.931875" y="85.148437" style="fill: #f47230; stroke: #ffffff"/>
-    </g>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="423.113143" y="1054.514167" transform="rotate(-0 423.113143 1054.514167)">12/180</text>
    </g>
    <g id="text_84">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #666666" x="132.631875" y="88.298437" transform="rotate(-0 132.631875 88.298437)">Adapter loaded at run time (LoRA)</text>
+    <text style="font-size: 9.3px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="25.92" y="1054.558018" transform="rotate(-0 25.92 1054.558018)">Qwen3-4B-2507 Q4_K_M, stock  (llama.cpp, +top_k/min_p) (dev)</text>
    </g>
-   <g id="line2d_53">
+  </g>
+  <g id="text_85">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="10.368" y="37.984531" transform="rotate(-0 10.368 37.984531)">Qwen4-35B-A3B leaks into 49% of its answers. Is it the engine, the settings, the quant?</text>
+  </g>
+  <g id="text_86">
+   <text style="font-size: 10.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #666666" x="10.368" y="65.484844" transform="rotate(-0 10.368 65.484844)">Share of answers with a leak (+ foreign words), dot = measured, line = 95% range. Lines that do not overlap differ clearly.</text>
+  </g>
+  <g id="text_87">
+   <text style="font-size: 8.2px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #666666" x="10.368" y="1103.76" transform="rotate(-0 10.368 1103.76)">langleak-bench 0.2.0 / 0.3.0 (same prompts and detector) · Qwen4-35B-A3B: UD-IQ4_XS GGUF unless a row names another quant · thinking off · every row: 180 answers = 15 languages × 6 prompts × 2 seeds</text>
+  </g>
+  <g id="text_88">
+   <text style="font-size: 8.2px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #666666" x="10.368" y="1121.04" transform="rotate(-0 10.368 1121.04)">counted: + foreign words · lines: exact 95% range (answers taken as independent, so at least this wide)</text>
+  </g>
+  <g id="text_89">
+   <text style="font-size: 8.2px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #666666" x="10.368" y="1138.32" transform="rotate(-0 10.368 1138.32)">† fix tuned or picked on this prompt set (flatters it; see the held-out sets in the repo)   (dev) development row: the detector's rules were tuned on this model, not ranked</text>
+  </g>
+  <g id="text_90">
+   <text style="font-weight: 700; font-size: 8.2px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="10.368" y="1155.6" transform="rotate(-0 10.368 1155.6)">Measure your model: uvx langleak-bench --base-url http://127.0.0.1:8080 --tier ranked      baguvics.github.io/langleak-bench</text>
+  </g>
+  <g id="legend_1">
+   <g id="line2d_55">
     <defs>
-     <path id="m9d3630675f" d="M 0 4 
+     <path id="me8b4633e25" d="M 0 4 
 C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
 C 3.578535 2.078319 4 1.060812 4 0 
 C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
@@ -758,17 +780,59 @@ z
 " style="stroke: #ffffff"/>
     </defs>
     <g>
-     <use xlink:href="#m9d3630675f" x="295.921406" y="85.148437" style="fill: #00b894; stroke: #ffffff"/>
+     <use xlink:href="#me8b4633e25" x="21.42" y="85.148438" style="fill: #257de0; stroke: #ffffff"/>
     </g>
    </g>
-   <g id="text_85">
-    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #666666" x="307.621406" y="88.298437" transform="rotate(-0 307.621406 88.298437)">Adapter merged into the GGUF</text>
+   <g id="text_91">
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #666666" x="33.12" y="88.298438" transform="rotate(-0 33.12 88.298438)">Official weights</text>
+   </g>
+   <g id="line2d_56">
+    <defs>
+     <path id="m0106708989" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" style="stroke: #ffffff"/>
+    </defs>
+    <g>
+     <use xlink:href="#m0106708989" x="120.931875" y="85.148438" style="fill: #f47230; stroke: #ffffff"/>
+    </g>
+   </g>
+   <g id="text_92">
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #666666" x="132.631875" y="88.298438" transform="rotate(-0 132.631875 88.298438)">Adapter loaded at run time (LoRA)</text>
+   </g>
+   <g id="line2d_57">
+    <defs>
+     <path id="m136e6b93f0" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" style="stroke: #ffffff"/>
+    </defs>
+    <g>
+     <use xlink:href="#m136e6b93f0" x="295.921406" y="85.148438" style="fill: #00b894; stroke: #ffffff"/>
+    </g>
+   </g>
+   <g id="text_93">
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #666666" x="307.621406" y="88.298438" transform="rotate(-0 307.621406 88.298438)">Adapter merged into the GGUF</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p5cd0e093d8">
-   <rect x="345.6" y="118.8" width="432" height="850.32"/>
+  <clipPath id="p629526cd20">
+   <rect x="345.6" y="118.8" width="432" height="948.24"/>
   </clipPath>
  </defs>
 </svg>

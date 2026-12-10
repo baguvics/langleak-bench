@@ -246,12 +246,14 @@ def faq(d):
 
 
 def ladder_note(d):
-    low = [d.rows[i] for i in ("qwen4-iq3s", "qwen4-iq2m") if i in d.rows]
-    if not low:
+    """The second file confound: the n-gram / per-layer embedding table differs per quant."""
+    own = [d.rows[e["id"]] for e in flat(d, "quants") if str(d.rows[e["id"]].get("second_file", "")).startswith("own n-gram")]
+    if not own:
         return ""
-    return ("The smaller quants leak less, not more (" + ", ".join(
-        f"{r['quant']} {r['ranked']['columns']['words']['k']}" for r in low) + "), but they also loaded their own smaller "
-        "n-gram table, so that is not yet a clean quant effect.")
+    own.sort(key=lambda r: r["ranked"]["columns"]["words"]["k"])
+    return ("The quants differ in a second file too: " + ", ".join(
+        f"{r['quant']} ({r['ranked']['columns']['words']['k']}) loaded its {r['second_file']}" for r in own) +
+        ", while the UD-IQ4_XS rows loaded the Q8_0 table (21.8 GB), so the ladder is not yet a clean quant effect.")
 
 
 def llms_txt(d):
@@ -375,13 +377,21 @@ def parallel_note(d):
     for r in d.lb["rows"]:
         same = r.get("identical_to_pair")
         pair = d.rows.get(r.get("pair_with") or "")
-        if same and pair:
+        if same and pair and (r.get("parallel") or 1) <= 1:
+            out.append(f"<p><strong>Asked again.</strong> {E(pair['model'])} "
+                       f"({E(pair.get('quant', ''))}, {E({'none': 'no speculation'}.get(pair['drafter'], pair['drafter']))}) "
+                       f"was asked again on the same server and settings with benchmark {E(r['bench_version'])}: "
+                       f"{same['same']} of {same['n']} answers are the same text or tool call, and it has "
+                       f"{r['ranked']['columns']['words']['k']} of 180 against {pair['ranked']['columns']['words']['k']} "
+                       "for the row on the boards." + (" With the same seed and settings an answer repeats exactly."
+                                                       if same["same"] == same["n"] else "") + "</p>")
+        elif same and pair:
             a, b = r["ranked"]["columns"]["words"], pair["ranked"]["columns"]["words"]
             overlap = not (a["hi"] < b["lo"] or b["hi"] < a["lo"])
             out.append(f"<p><strong>Requests at a time.</strong> {E(pair['model'])} was asked twice on the same server and "
                        f"settings: one request at a time ({pair['ranked']['columns']['words']['k']} of 180, the row on the "
                        f"boards) and {r['parallel'] or 'several'} at a time ({r['ranked']['columns']['words']['k']} of 180). "
-                       f"{same['same']} of {same['n']} answers are the same text, so parallel requests change which answer "
+                       f"{same['same']} of {same['n']} answers are the same text or tool call, so parallel requests change which answer "
                        f"a seed gives; {'the counts stay within each other' + chr(39) + 's range' if overlap else 'the counts differ beyond their ranges'}. "
                        "Rows asked several at a time say so in "
                        "the Engine column.</p>")
@@ -513,8 +523,10 @@ the detector's rules were tuned on this model; not ranked.</p>
         ("drafters", "Speculative decoding", "The same configuration with the native MTP head, without speculation and "
          "with a separate drafter. Each setting changes which answer a seed gives, so rows are samples, not copies; "
          "the six-seed numbers are in the Six seeds tab.", ("Drafter",)),
-        ("quants", "Quant ladder", "Official weights of one model at several quants, same engine, sampling and drafter. "
-         "The engine build is named where it differs.", ("Quant",)),
+        ("quants", "Quant ladder", "Official weights of one model at several quants, same engine and sampling; the "
+         "drafter and the engine build are named where they differ. Each quant also ships its own second file (the "
+         "n-gram / per-layer embedding table: 11.5, 15.4 or 21.8 GB) and the rows did not all load their own, so the "
+         "ladder is not yet a clean quant effect; the Note column names the rows that loaded their own.", ("Quant",)),
     ]
     for sid, head, text, lead in comparisons:
         entries = flat(d, sid)

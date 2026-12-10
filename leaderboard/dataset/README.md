@@ -57,11 +57,17 @@ fields are described at the top of `leaderboard_rows.json`; the row format of th
 
 ## The rows so far
 
-- **Qwen4-35B-A3B** (UD-IQ4_XS GGUF): the unchanged model on llama.cpp (six seeds; a ranked run with standard
-  sampling; two-seed runs without speculative decoding and with the DFlash2 drafter) and on Strata; 14 fix
+- **Qwen4-35B-A3B** (UD-IQ4_XS GGUF unless named): the unchanged model on llama.cpp (six seeds; a ranked run with
+  standard sampling; runs without speculative decoding and with the DFlash2 drafter) and on Strata; 14 fix
   configurations (adapters, their stacks, a sampler), six seeds each; the merged adapter on llama.cpp (F16 tensors)
-  and on Strata (Q8_0 tensors); the first rung of a quant ladder, Q8_0 on upstream llama.cpp on a rented GPU (the
-  UD-IQ4_XS rows ran on a local build).
+  and on Strata (Q8_0 tensors); a third-party merged build (kataguru No-CJK-Bleed); a quant ladder: BF16 and Q8_0 on
+  upstream llama.cpp on rented GPUs, UD-Q5_K_M, UD-IQ3_S and UD-IQ2_M on the local build of the UD-IQ4_XS rows. Each
+  quant ships its own second file (the n-gram / per-layer embedding table: 11.5, 15.4 or 21.8 GB); the UD-Q5_K_M,
+  UD-IQ3_S and UD-IQ2_M rows loaded their own, the UD-IQ4_XS rows the Q8_0 table, so the ladder is not yet a clean
+  quant effect.
+- **Other models**, unchanged, thinking off: Qwen3.8-27B, Qwen3.6-35B-A3B, Gemma 4 26B-A4B, Gemma 4 31B (also asked
+  four requests at a time, kept off the boards), Mistral Small 4 119B, Mistral Small 3.2 24B and Ministral 3 14B.
+  Llama 4 Scout is registered but on no board: its server failed the 12 tool requests, so the file is not complete.
 - **Qwen3-4B-Instruct-2507** and **Gemma 3 12B it QAT**: *development rows*. The detector's rules were tuned while
   reading these two models' answers, so they are shown without a rank and are not independent measurements.
 

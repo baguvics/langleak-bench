@@ -80,6 +80,8 @@ def label(r, with_model=False):
     extra = [eng]
     if r.get("_drafter"):
         extra.append({"none": "no speculation"}.get(r["drafter"], r["drafter"]))
+    elif r.get("_quant") and r.get("_build") and r.get("drafter") == "none":   # the quant ladder only
+        extra.append("no speculation")
     if r["sampling"] == "standard":
         extra.append("standard sampling")
     elif r["sampling"] == "llama":
@@ -134,7 +136,7 @@ def debate_groups(lb):
         ("Is it the sampling settings?", "same model, engine and drafter, with and without top_k / min_p", board("sampling"), None),
         ("Is it the drafter?", "native MTP head, no speculation, DFlash2 drafter (draft 3)",
          board("drafters", _drafter=1), "no rows yet"),
-        ("Is it the quant?", "‡ loaded its own smaller n-gram table (the others the Q8_0 table): not a clean quant effect yet",
+        ("Is it the quant?", "‡ loaded its own n-gram table (11.5 or 15.4 GB; the UD-IQ4_XS rows the Q8_0 table, 21.8 GB): not a clean quant effect yet",
          board("quants", _quant=1, _build=1), "no quant ladder yet"),
     ]
     stock = rows.get("qwen4-stock-llama-6s")

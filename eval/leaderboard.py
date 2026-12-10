@@ -210,7 +210,9 @@ def boards(rows, col):
             "sampling": vary(rs, lambda r: r["sampling"], ("weights", "fix", "engine", "drafter", "quant")),
             "drafters": vary(rs, lambda r: r["drafter"], ("weights", "fix", "engine", "sampling", "quant")),
             # the drafter is not held here: rented runs do not record it; the labels name it where it is known
-            "quants": vary([r for r in stock if r in usual], lambda r: r["quant"], ("engine", "sampling")),
+            # (a row without speculation stays in, so the ladder shows that setting next to the default drafter)
+            "quants": vary([r for r in stock if r in usual or r["drafter"] == "none"], lambda r: r["quant"],
+                           ("engine", "sampling")),
         }
         for name, entries in boards_of.items():
             if entries:
@@ -245,12 +247,14 @@ def flat(row):
 
 
 def identical(a, b):
-    """{"same": answers with the same text (or the same tool call) for the same request, "n": requests in both}."""
+    """{"same": answers with the same text (or the same tool call, its random id left out) for the same request,
+    "n": requests in both}."""
     def answers(path):
         out = {}
         for r in S.read_rows(path):
             if "text" in r or r.get("tool_calls"):
-                out[(r["id"], r.get("seed"))] = (r.get("text"), json.dumps(r.get("tool_calls"), sort_keys=True))
+                calls = [{k: v for k, v in c.items() if k != "id"} for c in r.get("tool_calls") or []]
+                out[(r["id"], r.get("seed"))] = (r.get("text"), json.dumps(calls, sort_keys=True))
         return out
     x, y = answers(a), answers(b)
     keys = set(x) & set(y)
