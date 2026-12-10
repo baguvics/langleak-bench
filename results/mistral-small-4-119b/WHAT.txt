@@ -1,0 +1,1 @@
+Benchmark 0.3.0 stamp, ranked tier (seeds 1-2: 180 answers and 62 control requests), asked on 2026-12-10 with the snapshot a35c82c of benchmark 0.3.1 (--parallel 4: four requests at a time) against upstream llama.cpp b13119 on a rented H200, llama.cpp sampling fields, thinking off. The address of the rented server was removed from the run record before check.

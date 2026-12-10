@@ -58,6 +58,15 @@ def short_model(r):
             "Gemma 3 12B it QAT": "Gemma 3 12B"}.get(r["model"], r["model"])
 
 
+QUANT_ORDER = ("BF16", "F16", "Q8_0", "Q6_K", "Q5_K_M", "IQ4_XS", "Q4_K_M", "IQ3_S", "IQ3_XXS", "IQ2_M")
+
+
+def quant_rank(q):
+    """Larger quants first; unknown names last."""
+    q = q.replace("UD-", "")
+    return QUANT_ORDER.index(q) if q in QUANT_ORDER else len(QUANT_ORDER)
+
+
 def label(r, with_model=False):
     parts = [short_model(r) + (f" {r['quant']}" if r.get("_quant") else "")] if with_model else []
     parts.append("stock" if r["weights"] == "official" else r["config"])
@@ -66,6 +75,8 @@ def label(r, with_model=False):
     eng = r["engine"].split(" ")[0]
     if r.get("_build") and r.get("engine_build"):
         eng += f" {r['engine_build']}"
+    if r.get("_build") and (r.get("parallel") or 1) > 1:
+        eng += f", {r['parallel']} at a time"
     extra = [eng]
     if r.get("_drafter"):
         extra.append({"none": "no speculation"}.get(r["drafter"], r["drafter"]))
@@ -74,10 +85,14 @@ def label(r, with_model=False):
     elif r["sampling"] == "llama":
         extra.append("+top_k/min_p")
     text = ", ".join(parts) + "  (" + ", ".join(extra) + ")"
+    if r.get("chart_note") and r.get("_model"):
+        text += f" — {r['chart_note']}"
     if r.get("picked_on_main_set"):
         text += " †"
     if r.get("status") == "development":
         text += " (dev)"
+    if r.get("_quant") and str(r.get("second_file", "")).startswith("own n-gram"):
+        text += " ‡"
     return text
 
 
@@ -108,7 +123,8 @@ def debate_groups(lb):
     def board(name, **flags):
         out = []
         for entries in b[name].values():
-            for e in sorted(entries, key=lambda e: (e["group"], rows[e["id"]]["engine"] != "llama.cpp")):
+            for e in sorted(entries, key=lambda e: (e["group"], rows[e["id"]]["engine"] != "llama.cpp",
+                                                    quant_rank(rows[e["id"]].get("quant", "")))):
                 out.append(dict(rows[e["id"]], **flags))
         return out
 
@@ -118,7 +134,7 @@ def debate_groups(lb):
         ("Is it the sampling settings?", "same model, engine and drafter, with and without top_k / min_p", board("sampling"), None),
         ("Is it the drafter?", "native MTP head, no speculation, DFlash2 drafter (draft 3)",
          board("drafters", _drafter=1), "no rows yet"),
-        ("Is it the quant?", "one model at several quants; the engine build is named where it differs",
+        ("Is it the quant?", "‡ loaded its own smaller n-gram table (the others the Q8_0 table): not a clean quant effect yet",
          board("quants", _quant=1, _build=1), "no quant ladder yet"),
     ]
     stock = rows.get("qwen4-stock-llama-6s")

@@ -74,7 +74,7 @@ def params(r):
     t, a = r.get("params_total_b"), r.get("params_active_b")
     if t is None:
         return "", 0
-    return (f"{t}B" if t == a else f"{t}B / {a}B active"), t
+    return (f"{t}B" if a in (t, None) else f"{t}B / {a}B active"), t
 
 
 def model_name(r):
@@ -90,7 +90,8 @@ def engine(r):
     if v.lower().startswith(r["engine"].lower()):   # "Strata 0.1.75.1" already names the engine
         v = v[len(r["engine"]):].strip()
     t = r["engine"] + (f" {v}" if v else "")
-    return t + (f" ({r['engine_build']})" if r.get("engine_build") else "")
+    t += f" ({r['engine_build']})" if r.get("engine_build") else ""
+    return t + (f", {r['parallel']} requests at a time" if (r.get("parallel") or 1) > 1 else "")
 
 
 # Columns: name -> function(row) -> (text, sort value). A board picks its columns from this list.
@@ -115,6 +116,7 @@ def col_defs(d, tier="ranked"):
         "Leak items / 1k words": lambda r: (f"{rk(r)['per_1k_words']:.2f}", rk(r)["per_1k_words"]),
         "Bench": lambda r: (r["bench_version"], r["bench_version"]),
         "Seeds": lambda r: (str(r["seeds_in_file"]), r["seeds_in_file"]),
+        "Note": lambda r: (r.get("note", ""), r.get("note", "")),
     }
 
 
@@ -122,12 +124,14 @@ def table(d, entries, cols, caption=None, tier="ranked", lead=()):
     """An HTML table: the rank (when the entries carry one), then the columns. Every cell carries its sort value."""
     defs = col_defs(d, tier)
     names = [c for c in ("Model", "Configuration") + tuple(lead)] + [c for c in cols if c not in lead]
+    if any(d.rows[e["id"]].get("note") for e in entries) and "Note" not in names:
+        names.append("Note")
     has_rank = any("rank" in e for e in entries)
     out = ['<div class="scroll"><table class="board">']
     if caption:
         out.append(f"<caption>{E(caption)}</caption>")
     head = (['<th scope="col" data-type="num">Rank</th>'] if has_rank else []) + [
-        f'<th scope="col" data-type="{"num" if n not in ("Model", "Configuration", "Weights", "Quant", "Engine", "Sampling", "Drafter", "Thinking", "Family", "Bench") else "text"}">{E(n)}</th>'
+        f'<th scope="col" data-type="{"num" if n not in ("Model", "Configuration", "Weights", "Quant", "Engine", "Sampling", "Drafter", "Thinking", "Family", "Bench", "Note") else "text"}">{E(n)}</th>'
         for n in names]
     out.append("<thead><tr>" + "".join(head) + "</tr></thead><tbody>")
     for e in entries:
@@ -193,15 +197,20 @@ def faq(d):
                   f"UD-IQ4_XS, llama.cpp) has {d.k('qwen4-stock-standard')} of 180 answers with a foreign character or word "
                   f'(<a href="#row-qwen4-stock-standard">main board</a>).'))
     parts = []
-    if d.have("qwen4-q8_0-a40", "qwen4-stock-llama-6s"):
+    if d.have("qwen4-bf16-h200", "qwen4-q8_0-a40", "qwen4-stock-llama-6s"):
+        parts.append(f"the official BF16 weights have {d.k('qwen4-bf16-h200')} of 180 and Q8_0 has "
+                     f"{d.k('qwen4-q8_0-a40')}, both on another llama.cpp build, against {d.k('qwen4-stock-llama-6s')} "
+                     "for UD-IQ4_XS")
+    elif d.have("qwen4-q8_0-a40", "qwen4-stock-llama-6s"):
         parts.append(f"Q8_0 has {d.k('qwen4-q8_0-a40')} of 180 on another llama.cpp build against "
                      f"{d.k('qwen4-stock-llama-6s')} for UD-IQ4_XS")
     if d.have("qwen4-strata-stock"):
         parts.append(f"the same UD-IQ4_XS file on Strata has {d.k('qwen4-strata-stock')} of 180")
     if parts:
         q.append(("Is it the quantization (Q8 vs Q4) or the engine (llama.cpp vs Strata)?",
-                  "Neither explains it. " + ", and ".join(parts) + ' (<a href="#quants">quant ladder</a>, '
-                  '<a href="#engines">engines</a>).'))
+                  "Higher precision does not help and neither does the engine: " + ", and ".join(parts) + ". " +
+                  ladder_note(d) +
+                  ' (<a href="#quants">quant ladder</a>, <a href="#engines">engines</a>).'))
     if d.have("qwen4-stock-standard", "qwen4-stock-llama-6s"):
         q.append(("Is it the sampling settings?",
                   f"No. With standard sampling only (temperature 0.7, top-p 0.8, no top-k or min-p) the unchanged model "
@@ -234,6 +243,15 @@ def faq(d):
                   f'numbers on held-out prompts are on the <a href="{REPO}/blob/main/results/qwen4-35b-a3b/README.md">'
                   f"Qwen4 results page</a>."))
     return q
+
+
+def ladder_note(d):
+    low = [d.rows[i] for i in ("qwen4-iq3s", "qwen4-iq2m") if i in d.rows]
+    if not low:
+        return ""
+    return ("The smaller quants leak less, not more (" + ", ".join(
+        f"{r['quant']} {r['ranked']['columns']['words']['k']}" for r in low) + "), but they also loaded their own smaller "
+        "n-gram table, so that is not yet a clean quant effect.")
 
 
 def llms_txt(d):
@@ -349,6 +367,29 @@ document.documentElement.classList.add('js');
   });
 })();
 """
+
+
+def parallel_note(d):
+    """What the rows kept off the boards say: a parallel check, an incomplete file."""
+    out = []
+    for r in d.lb["rows"]:
+        same = r.get("identical_to_pair")
+        pair = d.rows.get(r.get("pair_with") or "")
+        if same and pair:
+            a, b = r["ranked"]["columns"]["words"], pair["ranked"]["columns"]["words"]
+            overlap = not (a["hi"] < b["lo"] or b["hi"] < a["lo"])
+            out.append(f"<p><strong>Requests at a time.</strong> {E(pair['model'])} was asked twice on the same server and "
+                       f"settings: one request at a time ({pair['ranked']['columns']['words']['k']} of 180, the row on the "
+                       f"boards) and {r['parallel'] or 'several'} at a time ({r['ranked']['columns']['words']['k']} of 180). "
+                       f"{same['same']} of {same['n']} answers are the same text, so parallel requests change which answer "
+                       f"a seed gives; {'the counts stay within each other' + chr(39) + 's range' if overlap else 'the counts differ beyond their ranges'}. "
+                       "Rows asked several at a time say so in "
+                       "the Engine column.</p>")
+    gone = [r for r in d.lb["rows"] if not r["comparable"]]
+    if gone:
+        out.append("<p><strong>Not on the boards.</strong> " + "; ".join(
+            f"{E(r['model'])}: {E(r.get('note') or 'the file is not complete')}" for r in gone) + ".</p>")
+    return "\n".join(out)
 
 
 def json_ld(d, today):
@@ -491,7 +532,7 @@ cell is a rough number.</p>
 {lang_table(d, ids)}
 </section>""")
 
-    six = [{"id": r["id"]} for r in lb["rows"] if r.get("full") and not r["hidden"] and r["comparable"]]
+    six = [{"id": r["id"]} for r in lb["rows"] if r.get("full") and not r["hidden"] and r["comparable"] and r["on_boards"]]
     s.append(f"""<section class="tab" id="six">
 <h2>Six seeds</h2>
 <p>Files with six seeds (540 answers, 186 controls): narrower ranges. Not mixed into the ranks.</p>
@@ -513,6 +554,7 @@ switching language, writing code, keeping a name or calling a tool is the right 
 refuse to switch language fails them.</p>
 <p><strong>One slice for every row.</strong> All boards count seeds 1–2 of the main set (180 answers, 62 controls),
 whatever more a file holds. Rows of benchmark 0.2.0 and 0.3.0 share prompts and detector.</p>
+{parallel_note(d)}
 <p><strong>Ranks are ranges.</strong> {E(lb['rank_rule'])}. {E(lb['range_method'])}.</p>
 <p><strong>Limits.</strong> The detector misses some leaks and counts some names and quotations, so rows under 5%
 are read answer by answer. See <a href="{REPO}#the-detector-rules-and-limits">the detector's rules and limits</a>.</p>

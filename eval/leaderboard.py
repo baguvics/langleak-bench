@@ -107,6 +107,8 @@ def score_row(entry, base, models, P, prompts_path):
     row.setdefault("drafter", "not recorded")
     row["drafter_default"] = row["drafter"] == models.get(entry["model"], {}).get("drafter")
     row["hidden"] = row.get("weights") == "modified"
+    row["on_boards"] = entry.get("board", True)
+    row["parallel"] = ((runs or [{}])[-1] or {}).get("parallel") or None
     summ = S.summarise(path, P, prompts_path, SHARED_TIER, no_tools, runs)
     row["file"] = entry["file"].replace("\\", "/")
     row["sha256"] = sha256(path)
@@ -182,7 +184,7 @@ def vary(rows, dim, hold):
 
 
 def boards(rows, col):
-    shown = [r for r in rows if r["comparable"] and not r["hidden"]]
+    shown = [r for r in rows if r["comparable"] and not r["hidden"] and r["on_boards"]]
     by_model = {}
     for r in shown:
         by_model.setdefault(r["model"], []).append(r)
@@ -207,7 +209,8 @@ def boards(rows, col):
             "engines": vary(usual, engine_family, ("weights", "sampling", "base_quant")),
             "sampling": vary(rs, lambda r: r["sampling"], ("weights", "fix", "engine", "drafter", "quant")),
             "drafters": vary(rs, lambda r: r["drafter"], ("weights", "fix", "engine", "sampling", "quant")),
-            "quants": vary(stock, lambda r: r["quant"], ("engine", "sampling", "drafter")),
+            # the drafter is not held here: rented runs do not record it; the labels name it where it is known
+            "quants": vary([r for r in stock if r in usual], lambda r: r["quant"], ("engine", "sampling")),
         }
         for name, entries in boards_of.items():
             if entries:
@@ -241,6 +244,19 @@ def flat(row):
     return d
 
 
+def identical(a, b):
+    """{"same": answers with the same text (or the same tool call) for the same request, "n": requests in both}."""
+    def answers(path):
+        out = {}
+        for r in S.read_rows(path):
+            if "text" in r or r.get("tool_calls"):
+                out[(r["id"], r.get("seed"))] = (r.get("text"), json.dumps(r.get("tool_calls"), sort_keys=True))
+        return out
+    x, y = answers(a), answers(b)
+    keys = set(x) & set(y)
+    return {"same": sum(x[k] == y[k] for k in keys), "n": len(keys)}
+
+
 def build(rows_path, order_by="words"):
     with open(rows_path, encoding="utf8") as f:
         reg = json.load(f)
@@ -253,6 +269,10 @@ def build(rows_path, order_by="words"):
     if dup:
         raise SystemExit(f"{rows_path}: ids used twice: {sorted(dup)}")
     rows = [score_row(e, base, reg.get("models", {}), P, prompts_path) for e in reg["rows"]]
+    by_id = {r["id"]: r for r in rows}
+    for r in rows:   # a check of another row: how many answers are the same text
+        if r.get("pair_with") in by_id:
+            r["identical_to_pair"] = identical(os.path.join(base, r["file"]), os.path.join(base, by_id[r["pair_with"]]["file"]))
     return {
         "generated_by": f"langleak-bench {S.__version__}, eval/leaderboard.py",
         "shared_tier": SHARED_TIER,
