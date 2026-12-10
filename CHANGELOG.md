@@ -3,6 +3,23 @@
 The version in `VERSION` is the version of the benchmark and of the package. The section "Versions" of the README
 says what a version change means for the comparability of results.
 
+## 0.3.2
+
+Added (no stamped file changes: stamp-2 rows are the same as in 0.3.1; stamp-1 rows of 0.3.1 are taken as before)
+- `langleak-bench submit <folder>`: runs `check` (with `--model` and `--server`) or takes the `.meta.json` it wrote,
+  refuses a result that changed after `check`, shows the two files, the target folder and the description, asks
+  (`--yes` without a terminal, `--dry-run` sends nothing), and opens a pull request on the Hugging Face dataset
+  `Baguvics/langleak-bench-results` that adds `submissions/<name>/<name>.jsonl` and `.meta.json`. Standard library
+  only: the preupload and commit endpoints of the Hub API, files inline (a ranked file is under 1 MB). The token
+  (`HF_TOKEN`, or the file `hf auth login` writes) goes only into the Authorization header. Without a token the
+  description goes to `<name>.submit.md` and the browser route is printed.
+- `check` keeps taking stamp-1 rows of 0.3.1 (`STAMP1_SAME_REQUEST` lists 0.3.1 next to the current version, so a
+  version bump drops no earlier version).
+- After a run the command prints the `submit` line for the leaderboard (or, after a quick run, the ranked command
+  first).
+- README, SUBMITTING.md, the leaderboard page, the Space card and the dataset card show `submit` next to the quick
+  start. Tests: `test_submit` against a stand-in for the two Hub endpoints.
+
 ## 0.3.1
 
 Changed (stamped files: a new version)

@@ -62,7 +62,7 @@ footer{margin-top:3rem;font-size:.88rem;color:var(--ink2)}
  "description": "Benchmark that counts how often a language model puts foreign words or characters into answers in 15 languages; one command against any OpenAI-compatible server.",
  "applicationCategory": "DeveloperApplication",
  "operatingSystem": "OS Independent",
- "softwareVersion": "0.3.1",
+ "softwareVersion": "0.3.2",
  "license": "https://www.apache.org/licenses/LICENSE-2.0",
  "url": "https://baguvics.github.io/langleak-bench/",
  "downloadUrl": "https://pypi.org/project/langleak-bench/",
@@ -157,10 +157,10 @@ footer{margin-top:3rem;font-size:.88rem;color:var(--ink2)}
 <h2>Add your model</h2>
 <p>Start any OpenAI-compatible server (llama.cpp, vLLM, LM Studio, Ollama, Strata) with thinking off, then:</p>
 <pre><code>uvx langleak-bench --base-url http://127.0.0.1:8080 --tier ranked
-uvx langleak-bench check langleak-results/&lt;name&gt;/&lt;name&gt;.jsonl --model &quot;Some-Model-8B, Q4_K_M&quot; --server &quot;llama.cpp b1234&quot;</code></pre>
-<p>About 240 requests: 15 languages × 6 prompts × 2 seeds, plus 62 controls. Open a pull request on the
-<a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results">results dataset</a> with the <code>.jsonl</code> and the <code>.meta.json</code> that
-<code>check</code> writes; every row is scored again from its answers. Details:
+uvx langleak-bench submit langleak-results/&lt;name&gt; --model &quot;Some-Model-8B, Q4_K_M&quot; --server &quot;llama.cpp b1234&quot;</code></pre>
+<p>About 240 requests: 15 languages × 6 prompts × 2 seeds, plus 62 controls. <code>submit</code> checks the file,
+shows what goes out, asks, and opens a pull request on the <a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results">results dataset</a> (a Hugging Face
+token with write access; without one it prints the browser route). Every row is scored again from its answers. Details:
 <a href="https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md">SUBMITTING.md</a>.</p>
 </div>
 <figure>
@@ -331,7 +331,7 @@ cell is a rough number.</p>
 <div class="narrow">
 <h2>FAQ</h2>
 <h3>How do I measure language mixing in my own model?</h3>
-<p>Run your model behind any OpenAI-compatible server (llama.cpp, Ollama, LM Studio, vLLM, Strata) and call <code>uvx langleak-bench --base-url http://127.0.0.1:8080 --tier ranked</code>. The ranked tier scores 180 answers in 15 languages with thinking off and prints a block you can share; <a href="https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md">SUBMITTING.md</a> says how to send the row.</p>
+<p>Run your model behind any OpenAI-compatible server (llama.cpp, Ollama, LM Studio, vLLM, Strata) and call <code>uvx langleak-bench --base-url http://127.0.0.1:8080 --tier ranked</code>. The ranked tier scores 180 answers in 15 languages with thinking off and prints a block you can share; <code>langleak-bench submit</code> then opens a pull request with the row (<a href="https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md">SUBMITTING.md</a>).</p>
 <h3>Why does Qwen4 put Chinese characters or English words into German, Russian or Japanese answers?</h3>
 <p>The cause is not settled; what the benchmark gives is how often. Unchanged Qwen4-35B-A3B (Unsloth UD-IQ4_XS, llama.cpp) has 89 of 180 answers with a foreign character or word (<a href="#row-qwen4-stock-standard">main board</a>).</p>
 <h3>Is it the quantization (Q8 vs Q4) or the engine (llama.cpp vs Strata)?</h3>
@@ -386,7 +386,7 @@ non-CJK languages, Chinese output broken at the damping it uses); the row is on 
 </div>
 </section>
 <footer>Built 2026-12-10 by <code>leaderboard/build_site.py</code> from <code>leaderboard.json</code>
-(langleak-bench 0.3.1, eval/leaderboard.py). Apache-2.0 · baguvics ·
+(langleak-bench 0.3.2, eval/leaderboard.py). Apache-2.0 · baguvics ·
 <a href="https://huggingface.co/spaces/Baguvics/langleak-leaderboard">mirror on Hugging Face</a> · <a href="https://doi.org/10.5281/zenodo.25027455">DOI 10.5281/zenodo.25027455</a></footer>
 </main>
 <script>

@@ -4,7 +4,7 @@ title: "langleak-bench: a benchmark for language leaks in the answers of multili
 type: software
 authors:
   - name: "baguvics"
-version: "0.3.1"
+version: "0.3.2"
 date-released: "2026-12-10"
 doi: 10.5281/zenodo.25027455
 identifiers:

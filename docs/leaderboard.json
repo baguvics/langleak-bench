@@ -1,5 +1,5 @@
 {
- "generated_by": "langleak-bench 0.3.1, eval/leaderboard.py",
+ "generated_by": "langleak-bench 0.3.2, eval/leaderboard.py",
  "shared_tier": "ranked",
  "order_by": "words",
  "column_names": {

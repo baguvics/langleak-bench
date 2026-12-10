@@ -25,7 +25,10 @@ Also runs under pytest. What is checked:
   - --parallel 4 gives the same file as 1 at a time (order aside), continues a run, and is faster;
   - a request that fails makes the run partial (not a smaller tier); the same command then asks only it;
   - score --tier quick of a ranked file scores 90 answers;
-  - stamp 2 only with LANGLEAK_STAMP=2.
+  - stamp 2 only with LANGLEAK_STAMP=2;
+  - submit: needs the .meta.json of check (or runs check), refuses a file changed after check, asks or needs
+    --yes, opens one pull request with the two files and the description (a stand-in for huggingface.co), sends
+    the token only in the header, and without a token writes the description and prints the browser route.
 """
 import json
 import os
@@ -77,7 +80,7 @@ def cli(args, cwd, **env):
     e = dict(os.environ, **env)
     if not INSTALLED:
         e["PYTHONPATH"] = REPO + os.pathsep + e.get("PYTHONPATH", "")
-    r = subprocess.run(cmd + args, cwd=cwd, capture_output=True, env=e)
+    r = subprocess.run(cmd + args, cwd=cwd, capture_output=True, env=e, stdin=subprocess.DEVNULL)
     r.out = r.stdout.decode("utf8", "replace")
     r.err = r.stderr.decode("utf8", "replace")
     return r
@@ -472,6 +475,18 @@ def test_stamp_switch():
         assert two["parts"]["score"] == one["detector"]
 
 
+def test_stamp1_versions_kept():
+    """A stamp-1 row of every version since 0.2.0 counts as asked the same way (a version bump drops none)."""
+    if INSTALLED:
+        return
+    sys.path.insert(0, REPO)
+    from langleak_bench import stamp   # puts eval/ on the path as well
+    import benchver
+    p = benchver.sha256(os.path.join(REPO, "eval", "prompts.json"))
+    for v in ("0.2.0", "0.3.0", "0.3.1", stamp.__version__):
+        assert stamp.request_of({"version": v, "prompts": p}) == stamp.stamp()["request"], v
+
+
 def test_check_takes_earlier_versions():
     """check of 0.3.1 takes a published 0.2.0 file (same requests; scored here with this detector, said in a note)
     and a stamp-2 file, and refuses a 0.1.0 file (other token limits) and a file with another request hash."""
@@ -569,6 +584,100 @@ def test_units():
     rep = C.report_with_parse_check([row])
     assert "| v | 0/1 |" in rep and "does not parse" in rep, rep[-600:]
     assert detect.check_control(row)[0] is True   # the detector's own check is put back
+
+
+class FakeHF:
+    """A stand-in for the two endpoints of huggingface.co that submit uses; records every request."""
+    def __init__(self, mode="regular"):
+        import http.server, threading
+        calls, self.calls = [], None
+        self.calls = calls
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_POST(self):
+                body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+                calls.append({"path": self.path, "headers": dict(self.headers), "body": body})
+                if "/preupload/" in self.path:
+                    files = json.loads(body)["files"]
+                    out = {"files": [{"path": f["path"], "uploadMode": mode, "shouldIgnore": False} for f in files]}
+                else:
+                    out = {"pullRequestUrl": "https://hf.example/datasets/x/discussions/7", "commitOid": "abc"}
+                data = json.dumps(out).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+        self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        self.url = f"http://127.0.0.1:{self.server.server_address[1]}"
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def close(self):
+        self.server.shutdown()
+        self.server.server_close()
+
+
+def test_submit():
+    import base64
+    with tempfile.TemporaryDirectory() as tmp:
+        with Mock() as m:
+            r = cli(["--base-url", m.url, "--pause", "0", "--name", "sub", "--no-tools"], tmp)
+            assert r.returncode == 0, r.err[-800:]
+        assert "langleak-bench submit" in r.out, r.out[-600:]
+        folder = os.path.join(tmp, "langleak-results", "sub")
+        path = os.path.join(folder, "sub.jsonl")
+        hf = FakeHF()
+        no_token = dict(HF_TOKEN="", HUGGING_FACE_HUB_TOKEN="", HF_HOME=os.path.join(tmp, "hfhome"),
+                        HF_TOKEN_PATH=os.path.join(tmp, "none"), LANGLEAK_HF_ENDPOINT=hf.url)
+        with_token = dict(no_token, HF_TOKEN="secret-test-token")
+        try:
+            r = cli(["submit", folder], tmp, **with_token)
+            assert r.returncode != 0 and ".meta.json is missing" in r.err, r.err[-600:]
+            r = cli(["submit", folder, "--model", "mock", "--server", "mock", "--no-tools", "--dry-run"], tmp, **with_token)
+            assert r.returncode == 0 and "dry run: nothing sent" in r.out, r.out[-800:] + r.err[-800:]
+            assert "submissions/sub/sub.jsonl" in r.out and "submissions/sub/sub.meta.json" in r.out
+            assert not hf.calls
+            r = cli(["submit", folder], tmp, **with_token)            # no terminal and no --yes
+            # nothing is sent: "add --yes" without a terminal; on Windows NUL counts as one and gives "no answer"
+            assert r.returncode != 0 and ("--yes" in r.err or "nothing sent" in r.err) and not hf.calls, r.err[-400:]
+            r = cli(["submit", folder, "--yes"], tmp, **with_token)
+            assert r.returncode == 0 and "discussions/7" in r.out, r.out[-600:] + r.err[-600:]
+            assert "secret-test-token" not in r.out + r.err
+            assert [c["path"].split("?")[0].rsplit("/", 2)[-2] for c in hf.calls] == ["preupload", "commit"], hf.calls
+            pre, commit = hf.calls
+            assert "create_pr=1" in pre["path"] and pre["headers"]["Content-Type"] == "application/json"
+            assert commit["headers"]["Content-Type"] == "application/x-ndjson"
+            assert "--- description of the pull request ---" in r.out
+            assert "create_pr=1" in commit["path"] and "/api/datasets/Baguvics/langleak-bench-results/" in commit["path"]
+            assert commit["headers"]["Authorization"] == "Bearer secret-test-token"
+            assert commit["headers"]["User-Agent"].startswith("langleak-bench/")
+            lines = [json.loads(x) for x in commit["body"].decode("utf8").splitlines()]
+            assert lines[0]["key"] == "header" and "mock" in lines[0]["value"]["summary"]
+            assert "180 answers" in lines[0]["value"]["description"] or "/ 180" in lines[0]["value"]["description"]
+            sent = {x["value"]["path"]: base64.b64decode(x["value"]["content"]) for x in lines[1:]}
+            assert sent["submissions/sub/sub.jsonl"] == open(path, "rb").read()
+            assert sent["submissions/sub/sub.meta.json"] == open(os.path.join(folder, "sub.meta.json"), "rb").read()
+            n = len(hf.calls)
+            r = cli(["submit", folder, "--yes"], tmp, **no_token)     # no token: the browser route
+            assert r.returncode == 0 and "upload/main" in r.out and len(hf.calls) == n, r.out[-600:]
+            assert os.path.exists(os.path.join(folder, "sub.submit.md"))
+            with open(path, "a", encoding="utf8") as f:               # changed after check
+                f.write("\n")
+            r = cli(["submit", folder, "--yes"], tmp, **with_token)
+            assert r.returncode != 0 and "changed after check" in r.err and len(hf.calls) == n, r.err[-400:]
+        finally:
+            hf.close()
+        hf2 = FakeHF(mode="lfs")
+        try:
+            r = cli(["submit", folder, "--model", "mock", "--server", "mock", "--no-tools", "--yes"], tmp,
+                    **dict(with_token, LANGLEAK_HF_ENDPOINT=hf2.url))
+            assert r.returncode != 0 and "large-file" in r.err and len(hf2.calls) == 1, r.err[-400:]
+        finally:
+            hf2.close()
 
 
 def main():

@@ -90,18 +90,18 @@ main prompt set; their numbers on held-out prompts are on the
    uvx langleak-bench --base-url http://127.0.0.1:8080 --tier ranked
    ```
 
-2. Check the file and write its description:
+2. Send it:
 
    ```
-   uvx langleak-bench check langleak-results/<name>/<name>.jsonl --model "Some-Model-8B, Q4_K_M" --server "llama.cpp b1234" --files "<weights file>=<sha256>"
+   uvx langleak-bench submit langleak-results/<name> --model "Some-Model-8B, Q4_K_M" --server "llama.cpp b1234" --files "<weights file>=<sha256>"
    ```
 
-   Read the `runs` part of the `.meta.json` before sending it: it is published as it is.
+   It runs `check`, shows the two files and the description, asks, and opens a pull request here that adds
+   `submissions/<name>/<name>.jsonl` and `.meta.json`. It needs a Hugging Face token with write access (`HF_TOKEN`
+   or `hf auth login`); without one it prints how to open the same pull request in the browser. Read the `runs`
+   part of the `.meta.json` before you say yes: it is published as it is.
 
-3. Open a pull request on this dataset that adds `results/<model>/<name>.jsonl`, `results/<model>/<name>.meta.json`
-   and one entry in `results/leaderboard_rows.json` (model, family, parameters, weights, quant, engine, thinking,
-   sampling).
-
+We move the files to `results/<model>/`, add the row to `results/leaderboard_rows.json` and rebuild the leaderboard.
 A pull request is merged when its files pass `langleak-bench check` again on our side, with the same version of the
 benchmark, and the leaderboard is rebuilt from the answers. Not accepted: quick-tier runs, answers edited after
 generation, files with requests left out, results from other prompts under the names of these. Hosted APIs are

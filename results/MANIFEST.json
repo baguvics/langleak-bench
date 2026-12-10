@@ -1,5 +1,5 @@
 {
- "bench_version": "0.3.1",
+ "bench_version": "0.3.2",
  "stamp2": {
   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521",
   "score": "2be5cca117ce7cf476fdaa18e406b91a72200a9a251cb15fb14b44c3b4c5f45f"
@@ -14,6 +14,10 @@
    "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
   "0.3.1": {
+   "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "0.3.2": {
    "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
    "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   }

@@ -10,8 +10,13 @@ somebody typed.
 
 ```
 uvx langleak-bench --base-url http://127.0.0.1:8080 --tier ranked
-uvx langleak-bench check langleak-results/<name>/<name>.jsonl --model "Some-Model-8B, Q4_K_M" --server "llama.cpp b1234"
+uvx langleak-bench submit langleak-results/<name> --model "Some-Model-8B, Q4_K_M" --server "llama.cpp b1234"
 ```
+
+`submit` does steps 3 and 4 below in one go: it runs `check` with the same options (`--fix`, `--files`, `--notes`,
+`--no-tools`), shows the two files and the description, asks, and opens the pull request (see step 4). To check
+first and send later: `langleak-bench check <file> --model ... --server ...`, read the `.meta.json`, then
+`langleak-bench submit <folder>` without `--model` and `--server`.
 
 - The ranked tier (two seeds, 242 requests) is the least a submission needs; `--tier full` (six seeds) is welcome.
   A quick run is for a first look and is not accepted: `check` asks for two repeats per prompt. A quick run can be
@@ -160,7 +165,17 @@ to send. Nothing else is cleaned for you, so look for a user name, a machine nam
 
 ## 4. Send
 
-Open a pull request that adds two files:
+**With the command.** `langleak-bench submit langleak-results/<name>` opens a pull request on the
+[results dataset](https://huggingface.co/datasets/Baguvics/langleak-bench-results) that adds
+`submissions/<name>/<name>.jsonl` and `submissions/<name>/<name>.meta.json`, with the model, the server, the numbers
+and the warnings of `check` in its description. It refuses a file that changed after `check`, and it asks before it
+sends (`--yes` without a terminal, `--dry-run` to send nothing). It needs a Hugging Face token with write access:
+`HF_TOKEN`, or the one `hf auth login` stored; the token goes only into the header of the request to huggingface.co.
+Without a token it writes the description to `<name>.submit.md` and prints the browser route: the upload page of
+the dataset, the two files under `submissions/<name>/`, "Open as a pull request". We then score the row again from
+its answers, move it to `results/` and add it to the leaderboard.
+
+**By hand, on GitHub.** Open a pull request on this repository that adds two files:
 
 ```
 results/<model-folder>/<name>.jsonl

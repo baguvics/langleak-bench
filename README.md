@@ -32,7 +32,7 @@ uvx langleak-bench --base-url http://127.0.0.1:8080 --quick
 It asks the quick tier, scores it and prints a short block to share:
 
 ```
-langleak-bench 0.3.0  quick (90 answers, 1 seed)   model: my-model
+langleak-bench 0.3.2  quick (90 answers, 1 seed)   model: my-model
   script-level or broken       4 / 90   (1.2-11.0%)
   + foreign words              9 / 90   (4.7-18.1%)
   thread rule                 12 / 90   (7.1-22.1%)
@@ -55,6 +55,20 @@ per column, controls by group, per language) and the detector's full report.
 
 The tiers nest: the seed of a request depends only on the prompt and the repeat, so `--tier ranked` after a quick
 run in the same folder asks only the 121 requests of seed 2.
+
+### Put the row on the leaderboard
+
+```
+uvx langleak-bench --base-url http://127.0.0.1:8080 --tier ranked
+uvx langleak-bench submit langleak-results/<name> --model "Some-Model-8B, Q4_K_M" --server "llama.cpp b1234"
+```
+
+`submit` runs `check` on the file, shows the two files and the description that would go out, asks, and opens a pull
+request on the [results dataset](https://huggingface.co/datasets/Baguvics/langleak-bench-results). It needs a Hugging
+Face token with write access (`HF_TOKEN`, or `hf auth login`); without one it writes the description to a file and
+prints how to open the same pull request in the browser. `--dry-run` shows everything and sends nothing. The row is
+scored again from its answers before it goes on the [leaderboard](https://baguvics.github.io/langleak-bench/); the
+rules are in [SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md).
 
 **Quick means fewer requests, not a fixed time.** The time depends on the model's size, the hardware, the length of
 the answers and whether the model thinks. The command times its first requests and prints the expected time; above
@@ -83,12 +97,14 @@ for the ranked tier. With thinking on the same tier can take several times as lo
 - `--model` where the server lists several models, `--key-env NAME` for a hosted API (the key is read from that
   environment variable and written nowhere), `--no-tools` for a model without tool calls, `--langs ru,de` for a
   partial run (marked partial, never ranked). `langleak-bench --help` lists the rest.
-- `langleak-bench run`, `langleak-bench score <folder>` and `langleak-bench check <file> --model ... --server ...`
-  do one step each; `check` is the submission check of [SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md).
+- `langleak-bench run`, `langleak-bench score <folder>`, `langleak-bench check <file> --model ... --server ...` and
+  `langleak-bench submit <folder>` do one step each; `check` is the submission check of
+  [SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md), `submit` sends a checked row.
 - Without uv: `pip install langleak-bench`, then the same command without `uvx`. From a clone of this repository:
   `python -m langleak_bench ...`.
 - The run file writes a loopback or private host as `local` and the proxy address of a rented GPU server (RunPod,
-  trycloudflare, ngrok) as "rented server (address removed)". Nothing is sent anywhere but to the server you name.
+  trycloudflare, ngrok) as "rented server (address removed)". Nothing is sent anywhere but to the server you name,
+  except by `submit`, which sends the two files it names to huggingface.co after you say yes (or give `--yes`).
 <!-- package: end -->
 
 ### From a clone, without installing anything
@@ -238,8 +254,8 @@ Numbers below are of the ranked tier (180 answers, 15 languages, thinking off, c
 
 Run your model behind any OpenAI-compatible server (llama.cpp, Ollama, LM Studio, vLLM, Strata) and call
 `uvx langleak-bench --base-url http://127.0.0.1:8080 --tier ranked`. It prints a block you can share;
-[SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md) says how to put the row on the
-leaderboard.
+`langleak-bench submit langleak-results/<name> --model "..." --server "..."` then opens a pull request with the row
+([SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md)).
 
 ### Why does Qwen4 put Chinese characters or English words into German, Russian or Japanese answers?
 
@@ -398,6 +414,16 @@ One thing changed inside 0.1.0: since 2026-12-08 the table step counts a control
 if its Python parses (`eval/code_check.py`). The prompts, the seeds and the detector are the same, so the stamp and
 every leak number are unchanged, and the published answers were counted again from their text. Control counts
 printed before that date are not comparable with those printed now.
+
+### Version 0.3.2
+
+- `langleak-bench submit <folder>` sends a checked row: it runs `check` (or takes the `.meta.json` that `check`
+  wrote for the file as it is now), shows what would go out, asks, and opens a pull request on the results dataset
+  with the answer file and its description. Standard library only; the Hugging Face token goes only into the
+  header of the two requests. Without a token it prints the browser route. Nothing changes in the prompts, the
+  requests or the detector: stamp-2 rows are the same as in 0.3.1, and stamp-1 rows of 0.3.1 are taken as
+  before.
+- After a run the command prints how the row gets onto the leaderboard.
 
 ### Version 0.3.1
 

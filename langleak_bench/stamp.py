@@ -19,7 +19,7 @@ earlier rows "not comparable". Stamp 2 leaves out the version number and the cod
             common_words.txt (the same files as stamp 1)
 
 Two rows with equal request hashes were asked the same way. eval/check_submission.py takes a file whose request
-hash is this installation's and scores it here; a stamp-1 row of 0.2.0, 0.3.0 or this version counts with the
+hash is this installation's and scores it here; a stamp-1 row of 0.2.0, 0.3.0, 0.3.1 or this version counts with the
 request hash of this installation when its prompts hash is this one (results/MANIFEST.json lists the mapping).
 """
 import hashlib
@@ -40,7 +40,7 @@ def _h(obj):
 # Versions whose stamp-1 rows were asked exactly as stamp 2 describes when their prompts hash is this one: the same
 # seed rule and the same request body for the same options (tests/test_cli.py compares the bodies with those of
 # eval/run_any.py). 0.1.0 had other token limits, so its prompts hash differs and its rows map to nothing.
-STAMP1_SAME_REQUEST = ("0.2.0", "0.3.0", __version__)
+STAMP1_SAME_REQUEST = tuple(dict.fromkeys(("0.2.0", "0.3.0", "0.3.1", __version__)))
 
 
 def enabled():

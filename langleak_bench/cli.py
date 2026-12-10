@@ -5,6 +5,8 @@
   langleak-bench run   --base-url URL [options]                    # only ask
   langleak-bench score langleak-results/my-model [--tier quick]    # only score: summary.json, REPORT.md, the block
   langleak-bench check langleak-results/my-model/my-model.jsonl --model "..." --server "..."   # before submitting
+  langleak-bench submit langleak-results/my-model --model "..." --server "..."  # check, then a pull request on the
+                                                                   # results dataset (asks before it sends)
 
 Tiers are seeds over all 90 prompts of the main set, and they nest: quick = seed 1 (90 answers and 31 controls),
 ranked = seeds 1 and 2 (242 requests), full = six seeds (726). A bigger tier after a smaller one in the same
@@ -547,13 +549,16 @@ def main(argv=None):
     utf8_console()
     servers.user_agent(__version__)
     argv = list(sys.argv[1:] if argv is None else argv)
-    sub = argv[0] if argv and argv[0] in ("run", "score", "check") else None
+    sub = argv[0] if argv and argv[0] in ("run", "score", "check", "submit") else None
     if sub:
         argv = argv[1:]
     if sub == "check":
         import check_submission
         sys.argv = ["langleak-bench check"] + argv
         return check_submission.main()
+    if sub == "submit":
+        from langleak_bench import submit
+        return submit.main(argv)
     if sub == "score":
         ap = argparse.ArgumentParser(prog="langleak-bench score", description="Score a result file: summary.json, "
                                      "REPORT.md and the short block.")
@@ -575,8 +580,28 @@ def main(argv=None):
         return 0
     if stopped:
         return 1
-    score(path, a.tier, a.no_tools)
+    summ, _ = score(path, a.tier, a.no_tools)
+    print(next_step(path, summ))
     return 0
+
+
+def next_step(path, summ):
+    """The line after the block: how this run becomes a leaderboard row."""
+    folder = os.path.dirname(path)
+    try:
+        folder = os.path.relpath(folder)
+    except ValueError:   # Windows: another drive than the current folder
+        pass
+    if " " in folder:
+        folder = f'"{folder}"'
+    line = f'  langleak-bench submit {folder} --model "Model, quant" --server "server and version"'
+    if summ.get("seeds", 0) < TIER_SEEDS["ranked"]:
+        return "for the leaderboard: the same command with --tier ranked (asks only what is missing), then\n" + line
+    if not summ.get("complete", True):
+        return ("for the leaderboard: this file is partial; run the same command again (without --langs) until "
+                "nothing is missing, then\n" + line)
+    return ("to put this row on the leaderboard:\n" + line + "\n  (it checks the file, shows what goes out and asks "
+            "before it opens a pull request on the results dataset)")
 
 
 if __name__ == "__main__":

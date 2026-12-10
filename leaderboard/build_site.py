@@ -34,7 +34,7 @@ LPF = "https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA"
 DOI = "10.5281/zenodo.25027455"  # concept DOI on Zenodo: every version, resolves to the latest
 DOI_URL = "https://doi.org/" + DOI
 COMMAND = "uvx langleak-bench --base-url http://127.0.0.1:8080 --tier ranked"
-CHECK = 'uvx langleak-bench check langleak-results/<name>/<name>.jsonl --model "Some-Model-8B, Q4_K_M" --server "llama.cpp b1234"'
+SUBMIT = 'uvx langleak-bench submit langleak-results/<name> --model "Some-Model-8B, Q4_K_M" --server "llama.cpp b1234"'
 EXAMPLE = ("Die Atmosphäre enthält viele kleine Moleküle,主要是 Stickstoff und Sauerstoff.",
            "A German answer of the unchanged Qwen4-35B-A3B, with a Chinese phrase in the middle "
            "(row “stock, standard sampling” below).")
@@ -192,7 +192,8 @@ def faq(d):
     q.append(("How do I measure language mixing in my own model?",
               f"Run your model behind any OpenAI-compatible server (llama.cpp, Ollama, LM Studio, vLLM, Strata) and call "
               f"<code>{E(COMMAND)}</code>. The ranked tier scores 180 answers in 15 languages with thinking off and prints "
-              f'a block you can share; <a href="{REPO}/blob/main/SUBMITTING.md">SUBMITTING.md</a> says how to send the row.'))
+              f'a block you can share; <code>langleak-bench submit</code> then opens a pull request with the row '
+              f'(<a href="{REPO}/blob/main/SUBMITTING.md">SUBMITTING.md</a>).'))
     if d.have("qwen4-stock-standard"):
         q.append(("Why does Qwen4 put Chinese characters or English words into German, Russian or Japanese answers?",
                   f"The cause is not settled; what the benchmark gives is how often. Unchanged Qwen4-35B-A3B (Unsloth "
@@ -495,10 +496,10 @@ def page(d, today, hero_size=(1920, 1934)):
 <h2>Add your model</h2>
 <p>Start any OpenAI-compatible server (llama.cpp, vLLM, LM Studio, Ollama, Strata) with thinking off, then:</p>
 <pre><code>{E(COMMAND)}
-{E(CHECK)}</code></pre>
-<p>About 240 requests: 15 languages × 6 prompts × 2 seeds, plus 62 controls. Open a pull request on the
-<a href="{DATASET}">results dataset</a> with the <code>.jsonl</code> and the <code>.meta.json</code> that
-<code>check</code> writes; every row is scored again from its answers. Details:
+{E(SUBMIT)}</code></pre>
+<p>About 240 requests: 15 languages × 6 prompts × 2 seeds, plus 62 controls. <code>submit</code> checks the file,
+shows what goes out, asks, and opens a pull request on the <a href="{DATASET}">results dataset</a> (a Hugging Face
+token with write access; without one it prints the browser route). Every row is scored again from its answers. Details:
 <a href="{REPO}/blob/main/SUBMITTING.md">SUBMITTING.md</a>.</p>
 </div>
 <figure>
@@ -639,9 +640,9 @@ def space_card(d):
         lines.append("| " + " | ".join(c.replace("|", "/") for c in cells) + " |")
     lines += ["", "(dev): development row, the detector's rules were tuned on this model; not ranked. Cells: answers "
               "flagged / answers · share (95% range).", "",
-              "## Add your model", "", "```", COMMAND, CHECK, "```", "",
-              f"Then a pull request on the [results dataset]({DATASET}) with the `.jsonl` and the `.meta.json` that "
-              f"`check` writes ([SUBMITTING.md]({REPO}/blob/main/SUBMITTING.md)).", "",
+              "## Add your model", "", "```", COMMAND, SUBMIT, "```", "",
+              f"`submit` checks the file, shows what goes out, asks, and opens a pull request on the "
+              f"[results dataset]({DATASET}) ([SUBMITTING.md]({REPO}/blob/main/SUBMITTING.md)).", "",
               "## Cite", "",
               f"DOI [{DOI}]({DOI_URL}) (Zenodo, resolves to the latest version) or "
               f"[CITATION.cff]({REPO}/blob/main/CITATION.cff).", ""]
