@@ -31,6 +31,8 @@ DATASET = "https://huggingface.co/datasets/Baguvics/langleak-bench-results"
 SPACE = "https://huggingface.co/spaces/Baguvics/langleak-leaderboard"
 FIX_REPO = "https://github.com/baguvics/qwen4-langleak-fix"
 LPF = "https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA"
+DOI = "10.5281/zenodo.25027455"  # concept DOI on Zenodo: every version, resolves to the latest
+DOI_URL = "https://doi.org/" + DOI
 COMMAND = "uvx langleak-bench --base-url http://127.0.0.1:8080 --tier ranked"
 CHECK = 'uvx langleak-bench check langleak-results/<name>/<name>.jsonl --model "Some-Model-8B, Q4_K_M" --server "llama.cpp b1234"'
 EXAMPLE = ("Die Atmosphäre enthält viele kleine Moleküle,主要是 Stickstoff und Sauerstoff.",
@@ -232,16 +234,22 @@ def faq(d):
             text += "; development rows, whose answers were used to tune the detector: " + ", ".join(dev)
         q.append(("Do other models do it too?", E(text) + ' (<a href="#main">main board</a>).'))
     fx = []
+    if d.have("qwen4-fix-v1"):
+        fx.append(f"{d.k('qwen4-fix-v1')} of 180 loaded with --lora")
     if d.have("qwen4-merged-v1-f16"):
         fx.append(f"{d.k('qwen4-merged-v1-f16')} of 180 merged into an F16 GGUF")
     if d.have("qwen4-fix-v1+lpf32"):
         fx.append(f'{d.k("qwen4-fix-v1+lpf32")} of 180 loaded together with <a href="{LPF}">LPFchan\'s LoRA</a>')
     if fx:
         q.append(("How do I fix it for Qwen4?",
-                  "A small adapter brings it to " + ", and to ".join(fx) + f'; leaks become rare, not zero. Files and '
+                  "A small adapter brings it to " + ", ".join(fx[:-1]) + (", and " if len(fx) > 1 else "") + fx[-1] + f'; leaks become rare, not zero. Files and '
                   f'limits: <a href="{FIX_REPO}">qwen4-langleak-fix</a>. The adapter was picked on this prompt set; its '
                   f'numbers on held-out prompts are on the <a href="{REPO}/blob/main/results/qwen4-35b-a3b/README.md">'
                   f"Qwen4 results page</a>."))
+    q.append(("How do I cite the benchmark or its results?",
+              f'With the DOI <a href="{DOI_URL}">{DOI}</a> (Zenodo; it resolves to the latest version, each release '
+              f'has its own) or <a href="{REPO}/blob/main/CITATION.cff">CITATION.cff</a>. A row is cited by its id on '
+              f"this page and its answer file in the results dataset."))
     return q
 
 
@@ -272,7 +280,8 @@ def llms_txt(d):
               f"- [Qwen4-35B-A3B results]({REPO}/blob/main/results/qwen4-35b-a3b/README.md): all tables, fixes, sampling, method",
               f"- [SUBMITTING.md]({REPO}/blob/main/SUBMITTING.md): how to send a result",
               "- [PyPI package](https://pypi.org/project/langleak-bench/): `uvx langleak-bench`",
-              f"- [Results dataset]({DATASET}): the answer files of every row", "",
+              f"- [Results dataset]({DATASET}): the answer files of every row",
+              f"- [Zenodo DOI {DOI}]({DOI_URL}): the archived releases, for citation", "",
               "## Fix for Qwen4", "",
               f"- [qwen4-langleak-fix]({FIX_REPO}): adapter recipe, script_guard sampler for llama.cpp, tools/merge_gguf.py",
               "- [Qwen4-35B-A3B-langleak-fix-LoRA](https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-LoRA): the adapter, loaded in llama.cpp with --lora",
@@ -402,22 +411,27 @@ def parallel_note(d):
     return "\n".join(out)
 
 
+def package_version():
+    """The released version of the package (the VERSION file), not the newest bench version of the rows."""
+    with open(os.path.join(ROOT, "VERSION"), encoding="utf8") as f:
+        return f.read().strip()
+
+
 def json_ld(d, today):
-    versions = sorted({r["bench_version"] for r in d.lb["rows"]})
     app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "langleak-bench",
            "description": "Benchmark that counts how often a language model puts foreign words or characters into "
                           "answers in 15 languages; one command against any OpenAI-compatible server.",
            "applicationCategory": "DeveloperApplication", "operatingSystem": "OS Independent",
-           "softwareVersion": versions[-1], "license": "https://www.apache.org/licenses/LICENSE-2.0",
-           "url": PAGES_URL, "downloadUrl": "https://pypi.org/project/langleak-bench/",
-           "sameAs": [REPO, "https://pypi.org/project/langleak-bench/"],
+           "softwareVersion": package_version(), "license": "https://www.apache.org/licenses/LICENSE-2.0",
+           "url": PAGES_URL, "downloadUrl": "https://pypi.org/project/langleak-bench/", "identifier": DOI_URL,
+           "sameAs": [REPO, "https://pypi.org/project/langleak-bench/", DOI_URL],
            "author": {"@type": "Person", "name": "baguvics", "url": "https://github.com/baguvics"},
            "keywords": "language confusion, language mixing, code-switching, multilingual LLM benchmark, Qwen4 Chinese "
                        "characters, llama.cpp, Ollama, LM Studio"}
     ds = {"@context": "https://schema.org", "@type": "Dataset", "name": "langleak-bench results",
           "description": "Leaderboard of language leaks in LLM answers: one row per configuration (model, weights, quant, "
                          "engine, sampling, drafter), 180 answers in 15 languages per row, with every answer file.",
-          "url": PAGES_URL, "sameAs": [DATASET, REPO],
+          "url": PAGES_URL, "sameAs": [DATASET, SPACE, REPO], "citation": DOI_URL,
           "license": ["https://www.apache.org/licenses/LICENSE-2.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
           "creator": {"@type": "Person", "name": "baguvics", "url": "https://github.com/baguvics"},
           "inLanguage": ["ru", "uk", "de", "fr", "es", "hu", "el", "ar", "he", "hi", "th", "ko", "ja", "zh-Hans", "zh-Hant"],
@@ -574,17 +588,26 @@ are read answer by answer. See <a href="{REPO}#the-detector-rules-and-limits">th
 <ul>
 <li><a href="{DATASET}">Results dataset</a>: every answer file behind this page;
 <a href="leaderboard.json">leaderboard.json</a>, <a href="leaderboard.csv">leaderboard.csv</a></li>
-<li><a href="{REPO}">langleak-bench on GitHub</a>: prompts, detector, scoring; <a href="https://pypi.org/project/langleak-bench/">PyPI</a></li>
+<li><a href="{REPO}">langleak-bench on GitHub</a>: prompts, detector, scoring; <a href="https://pypi.org/project/langleak-bench/">PyPI</a>;
+cite as <a href="{DOI_URL}">DOI {DOI}</a></li>
 <li><a href="{FIX_REPO}">qwen4-langleak-fix</a>: adapter recipe, script_guard sampler, merge script;
 <a href="https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-LoRA">LoRA</a>,
 <a href="https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-GGUF">merged GGUF</a></li>
 </ul>
+<h2>Used by</h2>
+<ul>
+<li><a href="https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF">kataguru, Qwen4-35B-A3B No-CJK-Bleed</a>
+and five sibling builds: their model cards cite langleak-bench for the scope of the build (no Han characters in 12
+non-CJK languages, Chinese output broken at the damping it uses); the row is on the <a href="#fixes">Fixes</a> tab.</li>
+</ul>
+<p>Used the benchmark in a model card, a paper or a fix? Open an issue or a pull request on
+<a href="{REPO}">GitHub</a> and it goes here.</p>
 </div>
 </section>""")
 
     s.append(f"""<footer>Built {today} by <code>leaderboard/build_site.py</code> from <code>leaderboard.json</code>
 ({E(lb['generated_by'])}). Apache-2.0 · baguvics ·
-<a href="{SPACE}">mirror on Hugging Face</a></footer>
+<a href="{SPACE}">mirror on Hugging Face</a> · <a href="{DOI_URL}">DOI {DOI}</a></footer>
 </main>
 <script>{JS}</script>
 </body>
@@ -618,7 +641,10 @@ def space_card(d):
               "flagged / answers · share (95% range).", "",
               "## Add your model", "", "```", COMMAND, CHECK, "```", "",
               f"Then a pull request on the [results dataset]({DATASET}) with the `.jsonl` and the `.meta.json` that "
-              f"`check` writes ([SUBMITTING.md]({REPO}/blob/main/SUBMITTING.md)).", ""]
+              f"`check` writes ([SUBMITTING.md]({REPO}/blob/main/SUBMITTING.md)).", "",
+              "## Cite", "",
+              f"DOI [{DOI}]({DOI_URL}) (Zenodo, resolves to the latest version) or "
+              f"[CITATION.cff]({REPO}/blob/main/CITATION.cff).", ""]
     return "\n".join(lines)
 
 

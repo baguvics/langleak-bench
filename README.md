@@ -1,9 +1,21 @@
 # langleak-bench: a benchmark for language leaks in multilingual answers
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25027455.svg)](https://doi.org/10.5281/zenodo.25027455)
+[![PyPI](https://img.shields.io/pypi/v/langleak-bench)](https://pypi.org/project/langleak-bench/)
+
 Measures how often a model that answers in Russian, Greek or Thai drops Chinese characters or English words into
-the text. Example from the first model measured (German answer, unchanged model):
+the text (language confusion, language mixing, code-switching). **[Leaderboard](https://baguvics.github.io/langleak-bench/)**:
+11 models and the fixes, engines, quants, sampling settings and drafters of Qwen4, 180 answers per row, every answer
+published. Example from the first model measured (German answer, unchanged model):
 
 > Die Atmosphäre enthält viele kleine Moleküle,主要是 Stickstoff und Sauerstoff.
+
+**Part of langleak:** [leaderboard](https://baguvics.github.io/langleak-bench/) ·
+[`uvx langleak-bench`](https://pypi.org/project/langleak-bench/) ·
+[results dataset](https://huggingface.co/datasets/Baguvics/langleak-bench-results) ·
+[Qwen4 fix](https://github.com/baguvics/qwen4-langleak-fix) ·
+[adapter](https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-LoRA) ·
+[merged GGUF](https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-GGUF)
 
 ## Quick start
 
@@ -119,7 +131,7 @@ before parsing
 
 **Before you trust a number:** a rate errs in both directions: the detector misses some leaks (estimated recall
 about 0.8 in the audit of 0.1.0) and counts some names and deliberate quotations, which is why rows under 5% are
-read one by one; one model family has been measured and two more are development rows; the labels were checked
+read one by one; eleven models have been measured, one of them in depth, and two of the eleven are development rows; the labels were checked
 by an AI assistant, not by native speakers; the author also ships two of the measured fixes. [Status and limits](#status) ·
 [Results for Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#the-short-version)
 
@@ -134,10 +146,11 @@ and every answer behind every published number.
 
 ## Status
 
-- **One model has been measured so far**: [Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md), with the public fixes
-  for it. Two more models are [development rows](#results-across-models): the rules of 0.2.0 were revised on
-  their answers, so their numbers are not independent.
-- **The detector's rules were shaped by that model's failures** (the counting rules of its issue thread). Other
+- **Eleven models are on the [leaderboard](https://baguvics.github.io/langleak-bench/)**, each in one reference
+  configuration. [Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md)
+  is measured in depth, with the public fixes for it. Two of the eleven are [development rows](#results-across-models):
+  the rules of 0.2.0 were revised on their answers, so their numbers are not independent.
+- **The detector's rules were shaped by the failures of Qwen4-35B-A3B** (the counting rules of its issue thread). Other
   models may fail in ways the rules count poorly or not at all.
 - **English inside a text in Latin script is a lower bound.** It is found with a short list of English function
   words; a wrong word in the right script (German in a Hungarian text) is not found at all. The list of common
@@ -165,11 +178,11 @@ and every answer behind every published number.
 
 ### What is next
 
-- more models than Qwen4;
+- more models, and rows from other engines (vLLM, transformers) next to the GGUF rows;
 - a real dictionary for English words inside text in Latin script (today a short word list, a lower bound);
 - a hidden part of the prompt set that no fix is tuned on, the author's own included;
 - a quick mode: minutes, not tens of minutes per variant (today `--quick` is a smoke test, its numbers do not compare);
-- a leaderboard page and a viewer for the individual leaks;
+- a viewer for the individual leaks;
 - more languages, each with a checked detector;
 - long-context prompts: documents and long dialogues.
 
@@ -215,6 +228,54 @@ A cell with two counts is "flagged / confirmed": the row's thread-rule rate is u
   row was run with the server arguments listed on its page, the development rows with a plain `llama-server`.
   The chat template of the Gemma file has no tool calls, so it was run with `--no-tools` and its tool controls
   are not counted.
+
+## FAQ
+
+Numbers below are of the ranked tier (180 answers, 15 languages, thinking off, column "plus foreign words") as of
+2026-12-10; the [leaderboard's FAQ](https://baguvics.github.io/langleak-bench/#faq) is rebuilt with every row.
+
+### How do I measure language mixing in my own model?
+
+Run your model behind any OpenAI-compatible server (llama.cpp, Ollama, LM Studio, vLLM, Strata) and call
+`uvx langleak-bench --base-url http://127.0.0.1:8080 --tier ranked`. It prints a block you can share;
+[SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md) says how to put the row on the
+leaderboard.
+
+### Why does Qwen4 put Chinese characters or English words into German, Russian or Japanese answers?
+
+The cause is not settled; what the benchmark gives is how often. Unchanged Qwen4-35B-A3B (Unsloth UD-IQ4_XS,
+llama.cpp) has 89 of 180 answers with a foreign character or word.
+
+### Is it the quantization (Q8 vs Q4) or the engine (llama.cpp vs Strata)?
+
+Neither removes it: the official BF16 weights have 84 of 180 and Q8_0 has 83 (both on another llama.cpp build),
+UD-IQ4_XS has 89, and the same UD-IQ4_XS file on Strata has 94. The quants also differ in their second file (the
+n-gram table), so the quant ladder is not yet a clean quant effect
+([quant ladder](https://baguvics.github.io/langleak-bench/#quants)).
+
+### Is it the sampling settings or the speculative drafter (MTP, DFlash)?
+
+No. With standard sampling only (temperature 0.7, top-p 0.8) the unchanged model has 89 of 180, the same as with
+the llama.cpp fields. Over six seeds (540 answers) it has 250 without a drafter, 265 with the native MTP head and
+247 with the DFlash2 drafter, no significant difference.
+
+### Do other models do it too?
+
+Less often in what has been measured so far: between 9 and 38 of 180 for the eight other ranked models; the two
+development rows have 7 and 12 ([main board](https://baguvics.github.io/langleak-bench/#main)).
+
+### How do I fix it for Qwen4?
+
+A small adapter ([qwen4-langleak-fix](https://github.com/baguvics/qwen4-langleak-fix), by the author of this
+benchmark) brings it to 32 of 180 loaded with `--lora`, 27 merged into an F16 GGUF, and 7 loaded together with
+[LPFchan's LoRA](https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA); leaks become rare, not zero.
+The adapter was picked on this prompt set; its numbers on held-out prompts are on the
+[Qwen4 page](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md). The other public
+fixes are on the [Fixes tab](https://baguvics.github.io/langleak-bench/#fixes).
+
+### How do I cite it?
+
+DOI [10.5281/zenodo.25027455](https://doi.org/10.5281/zenodo.25027455); see [Licence and citation](#licence-and-citation).
 
 ## What it measures
 
@@ -489,6 +550,15 @@ A second, independent metric is available for cross-checking: `eval/score_lcb.py
 word-level pass rates of the Language Confusion Benchmark (Marchisio et al., EMNLP 2024) on the same answers. It
 needs a checkout of that benchmark and fastText.
 
+## Used by
+
+- **kataguru, Qwen4-35B-A3B No-CJK-Bleed** ([model card](https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF)
+  and five sibling builds): cites langleak-bench for the scope of the build: no Han characters in 12 non-CJK
+  languages, and Chinese output broken at the damping it uses. Its measured row is on the
+  [Fixes tab](https://baguvics.github.io/langleak-bench/#fixes).
+
+Used the benchmark in a model card, a paper or a fix? Open an issue or a pull request and it goes here.
+
 ## Credits
 
 - The counting rules follow the reports in [QwenLM/Qwen4#15](https://github.com/QwenLM/Qwen4/issues/15); the
@@ -509,5 +579,19 @@ needs a checkout of that benchmark and fastText.
 Apache-2.0, see [LICENSE](https://github.com/baguvics/langleak-bench/blob/main/LICENSE), with two exceptions that carry their own licence: `common_words.txt` (derived
 from FrequencyWords, CC-BY-SA-4.0; its header names the source and the revision) and the text in
 `results/reference/` (Wikipedia, CC BY-SA 4.0; the README there names the articles and their revisions).
-[NOTICE.md](https://github.com/baguvics/langleak-bench/blob/main/NOTICE.md) lists both with source, changes and licence. To cite:
-[CITATION.cff](https://github.com/baguvics/langleak-bench/blob/main/CITATION.cff).
+[NOTICE.md](https://github.com/baguvics/langleak-bench/blob/main/NOTICE.md) lists both with source, changes and licence.
+
+To cite, use the concept DOI [10.5281/zenodo.25027455](https://doi.org/10.5281/zenodo.25027455) (it resolves to the
+latest version; each release has its own DOI on Zenodo) or
+[CITATION.cff](https://github.com/baguvics/langleak-bench/blob/main/CITATION.cff):
+
+```bibtex
+@software{langleak_bench,
+  author    = {baguvics},
+  title     = {langleak-bench: a benchmark for language leaks in the answers of multilingual language models},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25027455},
+  url       = {https://doi.org/10.5281/zenodo.25027455}
+}
+```

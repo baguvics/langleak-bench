@@ -62,13 +62,15 @@ footer{margin-top:3rem;font-size:.88rem;color:var(--ink2)}
  "description": "Benchmark that counts how often a language model puts foreign words or characters into answers in 15 languages; one command against any OpenAI-compatible server.",
  "applicationCategory": "DeveloperApplication",
  "operatingSystem": "OS Independent",
- "softwareVersion": "0.3.0",
+ "softwareVersion": "0.3.1",
  "license": "https://www.apache.org/licenses/LICENSE-2.0",
  "url": "https://baguvics.github.io/langleak-bench/",
  "downloadUrl": "https://pypi.org/project/langleak-bench/",
+ "identifier": "https://doi.org/10.5281/zenodo.25027455",
  "sameAs": [
   "https://github.com/baguvics/langleak-bench",
-  "https://pypi.org/project/langleak-bench/"
+  "https://pypi.org/project/langleak-bench/",
+  "https://doi.org/10.5281/zenodo.25027455"
  ],
  "author": {
   "@type": "Person",
@@ -87,8 +89,10 @@ footer{margin-top:3rem;font-size:.88rem;color:var(--ink2)}
  "url": "https://baguvics.github.io/langleak-bench/",
  "sameAs": [
   "https://huggingface.co/datasets/Baguvics/langleak-bench-results",
+  "https://huggingface.co/spaces/Baguvics/langleak-leaderboard",
   "https://github.com/baguvics/langleak-bench"
  ],
+ "citation": "https://doi.org/10.5281/zenodo.25027455",
  "license": [
   "https://www.apache.org/licenses/LICENSE-2.0",
   "https://creativecommons.org/licenses/by-sa/4.0/"
@@ -339,7 +343,9 @@ cell is a rough number.</p>
 <h3>Do other models do it too?</h3>
 <p>Less often in what has been measured so far, of 180 answers: Llama 4 Scout 17B-16E Instruct (IQ4_XS) 9, Qwen3.8-27B (UD-IQ4_XS) 11, Qwen3.6-35B-A3B (UD-IQ4_XS) 11, Gemma 4 26B-A4B it (UD-IQ4_XS) 17, Mistral Small 4 119B (2603) (UD-IQ4_XS) 22, Gemma 4 31B it (IQ4_XS) 24, Mistral Small 3.2 24B (2506) (IQ4_XS) 26, Ministral 3 14B (2512) (IQ4_XS) 38; development rows, whose answers were used to tune the detector: Gemma 3 12B it QAT 7, Qwen3-4B-Instruct-2507 12 (<a href="#main">main board</a>).</p>
 <h3>How do I fix it for Qwen4?</h3>
-<p>A small adapter brings it to 27 of 180 merged into an F16 GGUF, and to 7 of 180 loaded together with <a href="https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA">LPFchan's LoRA</a>; leaks become rare, not zero. Files and limits: <a href="https://github.com/baguvics/qwen4-langleak-fix">qwen4-langleak-fix</a>. The adapter was picked on this prompt set; its numbers on held-out prompts are on the <a href="https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md">Qwen4 results page</a>.</p>
+<p>A small adapter brings it to 32 of 180 loaded with --lora, 27 of 180 merged into an F16 GGUF, and 7 of 180 loaded together with <a href="https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA">LPFchan's LoRA</a>; leaks become rare, not zero. Files and limits: <a href="https://github.com/baguvics/qwen4-langleak-fix">qwen4-langleak-fix</a>. The adapter was picked on this prompt set; its numbers on held-out prompts are on the <a href="https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md">Qwen4 results page</a>.</p>
+<h3>How do I cite the benchmark or its results?</h3>
+<p>With the DOI <a href="https://doi.org/10.5281/zenodo.25027455">10.5281/zenodo.25027455</a> (Zenodo; it resolves to the latest version, each release has its own) or <a href="https://github.com/baguvics/langleak-bench/blob/main/CITATION.cff">CITATION.cff</a>. A row is cited by its id on this page and its answer file in the results dataset.</p>
 </div>
 </section>
 <section class="tab" id="method">
@@ -363,16 +369,25 @@ are read answer by answer. See <a href="https://github.com/baguvics/langleak-ben
 <ul>
 <li><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results">Results dataset</a>: every answer file behind this page;
 <a href="leaderboard.json">leaderboard.json</a>, <a href="leaderboard.csv">leaderboard.csv</a></li>
-<li><a href="https://github.com/baguvics/langleak-bench">langleak-bench on GitHub</a>: prompts, detector, scoring; <a href="https://pypi.org/project/langleak-bench/">PyPI</a></li>
+<li><a href="https://github.com/baguvics/langleak-bench">langleak-bench on GitHub</a>: prompts, detector, scoring; <a href="https://pypi.org/project/langleak-bench/">PyPI</a>;
+cite as <a href="https://doi.org/10.5281/zenodo.25027455">DOI 10.5281/zenodo.25027455</a></li>
 <li><a href="https://github.com/baguvics/qwen4-langleak-fix">qwen4-langleak-fix</a>: adapter recipe, script_guard sampler, merge script;
 <a href="https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-LoRA">LoRA</a>,
 <a href="https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-GGUF">merged GGUF</a></li>
 </ul>
+<h2>Used by</h2>
+<ul>
+<li><a href="https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF">kataguru, Qwen4-35B-A3B No-CJK-Bleed</a>
+and five sibling builds: their model cards cite langleak-bench for the scope of the build (no Han characters in 12
+non-CJK languages, Chinese output broken at the damping it uses); the row is on the <a href="#fixes">Fixes</a> tab.</li>
+</ul>
+<p>Used the benchmark in a model card, a paper or a fix? Open an issue or a pull request on
+<a href="https://github.com/baguvics/langleak-bench">GitHub</a> and it goes here.</p>
 </div>
 </section>
 <footer>Built 2026-12-10 by <code>leaderboard/build_site.py</code> from <code>leaderboard.json</code>
 (langleak-bench 0.3.1, eval/leaderboard.py). Apache-2.0 · baguvics ·
-<a href="https://huggingface.co/spaces/Baguvics/langleak-leaderboard">mirror on Hugging Face</a></footer>
+<a href="https://huggingface.co/spaces/Baguvics/langleak-leaderboard">mirror on Hugging Face</a> · <a href="https://doi.org/10.5281/zenodo.25027455">DOI 10.5281/zenodo.25027455</a></footer>
 </main>
 <script>
 document.documentElement.classList.add('js');
