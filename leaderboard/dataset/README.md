@@ -67,7 +67,7 @@ fields are described at the top of `leaderboard_rows.json`; the row format of th
   quant effect.
 - **Other models**, unchanged, thinking off: Qwen3.8-27B, Qwen3.6-35B-A3B, Gemma 4 26B-A4B, Gemma 4 31B (also asked
   four requests at a time, kept off the boards), Mistral Small 4 119B, Mistral Small 3.2 24B and Ministral 3 14B.
-  Llama 4 Scout is registered but on no board: its server failed the 12 tool requests, so the file is not complete.
+  Llama 4 Scout: the server could not parse its tool calls (HTTP 500 on the 12 tool requests); since 0.3.1 those controls are n/a.
 - **Qwen3-4B-Instruct-2507** and **Gemma 3 12B it QAT**: *development rows*. The detector's rules were tuned while
   reading these two models' answers, so they are shown without a rank and are not independent measurements.
 

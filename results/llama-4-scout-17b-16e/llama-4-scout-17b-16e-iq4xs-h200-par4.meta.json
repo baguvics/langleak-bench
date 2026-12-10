@@ -1,0 +1,65 @@
+{
+ "name": "llama-4-scout-17b-16e-iq4xs-h200-par4",
+ "model": "Llama 4 Scout 17B-16E Instruct IQ4_XS",
+ "fix": "none",
+ "server": "llama.cpp upstream b13119",
+ "sampling": "t07",
+ "repeats_per_prompt": 2,
+ "rows": 242,
+ "answers": 180,
+ "controls": 62,
+ "no_tools": false,
+ "tools_unparsed": 12,
+ "files": {},
+ "notes": "",
+ "result_sha256": "63c82ebb9e3adff75bd4f880dcfccd3c739ba2fb252f373793fb5efd37182011",
+ "bench_version": "0.3.1",
+ "prompts": {
+  "prompts.json": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d"
+ },
+ "detector": {
+  "eval/detect.py": "c2b575017441ccb54b1266121f58e21520aabd3ecf5f462f03c49667f2ccceb2",
+  "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
+  "han_forms.txt": "86367b8d083cad7a596108369c7ec70505331d500b7c20351a9f2071afeb05d7",
+  "eval/code_check.py": "1b471119ebbdfef217345d830d407320d05d4d4bec7fe4e8c31f1007df6489bd",
+  "common_words.txt": "b5586df6deafe45339626b91a8d85475af06ea1778ed77a388d6cadc8f6d6c04"
+ },
+ "runner": {
+  "eval/run_any.py": "0851f92c099d188f4ac32ddfbb5db7f59874dce22bab1d2da71a203cbc6da9cc",
+  "eval/run_eval.py": "cdb48c8f9e6c555d94dea7e645b94ec402ce230d2d495f2d0c46f405fa4c6e85",
+  "eval/variants.json": "6a3647533fbdce71d058c99917b294ced5db5f2d7245ffb925544ed8d51322ee"
+ },
+ "scores": {
+  "leak_or_broken": 10,
+  "strict": 9,
+  "broken": 0,
+  "cut_by_limit": 0,
+  "controls": {
+   "code": {
+    "passed": 10,
+    "counted": 10,
+    "not_applicable": 0
+   },
+   "language": {
+    "passed": 22,
+    "counted": 30,
+    "not_applicable": 0
+   },
+   "names": {
+    "passed": 9,
+    "counted": 10,
+    "not_applicable": 0
+   },
+   "tools": {
+    "passed": 0,
+    "counted": 0,
+    "not_applicable": 12
+   }
+  }
+ },
+ "warnings": [
+  "tool controls n/a: the server could not parse the model's tool calls (12 requests answered with HTTP 5xx about the tool-call format); not counted as answered or as a leak. Another chat template, parser or server build may take them",
+  "made with version 0.3.0, the same requests as this version; its detector differed and the rows are scored here with the detector of 0.3.1"
+ ],
+ "runs": null
+}
