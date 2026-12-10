@@ -112,7 +112,11 @@ def score_row(entry, base, models, P, prompts_path):
     summ = S.summarise(path, P, prompts_path, SHARED_TIER, no_tools, runs)
     row["file"] = entry["file"].replace("\\", "/")
     row["sha256"] = sha256(path)
-    row["bench_version"] = summ["bench_version"]
+    # a stamp-2 row carries no version number: the version of the command that ran it (run record), else of check
+    row["bench_version"] = (summ["bench_version"] or
+                            next((r.get("tool", "").split()[-1] for r in reversed(runs or []) if isinstance(r, dict)
+                                  and str(r.get("tool", "")).startswith("langleak-bench ")), None) or
+                            (meta or {}).get("bench_version") or "stamp 2")
     row["stamp"] = summ["stamp"]
     row["same_benchmark"] = summ["same_benchmark"]
     row["comparable"] = summ["same_benchmark"] in COMPARABLE and summ["complete"] and summ["set"] == "main15"

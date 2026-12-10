@@ -104,7 +104,9 @@ def main():
     assert ids("engines") == ["qwen4-merged-v1-f16", "qwen4-stock-llama-6s", "qwen4-strata-merged-v1-q8",
                               "qwen4-strata-stock"], ids("engines")
     assert ids("quants") == ["qwen4-bf16-h200", "qwen4-iq2m", "qwen4-iq3s", "qwen4-q5km", "qwen4-q8_0-a40",
-                             "qwen4-stock-llama-6s", "qwen4-stock-nospec"], ids("quants")
+                             "qwen4-stock-llama-6s", "qwen4-stock-nospec",
+                             # Strata at two quants since the outside row (UD-Q4_K_M) joined UD-IQ4_XS
+                             "qwen4-strata-stock", "qwen4-strata-udq4km-ext"], ids("quants")
     # rank ranges: a row whose range lies wholly below another's ranks before it, overlapping rows share ranks
     fx = {b["id"]: b for b in lb["boards"]["fixes"]["Qwen4-35B-A3B"]}
     assert sorted(i for i in fx if rows[i]["weights"] == "official") == ["qwen4-stock-llama-6s", "qwen4-strata-stock"]

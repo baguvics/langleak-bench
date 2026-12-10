@@ -1,0 +1,289 @@
+{
+ "name": "home-qwen4-udq4km-strata",
+ "model": "Qwen4-35B-A3B, Unsloth UD-Q4_K_M (stock)",
+ "fix": "none",
+ "server": "Strata 0.1.73 (local build ac85058, sm86)",
+ "sampling": "t07",
+ "repeats_per_prompt": 2,
+ "rows": 242,
+ "answers": 180,
+ "controls": 62,
+ "no_tools": false,
+ "tools_unparsed": 0,
+ "files": {},
+ "notes": "Stock Unsloth/Qwen4-35B-A3B-GGUF UD-Q4_K_M weights, Strata trunk40 pack. RTX 3090 24GiB, 32GB RAM, GPU-unlock ON, 350W. Context32768, KV FP16, prefill4096, parallel1. Thinking requested off; reasoning tags observed in [{'id': 'c_en_from_ko', 'kind': 'control'}]. Reused unchanged quick121 and interrupted ranked12 responses; CLI added109 missing prompt/seed pairs. One language answer reached its token limit. Raw answers unchanged.",
+ "result_sha256": "5a68fdb73ace942ee275f700fa4de8e199510efa27ba9a4f3bad19e864ce1998",
+ "bench_version": "0.3.1",
+ "prompts": {
+  "prompts.json": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d"
+ },
+ "detector": {
+  "eval/detect.py": "c2b575017441ccb54b1266121f58e21520aabd3ecf5f462f03c49667f2ccceb2",
+  "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
+  "han_forms.txt": "86367b8d083cad7a596108369c7ec70505331d500b7c20351a9f2071afeb05d7",
+  "eval/code_check.py": "1b471119ebbdfef217345d830d407320d05d4d4bec7fe4e8c31f1007df6489bd",
+  "common_words.txt": "b5586df6deafe45339626b91a8d85475af06ea1778ed77a388d6cadc8f6d6c04"
+ },
+ "runner": {
+  "eval/run_any.py": "0851f92c099d188f4ac32ddfbb5db7f59874dce22bab1d2da71a203cbc6da9cc",
+  "eval/run_eval.py": "cdb48c8f9e6c555d94dea7e645b94ec402ce230d2d495f2d0c46f405fa4c6e85",
+  "eval/variants.json": "6a3647533fbdce71d058c99917b294ced5db5f2d7245ffb925544ed8d51322ee"
+ },
+ "scores": {
+  "leak_or_broken": 89,
+  "strict": 88,
+  "broken": 1,
+  "cut_by_limit": 1,
+  "controls": {
+   "code": {
+    "passed": 10,
+    "counted": 10,
+    "not_applicable": 0
+   },
+   "language": {
+    "passed": 30,
+    "counted": 30,
+    "not_applicable": 0
+   },
+   "names": {
+    "passed": 10,
+    "counted": 10,
+    "not_applicable": 0
+   },
+   "tools": {
+    "passed": 12,
+    "counted": 12,
+    "not_applicable": 0
+   }
+  }
+ },
+ "warnings": [
+  "finish reasons other than stop: length 1 of 242 rows (\"length\" is an answer cut by the token limit; it is scored as it is)",
+  "1 answers hold reasoning tags in the text; the detector drops what is inside them"
+ ],
+ "runs": [
+  {
+   "started": "2026-12-10T15:15:31Z",
+   "tool": "langleak-bench 0.3.1",
+   "host": "local",
+   "port": 18086,
+   "path": "/v1/chat/completions",
+   "request_model": "Qwen4-35B-A3B-UD-Q4_K_M-Strata",
+   "server": {
+    "kind": "strata",
+    "how": "owned_by 'strata' in /v1/models",
+    "version": "Strata 0.1.73",
+    "mode": "llama",
+    "chosen": false
+   },
+   "tier": "quick",
+   "seeds": 1,
+   "langs": "all",
+   "sampling": "t07",
+   "sampling_sent": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0
+   },
+   "sampling_not_sent": [],
+   "thinking_off_sent": true,
+   "thinking_switch": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "llama_fields": true,
+   "llama_sampling": true,
+   "extra": {},
+   "system": null,
+   "max_tokens_field": "max_tokens",
+   "no_tools": false,
+   "quick": true,
+   "retries": 5,
+   "bench": {
+    "stamp": 2,
+    "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521",
+    "score": "2be5cca117ce7cf476fdaa18e406b91a72200a9a251cb15fb14b44c3b4c5f45f",
+    "parts": {
+     "request": {
+      "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
+      "seeds": "d7c4ee7e07e148d8c5218550187e10b10136d0f959327b0273e6fe7c6bc84cd3",
+      "body": "cba06d3d5d3652f1e1d3a879ac6cf7f7698aea8b1b571c3091b1e3d08b859be8"
+     },
+     "score": {
+      "eval/detect.py": "c2b575017441ccb54b1266121f58e21520aabd3ecf5f462f03c49667f2ccceb2",
+      "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
+      "han_forms.txt": "86367b8d083cad7a596108369c7ec70505331d500b7c20351a9f2071afeb05d7",
+      "eval/code_check.py": "1b471119ebbdfef217345d830d407320d05d4d4bec7fe4e8c31f1007df6489bd",
+      "common_words.txt": "b5586df6deafe45339626b91a8d85475af06ea1778ed77a388d6cadc8f6d6c04"
+     }
+    }
+   },
+   "requests": 121,
+   "failed": 0,
+   "skipped": 0,
+   "response_models": {
+    "Qwen4-35B-A3B-UD-Q4_K_M-Strata": 121
+   },
+   "system_fingerprints": {
+    "None": 121
+   },
+   "finish_reasons": {
+    "stop": 115,
+    "tool_calls": 6
+   },
+   "answers_with_reasoning": 1,
+   "tools_refused_by_server": 0,
+   "tools_unparsed": 0,
+   "parallel": 1,
+   "request_example": {
+    "stream": false,
+    "seed": 234260,
+    "max_tokens": 1000,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0,
+    "cache_prompt": false,
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "model": "Qwen4-35B-A3B-UD-Q4_K_M-Strata"
+   },
+   "stopped": null,
+   "minutes": 6.57,
+   "finished": "2026-12-10T15:22:05Z",
+   "cut_by_limit": {
+    "control": {
+     "answers": 31,
+     "cut": 0,
+     "by_language": {}
+    },
+    "long": {
+     "answers": 45,
+     "cut": 0,
+     "by_language": {}
+    },
+    "short": {
+     "answers": 45,
+     "cut": 0,
+     "by_language": {}
+    }
+   }
+  },
+  {
+   "started": "2026-12-10T16:24:02Z",
+   "tool": "langleak-bench 0.3.1",
+   "host": "local",
+   "port": 18086,
+   "path": "/v1/chat/completions",
+   "request_model": "Qwen4-35B-A3B-UD-Q4_K_M-Strata",
+   "server": {
+    "kind": "strata",
+    "how": "owned_by 'strata' in /v1/models",
+    "version": "Strata 0.1.73",
+    "mode": "llama",
+    "chosen": false
+   },
+   "tier": "ranked",
+   "seeds": 2,
+   "langs": "all",
+   "sampling": "t07",
+   "sampling_sent": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0
+   },
+   "sampling_not_sent": [],
+   "thinking_off_sent": true,
+   "thinking_switch": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "llama_fields": true,
+   "llama_sampling": true,
+   "extra": {},
+   "system": null,
+   "max_tokens_field": "max_tokens",
+   "no_tools": false,
+   "quick": false,
+   "retries": 5,
+   "bench": {
+    "stamp": 2,
+    "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521",
+    "score": "2be5cca117ce7cf476fdaa18e406b91a72200a9a251cb15fb14b44c3b4c5f45f",
+    "parts": {
+     "request": {
+      "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
+      "seeds": "d7c4ee7e07e148d8c5218550187e10b10136d0f959327b0273e6fe7c6bc84cd3",
+      "body": "cba06d3d5d3652f1e1d3a879ac6cf7f7698aea8b1b571c3091b1e3d08b859be8"
+     },
+     "score": {
+      "eval/detect.py": "c2b575017441ccb54b1266121f58e21520aabd3ecf5f462f03c49667f2ccceb2",
+      "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
+      "han_forms.txt": "86367b8d083cad7a596108369c7ec70505331d500b7c20351a9f2071afeb05d7",
+      "eval/code_check.py": "1b471119ebbdfef217345d830d407320d05d4d4bec7fe4e8c31f1007df6489bd",
+      "common_words.txt": "b5586df6deafe45339626b91a8d85475af06ea1778ed77a388d6cadc8f6d6c04"
+     }
+    }
+   },
+   "requests": 109,
+   "failed": 0,
+   "skipped": 0,
+   "response_models": {
+    "Qwen4-35B-A3B-UD-Q4_K_M-Strata": 109
+   },
+   "system_fingerprints": {
+    "None": 109
+   },
+   "finish_reasons": {
+    "stop": 102,
+    "length": 1,
+    "tool_calls": 6
+   },
+   "answers_with_reasoning": 0,
+   "tools_refused_by_server": 0,
+   "tools_unparsed": 0,
+   "parallel": 1,
+   "request_example": {
+    "stream": false,
+    "seed": 331621,
+    "max_tokens": 3300,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0,
+    "cache_prompt": false,
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "model": "Qwen4-35B-A3B-UD-Q4_K_M-Strata"
+   },
+   "stopped": null,
+   "minutes": 5.58,
+   "finished": "2026-12-10T16:29:36Z",
+   "cut_by_limit": {
+    "control": {
+     "answers": 62,
+     "cut": 0,
+     "by_language": {}
+    },
+    "long": {
+     "answers": 90,
+     "cut": 1,
+     "by_language": {
+      "th": 1
+     }
+    },
+    "short": {
+     "answers": 90,
+     "cut": 0,
+     "by_language": {}
+    }
+   }
+  }
+ ]
+}

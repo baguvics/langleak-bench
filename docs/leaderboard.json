@@ -296,6 +296,14 @@
     {
      "id": "qwen4-q5km",
      "group": 0
+    },
+    {
+     "id": "qwen4-strata-stock",
+     "group": 1
+    },
+    {
+     "id": "qwen4-strata-udq4km-ext",
+     "group": 1
     }
    ]
   },
@@ -2982,6 +2990,196 @@
    },
    "full": null,
    "base_quant": "UD-IQ4_XS"
+  },
+  {
+   "family": "Qwen4",
+   "params_total_b": 35,
+   "params_active_b": 3,
+   "quant": "UD-Q4_K_M",
+   "weights_source": "unsloth/Qwen4-35B-A3B-GGUF",
+   "drafter": "not recorded",
+   "engine_build": "0.1.73, local build, RTX 3090, outside user",
+   "id": "qwen4-strata-udq4km-ext",
+   "file": "qwen4-35b-a3b/external-2026-12-10/home-qwen4-udq4km-strata.jsonl",
+   "model": "Qwen4-35B-A3B",
+   "config": "stock",
+   "weights": "official",
+   "fix": null,
+   "engine": "Strata",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "note": "sent by an outside user: the first row not measured by the author; run in three parts, the run record holds two",
+   "chart_note": "outside user",
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": false,
+   "hidden": false,
+   "on_boards": true,
+   "parallel": 1,
+   "sha256": "5a68fdb73ace942ee275f700fa4de8e199510efa27ba9a4f3bad19e864ce1998",
+   "bench_version": "0.3.1",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "strata",
+   "engine_version": "Strata 0.1.73",
+   "thinking_recorded": "on",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 66,
+      "n": 180,
+      "lo": 0.2962,
+      "hi": 0.4416
+     },
+     "words": {
+      "k": 89,
+      "n": 180,
+      "lo": 0.4193,
+      "hi": 0.5698
+     },
+     "thread": {
+      "k": 89,
+      "n": 180,
+      "lo": 0.4193,
+      "hi": 0.5698
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 30,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 12,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 62,
+    "controls_n": 62,
+    "controls_na": 0,
+    "cut": 1,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 4,
+      "words": 5,
+      "thread": 5
+     },
+     "de": {
+      "n": 12,
+      "script": 2,
+      "words": 2,
+      "thread": 2
+     },
+     "el": {
+      "n": 12,
+      "script": 11,
+      "words": 12,
+      "thread": 12
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "he": {
+      "n": 12,
+      "script": 4,
+      "words": 6,
+      "thread": 6
+     },
+     "hi": {
+      "n": 12,
+      "script": 3,
+      "words": 4,
+      "thread": 4
+     },
+     "hu": {
+      "n": 12,
+      "script": 1,
+      "words": 4,
+      "thread": 4
+     },
+     "ja": {
+      "n": 12,
+      "script": 5,
+      "words": 10,
+      "thread": 10
+     },
+     "ko": {
+      "n": 12,
+      "script": 10,
+      "words": 11,
+      "thread": 11
+     },
+     "ru": {
+      "n": 12,
+      "script": 5,
+      "words": 8,
+      "thread": 8
+     },
+     "th": {
+      "n": 12,
+      "script": 9,
+      "words": 9,
+      "thread": 9
+     },
+     "uk": {
+      "n": 12,
+      "script": 2,
+      "words": 5,
+      "thread": 5
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 10,
+      "words": 10,
+      "thread": 10
+     }
+    },
+    "per_1k_words": 19.41
+   },
+   "full": null,
+   "base_quant": "UD-Q4_K_M"
   },
   {
    "family": "Qwen4",

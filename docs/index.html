@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>langleak-bench leaderboard: language mixing (Chinese characters, English words) in LLM answers</title>
-<meta name="description" content="How often does a model put foreign words or characters into answers in 15 languages? Leaderboard of 11 models and 39 configurations (quant, engine, sampling, drafter, fixes); one command against llama.cpp, Ollama, LM Studio or vLLM; every answer published.">
+<meta name="description" content="How often does a model put foreign words or characters into answers in 15 languages? Leaderboard of 11 models and 40 configurations (quant, engine, sampling, drafter, fixes); one command against llama.cpp, Ollama, LM Studio or vLLM; every answer published.">
 <link rel="canonical" href="https://baguvics.github.io/langleak-bench/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%232370cd'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="langleak-bench: language mixing in LLM answers, measured">
-<meta property="og:description" content="How often does a model put foreign words or characters into answers in 15 languages? Leaderboard of 11 models and 39 configurations (quant, engine, sampling, drafter, fixes); one command against llama.cpp, Ollama, LM Studio or vLLM; every answer published.">
+<meta property="og:description" content="How often does a model put foreign words or characters into answers in 15 languages? Leaderboard of 11 models and 40 configurations (quant, engine, sampling, drafter, fixes); one command against llama.cpp, Ollama, LM Studio or vLLM; every answer published.">
 <meta property="og:url" content="https://baguvics.github.io/langleak-bench/">
 <meta property="og:image" content="https://baguvics.github.io/langleak-bench/hero-debates.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -164,7 +164,7 @@ token with write access; without one it prints the browser route). Every row is 
 <a href="https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md">SUBMITTING.md</a>.</p>
 </div>
 <figure>
-<a href="hero-debates.svg"><img src="hero-debates.png" width="1920" height="2641" alt="Chart: share of Qwen4-35B-A3B answers with a leak, 180 answers per row, compared across engine, sampling settings, speculative drafter, quantization and public fixes, and against other models."></a>
+<a href="hero-debates.svg"><img src="hero-debates.png" width="1920" height="2750" alt="Chart: share of Qwen4-35B-A3B answers with a leak, 180 answers per row, compared across engine, sampling settings, speculative drafter, quantization and public fixes, and against other models."></a>
 <figcaption>Is it the engine, the sampling, the drafter, the quant? Dots: measured share of answers with a leak; lines:
 95% range. <a href="hero-debates.svg">SVG</a> · <a href="hero-languages.png">by language</a></figcaption>
 </figure>
@@ -261,6 +261,8 @@ the detector's rules were tuned on this model; not ranked.</p>
 <tr id="row-qwen4-stock-llama-6s"><td data-v="Qwen4-35B-A3B">Qwen4-35B-A3B</td><td data-v="stock">stock</td><td data-v="UD-IQ4_XS">UD-IQ4_XS</td><td data-v="0.49444444444444446">89/180 · 49% (42–57)</td><td data-v="0.3333333333333333">60/180 · 33% (26–41)</td><td data-v="0.5">90/180 · 50% (42–58)</td><td data-v="0.9838709677419355">61/62</td><td data-v="llama.cpp (local build b13015)">llama.cpp (local build b13015)</td><td data-v="llama">+ top_k 20, min_p 0</td><td data-v="MTP, draft 1">MTP, draft 1</td><td data-v="6">6</td><td data-v=""></td></tr>
 <tr id="row-qwen4-stock-nospec"><td data-v="Qwen4-35B-A3B">Qwen4-35B-A3B</td><td data-v="stock">stock</td><td data-v="UD-IQ4_XS">UD-IQ4_XS</td><td data-v="0.4777777777777778">86/180 · 48% (40–55)</td><td data-v="0.35555555555555557">64/180 · 36% (29–43)</td><td data-v="0.48333333333333334">87/180 · 48% (41–56)</td><td data-v="1.0">62/62</td><td data-v="llama.cpp (local build b13015)">llama.cpp (local build b13015)</td><td data-v="llama">+ top_k 20, min_p 0</td><td data-v="none">none</td><td data-v="6">6</td><td data-v=""></td></tr>
 <tr id="row-qwen4-q5km"><td data-v="Qwen4-35B-A3B">Qwen4-35B-A3B</td><td data-v="stock">stock</td><td data-v="UD-Q5_K_M">UD-Q5_K_M</td><td data-v="0.45555555555555555">82/180 · 46% (38–53)</td><td data-v="0.3333333333333333">60/180 · 33% (26–41)</td><td data-v="0.45555555555555555">82/180 · 46% (38–53)</td><td data-v="1.0">62/62</td><td data-v="llama.cpp b13015-db7654fe6 (local build b13015)">llama.cpp b13015-db7654fe6 (local build b13015)</td><td data-v="llama">+ top_k 20, min_p 0</td><td data-v="MTP, draft 1">MTP, draft 1</td><td data-v="2">2</td><td data-v="loaded its own n-gram table (15.4 GB); the UD-IQ4_XS rows loaded the Q8_0 table (21.8 GB)">loaded its own n-gram table (15.4 GB); the UD-IQ4_XS rows loaded the Q8_0 table (21.8 GB)</td></tr>
+<tr id="row-qwen4-strata-stock"><td data-v="Qwen4-35B-A3B">Qwen4-35B-A3B</td><td data-v="stock">stock</td><td data-v="UD-IQ4_XS">UD-IQ4_XS</td><td data-v="0.5222222222222223">94/180 · 52% (45–60)</td><td data-v="0.37777777777777777">68/180 · 38% (31–45)</td><td data-v="0.5222222222222223">94/180 · 52% (45–60)</td><td data-v="1.0">62/62</td><td data-v="Strata 0.1.75.1 (local)">Strata 0.1.75.1 (local)</td><td data-v="llama">+ top_k 20, min_p 0</td><td data-v="not recorded">not recorded</td><td data-v="2">2</td><td data-v=""></td></tr>
+<tr id="row-qwen4-strata-udq4km-ext"><td data-v="Qwen4-35B-A3B">Qwen4-35B-A3B</td><td data-v="stock">stock</td><td data-v="UD-Q4_K_M">UD-Q4_K_M</td><td data-v="0.49444444444444446">89/180 · 49% (42–57)</td><td data-v="0.36666666666666664">66/180 · 37% (30–44)</td><td data-v="0.49444444444444446">89/180 · 49% (42–57)</td><td data-v="1.0">62/62</td><td data-v="Strata 0.1.73 (0.1.73, local build, RTX 3090, outside user)">Strata 0.1.73 (0.1.73, local build, RTX 3090, outside user)</td><td data-v="llama">+ top_k 20, min_p 0</td><td data-v="not recorded">not recorded</td><td data-v="2">2</td><td data-v="sent by an outside user: the first row not measured by the author; run in three parts, the run record holds two">sent by an outside user: the first row not measured by the author; run in three parts, the run record holds two</td></tr>
 </tbody></table></div>
 </section>
 <section class="tab" id="languages">
