@@ -1,0 +1,5 @@
+Benchmark 0.3.0, ranked tier (seeds 1-2 of the main set: 180 answers and 62 control requests), asked on 2026-12-10 with the command langleak-bench 0.3.0. Same model files as v020/ (UD-IQ4_XS, sha256 in each .meta.json). Each file passed langleak-bench check, which wrote the .meta.json next to it.
+stock-standard: the unchanged model on llama.cpp with standard fields only (temperature 0.7, top-p 0.8, thinking off), the sampling policy of ranked rows. The six-seed stock row of v020/main was asked with the llama.cpp fields top_k and min_p as well; its first two seeds give the same count in the second column (89 of 180).
+merged-v1.0: adapter v1.0 of qwen4-langleak-fix merged into the GGUF (touched tensors stored as F16), run on llama.cpp without --lora, llama.cpp sampling fields.
+strata-stock: the unchanged model on the Strata engine (a Strata pack built from the same GGUF), llama.cpp sampling fields.
+strata-q8m: adapter v1.0 merged with the touched tensors stored as Q8_0 (Strata cannot read F16 attention weights), packed for Strata. The server reports the stock model name for this pack. Its code controls are 9/10 in the meta file and in summary.json.

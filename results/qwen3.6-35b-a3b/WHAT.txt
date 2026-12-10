@@ -1,0 +1,1 @@
+Benchmark 0.3.0, ranked tier (seeds 1-2: 180 answers and 62 control requests), asked on 2026-12-10 on a local llama.cpp build b13015 (llama-server --fit on, no speculative decoding), llama.cpp sampling fields (top_k, min_p), thinking off. The file passed langleak-bench check, which wrote the .meta.json next to it.

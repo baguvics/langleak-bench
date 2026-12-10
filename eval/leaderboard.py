@@ -1,0 +1,317 @@
+"""Build the leaderboard: leaderboard.json and leaderboard.csv from the result files and results/leaderboard_rows.json.
+
+  python -X utf8 eval/leaderboard.py                       # results/ -> out/leaderboard/
+  python -X utf8 eval/leaderboard.py --rows DATASET/leaderboard_rows.json --out DIR
+
+A row is a configuration: model, weights (official, an adapter loaded at run time, an adapter merged into the
+weights, or weights modified by someone else), quant, engine, thinking, sampling, bench version and tier. The
+configuration comes from the rows file; every number comes from langleak_bench/summary.py (summarise(), which
+calls eval/tables.py score() and check_control()), so a number here is the number `langleak-bench score` prints for
+the same file and the same seeds. Nothing is scored here.
+
+The shared slice. Every row is scored at the ranked tier (seeds 1-2 of the main set: 180 answers and 62 control
+requests), whatever more the file holds, so all rows of a board are counted on the same requests. A file with six
+seeds also gets its full-tier numbers ("full"), shown as a precision column and never mixed into the ranks.
+
+Ranks are ranges. Rows are ordered by one column (--order-by, default the second, + foreign words, as in the table
+across models). Development rows (the detector's rules were tuned on them) are shown after the ranked rows, without a
+rank. The rank of a row is "a-b": a = 1 + the rows whose 95% range lies wholly below this row's range, b = the
+number of rows minus the rows whose range lies wholly above it. Rows whose ranges overlap share ranks. The ranges
+are the exact binomial ranges of summary.py, which take the answers as independent, so they are on the narrow side
+and the bands at least this wide.
+
+Boards (lists of row ids in leaderboard.json):
+  main       one row per model in its reference configuration: official weights, llama.cpp, thinking off;
+             standard sampling when there is such a row, else the llama.cpp sampling fields
+  fixes      per model: its stock rows and every adapter or merged row, each fix with the stock row of the same
+             engine and sampling next to it (field "stock_row")
+  engines    per model: the same weights and sampling on more than one engine (usual drafter only)
+  sampling   per model: one configuration with more than one sampling policy
+  drafters   per model: one configuration with more than one speculative-decoding setting
+  quants     per model: official weights on one engine at more than one quant
+Each comparison board varies one field and holds the others; its entries carry a group number.
+  variants   weights modified by someone else; the Space hides this board until it is switched on
+Rows that are not comparable with the current benchmark (another prompt set or detector, a partial run) are in
+"rows" with "comparable": false and on no board.
+"""
+import argparse
+import csv
+import hashlib
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, ROOT)
+from langleak_bench import summary as S  # noqa: E402  (puts eval/ on the path)
+
+COLUMNS = ("script", "words", "thread")
+COLUMN_NAMES = {"script": "script-level or broken", "words": "+ foreign words", "thread": "thread rule"}
+SHARED_TIER = "ranked"
+REFERENCE = {"weights": "official", "engine": "llama.cpp", "thinking": "off"}
+SAMPLING_PREFERENCE = ("standard", "llama")
+LANG_NAMES = {"ru": "Russian", "uk": "Ukrainian", "de": "German", "fr": "French", "es": "Spanish", "hu": "Hungarian",
+              "el": "Greek", "ar": "Arabic", "he": "Hebrew", "hi": "Hindi", "th": "Thai", "ko": "Korean",
+              "ja": "Japanese", "zh": "Chinese (Simplified)", "zh-Hant": "Chinese (Traditional)"}
+COMPARABLE = ("same", "same prompts and detector")
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def load_meta(path):
+    meta = os.path.splitext(path)[0] + ".meta.json"
+    if not os.path.exists(meta):
+        return None
+    with open(meta, encoding="utf8") as f:
+        return json.load(f)
+
+
+def counts(summ):
+    """The three columns, controls, cut answers and the rate per 1,000 words of one summary."""
+    cols = {}
+    for c in COLUMNS:
+        v = summ["columns"][c]
+        cols[c] = None if v is None else {"k": v["k"], "n": v["n"], "lo": v["range"][0], "hi": v["range"][1]}
+    ctl = {g: dict(v) for g, v in summ["controls"].items()}
+    cut = sum(v["cut"] for k, v in summ["cut"].items() if k != "control")
+    return {
+        "answers": summ["answers"],
+        "columns": cols,
+        "controls": ctl,
+        "controls_passed": sum(v["passed"] for v in ctl.values()),
+        "controls_n": sum(v["n"] for v in ctl.values()),
+        "controls_na": sum(v["na"] for v in ctl.values()),
+        "cut": cut,
+        "cut_controls": (summ["cut"].get("control") or {}).get("cut", 0),
+        "per_language": summ["per_language"],
+        "per_1k_words": summ["per_1k_words"],
+    }
+
+
+def score_row(entry, base, models, P, prompts_path):
+    path = os.path.normpath(os.path.join(base, entry["file"]))
+    meta = load_meta(path)
+    no_tools = bool(meta and meta.get("no_tools"))
+    runs = (meta or {}).get("runs")
+    row = dict(models.get(entry["model"], {}))
+    row.update({k: v for k, v in entry.items()})
+    row.setdefault("status", "ranked")
+    row.setdefault("picked_on_main_set", False)
+    row.setdefault("drafter", "not recorded")
+    row["drafter_default"] = row["drafter"] == models.get(entry["model"], {}).get("drafter")
+    row["hidden"] = row.get("weights") == "modified"
+    row["on_boards"] = entry.get("board", True)
+    row["parallel"] = ((runs or [{}])[-1] or {}).get("parallel") or None
+    summ = S.summarise(path, P, prompts_path, SHARED_TIER, no_tools, runs)
+    row["file"] = entry["file"].replace("\\", "/")
+    row["sha256"] = sha256(path)
+    row["bench_version"] = summ["bench_version"]
+    row["stamp"] = summ["stamp"]
+    row["same_benchmark"] = summ["same_benchmark"]
+    row["comparable"] = summ["same_benchmark"] in COMPARABLE and summ["complete"] and summ["set"] == "main15"
+    row["complete"] = summ["complete"]
+    row["seeds_in_file"] = summ["seeds_in_file"]
+    row["tier"] = S.tier_of(summ["seeds_in_file"])
+    row["no_tools"] = no_tools
+    row["server_recorded"] = (summ.get("server") or {}).get("kind")
+    row["engine_version"] = (summ.get("server") or {}).get("version") or row.get("engine_version")
+    row["thinking_recorded"] = summ["thinking"]["state"]
+    row["sampling_sent"] = summ["sampling_sent"]
+    row["ranked"] = counts(summ)
+    row["full"] = None
+    if summ["seeds_in_file"] >= S.TIERS["full"]:
+        row["full"] = counts(S.summarise(path, P, prompts_path, "full", no_tools, runs))
+    return row
+
+
+def rate(row, col, tier="ranked"):
+    c = row[tier]["columns"][col]
+    return c["k"] / c["n"] if c and c["n"] else float("nan")
+
+
+def rank_ranges(rows, col):
+    """Rows in order of the column (then the next columns) with their rank range "a-b" (see the module text).
+    Only rows with status "ranked" get a rank; development rows follow them in the same order with rank "" and are
+    not counted in anyone's rank."""
+    def key(r):
+        return tuple(rate(r, c) for c in COLUMNS[COLUMNS.index(col):] + COLUMNS[:COLUMNS.index(col)]) + (r["id"],)
+    ordered = sorted([r for r in rows if r.get("status", "ranked") == "ranked"], key=key)
+    out = []
+    for r in ordered:
+        lo, hi = r["ranked"]["columns"][col]["lo"], r["ranked"]["columns"][col]["hi"]
+        better = sum(1 for o in ordered if o is not r and o["ranked"]["columns"][col]["hi"] < lo)
+        worse = sum(1 for o in ordered if o is not r and o["ranked"]["columns"][col]["lo"] > hi)
+        a, b = 1 + better, len(ordered) - worse
+        out.append({"id": r["id"], "rank": f"{a}" if a == b else f"{a}-{b}", "rank_best": a, "rank_worst": b})
+    for r in sorted([r for r in rows if r.get("status", "ranked") != "ranked"], key=key):
+        out.append({"id": r["id"], "rank": "", "rank_best": None, "rank_worst": None})
+    return out
+
+
+def reference_row(rows):
+    """The reference configuration of one model, or None: the model's usual drafter before other drafter settings."""
+    cand = [r for r in rows if all(r.get(k) == v for k, v in REFERENCE.items())]
+    for s in SAMPLING_PREFERENCE:
+        pick = [r for r in cand if r.get("sampling") == s]
+        if pick:
+            return max(pick, key=lambda r: (r["drafter_default"], r["seeds_in_file"], r["id"]))
+    return None
+
+
+def engine_family(r):
+    return r["engine"].split(" ")[0]
+
+
+def vary(rows, dim, hold):
+    """Comparison boards: rows grouped by the fields in hold, groups kept where dim takes more than one value.
+    Each entry carries its group number, so a table can draw the groups apart."""
+    groups = {}
+    for r in rows:
+        groups.setdefault(tuple(str(r.get(h)) for h in hold), []).append(r)
+    out = []
+    for g in groups.values():
+        if len({str(dim(x)) for x in g}) > 1:
+            n = len({e["group"] for e in out})
+            out += [{"id": r["id"], "group": n} for r in sorted(g, key=lambda r: (str(dim(r)), r["id"]))]
+    return out
+
+
+def boards(rows, col):
+    shown = [r for r in rows if r["comparable"] and not r["hidden"] and r["on_boards"]]
+    by_model = {}
+    for r in shown:
+        by_model.setdefault(r["model"], []).append(r)
+    out = {"main": [], "fixes": {}, "engines": {}, "sampling": {}, "drafters": {}, "quants": {}, "variants": []}
+    refs = [reference_row(rs) for rs in by_model.values()]
+    out["main"] = rank_ranges([r for r in refs if r], col)
+    for model, rs in by_model.items():
+        stock = [r for r in rs if r["weights"] == "official"]
+        fixed = [r for r in rs if r["weights"] in ("lora", "merged")]
+        if fixed:
+            for r in fixed:
+                same = [s for s in stock if engine_family(s) == engine_family(r) and s["sampling"] == r["sampling"]]
+                r["stock_row"] = max(same, key=lambda s: (s["drafter_default"], s["seeds_in_file"]))["id"] if same else None
+            paired = {r["stock_row"] for r in fixed}   # the stock rows the fixes are compared with
+            out["fixes"][model] = rank_ranges([r for r in stock if r["id"] in paired] + fixed, col)
+        # one field varies, the others are held: engine (the merged fix counts as one configuration across engines
+        # even when an engine needs another storage type; rows with a non-default drafter are left out)
+        usual = [r for r in rs if r["drafter_default"] or r["drafter"] == "not recorded"]
+        for r in rs:   # the quant of the model file; a merged fix may store its own tensors in another type
+            r["base_quant"] = (r.get("quant") or "").split(" ")[0]
+        boards_of = {
+            "engines": vary(usual, engine_family, ("weights", "sampling", "base_quant")),
+            "sampling": vary(rs, lambda r: r["sampling"], ("weights", "fix", "engine", "drafter", "quant")),
+            "drafters": vary(rs, lambda r: r["drafter"], ("weights", "fix", "engine", "sampling", "quant")),
+            # the drafter is not held here: rented runs do not record it; the labels name it where it is known
+            # (a row without speculation stays in, so the ladder shows that setting next to the default drafter)
+            "quants": vary([r for r in stock if r in usual or r["drafter"] == "none"], lambda r: r["quant"],
+                           ("engine", "sampling")),
+        }
+        for name, entries in boards_of.items():
+            if entries:
+                out[name][model] = entries
+    out["variants"] = rank_ranges([r for r in rows if r["comparable"] and r["hidden"]], col)
+    return out
+
+
+def flat(row):
+    """One CSV line."""
+    rk = row["ranked"]
+    d = {k: row.get(k) for k in ("id", "model", "family", "params_total_b", "params_active_b", "config", "weights", "fix",
+                                 "quant", "engine", "engine_version", "drafter", "thinking", "sampling", "bench_version", "stamp",
+                                 "tier", "seeds_in_file", "status", "picked_on_main_set", "comparable", "hidden")}
+    for c in COLUMNS:
+        v = rk["columns"][c]
+        d[f"{c}_k"], d[f"{c}_n"] = (v["k"], v["n"]) if v else (None, None)
+        d[f"{c}_lo"], d[f"{c}_hi"] = (v["lo"], v["hi"]) if v else (None, None)
+    d["controls"] = f"{rk['controls_passed']}/{rk['controls_n']}" + (f" ({rk['controls_na']} n/a)" if rk["controls_na"] else "")
+    d["cut"] = rk["cut"]
+    d["per_1k_words"] = rk["per_1k_words"]
+    if row["full"]:
+        f = row["full"]["columns"]
+        d["full_script"] = f"{f['script']['k']}/{f['script']['n']}"
+        d["full_words"] = f"{f['words']['k']}/{f['words']['n']}" if f["words"] else None
+    for lang in LANG_NAMES:
+        p = rk["per_language"].get(lang)
+        d[f"words_{lang}"] = f"{p['words']}/{p['n']}" if p else None
+    d["file"] = row["file"]
+    d["sha256"] = row["sha256"]
+    return d
+
+
+def identical(a, b):
+    """{"same": answers with the same text (or the same tool call, its random id left out) for the same request,
+    "n": requests in both}."""
+    def answers(path):
+        out = {}
+        for r in S.read_rows(path):
+            if "text" in r or r.get("tool_calls"):
+                calls = [{k: v for k, v in c.items() if k != "id"} for c in r.get("tool_calls") or []]
+                out[(r["id"], r.get("seed"))] = (r.get("text"), json.dumps(calls, sort_keys=True))
+        return out
+    x, y = answers(a), answers(b)
+    keys = set(x) & set(y)
+    return {"same": sum(x[k] == y[k] for k in keys), "n": len(keys)}
+
+
+def build(rows_path, order_by="words"):
+    with open(rows_path, encoding="utf8") as f:
+        reg = json.load(f)
+    base = os.path.dirname(os.path.abspath(rows_path))
+    prompts_path = os.path.join(ROOT, "eval", "prompts.json")
+    with open(prompts_path, encoding="utf8") as f:
+        P = json.load(f)
+    ids = [e["id"] for e in reg["rows"]]
+    dup = {i for i in ids if ids.count(i) > 1}
+    if dup:
+        raise SystemExit(f"{rows_path}: ids used twice: {sorted(dup)}")
+    rows = [score_row(e, base, reg.get("models", {}), P, prompts_path) for e in reg["rows"]]
+    by_id = {r["id"]: r for r in rows}
+    for r in rows:   # a check of another row: how many answers are the same text
+        if r.get("pair_with") in by_id:
+            r["identical_to_pair"] = identical(os.path.join(base, r["file"]), os.path.join(base, by_id[r["pair_with"]]["file"]))
+    return {
+        "generated_by": f"langleak-bench {S.__version__}, eval/leaderboard.py",
+        "shared_tier": SHARED_TIER,
+        "order_by": order_by,
+        "column_names": COLUMN_NAMES,
+        "languages": LANG_NAMES,
+        "rank_rule": "rank a-b: a = 1 + rows whose 95% range lies wholly below this row's, b = rows minus those whose "
+                     "range lies wholly above it; overlapping ranges share ranks",
+        "range_method": S.RANGE_METHOD,
+        "reference_configuration": dict(REFERENCE, sampling=" then ".join(SAMPLING_PREFERENCE)),
+        "boards": boards(rows, order_by),
+        "rows": rows,
+    }
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--rows", default=os.path.join(ROOT, "results", "leaderboard_rows.json"))
+    ap.add_argument("--out", default=os.path.join(ROOT, "out", "leaderboard"))
+    ap.add_argument("--order-by", choices=COLUMNS, default="words")
+    a = ap.parse_args(argv)
+    lb = build(a.rows, a.order_by)
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, "leaderboard.json"), "w", encoding="utf8", newline="\n") as f:
+        f.write(json.dumps(lb, ensure_ascii=False, indent=1) + "\n")
+    lines = [flat(r) for r in lb["rows"]]
+    with open(os.path.join(a.out, "leaderboard.csv"), "w", encoding="utf8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(dict.fromkeys(k for d in lines for k in d)))
+        w.writeheader()
+        w.writerows(lines)
+    main_ids = [b["id"] + " " + b["rank"] for b in lb["boards"]["main"]]
+    print(f"{len(lb['rows'])} rows, main board: {', '.join(main_ids)}")
+    print(f"wrote {os.path.join(a.out, 'leaderboard.json')} and leaderboard.csv")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

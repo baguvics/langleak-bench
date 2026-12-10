@@ -1,0 +1,5 @@
+Benchmark 0.2.0, six seeds (540 answers and 186 control requests; the first two seeds were asked first and give the same counts as the earlier two-seed files): the unchanged model with other speculative decoding settings, asked on 2026-12-09 with the same model file, prompts and seeds as v020/main. The server arguments differ from v020/main in the draft arguments only.
+v020/main (all rows): native MTP head, --spec-type draft-mtp --spec-draft-n-max 1.
+spec/none/stock.jsonl: no speculative decoding (neither argument).
+spec/dflash3/stock.jsonl: the DFlash2 drafter, --spec-type draft-dflash2 --spec-draft-n-max 3 (15% of drafted tokens accepted in this run).
+Each setting changes which answer a seed gives (13 of 242 answers identical between no speculation and MTP), so the comparison is between samples, not between copies.

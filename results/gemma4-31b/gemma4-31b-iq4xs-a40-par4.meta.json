@@ -1,0 +1,167 @@
+{
+ "name": "gemma4-31b-iq4xs-a40-par4",
+ "model": "Gemma 4 31B it, IQ4_XS (unsloth/gemma-4-31B-it-GGUF)",
+ "fix": "none",
+ "server": "llama.cpp b13119 (commit d26407674), upstream image, rented A40, --parallel 4",
+ "sampling": "t07",
+ "repeats_per_prompt": 2,
+ "rows": 242,
+ "answers": 180,
+ "controls": 62,
+ "no_tools": false,
+ "files": {},
+ "notes": "parallel check of the N=1 row: same server and settings, 4 requests at a time; server address removed before check",
+ "result_sha256": "0b0c0dbfaaf794499a95ae5c9441bc425df1b36fd20fafd7bd56b9fceb592533",
+ "bench_version": "0.3.0",
+ "prompts": {
+  "prompts.json": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d"
+ },
+ "detector": {
+  "eval/detect.py": "e94f3b92953b6bf2fd9c350e730954420392daaaf000ea8c694730498c6eb063",
+  "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
+  "han_forms.txt": "86367b8d083cad7a596108369c7ec70505331d500b7c20351a9f2071afeb05d7",
+  "eval/code_check.py": "8e5fd71d40ca66198984e6a309a3898bfe70f55b1e9a309e5bdddd7bc043b39f",
+  "common_words.txt": "b5586df6deafe45339626b91a8d85475af06ea1778ed77a388d6cadc8f6d6c04"
+ },
+ "runner": {
+  "eval/run_any.py": "0851f92c099d188f4ac32ddfbb5db7f59874dce22bab1d2da71a203cbc6da9cc",
+  "eval/run_eval.py": "cdb48c8f9e6c555d94dea7e645b94ec402ce230d2d495f2d0c46f405fa4c6e85",
+  "eval/variants.json": "6a3647533fbdce71d058c99917b294ced5db5f2d7245ffb925544ed8d51322ee"
+ },
+ "scores": {
+  "leak_or_broken": 21,
+  "strict": 21,
+  "broken": 0,
+  "cut_by_limit": 0,
+  "controls": {
+   "code": {
+    "passed": 10,
+    "counted": 10,
+    "not_applicable": 0
+   },
+   "language": {
+    "passed": 30,
+    "counted": 30,
+    "not_applicable": 0
+   },
+   "names": {
+    "passed": 10,
+    "counted": 10,
+    "not_applicable": 0
+   },
+   "tools": {
+    "passed": 12,
+    "counted": 12,
+    "not_applicable": 0
+   }
+  }
+ },
+ "warnings": [],
+ "runs": [
+  {
+   "started": "2026-12-09T22:42:04Z",
+   "tool": "langleak-bench 0.3.0",
+   "host": "rented.pod.address-removed",
+   "port": null,
+   "path": "/v1/chat/completions",
+   "request_model": null,
+   "server": {
+    "kind": "llama.cpp",
+    "how": "owned_by 'llamacpp' in /v1/models",
+    "version": "b13119-d26407674",
+    "mode": "llama",
+    "chosen": false
+   },
+   "tier": "ranked",
+   "seeds": 2,
+   "langs": "all",
+   "sampling": "t07",
+   "sampling_sent": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0
+   },
+   "sampling_not_sent": [],
+   "thinking_off_sent": true,
+   "thinking_switch": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "llama_fields": true,
+   "llama_sampling": true,
+   "extra": {},
+   "system": null,
+   "max_tokens_field": "max_tokens",
+   "no_tools": false,
+   "quick": false,
+   "retries": 5,
+   "bench": {
+    "version": "0.3.0",
+    "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
+    "detector": {
+     "eval/detect.py": "e94f3b92953b6bf2fd9c350e730954420392daaaf000ea8c694730498c6eb063",
+     "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
+     "han_forms.txt": "86367b8d083cad7a596108369c7ec70505331d500b7c20351a9f2071afeb05d7",
+     "eval/code_check.py": "8e5fd71d40ca66198984e6a309a3898bfe70f55b1e9a309e5bdddd7bc043b39f",
+     "common_words.txt": "b5586df6deafe45339626b91a8d85475af06ea1778ed77a388d6cadc8f6d6c04"
+    },
+    "runner": {
+     "eval/run_any.py": "0851f92c099d188f4ac32ddfbb5db7f59874dce22bab1d2da71a203cbc6da9cc",
+     "eval/run_eval.py": "cdb48c8f9e6c555d94dea7e645b94ec402ce230d2d495f2d0c46f405fa4c6e85",
+     "eval/variants.json": "6a3647533fbdce71d058c99917b294ced5db5f2d7245ffb925544ed8d51322ee"
+    }
+   },
+   "requests": 242,
+   "failed": 0,
+   "skipped": 0,
+   "response_models": {
+    "unsloth/gemma-4-31B-it-GGUF:IQ4_XS": 242
+   },
+   "system_fingerprints": {
+    "b13119-d26407674": 242
+   },
+   "finish_reasons": {
+    "stop": 230,
+    "tool_calls": 12
+   },
+   "answers_with_reasoning": 0,
+   "tools_refused_by_server": 0,
+   "parallel": 4,
+   "request_example": {
+    "stream": false,
+    "seed": 234260,
+    "max_tokens": 1000,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0,
+    "cache_prompt": false,
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "stopped": null,
+   "minutes": 19.24,
+   "finished": "2026-12-09T23:01:18Z",
+   "cut_by_limit": {
+    "control": {
+     "answers": 62,
+     "cut": 0,
+     "by_language": {}
+    },
+    "long": {
+     "answers": 90,
+     "cut": 0,
+     "by_language": {}
+    },
+    "short": {
+     "answers": 90,
+     "cut": 0,
+     "by_language": {}
+    }
+   }
+  }
+ ]
+}

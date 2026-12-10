@@ -183,8 +183,8 @@ and every answer behind every published number.
 ## Results across models
 
 Unchanged models on the main set, six seeds, version 0.2.0 (the table is written by
-`python -X utf8 eval/tables.py --readme README.md`). The first column orders the rows; where the intervals of two
-rows overlap, their order means nothing. The two development rows are shown for scale and are not ranked: the
+`python -X utf8 eval/tables.py --readme README.md`). The second column, plus foreign words, orders the rows, as on
+the leaderboard; where the intervals of two rows overlap, their order means nothing. The two development rows are shown for scale and are not ranked: the
 rules were revised on their answers.
 
 <!-- table:cross -->
@@ -397,9 +397,10 @@ text and tool calls (the unchanged model: 700 of 701), and the answers that had 
   token limit). A control that asks for code and was cut is not scored (rule `ctl_cut`; a looping answer still fails).
   The runners print a banner when more than 2% of the answers of a kind are cut, `eval/run_any.py` records the
   counts in the run record, and `eval/check_submission.py` puts them among the warnings of the row.
-- **A table across models has three columns** (a set with `"cross"` in `eval/tables.json`), and the first orders
-  the rows: *script-level, wrong language or broken* (a character of another script, a glued word, an answer that
-  is as a whole in another language, an empty or looping answer; no word list is involved), then *plus foreign
+- **A table across models has three columns** (a set with `"cross"` in `eval/tables.json`), and the second orders
+  the rows (`"order": "words"`): *script-level, wrong language or broken* (a character of another script, a glued
+  word, an answer that is as a whole in another language, an empty or looping answer; no word list is involved),
+  then *plus foreign
   words*, then the *thread rule* of the Qwen4 page, kept for continuity. In the second column a capitalised or
   all-capitals Latin word between two native words counts only when it is a common word of English, French,
   German or Spanish ("Such", "MUCH", "Votre") and not a name or an acronym ("Rayleigh", "iPhone", "USB"); the

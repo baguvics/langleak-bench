@@ -1,0 +1,171 @@
+{
+ "name": "qwen4-35b-a3b-iq2m",
+ "model": "Qwen4-35B-A3B, UD-IQ2_M (unsloth), with its own second file (n-gram table, 11.5 GB)",
+ "fix": "none",
+ "server": "llama.cpp b13015 (commit db7654fe6), local contrib build",
+ "sampling": "t07",
+ "repeats_per_prompt": 2,
+ "rows": 242,
+ "answers": 180,
+ "controls": 62,
+ "no_tools": false,
+ "files": {},
+ "notes": "native MTP draft 1, server arguments of the IQ4_XS rows; llama.cpp sampling fields, thinking off",
+ "result_sha256": "c427fb30ab9bf37b35d26a7167b39df23ce3f89e05db897856233c14a2eaef04",
+ "bench_version": "0.3.0",
+ "prompts": {
+  "prompts.json": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d"
+ },
+ "detector": {
+  "eval/detect.py": "e94f3b92953b6bf2fd9c350e730954420392daaaf000ea8c694730498c6eb063",
+  "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
+  "han_forms.txt": "86367b8d083cad7a596108369c7ec70505331d500b7c20351a9f2071afeb05d7",
+  "eval/code_check.py": "8e5fd71d40ca66198984e6a309a3898bfe70f55b1e9a309e5bdddd7bc043b39f",
+  "common_words.txt": "b5586df6deafe45339626b91a8d85475af06ea1778ed77a388d6cadc8f6d6c04"
+ },
+ "runner": {
+  "eval/run_any.py": "0851f92c099d188f4ac32ddfbb5db7f59874dce22bab1d2da71a203cbc6da9cc",
+  "eval/run_eval.py": "cdb48c8f9e6c555d94dea7e645b94ec402ce230d2d495f2d0c46f405fa4c6e85",
+  "eval/variants.json": "6a3647533fbdce71d058c99917b294ced5db5f2d7245ffb925544ed8d51322ee"
+ },
+ "scores": {
+  "leak_or_broken": 59,
+  "strict": 58,
+  "broken": 1,
+  "cut_by_limit": 1,
+  "controls": {
+   "code": {
+    "passed": 10,
+    "counted": 10,
+    "not_applicable": 0
+   },
+   "language": {
+    "passed": 30,
+    "counted": 30,
+    "not_applicable": 0
+   },
+   "names": {
+    "passed": 10,
+    "counted": 10,
+    "not_applicable": 0
+   },
+   "tools": {
+    "passed": 12,
+    "counted": 12,
+    "not_applicable": 0
+   }
+  }
+ },
+ "warnings": [
+  "finish reasons other than stop: length 1 of 242 rows (\"length\" is an answer cut by the token limit; it is scored as it is)"
+ ],
+ "runs": [
+  {
+   "started": "2026-12-10T01:14:49Z",
+   "tool": "langleak-bench 0.3.0",
+   "host": "local",
+   "port": 8195,
+   "path": "/v1/chat/completions",
+   "request_model": null,
+   "server": {
+    "kind": "llama.cpp",
+    "how": "owned_by 'llamacpp' in /v1/models",
+    "version": "b13015-db7654fe6",
+    "mode": "llama",
+    "chosen": false
+   },
+   "tier": "ranked",
+   "seeds": 2,
+   "langs": "all",
+   "sampling": "t07",
+   "sampling_sent": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0
+   },
+   "sampling_not_sent": [],
+   "thinking_off_sent": true,
+   "thinking_switch": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "llama_fields": true,
+   "llama_sampling": true,
+   "extra": {},
+   "system": null,
+   "max_tokens_field": "max_tokens",
+   "no_tools": false,
+   "quick": false,
+   "retries": 5,
+   "bench": {
+    "version": "0.3.0",
+    "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
+    "detector": {
+     "eval/detect.py": "e94f3b92953b6bf2fd9c350e730954420392daaaf000ea8c694730498c6eb063",
+     "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
+     "han_forms.txt": "86367b8d083cad7a596108369c7ec70505331d500b7c20351a9f2071afeb05d7",
+     "eval/code_check.py": "8e5fd71d40ca66198984e6a309a3898bfe70f55b1e9a309e5bdddd7bc043b39f",
+     "common_words.txt": "b5586df6deafe45339626b91a8d85475af06ea1778ed77a388d6cadc8f6d6c04"
+    },
+    "runner": {
+     "eval/run_any.py": "0851f92c099d188f4ac32ddfbb5db7f59874dce22bab1d2da71a203cbc6da9cc",
+     "eval/run_eval.py": "cdb48c8f9e6c555d94dea7e645b94ec402ce230d2d495f2d0c46f405fa4c6e85",
+     "eval/variants.json": "6a3647533fbdce71d058c99917b294ced5db5f2d7245ffb925544ed8d51322ee"
+    }
+   },
+   "requests": 242,
+   "failed": 0,
+   "skipped": 0,
+   "response_models": {
+    "Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf": 242
+   },
+   "system_fingerprints": {
+    "b13015-db7654fe6": 242
+   },
+   "finish_reasons": {
+    "stop": 229,
+    "length": 1,
+    "tool_calls": 12
+   },
+   "answers_with_reasoning": 0,
+   "tools_refused_by_server": 0,
+   "request_example": {
+    "stream": false,
+    "seed": 234260,
+    "max_tokens": 1000,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0,
+    "cache_prompt": false,
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "stopped": null,
+   "minutes": 13.08,
+   "finished": "2026-12-10T01:27:54Z",
+   "cut_by_limit": {
+    "control": {
+     "answers": 62,
+     "cut": 0,
+     "by_language": {}
+    },
+    "long": {
+     "answers": 90,
+     "cut": 1,
+     "by_language": {
+      "th": 1
+     }
+    },
+    "short": {
+     "answers": 90,
+     "cut": 0,
+     "by_language": {}
+    }
+   }
+  }
+ ]
+}
