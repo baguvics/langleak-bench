@@ -54,7 +54,7 @@ SAMPLING_PREFERENCE = ("standard", "llama")
 LANG_NAMES = {"ru": "Russian", "uk": "Ukrainian", "de": "German", "fr": "French", "es": "Spanish", "hu": "Hungarian",
               "el": "Greek", "ar": "Arabic", "he": "Hebrew", "hi": "Hindi", "th": "Thai", "ko": "Korean",
               "ja": "Japanese", "zh": "Chinese (Simplified)", "zh-Hant": "Chinese (Traditional)"}
-COMPARABLE = ("same", "same prompts and detector")
+COMPARABLE = ("same", "same requests", "same prompts and detector")
 
 
 def sha256(path):

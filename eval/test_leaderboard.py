@@ -40,7 +40,7 @@ RANKED = {
 }
 # id: (script, words, thread) at six seeds, controls passed/n, n/a
 FULL = {
-    "qwen4-stock-llama-6s": ((178, 265, 266), (181, 186, 0)),
+    "qwen4-stock-llama-6s": ((178, 265, 266), (182, 186, 0)),
     "qwen3-4b": ((28, 31, 31), (182, 186, 0)),
     "gemma3-12b": ((4, 10, 16), (150, 150, 36)),
     "qwen4-stock-nospec": ((180, 250, 251), (184, 186, 0)),
