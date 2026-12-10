@@ -37,6 +37,15 @@ import detect  # noqa: E402
 import run_eval as R  # noqa: E402
 import tables  # noqa: E402
 
+try:   # the host and tool-call rules of the package (langleak_bench/servers.py); a checkout finds it next to eval/
+    from langleak_bench import servers as SRV
+except ImportError:
+    sys.path.insert(1, ROOT)
+    try:
+        from langleak_bench import servers as SRV
+    except ImportError:
+        SRV = None
+
 REQUIRED = {"variant": str, "lang": str, "id": str, "kind": str, "seed": int, "sampling": str, "prompt": str, "text": str}
 
 
@@ -77,9 +86,14 @@ def warnings_of(rows):
     n = sum("skipped" in r and not r.get("refused_by_server") for r in rows)
     if n:
         out.append(f"{n} control requests were not sent (--no-tools); they are n/a")
-    n = sum(bool(r.get("refused_by_server")) for r in rows)
+    n = sum(bool(r.get("refused_by_server")) and not r.get("tools_unparsed") for r in rows)
     if n:
         out.append(f"{n} control requests were refused by the server (it does not take tool calls); they are n/a")
+    n = sum(bool(r.get("tools_unparsed")) for r in rows)
+    if n:
+        out.append(f"tool controls n/a: the server could not parse the model's tool calls ({n} requests answered with "
+                   "HTTP 5xx about the tool-call format); not counted as answered or as a leak. Another chat template, "
+                   "parser or server build may take them")
     return out
 
 
@@ -130,9 +144,17 @@ def tidy_runs(runs):
         if isinstance(ex, dict) and _file_name(ex.get("model")) != ex.get("model"):
             ex["model"] = _file_name(ex["model"])
             notes.append("the request's model field was a file path; only the file name is kept in the run record")
-        if _local_host(run.get("host")) and run.get("host") != "local":
+        host = run.get("host")
+        if _local_host(host) and host != "local":
             run["host"] = "local"
             notes.append('the address of the server was a local one; the run record says "local"')
+        elif SRV is not None and SRV.is_rented_proxy(host):
+            run["host"] = SRV.RENTED_HOST
+            notes.append("the address of the server was a proxy of a rented GPU server (it names the machine); the run "
+                         f'record says "{SRV.RENTED_HOST}"')
+        elif isinstance(host, str) and host not in ("local", SRV.RENTED_HOST if SRV else None):
+            notes.append(f'the run record names the public host "{host}"; check that it is an address you want to publish '
+                         "(a hosted API is fine; the address of your own or a rented machine is not)")
     return runs, list(dict.fromkeys(notes))
 
 
@@ -161,6 +183,11 @@ def main():
             except ValueError:
                 problems.append(f"line {n}: not JSON")
                 continue
+            if "error" in r and SRV is not None and isinstance(r.get("check"), dict) and r["check"].get("tool_call")                     and "text" not in r and str(r["error"]).startswith("HTTP ") and r["error"].split()[1:2]                     and r["error"].split()[1].isdigit() and SRV.tools_unparsed(int(r["error"].split()[1]), r["error"]):
+                # a tool request the server could not parse (HTTP 5xx about the tool-call format): n/a, as the
+                # command writes it now
+                r = dict({k: v for k, v in r.items() if k != "error"}, skipped="no-tools",
+                         refused_by_server=r["error"], tools_unparsed=True)
             if "error" in r:
                 failed.append((n, r.get("id"), r.get("seed")))
                 continue
@@ -175,7 +202,8 @@ def main():
     last_skip = {(r["id"], r["seed"]): i for i, r in enumerate(rows) if "skipped" in r}   # a skipped control asked
     rows = [r for i, r in enumerate(rows) if "skipped" not in r                        # twice: the last one counts
             or ((r["id"], r["seed"]) not in asked and last_skip[(r["id"], r["seed"])] == i)]
-    refused = [r for r in rows if r.get("refused_by_server")]
+    refused = [r for r in rows if r.get("refused_by_server") and not r.get("tools_unparsed")]
+    unparsed = sum(bool(r.get("tools_unparsed")) for r in rows)
     if refused and not a.no_tools:
         problems.append(f"{len(refused)} tool controls were refused by the server ({refused[0]['refused_by_server'][:120]}). "
                         "Turn tool calls on in the server (vLLM: --enable-auto-tool-choice and the --tool-call-parser for your "
@@ -260,7 +288,7 @@ def main():
             runs, tidied = tidy_runs(json.load(f))
         warn += tidied
     meta = dict(name=variants[0], model=a.model, fix=a.fix, server=a.server, sampling=samplings[0], repeats_per_prompt=reps,
-                rows=len(rows), answers=len(answers), controls=len(controls), no_tools=a.no_tools,
+                rows=len(rows), answers=len(answers), controls=len(controls), no_tools=a.no_tools, tools_unparsed=unparsed,
                 files=dict(x.split("=", 1) for x in a.files.split(",") if x), notes=a.notes,
                 result_sha256=sha256(a.file), bench_version=benchver.version(),
                 prompts={os.path.basename(prompts_path): sha256(prompts_path)}, detector=benchver.detector(),

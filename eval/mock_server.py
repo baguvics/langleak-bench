@@ -25,6 +25,8 @@ body as one JSON line; MOCK_FAIL_EVERY=N refuses every Nth request after the fif
 names a file that gets the method, path and User-Agent of every request; MOCK_BLOCK_UA=prefix refuses every
 request whose User-Agent starts with it, with HTTP 403 and "error code: 1010", as Cloudflare does; MOCK_NO_TOOLS=1
 refuses every request with tools with HTTP 400, as vLLM started without --enable-auto-tool-choice does;
+MOCK_TOOLS_UNPARSED=1 answers every request with tools with HTTP 500 "does not match the expected peg-native
+format", as llama.cpp does for a model whose tool call it cannot parse;
 MOCK_DELAY=seconds waits that long before each answer (requests are served in threads, so N at a time take about
 as long as one).
 """
@@ -42,6 +44,7 @@ DELAY = float(os.environ.get("MOCK_DELAY") or 0)   # seconds before each answer
 LOCK = threading.Lock()   # the server answers requests in threads; counters and logs are kept one at a time
 UA_LOG = os.environ.get("MOCK_UA_LOG")   # a file that gets the User-Agent of every request, one per line
 NO_TOOLS = os.environ.get("MOCK_NO_TOOLS")   # refuse requests with tools as vLLM does without its tool options
+TOOLS_UNPARSED = os.environ.get("MOCK_TOOLS_UNPARSED")   # HTTP 500 for requests with tools, as llama.cpp does
 BLOCK_UA = os.environ.get("MOCK_BLOCK_UA")   # refuse requests whose User-Agent starts with this, as Cloudflare does
 FAIL_EVERY = int(os.environ.get("MOCK_FAIL_EVERY") or 0)   # every Nth request after the fifth gets HTTP 400
 POSTS = [0]
@@ -122,6 +125,9 @@ class H(BaseHTTPRequestHandler):
             return self._send({"error": {"message": '"auto" tool choice requires --enable-auto-tool-choice and '
                                                     '--tool-call-parser to be set', "type": "BadRequestError",
                                          "code": 400}}, 400)
+        if TOOLS_UNPARSED and body.get("tools"):
+            return self._send({"error": {"code": 500, "message": "The model produced output that does not match the "
+                                                                 "expected peg-native format", "type": "server_error"}}, 500)
         POSTS[0] += 1
         if FAIL_EVERY and POSTS[0] > 5 and POSTS[0] % FAIL_EVERY == 0:
             return self._send({"error": {"message": "refused by the stand-in"}}, 400)

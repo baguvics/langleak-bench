@@ -111,7 +111,9 @@ def main():
             assert tidy == [{"host": "local", "request_model": "a.gguf",
                              "response_models": {"a.gguf": 2, "owner/name": 1}}] and len(said) == 3, (tidy, said)
             tidy, said = check_submission.tidy_runs([{"host": "api.example.com", "response_models": {"some-model": 9}}])
-            assert tidy[0]["host"] == "api.example.com" and not said, (tidy, said)
+            assert tidy[0]["host"] == "api.example.com" and len(said) == 1 and "public host" in said[0], (tidy, said)
+            tidy, said = check_submission.tidy_runs([{"host": "0abc12de3f-8080.proxy.runpod.net"}, {"host": "local"}])
+            assert tidy[0]["host"] == "rented server (address removed)" and tidy[1]["host"] == "local" and len(said) == 1, (tidy, said)
             assert meta["scores"]["controls"]["tools"]["not_applicable"] and not meta["scores"]["controls"]["tools"]["counted"]
             d = subprocess.run(py + [os.path.join(HERE, "detect.py"), path, "--no-tools"], capture_output=True, text=True,
                                encoding="utf8")

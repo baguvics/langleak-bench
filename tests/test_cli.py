@@ -309,6 +309,57 @@ def test_model_path_not_in_run_record():
             assert "secret-folder" not in open(os.path.join(tmp, "ra", "ra.meta.json"), encoding="utf8").read()
 
 
+def test_tools_unparsed():
+    """Llama 4 Scout on llama.cpp: HTTP 500 'does not match the expected peg-native format' for every tool request.
+    The tool controls are n/a (not answered, not a leak), check takes the file without --no-tools and says so, and a
+    file of an earlier build, with those rows as failed requests, is read the same way."""
+    with tempfile.TemporaryDirectory() as tmp:
+        with Mock(kind="llama", MOCK_TOOLS_UNPARSED="1") as m:
+            r = cli(["--base-url", m.url, "--pause", "0", "--name", "u"], tmp)
+            assert r.returncode == 0, r.err[-800:]
+            assert "could not parse the model's tool calls" in r.out and "requests failed" not in r.out, r.out[-900:]
+        folder = os.path.join(tmp, "langleak-results", "u")
+        s = json.load(open(os.path.join(folder, "summary.json"), encoding="utf8"))
+        assert s["controls"]["tools"] == {"passed": 0, "n": 0, "na": 12} and s["tools_unparsed"] == 12, s["controls"]
+        assert s["tools_refused_by_server"] == 0 and s["failed_requests"] == 0 and s["complete"]
+        path = os.path.join(folder, "u.jsonl")
+        marked = [x for x in rows(path) if x.get("tools_unparsed")]
+        assert len(marked) == 12 and all(x["skipped"] == "no-tools" and x["refused_by_server"].startswith("HTTP 500")
+                                         for x in marked)
+        c = cli(["check", path, "--model", "m", "--server", "llama.cpp"], tmp)
+        assert c.returncode == 0 and "could not parse the model's tool calls" in c.out and "tools 0/0 (12 n/a)" in c.out, c.out[-800:]
+        meta = json.load(open(os.path.join(folder, "u.meta.json"), encoding="utf8"))
+        assert meta["tools_unparsed"] == 12 and not meta["no_tools"]
+        # the file of an earlier build: the same twelve rows as failed requests
+        old = os.path.join(tmp, "old")
+        os.makedirs(old)
+        oldp = os.path.join(old, "u.jsonl")
+        with open(oldp, "w", encoding="utf8", newline="\n") as f:
+            for x in rows(path):
+                if x.get("tools_unparsed"):
+                    x = {k: v for k, v in x.items() if k not in ("skipped", "refused_by_server", "tools_unparsed")}
+                    x["error"] = ('HTTP 500 {"error":{"code":500,"message":"The model produced output that does not '
+                                  'match the expected peg-native format","type":"server_error"}}')
+                f.write(json.dumps(x, ensure_ascii=False) + "\n")
+        c = cli(["check", oldp, "--model", "m", "--server", "llama.cpp"], tmp)
+        assert c.returncode == 0 and "tools 0/0 (12 n/a)" in c.out and "failed request" not in c.out, c.out[-800:]
+        r = cli(["score", old], tmp)
+        assert r.returncode == 0 and "tools n/a" in r.out and "12 tool controls n/a" in r.out, r.out[-600:]
+    # only tool controls, only 5xx about the tool-call format
+    if not INSTALLED:
+        sys.path.insert(0, REPO)
+    from langleak_bench import servers, summary
+    msg = "The model produced output that does not match the expected peg-native format"
+    assert servers.tools_unparsed(500, msg) and servers.tools_unparsed(503, "Failed to parse tool call: bad json")
+    assert not servers.tools_unparsed(500, "out of memory") and not servers.tools_unparsed(400, msg)
+    assert not servers.tools_unparsed(500, "internal error, context size exceeded")
+    plain = {"id": "c_x", "check": {}, "error": "HTTP 500 " + msg}
+    assert not summary.refused_tools(plain)   # not a tool control: stays a failed request
+    tool = dict(plain, check={"tool_call": "get_weather"})
+    assert summary.refused_tools(tool) and summary.unparsed_tools(tool)
+    assert not summary.refused_tools(dict(tool, error="HTTP 500 out of memory"))
+
+
 def test_tools_refused_twice():
     """Bug 3: a server that refuses tools on two runs: check --no-tools takes the file (one skipped row each)."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -470,6 +521,10 @@ def test_units():
         assert servers.public_host(h) == "local", h
     for h in ("api.example.com", "abc-8000.proxy.example.net", "8.8.8.8"):
         assert servers.public_host(h) == h, h
+    for h in ("0abc12de3f-8080.proxy.runpod.net", "x.trycloudflare.com", "a1b2.ngrok-free.app", "a1b2.ngrok.io",
+              "A1B2.NGROK-FREE.APP."):
+        assert servers.public_host(h) == servers.RENTED_HOST, h
+    assert servers.public_host("notngrok.app.example.com") == "notngrok.app.example.com"
     assert servers.name_of("/models/Qwen3-4B-Q4_K_M.gguf") == "Qwen3-4B-Q4_K_M"
     assert servers.name_of("qwen/qwen3-4b") == "qwen3-4b" and servers.name_of("qwen3:4b") == "qwen3-4b"
     assert servers.short_model("D:\\m\\x.gguf") == "x.gguf" and servers.short_model("Qwen/Qwen3-4B") == "Qwen/Qwen3-4B"

@@ -19,6 +19,19 @@ Changed (stamped files: a new version)
   detector. `results/MANIFEST.json` holds `stamp2`, `stamp1_to_stamp2` and `request` per answer file (17 files map;
   the 54 stamped 0.1.0 files, made under other token limits, do not).
 
+- A tool control that the server could not take because it could not parse the model's tool call (HTTP 5xx whose
+  message says the output does not match the expected tool-call format; Llama 4 Scout on llama.cpp b13119 gave
+  "does not match the expected peg-native format") is n/a, like a refused one: not answered, not a leak. The rows
+  are written with `refused_by_server` and `tools_unparsed`; `score` and `check` read old files that hold them as
+  failed requests the same way. Only tool controls and only 5xx with such a message; other server errors stay
+  failures. `check` takes the file without `--no-tools`, warns, and writes `tools_unparsed` into the description.
+  The Scout file scores 9 / 9 / 10 of 180 with tool controls n/a (12).
+- The run record writes the proxy address of a rented GPU server (`proxy.runpod.net`, `trycloudflare.com`, ngrok,
+  loca.lt) as "rented server (address removed)"; `check` does the same to older records and warns about any other
+  public host.
+- The leaderboard counts rows of the same requests as comparable (`same requests`); with the rule above the Scout
+  row is complete and joins the main board when the page is built again.
+
 Added
 - `--parallel N`: N requests at a time after the timing requests; rows keyed by prompt and seed as before, so a
   run continues and nests as it does one at a time. N is in the run record and in `summary.json`; the run prints

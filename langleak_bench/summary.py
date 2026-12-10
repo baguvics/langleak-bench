@@ -139,13 +139,16 @@ def summarise(path, P, prompts_path, tier=None, no_tools=False, run_records=None
     # controls by group: passed, counted, n/a
     groups = collections.defaultdict(lambda: {"passed": 0, "n": 0, "na": 0})
     failed_controls = []
-    refused = 0
+    refused = unparsed = 0
     for r in loaded:
         if r.get("kind") != "control":
             continue
         if refused_tools(r):   # the server, not the model: not applicable
             groups[detect.control_group(r["id"])]["na"] += 1
-            refused += 1
+            if unparsed_tools(r):
+                unparsed += 1
+            else:
+                refused += 1
             continue
         answered = "text" in r or r.get("tool_calls") or "skipped" in r
         passed, why = tables.check_control(r) if answered else (False, [r.get("error", "no answer")])
@@ -230,6 +233,7 @@ def summarise(path, P, prompts_path, tier=None, no_tools=False, run_records=None
         "broken": s["broken"],
         "controls": {k: v for k, v in sorted(groups.items())},
         "tools_refused_by_server": refused,
+        "tools_unparsed": unparsed,
         "failed_controls": failed_controls,
         "per_language": {k: per[k] for k in sorted(per)},
         "per_1k_words": round(1000 * s["items2"] / max(1, s["words"]), 2),
@@ -262,7 +266,23 @@ def refused_tools(r):
     except (IndexError, ValueError):
         return False
     from langleak_bench import servers
-    return servers.tools_refused(code, err)
+    return servers.tools_refused(code, err) or servers.tools_unparsed(code, err)
+
+
+def unparsed_tools(r):
+    """A tool control that the server could not take because it could not parse the model's tool call (HTTP 5xx with
+    a message about the tool-call format): n/a too, but not the server's refusal of tools."""
+    if r.get("tools_unparsed"):
+        return True
+    err = r.get("error") or r.get("refused_by_server") or ""
+    if "text" in r or not (r.get("check") or {}).get("tool_call") or not str(err).startswith("HTTP "):
+        return False
+    try:
+        code = int(str(err).split()[1])
+    except (IndexError, ValueError):
+        return False
+    from langleak_bench import servers
+    return servers.tools_unparsed(code, err)
 
 
 # ---- the block ------------------------------------------------------------------------------------------------------
@@ -329,6 +349,9 @@ def block(summary):
     if s.get("tools_refused_by_server"):
         lines.append(f"  tools: {s['tools_refused_by_server']} requests refused by the server (n/a, not a model failure); "
                      "not a submission until tools are on or --no-tools is meant")
+    if s.get("tools_unparsed"):
+        lines.append(f"  tools: {s['tools_unparsed']} tool controls n/a: the server could not parse the model's tool calls "
+                     "(HTTP 5xx); not a model failure, and not counted as an answer or a leak")
     if not s["complete"]:
         lines.append(f"  PARTIAL: {s['missing_requests']} requests missing, {s['failed_requests']} failed; not comparable with full rows")
     if s["set"] != "main15":

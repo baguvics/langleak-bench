@@ -59,6 +59,10 @@ python -X utf8 eval/run_any.py --base-url http://127.0.0.1:8080 --name my-model 
 - A model that cannot call tools: add `--no-tools`. The controls that need a tool call are not sent, and every
   table prints them as "n/a" beside the control score, never as passed or failed. Give the same option to
   `eval/check_submission.py`.
+- A server that answers a tool request with HTTP 5xx because it cannot parse the model's tool call (llama.cpp: "the
+  model produced output that does not match the expected ... format"): those tool controls are n/a, like a refusal,
+  and `check` takes the file without `--no-tools`. It warns, and the description holds `tools_unparsed` with the
+  number of requests. A server error of any other kind is still a failed request.
 
 ### A hosted API
 
@@ -149,7 +153,8 @@ limits change, they have to be asked again), and the description shows which cod
 **Read `runs` in the description before you send it.** It is published as it is. It holds the model name as the
 server reported it, the address of the server, the system prompt of `--system` and the JSON of `--extra`. A
 llama.cpp server reports the path given to `-m` as the model name, so the checker keeps only the file name of a
-model name that is a path, writes `local` for a loopback or private address, and says so among the notes. It
+model name that is a path, writes `local` for a loopback or private address, writes "rented server (address removed)" for the proxy address of a
+rented GPU server (`proxy.runpod.net`, `trycloudflare.com`, ngrok), warns about any other public host, and says so among the notes. It
 does this for the description only: `<name>.run.json` is left as the runner wrote it and is not one of the files
 to send. Nothing else is cleaned for you, so look for a user name, a machine name or a key before sending.
 

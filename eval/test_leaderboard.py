@@ -65,23 +65,23 @@ def main():
         assert f["answers"] == 540, (i, f["answers"])
         assert cols(f) == want, (i, cols(f), want)
         assert (f["controls_passed"], f["controls_n"], f["controls_na"]) == ctl, (i, f["controls_passed"], f["controls_n"], f["controls_na"])
-    # Llama 4 Scout: 12 tool requests failed on the server (HTTP 500), so the file is incomplete and on no board
-    assert not rows["llama-4-scout"]["comparable"]
+    # Llama 4 Scout: the server answered 12 tool requests with HTTP 500 (it could not parse the tool calls); since 0.3.1
+    # those are n/a, not failed requests, so the file is complete
+    sc = rows["llama-4-scout"]
+    assert sc["comparable"] and cols(sc["ranked"]) == (9, 9, 10) and sc["ranked"]["controls_na"] == 12
     for r in lb["rows"]:
-        if r["id"] == "llama-4-scout":
-            continue
         assert r["comparable"], r["id"]
         assert sum(p["n"] for p in r["ranked"]["per_language"].values()) == 180, r["id"]
         assert r["full"] is None or r["seeds_in_file"] >= 6
     # one reference row per model, standard sampling where it exists
     main_ids = [b["id"] for b in lb["boards"]["main"]]
-    assert sorted(main_ids) == ["gemma3-12b", "gemma4-26b-a4b", "gemma4-31b", "ministral-3-14b", "mistral-small-3.2-24b",
-                                "mistral-small-4-119b", "qwen3-4b", "qwen3.6-35b-a3b", "qwen3.8-27b",
+    assert sorted(main_ids) == ["gemma3-12b", "gemma4-26b-a4b", "gemma4-31b", "llama-4-scout", "ministral-3-14b",
+                                "mistral-small-3.2-24b", "mistral-small-4-119b", "qwen3-4b", "qwen3.6-35b-a3b", "qwen3.8-27b",
                                 "qwen4-stock-standard"], main_ids
     # ordered by + foreign words; development rows come after the ranked rows, without a rank
     assert lb["order_by"] == "words"
     ranks = {b["id"]: b["rank"] for b in lb["boards"]["main"]}
-    assert ranks["qwen4-stock-standard"] == "8" and ranks["ministral-3-14b"] == "4-7" and ranks["gemma3-12b"] == "" and ranks["qwen3-4b"] == "", ranks
+    assert ranks["qwen4-stock-standard"] == "9" and ranks["ministral-3-14b"] == "5-8" and ranks["gemma3-12b"] == "" and ranks["qwen3-4b"] == "", ranks
     assert main_ids[-2:] == ["gemma3-12b", "qwen3-4b"], main_ids
     # a check of another row stays off the boards and counts identical answers
     assert all(b["id"] != "gemma4-31b-par4" for b in lb["boards"]["main"])

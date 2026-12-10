@@ -75,7 +75,8 @@ for the ranked tier. With thinking on the same tier can take several times as lo
   do one step each; `check` is the submission check of [SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md).
 - Without uv: `pip install langleak-bench`, then the same command without `uvx`. From a clone of this repository:
   `python -m langleak_bench ...`.
-- The run file writes a loopback or private host as `local`. Nothing is sent anywhere but to the server you name.
+- The run file writes a loopback or private host as `local` and the proxy address of a rented GPU server (RunPod,
+  trycloudflare, ngrok) as "rented server (address removed)". Nothing is sent anywhere but to the server you name.
 <!-- package: end -->
 
 ### From a clone, without installing anything
@@ -437,7 +438,8 @@ The rules added after 0.1.0, before the limits changed:
 - Broken answers: a stretch of 20 to 600 characters repeated four times is a loop; a short loop must cover 15% of
   the answer or 300 characters.
 - Controls: the language controls check the language, a tool argument in a foreign script fails, hyphen variants
-  of a brand pass, and the tool controls are "n/a" for a model that was run with `--no-tools`.
+  of a brand pass, and the tool controls are "n/a" for a model that was run with `--no-tools`, or when the server refused tool calls or
+  could not parse the model's tool call (HTTP 5xx about the tool-call format, as llama.cpp does for some models).
 - The detector imports no package: the Simplified and Traditional character table is the file `han_forms.txt`.
   0.1.0 used OpenCC when it was installed and a code-page test when not, which gave different counts.
 - The stamp also records `han_forms.txt`, `eval/code_check.py`, `common_words.txt` and the runner files; `eval/tables.py`,

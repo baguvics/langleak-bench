@@ -286,6 +286,8 @@ def run(a):
         print("   a thinking field is sent with --extra; whether it switches thinking off is seen only in the answers")
     url = base + "/" + a.path.lstrip("/")
     host = urllib.parse.urlsplit(base if "//" in base else "//" + base)
+    if servers.is_rented_proxy(host.hostname):
+        print(f'   NOTE: the address is a proxy of a rented GPU server; the run record says "{servers.RENTED_HOST}"')
     run_rec = dict(started=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                    tool=f"langleak-bench {__version__}", host=servers.public_host(host.hostname), port=host.port,
                    path="/" + a.path.lstrip("/"), request_model=servers.short_model(model),
@@ -298,9 +300,9 @@ def run(a):
                    system=a.system, max_tokens_field=a.max_tokens_field,
                    no_tools=a.no_tools, quick=a.tier == "quick", retries=a.retries, bench=bench,
                    requests=len(todo), failed=0, skipped=0, response_models={}, system_fingerprints={}, finish_reasons={},
-                   answers_with_reasoning=0, tools_refused_by_server=0, parallel=a.parallel, request_example=None)
+                   answers_with_reasoning=0, tools_refused_by_server=0, tools_unparsed=0, parallel=a.parallel, request_example=None)
     models, prints, reasons = collections.Counter(), collections.Counter(), collections.Counter()
-    st = dict(n=0, errors=0, reasoning=0, tools_refused=0)
+    st = dict(n=0, errors=0, reasoning=0, tools_refused=0, tools_unparsed=0)
     timed = []
     t_start = time.time()
     stopped = None
@@ -310,14 +312,18 @@ def run(a):
         body = request_body(it, P, preset, mode, a.max_tokens_field, model, a.system, extra, llama_sampling)
         t0 = time.time()
         ch = r = None
-        refused = False
+        refused = False   # True: the server refused tools; "unparsed": it could not parse the model's tool call
         try:
             r = A.post(url, body, key, a.timeout, a.retries, a.pause)
             res, ch = parse_answer(r, t0)
         except urllib.error.HTTPError as e:
             body_text = e.read().decode("utf8", "replace")
             res = {"error": servers.http_error_text(e.code, body_text)}
-            refused = bool(it.get("tools") and servers.tools_refused(e.code, body_text))
+            if it.get("tools"):
+                if servers.tools_refused(e.code, body_text):
+                    refused = True
+                elif servers.tools_unparsed(e.code, body_text):
+                    refused = "unparsed"
         except (OSError, KeyError, ValueError, IndexError, TypeError) as e:
             res = {"error": f"{type(e).__name__} {e}"[:300]}
         return it, body, res, ch, r, refused, time.time() - t0
@@ -337,14 +343,16 @@ def run(a):
         if refused:
             # the server cannot take tool calls: not applicable, like --no-tools, and marked so that
             # eval/check_submission.py does not take the row for a deliberate --no-tools run
-            f.write(json.dumps(dict(base_row(it), skipped="no-tools", refused_by_server=res["error"]),
-                               ensure_ascii=False) + "\n")
+            unparsed = refused == "unparsed"
+            f.write(json.dumps(dict(base_row(it), skipped="no-tools", refused_by_server=res["error"],
+                                    **({"tools_unparsed": True} if unparsed else {})), ensure_ascii=False) + "\n")
             f.flush()
             run_rec["skipped"] += 1
-            st["tools_refused"] += 1
-            if st["tools_refused"] == 1:
+            key = "tools_unparsed" if unparsed else "tools_refused"
+            st[key] += 1
+            if st[key] == 1:
                 clear_line()
-                print("   NOTE: " + servers.TOOLS_HINT)
+                print("   NOTE: " + (servers.TOOLS_UNPARSED_HINT if unparsed else servers.TOOLS_HINT))
             return
         if ch is not None:
             models[str(servers.short_model(r.get("model")))] += 1
@@ -419,7 +427,7 @@ def run(a):
     errors, tools_refused = st["errors"], st["tools_refused"]
     run_rec.update(failed=errors, response_models=dict(models), system_fingerprints=dict(prints),
                    finish_reasons=dict(reasons), answers_with_reasoning=st["reasoning"], stopped=stopped,
-                   tools_refused_by_server=tools_refused,
+                   tools_refused_by_server=tools_refused, tools_unparsed=st["tools_unparsed"],
                    minutes=round((time.time() - t_start) / 60, 2),
                    finished=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     cut, lines = R.cut_report(out_path, P["max_tokens"])
@@ -432,6 +440,8 @@ def run(a):
         print(f"   {errors} requests failed; run the same command again to repeat only those")
     if tools_refused:
         print(f"   {tools_refused} tool controls refused by the server: " + servers.TOOLS_HINT)
+    if st["tools_unparsed"]:
+        print(f"   {st['tools_unparsed']} tool controls n/a: " + servers.TOOLS_UNPARSED_HINT)
     if stopped:
         print(f"   {stopped}: the same command continues where this run stopped")
     return out_path, stopped
@@ -516,7 +526,8 @@ def score(path, tier=None, no_tools=False, quiet=False):
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf8", newline="\n") as f:
         f.write(json.dumps(summ, ensure_ascii=False, indent=1) + "\n")
     detect.NO_TOOLS = no_tools
-    rows = [dict({k: v for k, v in r.items() if k != "error"}, skipped="no-tools", refused_by_server=r["error"])
+    rows = [dict({k: v for k, v in r.items() if k != "error"}, skipped="no-tools", refused_by_server=r["error"],
+                 **({"tools_unparsed": True} if S.unparsed_tools(r) else {}))
             if "error" in r and S.refused_tools(r) else r for r in detect.load([path], summ["seeds"])]
     rep = report_with_parse_check(rows)   # a tool request the server refused is n/a there too, as in summary.json
     with open(os.path.join(out_dir, "REPORT.md"), "w", encoding="utf8", newline="\n") as f:

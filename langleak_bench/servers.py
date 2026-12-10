@@ -50,6 +50,11 @@ TOOLS_HINT = ("the server refused tool calls; the tool controls are not applicab
               "the same command again to ask only them, or run with --no-tools if the model has no tool calls")
 
 
+TOOLS_UNPARSED_HINT = ("the server could not parse the model's tool calls (HTTP 5xx, the model's output does not match "
+                       "the tool-call format the server expects); these tool controls are n/a, not a model failure. "
+                       "Another chat template, parser or server build may take them")
+
+
 TOOL_REFUSALS = ("tool choice requires", "does not support tools")   # vLLM, Ollama
 
 
@@ -59,6 +64,28 @@ def tools_refused(code, body):
     text = str(body).lower()
     about_tools = any(m in text for m in TOOL_REFUSALS) or bool(re.search(r"\btools\b", text))
     return code in (400, 404, 422, 501) and about_tools
+
+
+TOOL_PARSE = re.compile(r"does not match the expected [\w-]* ?format|failed to parse (?:the )?tool[- ]?calls?|"
+                        r"tool[- ]?call (?:parse|parsing) (?:error|failed)|error parsing tool[- ]?calls?")
+
+
+def tools_unparsed(code, body):
+    """A request with tools was answered with a server error (5xx) that says the model's output is not in the tool-call
+    format the server expects (llama.cpp: HTTP 500 'The model produced output that does not match the expected
+    peg-native format'). The server could not take this model's tool calls: n/a, like a refusal. Other 5xx are failures."""
+    return isinstance(code, int) and 500 <= code < 600 and bool(TOOL_PARSE.search(str(body).lower()))
+
+
+# hosts of rented GPU servers: the address names the rented machine, so it is not published
+RENTED_PROXIES = (".proxy.runpod.net", ".trycloudflare.com", ".ngrok.io", ".ngrok-free.app", ".ngrok-free.dev",
+                  ".ngrok.app", ".ngrok.dev", ".loca.lt", ".lhr.life", ".serveo.net")
+RENTED_HOST = "rented server (address removed)"
+
+
+def is_rented_proxy(host):
+    h = str(host or "").lower().rstrip(".")
+    return h.endswith(RENTED_PROXIES) or bool(re.search(r"(^|\.)ngrok[\w-]*\.(app|io|dev)$", h))
 
 
 LAST_ERRORS = {}   # path -> why the probe got no answer there; printed when no server kind was found
@@ -144,6 +171,8 @@ def public_host(host):
     except ValueError:
         pass
     h = host.lower().rstrip(".")
+    if is_rented_proxy(h):
+        return RENTED_HOST
     private = (".local", ".localhost", ".lan", ".internal", ".home", ".home.arpa", ".ts.net")
     if h == "localhost" or "." not in h or h.endswith(private):
         return "local"
