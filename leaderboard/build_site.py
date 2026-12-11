@@ -594,11 +594,18 @@ cell is a rough number.</p>
 {lang_table(d, ids)}
 </section>""")
 
-    six = [{"id": r["id"]} for r in lb["rows"] if r.get("full") and not r["hidden"] and r["comparable"] and r["on_boards"]]
+    six_all = [r for r in lb["rows"] if r.get("full") and not r["hidden"] and r["comparable"] and r["on_boards"]]
+    six = [{"id": r["id"]} for r in six_all if not r.get("author_row")]
+    six_mine = [{"id": r["id"]} for r in six_all if r.get("author_row")]
+    six_cols = score_cols(d) + ["Engine", "Sampling", "Drafter"]
+    mine_block = (f"<details><summary>Fixes by the author of this benchmark ({len(six_mine)} rows)</summary>\n"
+                  + table(d, six_mine, six_cols, tier="full") + "</details>") if six_mine else ""
     s.append(f"""<section class="tab" id="six">
 <h2>Six seeds</h2>
-<p>Files with six seeds (540 answers, 186 controls): narrower ranges. Not mixed into the ranks.</p>
-{table(d, six, score_cols(d) + ["Engine", "Sampling", "Drafter"], tier="full")}
+<p>Files with six seeds (540 answers, 186 controls): narrower ranges. Not mixed into the ranks. The fixes of the
+benchmark's author are in a block of their own below the table, as on the Fixes tab.</p>
+{table(d, six, six_cols, tier="full")}
+{mine_block}
 </section>""")
 
     qa = "\n".join(f"<h3>{E(qq)}</h3>\n<p>{a}</p>" for qq, a in faq(d))

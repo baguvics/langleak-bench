@@ -350,20 +350,19 @@ third checks that the file is complete and writes the small description that goe
 repository (`eval/mock_server.py`); no other server was tried. The Qwen4 results were made with
 `eval/run_eval.py`, which starts llama-server itself from a `local.json`; both runners write the same row format.
 
-What comes out, with the first model measured as the example: the unchanged model and four of its public fixes
-under version 0.2.0 (540 answers and 186 control requests per row, six repeats per prompt). The rows are ordered
-by the second column, as on the page of one model:
+What comes out, with the first model measured as the example: the unchanged model and the public fixes of other
+authors, asked under version 0.2.0 and scored with the detector of 0.4.0 (540 answers and 186 control requests per
+row, six repeats per prompt). The fixes of the benchmark's author are on the
+[Qwen4 page](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md). The rows are
+ordered by the second column, as on the page of one model:
 
 <!-- table:front_v020 -->
 | Model | Answers | Script-level, wrong language or broken | 95% by prompt | Plus foreign words | Thread rule | Per 1k words | Cut by the limit | Controls |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| with the trunk adapter v1.0 and LPFchan's LoRA v3.1 | 540 | 3 / 2 (0.6%) | 0.0–1.3% | 22 / 20 (4.1%) | 22 / 20 (4.1%) | 0.20 | 0 (0.0%) | 186/186 |
-| with the trunk adapter v1.0 | 540 | 45 (8.3%) | 5.6–11.3% | 81 (15.0%) | 81 (15.0%) | 1.31 | 0 (0.0%) | 185/186 |
 | with Cold-ServeLabs' Ungarbled LoRA v2 | 540 | 60 (11.1%) | 6.7–16.5% | 113 (20.9%) | 114 (21.1%) | 3.34 | 0 (0.0%) | 183/186 |
+| with LPFchan's LoRA v3.2 | 540 | 48 (8.9%) | 6.1–12.0% | 135 (25.0%) | 140 (25.9%) | 2.22 | 3 (0.6%) | 183/186 |
 | with LPFchan's LoRA v3.1 | 540 | 56 (10.4%) | 7.0–14.1% | 140 (25.9%) | 145 (26.9%) | 2.35 | 3 (0.6%) | 183/186 |
 | Qwen4-35B-A3B, unchanged | 540 | 178 (33.0%) | 26.3–40.2% | 268 (49.6%) | 269 (49.8%) | 15.35 | 2 (0.4%) | 182/186 |
-
-A cell with two counts is "flagged / confirmed": the row's thread-rule rate is under 5%, so every flagged answer was read and the second count is the answers that hold a real leak (labels next to the result file).
 <!-- /table:front_v020 -->
 
 The control column includes the parse check of the code answers (182 of 186 for the unchanged model; 0.2.0

@@ -75,8 +75,8 @@ fields are described at the top of `leaderboard_rows.json`; the row format of th
 development rows carry
 the description `check` wrote. The Qwen4 rows of 0.2.0 (`v020/`) were made before that description existed, and
 `check` of 0.3.0 refuses files with an older stamp; their model files, adapters and server arguments are in
-`WHAT.txt` and on the Qwen4 results page, and they are scored here from the answers like every other row (0.2.0 and
-0.3.0 share prompts and detector). New submissions need the `.meta.json`.
+`WHAT.txt` and on the Qwen4 results page, and they are scored here from the answers like every other row (0.2.0 to
+0.4.0 ask the same requests). New submissions need the `.meta.json`.
 
 The fixes of [qwen4-langleak-fix](https://github.com/baguvics/qwen4-langleak-fix) were chosen while looking at the
 main prompt set; their numbers on held-out prompts are on the
@@ -116,8 +116,11 @@ The full rules: [SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/
   true range is at least this wide): script-level leak or broken answer; plus foreign words; the thread rule.
 - Rows are ordered by the second column, plus foreign words. Ranks are ranges: rows whose ranges overlap share
   ranks. Development rows are shown after the ranked rows, without a rank.
-- Rows of benchmark 0.2.0 and 0.3.0 share prompts and detector and are comparable. A change of the detector
-  rescores every row from its answers; a change of the prompts or token limits needs the rows asked again.
+- Rows of benchmark 0.2.0 to 0.4.0 were asked the same way and are scored with the detector of 0.4.0, so they are
+  comparable. A change of the detector rescores every row from its answers (0.4.0 did: the CHANGELOG of the
+  repository lists every row's old and new number); a change of the prompts or token limits needs the rows asked
+  again.
+- The fixes of the benchmark's author carry `author_row`: they are listed apart and are not ranked.
 
 ## Licence
 
