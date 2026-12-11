@@ -5,6 +5,11 @@ says what a version change means for the comparability of results.
 
 ## 0.4.0
 
+Release note. The tag `v0.4.0` was first set on eef4d8b; its source distribution lacked `english_words.txt`, so the
+publish workflow failed before any upload and nothing was published from it. The tag was moved to the commit that
+adds the file to the sdist (and holds 009a528, which changes no number). Before a tag: read `.github/workflows/`
+and run the `test-v*` tag on TestPyPI first.
+
 Changed (stamped files: a new version; every published row scored again from its stored answers)
 - New rule `english_word` (German, French, Spanish): a lowercase English word of five or more letters among the
   5,000 most frequent English ones (OpenSubtitles counts of hermitdave/FrequencyWords) that the language's own
