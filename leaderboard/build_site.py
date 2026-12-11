@@ -31,6 +31,13 @@ DATASET = "https://huggingface.co/datasets/Baguvics/langleak-bench-results"
 SPACE = "https://huggingface.co/spaces/Baguvics/langleak-leaderboard"
 FIX_REPO = "https://github.com/baguvics/qwen4-langleak-fix"
 LPF = "https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA"
+# every public fix measured here, in one neutral list (the author's own among them, not first)
+KNOWN_FIXES = [
+    ("LPFchan, Multilingual-Fix LoRA (output matrix)", LPF),
+    ("Cold-ServeLabs, Ungarbled LoRA v1 and v2", "https://huggingface.co/Cold-ServeLabs/Qwen4-35B-A3B-Ungarbled-v2-JP-DE-FR-PL-LoRA"),
+    ("kataguru, No-CJK-Bleed merged builds", "https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF"),
+    ("baguvics (the author of this benchmark), qwen4-langleak-fix adapter; project finished", FIX_REPO),
+]
 DOI = "10.5281/zenodo.25027455"  # concept DOI on Zenodo: every version, resolves to the latest
 DOI_URL = "https://doi.org/" + DOI
 COMMAND = "uvx langleak-bench --base-url http://127.0.0.1:8080 --tier ranked"
@@ -263,19 +270,11 @@ def faq(d):
         if dev:
             text += "; development rows, whose answers were used to tune the detector: " + ", ".join(dev)
         q.append(("Do other models do it too?", E(text) + ' (<a href="#main">main board</a>).'))
-    fx = []
-    if d.have("qwen4-fix-v1"):
-        fx.append(f"{d.k('qwen4-fix-v1')} of 180 loaded with --lora")
-    if d.have("qwen4-merged-v1-f16"):
-        fx.append(f"{d.k('qwen4-merged-v1-f16')} of 180 merged into an F16 GGUF")
-    if d.have("qwen4-fix-v1+lpf32"):
-        fx.append(f'{d.k("qwen4-fix-v1+lpf32")} of 180 loaded together with <a href="{LPF}">LPFchan\'s LoRA</a>')
-    if fx:
-        q.append(("How do I fix it for Qwen4?",
-                  "A small adapter brings it to " + ", ".join(fx[:-1]) + (", and " if len(fx) > 1 else "") + fx[-1] + f'; leaks become rare, not zero. Files and '
-                  f'limits: <a href="{FIX_REPO}">qwen4-langleak-fix</a>. The adapter was picked on this prompt set; its '
-                  f'numbers on held-out prompts are on the <a href="{REPO}/blob/main/results/qwen4-35b-a3b/README.md">'
-                  f"Qwen4 results page</a>."))
+    q.append(("How do I fix it for Qwen4?",
+              "The public fixes measured here: " + "; ".join(f'<a href="{u}">{E(n)}</a>' for n, u in KNOWN_FIXES)
+              + '. Their numbers are on the <a href="#fixes">Fixes</a> tab; none removes the leaks entirely. The '
+              "benchmark's author also made one of them, so its rows sit in a block of their own there and are not "
+              "ranked against the others."))
     q.append(("How do I cite the benchmark or its results?",
               f'With the DOI <a href="{DOI_URL}">{DOI}</a> (Zenodo; it resolves to the latest version, each release '
               f'has its own) or <a href="{REPO}/blob/main/CITATION.cff">CITATION.cff</a>. A row is cited by its id on '
@@ -312,11 +311,7 @@ def llms_txt(d):
               "- [PyPI package](https://pypi.org/project/langleak-bench/): `uvx langleak-bench`",
               f"- [Results dataset]({DATASET}): the answer files of every row",
               f"- [Zenodo DOI {DOI}]({DOI_URL}): the archived releases, for citation", "",
-              "## Fix for Qwen4", "",
-              f"- [qwen4-langleak-fix]({FIX_REPO}): adapter recipe, script_guard sampler for llama.cpp, tools/merge_gguf.py",
-              "- [Qwen4-35B-A3B-langleak-fix-LoRA](https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-LoRA): the adapter, loaded in llama.cpp with --lora",
-              "- [Qwen4-35B-A3B-langleak-fix-GGUF](https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-GGUF): merged builds, F16 for llama.cpp, LM Studio and Ollama, Q8_0 for Strata",
-              f"- [LPFchan's LoRA]({LPF}): an optional second adapter that stacks with it", "",
+              "## Known public fixes for Qwen4", ""] + [f"- [{n}]({u})" for n, u in KNOWN_FIXES] + ["",
               "## Optional", "",
               f"- [leaderboard.json]({PAGES_URL}leaderboard.json) and [leaderboard.csv]({PAGES_URL}leaderboard.csv): the rows as data",
               f"- [CHANGELOG]({REPO}/blob/main/CHANGELOG.md)", ""]
@@ -545,12 +540,20 @@ token with write access; without one it prints the browser route). Every row is 
 <p>Each model in its reference configuration: official weights, llama.cpp, thinking off. Ordered by
 <em>{E(d.names[d.col])}</em>; cells are <em>answers flagged / answers · share (95% range)</em>, lower is better.
 Ranks are ranges: rows whose ranges overlap share ranks ({n_ranked} ranked rows). <em>(dev)</em>: development row,
-the detector's rules were tuned on this model; not ranked.</p>
+the detector's rules were tuned on this model; not ranked. The board of version 0.3.2, before the detector change of
+0.4.0, is kept as it was: <a href="archive/0.3.2/">archive/0.3.2</a>; the CHANGELOG lists every row's old and new number.</p>
 {table(d, main_board, score_cols(d) + cfg_cols)}
 </section>""")
 
-    fixes = "".join(f"<h3>{E(m)}</h3>\n" + table(d, entries, score_cols(d) + ["Weights", "Quant", "Sampling", "Drafter", "Seeds", "Tuned on prompts", "Marks", "Quality"], lead=("Engine",))
+    fix_cols = score_cols(d) + ["Weights", "Quant", "Sampling", "Drafter", "Seeds", "Tuned on prompts", "Marks", "Quality"]
+    fixes = "".join(f"<h3>{E(m)}</h3>\n" + table(d, entries, fix_cols, lead=("Engine",))
                     for m, entries in lb["boards"]["fixes"].items())
+    for m, entries in (lb["boards"].get("fixes_author") or {}).items():
+        fixes += (f"<details><summary>Fixes by the author of this benchmark, {E(m)} ({len(entries)} rows, not ranked)"
+                  f"</summary>\n<p>The author of the benchmark also made a fix for this model "
+                  f'(<a href="{FIX_REPO}">qwen4-langleak-fix</a>, finished). Its rows, alone and stacked with other '
+                  "fixes, are kept apart: they are not ranked against other people's fixes, and nobody else has rerun "
+                  "them.</p>\n" + table(d, entries, fix_cols, lead=("Engine",)) + "</details>\n")
     s.append(f"""<section class="tab" id="fixes">
 <h2>Fixes and weight variants</h2>
 <p>Adapters loaded at run time and adapters merged into the weights, next to the stock rows of the same model.
@@ -563,8 +566,7 @@ read the answers, change no rank, and do not say that a fix was made to game the
 </section>""")
 
     comparisons = [
-        ("engines", "Engines", "The same weights and sampling on more than one engine. The merged fix is stored F16 on "
-         "llama.cpp and Q8_0 on Strata (Strata cannot read F16 attention weights).", ("Engine",)),
+        ("engines", "Engines", "The same weights file and sampling on more than one engine.", ("Engine",)),
         ("sampling", "Sampling", "The same model, engine and drafter with standard fields only (temperature 0.7, top-p "
          "0.8) and with the llama.cpp fields top_k and min_p.", ("Sampling",)),
         ("drafters", "Speculative decoding", "The same configuration with the native MTP head, without speculation and "
@@ -582,8 +584,9 @@ read the answers, change no rank, and do not say that a fix was made to game the
         s.append(f'<section class="tab" id="{sid}">\n<h2>{E(head)}</h2>\n<p>{E(text)}</p>\n{body}\n</section>')
 
     ids = [e["id"] for e in main_board]
-    for entries in lb["boards"]["fixes"].values():
-        ids += [e["id"] for e in entries if e["id"] not in ids]
+    for board in ("fixes", "fixes_author"):
+        for entries in (lb["boards"].get(board) or {}).values():
+            ids += [e["id"] for e in entries if e["id"] not in ids]
     s.append(f"""<section class="tab" id="languages">
 <h2>Per language</h2>
 <p><em>{E(d.names['words'])}</em>: answers flagged of 12 per language (6 prompts × 2 seeds); darker is more. A single
@@ -623,9 +626,7 @@ are read answer by answer. See <a href="{REPO}#the-detector-rules-and-limits">th
 <a href="leaderboard.json">leaderboard.json</a>, <a href="leaderboard.csv">leaderboard.csv</a></li>
 <li><a href="{REPO}">langleak-bench on GitHub</a>: prompts, detector, scoring; <a href="https://pypi.org/project/langleak-bench/">PyPI</a>;
 cite as <a href="{DOI_URL}">DOI {DOI}</a></li>
-<li><a href="{FIX_REPO}">qwen4-langleak-fix</a>: adapter recipe, script_guard sampler, merge script;
-<a href="https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-LoRA">LoRA</a>,
-<a href="https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-GGUF">merged GGUF</a></li>
+<li>Known public fixes for Qwen4: {"; ".join(f'<a href="{u}">{E(n)}</a>' for n, u in KNOWN_FIXES)}</li>
 </ul>
 <h2>Used by</h2>
 <ul>

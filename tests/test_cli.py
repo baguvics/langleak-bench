@@ -483,7 +483,7 @@ def test_stamp1_versions_kept():
     from langleak_bench import stamp   # puts eval/ on the path as well
     import benchver
     p = benchver.sha256(os.path.join(REPO, "eval", "prompts.json"))
-    for v in ("0.2.0", "0.3.0", "0.3.1", stamp.__version__):
+    for v in ("0.2.0", "0.3.0", "0.3.1", "0.3.2", stamp.__version__):
         assert stamp.request_of({"version": v, "prompts": p}) == stamp.stamp()["request"], v
 
 
@@ -711,6 +711,33 @@ def test_submit():
             assert r.returncode != 0 and "large-file" in r.err and len(hf2.calls) == 1, r.err[-400:]
         finally:
             hf2.close()
+
+
+
+def test_english_word():
+    """The rule english_word (0.4.0): a lowercase common English word that the language's list lacks counts in German,
+    French and Spanish; not in the request, in quotation marks or as the first half of a suspended compound; a word
+    in a hyphenated compound counts; LANGLEAK_OFF=english_word switches it off."""
+    if INSTALLED:
+        return
+    code = (
+        "import sys, json; sys.path.insert(0, 'eval'); sys.path.insert(0, '.'); import detect\n"
+        "cases = [('de', 'Stell dir eine Reihe kleiner controlled Explosionen vor.', ''),"
+        " ('de', 'Menschen mit health-related Einschränkungen.', ''),"
+        " ('de', 'Forschung zu inner- und außerbetrieblichen Verhältnissen.', ''),"
+        " ('de', 'Der Begriff \u201ebreathing\u201c steht im Titel.', ''),"
+        " ('de', 'Wir üben controlled Atmung.', 'controlled'),"
+        " ('fr', 'Les humans aiment le soleil.', ''),"
+        " ('es', 'Una respiración deep breathing ayuda.', ''),"
+        " ('ru', 'Это controlled взрыв.', '')]\n"
+        "print(json.dumps([detect.analyse(l, t, p)['english_word'] for l, t, p in cases]))\n")
+    run = lambda env: json.loads(subprocess.run([sys.executable, "-X", "utf8", "-c", code], cwd=REPO,
+                                                capture_output=True, text=True, encoding="utf8",
+                                                env=dict(os.environ, **env)).stdout)
+    on = run({"LANGLEAK_OFF": ""})
+    assert on == [["controlled"], ["related"], [], [], [], ["humans"], ["breathing"], []], on
+    off = run({"LANGLEAK_OFF": "english_word"})
+    assert off == [[]] * 8, off
 
 
 def main():

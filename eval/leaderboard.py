@@ -23,7 +23,9 @@ and the bands at least this wide.
 Boards (lists of row ids in leaderboard.json):
   main       one row per model in its reference configuration: official weights, llama.cpp, thinking off;
              standard sampling when there is such a row, else the llama.cpp sampling fields
-  fixes      per model: its stock rows and every adapter or merged row, each fix with the stock row of the same
+  fixes_author  per model: the fixes of the benchmark's author (field author_row), without ranks, in the order of
+             the column; they are never ranked against other people's fixes
+  fixes      per model: its stock rows and every adapter or merged row of other people, each fix with the stock row of the same
              engine and sampling next to it (field "stock_row")
   engines    per model: the same weights and sampling on more than one engine (usual drafter only)
   sampling   per model: one configuration with more than one sampling policy
@@ -241,7 +243,8 @@ def boards(rows, col):
     by_model = {}
     for r in shown:
         by_model.setdefault(r["model"], []).append(r)
-    out = {"main": [], "fixes": {}, "engines": {}, "sampling": {}, "drafters": {}, "quants": {}, "variants": []}
+    out = {"main": [], "fixes": {}, "fixes_author": {}, "engines": {}, "sampling": {}, "drafters": {}, "quants": {},
+           "variants": []}
     refs = [reference_row(rs) for rs in by_model.values()]
     out["main"] = rank_ranges([r for r in refs if r], col)
     for model, rs in by_model.items():
@@ -251,10 +254,20 @@ def boards(rows, col):
             for r in fixed:
                 same = [s for s in stock if engine_family(s) == engine_family(r) and s["sampling"] == r["sampling"]]
                 r["stock_row"] = max(same, key=lambda s: (s["drafter_default"], s["seeds_in_file"]))["id"] if same else None
-            paired = {r["stock_row"] for r in fixed}   # the stock rows the fixes are compared with
-            out["fixes"][model] = rank_ranges([r for r in stock if r["id"] in paired] + fixed, col)
+            # the author's own fixes are not ranked against other people's: a block of their own, no rank
+            mine = [r for r in fixed if r.get("author_row")]
+            others = [r for r in fixed if not r.get("author_row")]
+            paired = {r["stock_row"] for r in others}   # the stock rows the fixes are compared with
+            if others:
+                out["fixes"][model] = rank_ranges([r for r in stock if r["id"] in paired] + others, col)
+            if mine:
+                key = lambda r: (r["ranked"]["columns"][col]["k"] if r.get("ranked") else 999, r["id"])
+                out["fixes_author"][model] = [{"id": r["id"]} for r in sorted(mine, key=key)]
         # one field varies, the others are held: engine (the merged fix counts as one configuration across engines
         # even when an engine needs another storage type; rows with a non-default drafter are left out)
+        # the author's own fixes are on no comparison board either (they would compare engines on a pair that differs
+        # in storage type too): engine, sampling and drafter comparisons use other rows only
+        rs = [r for r in rs if not r.get("author_row")]
         usual = [r for r in rs if r["drafter_default"] or r["drafter"] == "not recorded"]
         for r in rs:   # the quant of the model file; a merged fix may store its own tensors in another type
             r["base_quant"] = (r.get("quant") or "").split(" ")[0]
@@ -279,7 +292,7 @@ def flat(row):
     rk = row["ranked"]
     d = {k: row.get(k) for k in ("id", "model", "family", "params_total_b", "params_active_b", "config", "weights", "fix",
                                  "quant", "engine", "engine_version", "drafter", "thinking", "sampling", "bench_version", "stamp",
-                                 "tier", "seeds_in_file", "status", "picked_on_main_set", "tuned_on_public_prompts",
+                                 "tier", "seeds_in_file", "status", "picked_on_main_set", "tuned_on_public_prompts", "author_row",
                                  "comparable", "hidden")}
     mk = row.get("marks")
     not_compared = bool(mk) and str(mk["marks"].get("note", "")).startswith("not compared")

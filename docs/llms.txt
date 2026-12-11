@@ -4,12 +4,12 @@
 
 Key facts, ranked tier (180 answers, 15 languages, 2 seeds, thinking off, column "+ foreign words"):
 
-- Why does Qwen4 put Chinese characters or English words into German, Russian or Japanese answers? The cause is not settled; what the benchmark gives is how often. Unchanged Qwen4-35B-A3B (Unsloth UD-IQ4_XS, llama.cpp) has 89 of 180 answers with a foreign character or word (main board).
-- Is it the quantization (Q8 vs Q4) or the engine (llama.cpp vs Strata)? Higher precision does not help and neither does the engine: the official BF16 weights have 84 of 180 and Q8_0 has 83, both on another llama.cpp build, against 89 for UD-IQ4_XS, and the same UD-IQ4_XS file on Strata has 94 of 180. The quants differ in a second file too: UD-IQ2_M (58) loaded its own n-gram table (11.5 GB), UD-IQ3_S (64) loaded its own n-gram table (11.5 GB), UD-Q5_K_M (82) loaded its own n-gram table (15.4 GB), while the UD-IQ4_XS rows loaded the Q8_0 table (21.8 GB), so the ladder is not yet a clean quant effect. (quant ladder, engines).
-- Is it the sampling settings? No. With standard sampling only (temperature 0.7, top-p 0.8, no top-k or min-p) the unchanged model has 89 of 180, against 89 with the llama.cpp fields (sampling).
-- Is it the speculative drafter (MTP or DFlash)? No significant difference: over six seeds (540 answers) the unchanged model has 250 without a drafter, 265 with the native MTP head and 247 with the DFlash2 drafter (drafters).
-- Do other models do it too? Less often in what has been measured so far, of 180 answers: Llama 4 Scout 17B-16E Instruct (IQ4_XS) 9, Qwen3.8-27B (UD-IQ4_XS) 11, Qwen3.6-35B-A3B (UD-IQ4_XS) 11, Gemma 4 26B-A4B it (UD-IQ4_XS) 17, Mistral Small 4 119B (2603) (UD-IQ4_XS) 22, Gemma 4 31B it (IQ4_XS) 24, Mistral Small 3.2 24B (2506) (IQ4_XS) 26, Ministral 3 14B (2512) (IQ4_XS) 38; development rows, whose answers were used to tune the detector: Gemma 3 12B it QAT 7, Qwen3-4B-Instruct-2507 12 (main board).
-- How do I fix it for Qwen4? A small adapter brings it to 32 of 180 loaded with --lora, 27 of 180 merged into an F16 GGUF, and 7 of 180 loaded together with LPFchan's LoRA; leaks become rare, not zero. Files and limits: qwen4-langleak-fix. The adapter was picked on this prompt set; its numbers on held-out prompts are on the Qwen4 results page.
+- Why does Qwen4 put Chinese characters or English words into German, Russian or Japanese answers? The cause is not settled; what the benchmark gives is how often. Unchanged Qwen4-35B-A3B (Unsloth UD-IQ4_XS, llama.cpp) has 90 of 180 answers with a foreign character or word (main board).
+- Is it the quantization (Q8 vs Q4) or the engine (llama.cpp vs Strata)? Higher precision does not help and neither does the engine: the official BF16 weights have 85 of 180 and Q8_0 has 87, both on another llama.cpp build, against 90 for UD-IQ4_XS, and the same UD-IQ4_XS file on Strata has 99 of 180. The quants differ in a second file too: UD-IQ2_M (60) loaded its own n-gram table (11.5 GB), UD-IQ3_S (67) loaded its own n-gram table (11.5 GB), UD-Q5_K_M (87) loaded its own n-gram table (15.4 GB), while the UD-IQ4_XS rows loaded the Q8_0 table (21.8 GB), so the ladder is not yet a clean quant effect. (quant ladder, engines).
+- Is it the sampling settings? No. With standard sampling only (temperature 0.7, top-p 0.8, no top-k or min-p) the unchanged model has 90 of 180, against 90 with the llama.cpp fields (sampling).
+- Is it the speculative drafter (MTP or DFlash)? No significant difference: over six seeds (540 answers) the unchanged model has 259 without a drafter, 268 with the native MTP head and 256 with the DFlash2 drafter (drafters).
+- Do other models do it too? Less often in what has been measured so far, of 180 answers: Llama 4 Scout 17B-16E Instruct (IQ4_XS) 9, Qwen3.8-27B (UD-IQ4_XS) 11, Qwen3.6-35B-A3B (UD-IQ4_XS) 11, Gemma 4 26B-A4B it (UD-IQ4_XS) 17, Mistral Small 4 119B (2603) (UD-IQ4_XS) 22, Gemma 4 31B it (IQ4_XS) 24, Mistral Small 3.2 24B (2506) (IQ4_XS) 26, Ministral 3 14B (2512) (IQ4_XS) 39; development rows, whose answers were used to tune the detector: Gemma 3 12B it QAT 7, Qwen3-4B-Instruct-2507 12 (main board).
+- How do I fix it for Qwen4? The public fixes measured here: LPFchan, Multilingual-Fix LoRA (output matrix); Cold-ServeLabs, Ungarbled LoRA v1 and v2; kataguru, No-CJK-Bleed merged builds; baguvics (the author of this benchmark), qwen4-langleak-fix adapter; project finished. Their numbers are on the Fixes tab; none removes the leaks entirely. The benchmark's author also made one of them, so its rows sit in a block of their own there and are not ranked against the others.
 - How do I cite the benchmark or its results? With the DOI 10.5281/zenodo.25027455 (Zenodo; it resolves to the latest version, each release has its own) or CITATION.cff. A row is cited by its id on this page and its answer file in the results dataset.
 
 ## Docs
@@ -22,12 +22,12 @@ Key facts, ranked tier (180 answers, 15 languages, 2 seeds, thinking off, column
 - [Results dataset](https://huggingface.co/datasets/Baguvics/langleak-bench-results): the answer files of every row
 - [Zenodo DOI 10.5281/zenodo.25027455](https://doi.org/10.5281/zenodo.25027455): the archived releases, for citation
 
-## Fix for Qwen4
+## Known public fixes for Qwen4
 
-- [qwen4-langleak-fix](https://github.com/baguvics/qwen4-langleak-fix): adapter recipe, script_guard sampler for llama.cpp, tools/merge_gguf.py
-- [Qwen4-35B-A3B-langleak-fix-LoRA](https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-LoRA): the adapter, loaded in llama.cpp with --lora
-- [Qwen4-35B-A3B-langleak-fix-GGUF](https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-GGUF): merged builds, F16 for llama.cpp, LM Studio and Ollama, Q8_0 for Strata
-- [LPFchan's LoRA](https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA): an optional second adapter that stacks with it
+- [LPFchan, Multilingual-Fix LoRA (output matrix)](https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA)
+- [Cold-ServeLabs, Ungarbled LoRA v1 and v2](https://huggingface.co/Cold-ServeLabs/Qwen4-35B-A3B-Ungarbled-v2-JP-DE-FR-PL-LoRA)
+- [kataguru, No-CJK-Bleed merged builds](https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF)
+- [baguvics (the author of this benchmark), qwen4-langleak-fix adapter; project finished](https://github.com/baguvics/qwen4-langleak-fix)
 
 ## Optional
 

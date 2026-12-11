@@ -39,11 +39,12 @@ SITE = "baguvics.github.io/langleak-bench"
 FOOT = 1.35   # inches below the plot: four footer lines
 COMMAND = "uvx langleak-bench --base-url http://127.0.0.1:8080 --tier ranked"
 
-# The fixes shown in the debates chart (the newest public build of each), in this order, when present.
-FIX_PICKS = ["qwen4-lpfchan32", "qwen4-ungarbled2", "qwen4-fix-v1", "qwen4-merged-v1-f16", "qwen4-fix-v1+lpf32"]
+# The fixes shown in the debates chart (the newest public build of each), in this order, when present. The fixes of
+# the benchmark's author (rows with author_row) are not shown in the charts: they sit in a block of their own.
+FIX_PICKS = ["qwen4-lpfchan32", "qwen4-ungarbled2", "qwen4-kataguru-nocjk"]
 # Rows of the heatmap besides the main board, when present.
-HEAT_PICKS = ["qwen4-stock-llama-6s", "qwen4-strata-stock", "qwen4-lpfchan32", "qwen4-ungarbled2", "qwen4-fix-v1",
-              "qwen4-merged-v1-f16", "qwen4-strata-merged-v1-q8", "qwen4-fix-v1+lpf32"]
+HEAT_PICKS = ["qwen4-stock-llama-6s", "qwen4-strata-stock", "qwen4-lpfchan32", "qwen4-ungarbled2",
+              "qwen4-kataguru-nocjk"]
 
 
 def setup():

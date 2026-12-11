@@ -1,7 +1,7 @@
 # Notices: material in this repository that is not under Apache-2.0
 
 The code, the prompts, the documentation and the answer files of this repository are under the Apache License 2.0
-(see `LICENSE`). Two parts are derived from sources under a share-alike licence and keep that licence. A third is
+(see `LICENSE`). Three parts are derived from sources under a share-alike licence and keep that licence. A fourth is
 derived from Apache-2.0 data and is listed for attribution.
 
 ## `common_words.txt`: CC BY-SA 4.0
@@ -14,6 +14,18 @@ derived from Apache-2.0 data and is listed for attribution.
 - Changes: cut to the 10,000 most frequent entries of each language, counts removed, entries that are about
   equally frequent in three or four of the lists removed, the four lists merged. `eval/make_common_words.py` does
   this, and the header of the file records the sha256 of each source file.
+- Licence of the file: Creative Commons Attribution-ShareAlike 4.0 International,
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+## `english_words.txt`: CC BY-SA 4.0
+
+- What it is: common English words that are not words of German, French or Spanish, with the languages whose
+  answers count them; the list of the rule `english_word` (from 0.4.0).
+- Source: the same four files of [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords) as
+  `common_words.txt`, revision `525f9b560de45753a5ea01069454e72e9aa541c6`.
+- Changes: the 5,000 most frequent English entries, words of five or more letters a-z only, each kept with the
+  languages among German, French and Spanish whose whole 50,000-entry list does not hold it; counts removed.
+  `eval/make_english_words.py` does this, and the header of the file records the sha256 of each source file.
 - Licence of the file: Creative Commons Attribution-ShareAlike 4.0 International,
   https://creativecommons.org/licenses/by-sa/4.0/
 

@@ -4,7 +4,8 @@
 
 eval/leaderboard.py scores through langleak_bench/summary.py and re-implements nothing; this checks it against
 counts printed elsewhere (the Qwen4, Qwen3-4B and Gemma pages, and the run blocks of the 0.3.0 runs), and checks
-the boards and the rank ranges.
+the boards and the rank ranges. From 0.4.0 the counts are those of the detector of 0.4.0 (rule english_word); the
+CHANGELOG lists the numbers of 0.3.2 next to them.
 """
 import os
 import sys
@@ -15,36 +16,36 @@ import leaderboard as L  # noqa: E402
 
 # id: (script, words, thread) at the ranked tier, controls passed/n
 RANKED = {
-    "qwen4-stock-llama-6s": ((60, 89, 90), (61, 62)),
-    "qwen4-stock-standard": ((59, 89, 90), (61, 62)),
-    "qwen4-merged-v1-f16": ((14, 27, 27), (62, 62)),
-    "qwen4-strata-stock": ((68, 94, 94), (62, 62)),
-    "qwen4-strata-merged-v1-q8": ((16, 35, 35), (61, 62)),
-    "qwen4-stock-nospec": ((64, 86, 87), (62, 62)),
-    "qwen4-stock-dflash3": ((48, 78, 78), (61, 62)),
-    "qwen4-q8_0-a40": ((58, 83, 84), (62, 62)),
+    "qwen4-stock-llama-6s": ((60, 90, 91), (61, 62)),
+    "qwen4-stock-standard": ((59, 90, 91), (61, 62)),
+    "qwen4-merged-v1-f16": ((14, 29, 29), (62, 62)),
+    "qwen4-strata-stock": ((68, 99, 99), (62, 62)),
+    "qwen4-strata-merged-v1-q8": ((16, 36, 36), (61, 62)),
+    "qwen4-stock-nospec": ((64, 87, 88), (62, 62)),
+    "qwen4-stock-dflash3": ((48, 82, 82), (61, 62)),
+    "qwen4-q8_0-a40": ((58, 87, 88), (62, 62)),
     "qwen3.6-35b-a3b": ((7, 11, 13), (58, 62)),
     "gemma4-26b-a4b": ((9, 17, 17), (62, 62)),
     "gemma4-31b": ((8, 24, 24), (62, 62)),
-    "qwen4-bf16-h200": ((57, 84, 84), (62, 62)),
-    "qwen4-iq3s": ((45, 64, 65), (62, 62)),
-    "qwen4-iq2m": ((44, 58, 59), (62, 62)),
+    "qwen4-bf16-h200": ((57, 85, 85), (62, 62)),
+    "qwen4-iq3s": ((45, 67, 68), (62, 62)),
+    "qwen4-iq2m": ((44, 60, 61), (62, 62)),
     "qwen4-kataguru-nocjk": ((30, 50, 52), (49, 62)),
     "qwen3.8-27b": ((9, 11, 12), (61, 62)),
     "mistral-small-4-119b": ((15, 22, 22), (56, 62)),
     "gemma4-31b-par4": ((8, 21, 21), (62, 62)),
-    "qwen4-q5km": ((60, 82, 82), (62, 62)),
-    "qwen4-nomtp-030": ((64, 86, 87), (62, 62)),
+    "qwen4-q5km": ((60, 87, 87), (62, 62)),
+    "qwen4-nomtp-030": ((64, 87, 88), (62, 62)),
     "mistral-small-3.2-24b": ((13, 26, 27), (59, 62)),
-    "ministral-3-14b": ((28, 38, 39), (57, 62)),
+    "ministral-3-14b": ((28, 39, 40), (57, 62)),
 }
 # id: (script, words, thread) at six seeds, controls passed/n, n/a
 FULL = {
-    "qwen4-stock-llama-6s": ((178, 265, 266), (182, 186, 0)),
+    "qwen4-stock-llama-6s": ((178, 268, 269), (182, 186, 0)),
     "qwen3-4b": ((28, 31, 31), (182, 186, 0)),
     "gemma3-12b": ((4, 10, 16), (150, 150, 36)),
-    "qwen4-stock-nospec": ((180, 250, 251), (184, 186, 0)),
-    "qwen4-stock-dflash3": ((168, 247, 247), (183, 186, 0)),
+    "qwen4-stock-nospec": ((180, 259, 260), (184, 186, 0)),
+    "qwen4-stock-dflash3": ((168, 256, 256), (183, 186, 0)),
 }
 
 
@@ -101,17 +102,21 @@ def main():
     ids = lambda name: sorted(e["id"] for e in lb["boards"][name][q])  # noqa: E731
     assert ids("sampling") == ["qwen4-stock-llama-6s", "qwen4-stock-standard"], ids("sampling")
     assert ids("drafters") == ["qwen4-stock-dflash3", "qwen4-stock-llama-6s", "qwen4-stock-nospec"], ids("drafters")
-    assert ids("engines") == ["qwen4-merged-v1-f16", "qwen4-stock-llama-6s", "qwen4-strata-merged-v1-q8",
-                              "qwen4-strata-stock"], ids("engines")
+    # the author's merged build is on no comparison board from 0.4.0: the engine pair is the stock file on both
+    assert ids("engines") == ["qwen4-stock-llama-6s", "qwen4-strata-stock"], ids("engines")
     assert ids("quants") == ["qwen4-bf16-h200", "qwen4-iq2m", "qwen4-iq3s", "qwen4-q5km", "qwen4-q8_0-a40",
                              "qwen4-stock-llama-6s", "qwen4-stock-nospec",
                              # Strata at two quants since the outside row (UD-Q4_K_M) joined UD-IQ4_XS
                              "qwen4-strata-stock", "qwen4-strata-udq4km-ext"], ids("quants")
     # rank ranges: a row whose range lies wholly below another's ranks before it, overlapping rows share ranks
     fx = {b["id"]: b for b in lb["boards"]["fixes"]["Qwen4-35B-A3B"]}
-    assert sorted(i for i in fx if rows[i]["weights"] == "official") == ["qwen4-stock-llama-6s", "qwen4-strata-stock"]
-    assert fx["qwen4-stock-llama-6s"]["rank_best"] > fx["qwen4-merged-v1-f16"]["rank_worst"]
-    assert fx["qwen4-stock-llama-6s"]["rank"] == fx["qwen4-strata-stock"]["rank"]
+    assert sorted(i for i in fx if rows[i]["weights"] == "official") == ["qwen4-stock-llama-6s"]
+    assert fx["qwen4-stock-llama-6s"]["rank_best"] > fx["qwen4-ungarbled2"]["rank_worst"]
+    # the author's fixes (author_row) are in a block of their own, without ranks, and in no ranked fixes board
+    mine = [b["id"] for b in lb["boards"]["fixes_author"]["Qwen4-35B-A3B"]]
+    assert len(mine) == 12 and all(rows[i].get("author_row") for i in mine), mine
+    assert all("rank" not in b for b in lb["boards"]["fixes_author"]["Qwen4-35B-A3B"])
+    assert not set(mine) & set(fx)
     print("leaderboard: all checks passed")
 
 

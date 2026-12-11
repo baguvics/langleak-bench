@@ -40,7 +40,7 @@ def _h(obj):
 # Versions whose stamp-1 rows were asked exactly as stamp 2 describes when their prompts hash is this one: the same
 # seed rule and the same request body for the same options (tests/test_cli.py compares the bodies with those of
 # eval/run_any.py). 0.1.0 had other token limits, so its prompts hash differs and its rows map to nothing.
-STAMP1_SAME_REQUEST = tuple(dict.fromkeys(("0.2.0", "0.3.0", "0.3.1", __version__)))
+STAMP1_SAME_REQUEST = tuple(dict.fromkeys(("0.2.0", "0.3.0", "0.3.1", "0.3.2", __version__)))
 
 
 def enabled():

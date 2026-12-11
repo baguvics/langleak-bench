@@ -148,12 +148,14 @@ before parsing
 **Before you trust a number:** a rate errs in both directions: the detector misses some leaks (estimated recall
 about 0.8 in the audit of 0.1.0) and counts some names and deliberate quotations, which is why rows under 5% are
 read one by one; eleven models have been measured, one of them in depth, and two of the eleven are development rows; the labels were checked
-by an AI assistant, not by native speakers; the author also ships two of the measured fixes. [Status and limits](#status) ·
+by an AI assistant, not by native speakers; the author also made two of the measured fixes (a finished project,
+its rows kept apart). [Status and limits](#status) ·
 [Results for Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#the-short-version)
 
-Version 0.3.1. Results are comparable when they were asked the same way: equal request hashes in their stamps (see
-[Versions](#versions)). Rows of 0.2.0, 0.3.0 and 0.3.1 may share a table and are scored with the detector of 0.3.1;
-rows of 0.1.0 may not. The Qwen4 page is the record of 0.1.0 and has
+Version 0.4.0. Results are comparable when they were asked the same way: equal request hashes in their stamps (see
+[Versions](#versions)). Rows of 0.2.0 to 0.4.0 may share a table and are scored with the detector of 0.4.0;
+rows of 0.1.0 may not. The board of 0.3.2, before the detector change of 0.4.0, is kept as it was:
+[archive/0.3.2](https://baguvics.github.io/langleak-bench/archive/0.3.2/). The Qwen4 page is the record of 0.1.0 and has
 one section with the 15 rows of its six-seed table asked again under 0.2.0.
 
 The repository holds 90 prompts in 15 languages, controls that have to keep working (code, requested translations,
@@ -173,11 +175,13 @@ and every answer behind every published number.
 - **The detector's rules were shaped by the failures of Qwen4-35B-A3B** (the counting rules of its issue thread). Other
   models may fail in ways the rules count poorly or not at all.
 - **English inside a text in Latin script is a lower bound.** It is found with a short list of English function
-  words; a wrong word in the right script (German in a Hungarian text) is not found at all. The list of common
+  words and, from 0.4.0, for German, French and Spanish also with a list of common English words that the
+  language's own word list lacks (rule `english_word`); Hungarian has only the function words so far. A wrong
+  word in the right script (German in a Hungarian text) is not found at all. The list of common
   words that 0.2.0 added (`common_words.txt`) is used only for capitalised Latin words inside a text of another
   script, to tell a foreign word from a name.
 - **The audit of the detector was read by an AI assistant**, the same one that wrote the detector, not by native
-  speakers: 218 answers in 15 languages (`eval/audit/`). A native speaker read Russian only, and that was a blind
+  speakers: 218 answers in 15 languages (`eval/audit/`). A native speaker read one language only, in a blind
   preference test between two variants (24 pairs), not a check of the detector's labels.
 - **The prompt set is public**, so a fix can be trained on it. Two more sets of 90 prompts each (six other topics
   in the same 15 languages, with 23 and 36 controls) were kept back, each for one scored run, and are public now
@@ -187,9 +191,10 @@ and every answer behind every published number.
   so for it a reader has the author's record and no outside proof. Both have been used, so there is no hidden part
   now. What each set can and cannot show is said
   [on the Qwen4 page](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#the-sealed-test-sets).
-- **The author also ships two of the measured fixes** (an adapter and a sampler, in
+- **The author also made two of the measured fixes** (an adapter and a sampler, in
   [qwen4-langleak-fix](https://github.com/baguvics/qwen4-langleak-fix)), and the first build of the adapter was
-  selected on this prompt set. Which numbers were seen before each choice is said
+  selected on this prompt set. That project is finished, because ranking one's own fixes on one's own benchmark is a
+  conflict of interest: from 0.4.0 its rows sit in a block of their own under the Fixes board, without ranks. Which numbers were seen before each choice is said
   [here](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#which-numbers-were-seen-before-each-build-was-picked).
 - **The control checks are shallow.** They look for expected words, scripts and valid tool calls. The first release
   counted a code answer as passed when it held a code fence and the words "def" and "return", and so missed code
@@ -217,7 +222,7 @@ and every answer behind every published number.
 
 ## Results across models
 
-Unchanged models on the main set, six seeds, version 0.2.0 (the table is written by
+Unchanged models on the main set, six seeds, asked under version 0.2.0 and scored with the detector of 0.4.0 (the table is written by
 `python -X utf8 eval/tables.py --readme README.md`). The second column, plus foreign words, orders the rows, as on
 the leaderboard; where the intervals of two rows overlap, their order means nothing. The two development rows are shown for scale and are not ranked: the
 rules were revised on their answers.
@@ -227,7 +232,7 @@ rules were revised on their answers.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Gemma 3 12B it QAT, UD-Q4_K_XL (development row, no tool calls) | 540 | 4 / 4 (0.7%) | 0.2–1.5% | 10 / 9 (1.9%) | 16 / 9 (3.0%) | 0.17 | 0 (0.0%) | 150/150 (36 n/a) |
 | Qwen3-4B-Instruct-2507, Q4_K_M (development row) | 540 | 28 (5.2%) | 2.4–8.5% | 31 (5.7%) | 31 (5.7%) | 0.29 | 7 (1.3%) | 182/186 |
-| Qwen4-35B-A3B, UD-IQ4_XS | 540 | 178 (33.0%) | 26.3–40.2% | 265 (49.1%) | 266 (49.3%) | 15.30 | 2 (0.4%) | 182/186 |
+| Qwen4-35B-A3B, UD-IQ4_XS | 540 | 178 (33.0%) | 26.3–40.2% | 268 (49.6%) | 269 (49.8%) | 15.35 | 2 (0.4%) | 182/186 |
 
 Not ranked: text written by people, scored from the file in the repository (no model is asked). Nothing in it is a leak: what is flagged is foreign text the authors quote on purpose (original titles, terms in brackets, names). It is not a noise floor for chat answers; it shows that the detector cannot tell a deliberate quotation from a leak.
 
@@ -252,8 +257,8 @@ A cell with two counts is "flagged / confirmed": the row's thread-rule rate is u
 
 ## FAQ
 
-Numbers below are of the ranked tier (180 answers, 15 languages, thinking off, column "plus foreign words") as of
-2026-12-10; the [leaderboard's FAQ](https://baguvics.github.io/langleak-bench/#faq) is rebuilt with every row.
+Numbers below are of the ranked tier (180 answers, 15 languages, thinking off, column "plus foreign words") under
+version 0.4.0, as of 2026-12-11; the [leaderboard's FAQ](https://baguvics.github.io/langleak-bench/#faq) is rebuilt with every row.
 
 ### How do I measure language mixing in my own model?
 
@@ -265,34 +270,35 @@ Run your model behind any OpenAI-compatible server (llama.cpp, Ollama, LM Studio
 ### Why does Qwen4 put Chinese characters or English words into German, Russian or Japanese answers?
 
 The cause is not settled; what the benchmark gives is how often. Unchanged Qwen4-35B-A3B (Unsloth UD-IQ4_XS,
-llama.cpp) has 89 of 180 answers with a foreign character or word.
+llama.cpp) has 90 of 180 answers with a foreign character or word.
 
 ### Is it the quantization (Q8 vs Q4) or the engine (llama.cpp vs Strata)?
 
-Neither removes it: the official BF16 weights have 84 of 180 and Q8_0 has 83 (both on another llama.cpp build),
-UD-IQ4_XS has 89, and the same UD-IQ4_XS file on Strata has 94. The quants also differ in their second file (the
+Neither removes it: the official BF16 weights have 85 of 180 and Q8_0 has 87 (both on another llama.cpp build),
+UD-IQ4_XS has 90, and the same UD-IQ4_XS file on Strata has 99. The quants also differ in their second file (the
 n-gram table), so the quant ladder is not yet a clean quant effect
 ([quant ladder](https://baguvics.github.io/langleak-bench/#quants)).
 
 ### Is it the sampling settings or the speculative drafter (MTP, DFlash)?
 
-No. With standard sampling only (temperature 0.7, top-p 0.8) the unchanged model has 89 of 180, the same as with
-the llama.cpp fields. Over six seeds (540 answers) it has 250 without a drafter, 265 with the native MTP head and
-247 with the DFlash2 drafter, no significant difference.
+No. With standard sampling only (temperature 0.7, top-p 0.8) the unchanged model has 90 of 180, as with
+the llama.cpp fields. Over six seeds (540 answers) it has 259 without a drafter, 268 with the native MTP head and
+256 with the DFlash2 drafter, no significant difference (sign tests over the 540 pairs: p 0.53, 0.38, 0.87).
 
 ### Do other models do it too?
 
-Less often in what has been measured so far: between 9 and 38 of 180 for the eight other ranked models; the two
+Less often in what has been measured so far: between 9 and 39 of 180 for the eight other ranked models; the two
 development rows have 7 and 12 ([main board](https://baguvics.github.io/langleak-bench/#main)).
 
 ### How do I fix it for Qwen4?
 
-A small adapter ([qwen4-langleak-fix](https://github.com/baguvics/qwen4-langleak-fix), by the author of this
-benchmark) brings it to 32 of 180 loaded with `--lora`, 27 merged into an F16 GGUF, and 7 loaded together with
-[LPFchan's LoRA](https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA); leaks become rare, not zero.
-The adapter was picked on this prompt set; its numbers on held-out prompts are on the
-[Qwen4 page](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md). The other public
-fixes are on the [Fixes tab](https://baguvics.github.io/langleak-bench/#fixes).
+The public fixes measured here:
+[LPFchan's Multilingual-Fix LoRA](https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA),
+[Cold-ServeLabs' Ungarbled LoRA](https://huggingface.co/Cold-ServeLabs/Qwen4-35B-A3B-Ungarbled-v2-JP-DE-FR-PL-LoRA),
+[kataguru's No-CJK-Bleed builds](https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF), and
+[qwen4-langleak-fix](https://github.com/baguvics/qwen4-langleak-fix) by the author of this benchmark (finished).
+Their numbers are on the [Fixes tab](https://baguvics.github.io/langleak-bench/#fixes); none removes the leaks
+entirely. The author's rows sit in a block of their own there and are not ranked against the other fixes.
 
 ### How do I cite it?
 
@@ -352,10 +358,10 @@ by the second column, as on the page of one model:
 | Model | Answers | Script-level, wrong language or broken | 95% by prompt | Plus foreign words | Thread rule | Per 1k words | Cut by the limit | Controls |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | with the trunk adapter v1.0 and LPFchan's LoRA v3.1 | 540 | 3 / 2 (0.6%) | 0.0–1.3% | 22 / 20 (4.1%) | 22 / 20 (4.1%) | 0.20 | 0 (0.0%) | 186/186 |
-| with the trunk adapter v1.0 | 540 | 45 (8.3%) | 5.6–11.3% | 76 (14.1%) | 76 (14.1%) | 1.27 | 0 (0.0%) | 185/186 |
-| with Cold-ServeLabs' Ungarbled LoRA v2 | 540 | 60 (11.1%) | 6.7–16.5% | 112 (20.7%) | 113 (20.9%) | 3.33 | 0 (0.0%) | 183/186 |
-| with LPFchan's LoRA v3.1 | 540 | 56 (10.4%) | 7.0–14.1% | 137 (25.4%) | 142 (26.3%) | 2.33 | 3 (0.6%) | 183/186 |
-| Qwen4-35B-A3B, unchanged | 540 | 178 (33.0%) | 26.3–40.2% | 265 (49.1%) | 266 (49.3%) | 15.30 | 2 (0.4%) | 182/186 |
+| with the trunk adapter v1.0 | 540 | 45 (8.3%) | 5.6–11.3% | 81 (15.0%) | 81 (15.0%) | 1.31 | 0 (0.0%) | 185/186 |
+| with Cold-ServeLabs' Ungarbled LoRA v2 | 540 | 60 (11.1%) | 6.7–16.5% | 113 (20.9%) | 114 (21.1%) | 3.34 | 0 (0.0%) | 183/186 |
+| with LPFchan's LoRA v3.1 | 540 | 56 (10.4%) | 7.0–14.1% | 140 (25.9%) | 145 (26.9%) | 2.35 | 3 (0.6%) | 183/186 |
+| Qwen4-35B-A3B, unchanged | 540 | 178 (33.0%) | 26.3–40.2% | 268 (49.6%) | 269 (49.8%) | 15.35 | 2 (0.4%) | 182/186 |
 
 A cell with two counts is "flagged / confirmed": the row's thread-rule rate is under 5%, so every flagged answer was read and the second count is the answers that hold a real leak (labels next to the result file).
 <!-- /table:front_v020 -->
@@ -386,6 +392,8 @@ settings, a second detector, side effects of the fixes, limits, and how each num
 | `eval/detect.py`, `lfcore.py`, `han_forms.txt` | the detector, its language tables and its table of Simplified-only and Traditional-only characters (derived from OpenCC; `eval/check_han_forms.py` compares the two) | Python |
 | `common_words.txt`, `eval/make_common_words.py` | the common words of English, French, German and Spanish that the second column of the table across models uses to tell a foreign word from a name, and the script that derives the list (CC-BY-SA-4.0, see [Licence](#licence-and-citation)) | Python |
 | `eval/make_reference.py`, `results/reference/` | the reference row: text written by people (Wikipedia) in the format of a result file, and the script that fetches it | Python |
+| `eval/floor.py`, `results/reference/floor/` | the human-text floor: how often the detector flags Wikipedia, web and answer-shaped text written by people; the ids of both draws, the reports and the read hits of the rule `english_word` | Python |
+| `eval/make_english_words.py`, `english_words.txt` | the list of the rule `english_word` and the script that derives it (CC-BY-SA-4.0, see [Licence](#licence-and-citation)) | Python |
 | `eval/code_check.py` | the parse check for answers that were asked for code; part of the control score in the tables | Python |
 | `eval/run_any.py` | the runner for any OpenAI-compatible server | a running server |
 | `langleak_bench/`, `pyproject.toml`, `tests/test_cli.py` | the command `langleak-bench` (run, score, check, tiers, `summary.json`) around the runner and the detector, its package build and its test against the stand-in server; the wheel holds the files of the stamp unchanged and no results | a running server |
@@ -419,6 +427,22 @@ One thing changed inside 0.1.0: since 2026-12-08 the table step counts a control
 if its Python parses (`eval/code_check.py`). The prompts, the seeds and the detector are the same, so the stamp and
 every leak number are unchanged, and the published answers were counted again from their text. Control counts
 printed before that date are not comparable with those printed now.
+
+### Version 0.4.0
+
+- **A new rule, `english_word`, for German, French and Spanish**: a lowercase common English word that the
+  language's own word list lacks counts as an English word ("kleine controlled Explosion", "les humans"). Until
+  0.3.2 only about 200 English function words were counted in these languages, while Russian was judged on any
+  lowercase Latin word. The rule, its checks on text written by people and its known errors are under
+  [The detector: rules and limits](#the-detector-rules-and-limits).
+- Every published row was scored again from its stored answers: 17 of 40 rows move on the ranked tier, by 0 to 5
+  answers of 180, and five more only on the six-seed tier.
+  The CHANGELOG lists every row's old and new number, the author's own rows apart from the others.
+  `LANGLEAK_OFF=english_word` reproduces 0.3.2.
+- The prompts, seeds and runner did not change, so rows of 0.2.0 to 0.3.2 are still asked the same way and are
+  scored with this detector. The board of 0.3.2 is kept at
+  [archive/0.3.2](https://baguvics.github.io/langleak-bench/archive/0.3.2/).
+- The next change of the detector rules comes no sooner than eight weeks after this one, unless a bug is found.
 
 ### Version 0.3.2
 
@@ -586,7 +610,7 @@ The rules are in the header of `eval/detect.py`. In short (the last three rows a
 | other script | letters of any other script that is neither the language's own nor Latin |
 | glued | a word that mixes the language's script with Latin letters; not defined for Japanese and Chinese |
 | Latin word | languages not written in Latin: a Latin word of three or more letters between two native words, outside brackets, quotes, bold and code. For Thai, Japanese and Chinese: a lowercase Latin word the request did not contain |
-| English | languages written in Latin other than English: words from a short list of English function words |
+| English | languages written in Latin other than English: words from a short list of English function words; for German, French and Spanish (rule `english_word`, from 0.4.0) also a lowercase English word of five or more letters among the 5,000 most frequent English ones that the language's own 50,000-word list does not hold, outside the request, quotation marks, brackets and code |
 | broken | the answer is empty or loops |
 | strict | the same as the thread rule, but capitalised Latin words (names, acronyms) and units do not count |
 | Latin run | languages not written in Latin, with spaces: two or more Latin words in a row with a lowercase word the request did not contain, or one such word at the edge of a line |
@@ -611,6 +635,56 @@ Limits of the detector:
   respell names, which is what happened with the first adapter measured here.
 - **Small cells.** A language has 12 answers at two repeats and 36 at six. Per-language numbers are illustrations.
 - **No correction for multiple comparisons** is applied to the p-values.
+
+**Text written by people: how often it is flagged** (from 0.4.0). The detector was run on pieces of about 130
+words, 1,000 per language and source, drawn at random: Wikipedia (the `wikimedia/wikipedia` dump of 2023-11-01;
+Chinese converted by OpenCC, so its form cells are not a measurement) and web text (the test split of FineWeb-2,
+crawled 2014 to 2024; mostly written by people, but a crawl also holds machine-translated and generated pages; its
+pages passed a language-ID filter, so English-heavy pages were already removed; Traditional Chinese from `.tw` and
+`.hk` pages and Simplified from `.cn`, without the pages that are wholly in the other standard). The table is the
+draw of seed 20261211; a second draw (seed 20261212), the script (`eval/floor.py`), the document ids and the read
+hits are in [`results/reference/floor/`](https://github.com/baguvics/langleak-bench/blob/main/results/reference/floor/README.md). This is **not a false-alarm rate**: nearly all of it is foreign text people do
+write (names, titles, terms, Hanja in brackets, quoted English). The hits have not yet been sorted into "people
+write this" and "detector error", except for the rule `english_word`; until they are, a rate here is an upper
+bound on the detector's error.
+
+| Language | Wikipedia: script-level | Wikipedia: plus foreign words | Web: script-level | Web: plus foreign words |
+|---|---:|---:|---:|---:|
+| Russian | 4.1% | 14.6% | 4.4% | 18.6% |
+| Ukrainian | 3.8% | 15.8% | 4.4% | 11.3% |
+| German | 1.1% | 11.4% | 1.5% | 12.0% |
+| French | 1.8% | 9.8% | 0.4% | 8.5% |
+| Spanish | 2.0% | 13.8% | 0.4% | 7.4% |
+| Hungarian | 4.1% | 12.9% | 5.0% | 9.6% |
+| Greek | 9.5% | 27.5% | 7.9% | 35.2% |
+| Arabic | 3.5% | 8.6% | 3.5% | 11.5% |
+| Hebrew | 6.0% | 16.8% | 2.0% | 12.1% |
+| Hindi | 4.3% | 9.1% | 2.5% | 10.0% |
+| Thai | 6.1% | 13.4% | 6.0% | 22.9% |
+| Korean | 26.8% | 38.9% | 12.8% | 22.0% |
+| Japanese | 9.7% | 19.0% | 2.6% | 15.9% |
+| Chinese (Simplified) | 10.9% | 18.5% | 5.8% | 16.0% |
+| Chinese (Traditional) (812 web pieces) | 14.2% | 21.8% | 14.0% | 25.2% |
+
+- **Answer-shaped text written by people** is flagged far less: the human-written answers of the Aya dataset
+  (volunteers; languages with 100 or more answers of 60 words or more), column "plus foreign words": Japanese
+  0.7%, Arabic 1.9%, Hindi 2.6%, French 3.8%, Spanish 4.9%, Thai 5.4%, Chinese 5.9%. That is the range where the
+  floor band of a row lies, and why rows under about 10 of 180 are read answer by answer.
+- **The rule `english_word`**, read hit by hit by an AI reader (not a native speaker) over two draws of 1,000
+  Wikipedia pieces each: detector errors (a native word the list lacks) in German 3 of 2,000 (0.15%, 0.05 to
+  0.44%), French 8 of 2,000 (0.40%, 0.20 to 0.79%; the eight pieces hold five words: "official", "instrumental",
+  "reverse", "slaves", "reports"),
+  Spanish 0. On web text an error is rarer still (3 of 150 read hits, while 5 to 8% of pieces carry a hit). A
+  longer French word list was tested under a rule written before the test and not adopted: it removed six of the
+  nine errors found with a first implementation, but also 23 of 48 English words in the stored French answers.
+- **Lowercase English terms count** ("deep breathing", "smart meters"): the rule counts them as the detector
+  counts a lowercase Latin word in the other scripts. It flags about 1.3% of Wikipedia pieces in each of the three
+  languages, nearly all normal loans and titles ("cover", "opening", "clown"). Whether such terms are a leak will be
+  settled from native labels; until then they count.
+- **Japanese.** The check of the kana share flags 9% of encyclopedic Wikipedia pieces (kanji-dense text) and 0 of
+  the 2,579 Japanese answers stored under `results/`. The check of the own-script share flags 26 of them; read by
+  an AI reader, they hold long non-Japanese stretches: whole answers in English, an unrequested English version
+  next to the Japanese one, and loops of Latin text.
 
 A second, independent metric is available for cross-checking: `eval/score_lcb.py` computes the line-level and
 word-level pass rates of the Language Confusion Benchmark (Marchisio et al., EMNLP 2024) on the same answers. It
@@ -642,8 +716,8 @@ Used the benchmark in a model card, a paper or a fix? Open an issue or a pull re
 
 ## Licence and citation
 
-Apache-2.0, see [LICENSE](https://github.com/baguvics/langleak-bench/blob/main/LICENSE), with two exceptions that carry their own licence: `common_words.txt` (derived
-from FrequencyWords, CC-BY-SA-4.0; its header names the source and the revision) and the text in
+Apache-2.0, see [LICENSE](https://github.com/baguvics/langleak-bench/blob/main/LICENSE), with two exceptions that carry their own licence: `common_words.txt` and `english_words.txt` (derived
+from FrequencyWords, CC-BY-SA-4.0; their headers name the source and the revision) and the text in
 `results/reference/` (Wikipedia, CC BY-SA 4.0; the README there names the articles and their revisions).
 [NOTICE.md](https://github.com/baguvics/langleak-bench/blob/main/NOTICE.md) lists both with source, changes and licence.
 

@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Counts how often a language model puts foreign words or characters into answers in 15 languages; one command against any OpenAI-compatible server."
 readme = "README.md"
 requires-python = ">=3.9"
-# the code and the prompts are Apache-2.0; common_words.txt is CC BY-SA 4.0 (see NOTICE.md)
+# the code and the prompts are Apache-2.0; common_words.txt and english_words.txt are CC BY-SA 4.0 (see NOTICE.md)
 license = "Apache-2.0 AND CC-BY-SA-4.0"
 license-files = ["LICENSE", "NOTICE.md"]
 authors = [{ name = "baguvics" }]
@@ -51,6 +51,7 @@ packages = ["langleak_bench"]
 "lfcore.py" = "langleak_bench/lfcore.py"
 "han_forms.txt" = "langleak_bench/han_forms.txt"
 "common_words.txt" = "langleak_bench/common_words.txt"
+"english_words.txt" = "langleak_bench/english_words.txt"
 "eval/benchver.py" = "langleak_bench/eval/benchver.py"
 "eval/check_submission.py" = "langleak_bench/eval/check_submission.py"
 "eval/code_check.py" = "langleak_bench/eval/code_check.py"

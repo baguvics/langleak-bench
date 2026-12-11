@@ -9,8 +9,9 @@ prompts and seeds, asked by the same runner, scored by the same detector. The st
   prompts     sha256 of the prompts file the run used
   detector    sha256 of every file that decides a score: eval/detect.py, lfcore.py, han_forms.txt (the table of
               Simplified-only and Traditional-only characters; the detector imports no package for it),
-              eval/code_check.py (the check of the controls that ask for code) and common_words.txt (the list that
-              decides whether a capitalised Latin word is a word or a name)
+              eval/code_check.py (the check of the controls that ask for code), common_words.txt (the list that
+              decides whether a capitalised Latin word is a word or a name) and english_words.txt (the list of the
+              rule english_word, from 0.4.0)
   runner      sha256 of the files that decide what is asked: eval/run_any.py, eval/run_eval.py, eval/variants.json
 
 The runners write it into every row as the field "bench"; eval/check_submission.py refuses a file without it and
@@ -39,7 +40,8 @@ def version():
         return f.read().strip()
 
 
-DETECTOR_FILES = ("eval/detect.py", "lfcore.py", "han_forms.txt", "eval/code_check.py", "common_words.txt")
+DETECTOR_FILES = ("eval/detect.py", "lfcore.py", "han_forms.txt", "eval/code_check.py", "common_words.txt",
+                  "english_words.txt")
 RUNNER_FILES = ("eval/run_any.py", "eval/run_eval.py", "eval/variants.json")
 
 

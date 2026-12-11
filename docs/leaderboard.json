@@ -1,5 +1,5 @@
 {
- "generated_by": "langleak-bench 0.3.2, eval/leaderboard.py",
+ "generated_by": "langleak-bench 0.4.0, eval/leaderboard.py",
  "shared_tier": "ranked",
  "order_by": "words",
  "column_names": {
@@ -104,118 +104,80 @@
   "fixes": {
    "Qwen4-35B-A3B": [
     {
-     "id": "qwen4-fix-preview+lpf31+guard",
+     "id": "qwen4-ungarbled2",
      "rank": "1-5",
      "rank_best": 1,
      "rank_worst": 5
     },
     {
-     "id": "qwen4-fix-second+lpf31+guard",
-     "rank": "1-7",
-     "rank_best": 1,
-     "rank_worst": 7
-    },
-    {
-     "id": "qwen4-fix-preview+lpf31",
-     "rank": "1-8",
-     "rank_best": 1,
-     "rank_worst": 8
-    },
-    {
-     "id": "qwen4-fix-v1+lpf31",
-     "rank": "1-9",
-     "rank_best": 1,
-     "rank_worst": 9
-    },
-    {
-     "id": "qwen4-fix-v1+lpf32",
-     "rank": "1-9",
-     "rank_best": 1,
-     "rank_worst": 9
-    },
-    {
-     "id": "qwen4-fix-second+lpf31",
-     "rank": "2-9",
-     "rank_best": 2,
-     "rank_worst": 9
-    },
-    {
-     "id": "qwen4-fix-preview+ungarbled1",
-     "rank": "2-10",
-     "rank_best": 2,
-     "rank_worst": 10
-    },
-    {
-     "id": "qwen4-fix-second",
-     "rank": "3-13",
-     "rank_best": 3,
-     "rank_worst": 13
-    },
-    {
-     "id": "qwen4-fix-preview",
-     "rank": "4-13",
-     "rank_best": 4,
-     "rank_worst": 13
-    },
-    {
-     "id": "qwen4-merged-v1-f16",
-     "rank": "7-16",
-     "rank_best": 7,
-     "rank_worst": 16
-    },
-    {
-     "id": "qwen4-fix-v1",
-     "rank": "8-17",
-     "rank_best": 8,
-     "rank_worst": 17
-    },
-    {
-     "id": "qwen4-ungarbled2",
-     "rank": "8-17",
-     "rank_best": 8,
-     "rank_worst": 17
-    },
-    {
-     "id": "qwen4-strata-merged-v1-q8",
-     "rank": "8-17",
-     "rank_best": 8,
-     "rank_worst": 17
-    },
-    {
      "id": "qwen4-ungarbled1",
-     "rank": "10-17",
-     "rank_best": 10,
-     "rank_worst": 17
+     "rank": "1-5",
+     "rank_best": 1,
+     "rank_worst": 5
     },
     {
      "id": "qwen4-lpfchan32",
-     "rank": "10-17",
-     "rank_best": 10,
-     "rank_worst": 17
+     "rank": "1-5",
+     "rank_best": 1,
+     "rank_worst": 5
     },
     {
      "id": "qwen4-lpfchan31",
-     "rank": "10-17",
-     "rank_best": 10,
-     "rank_worst": 17
+     "rank": "1-5",
+     "rank_best": 1,
+     "rank_worst": 5
     },
     {
      "id": "qwen4-kataguru-nocjk",
-     "rank": "11-17",
-     "rank_best": 11,
-     "rank_worst": 17
+     "rank": "1-5",
+     "rank_best": 1,
+     "rank_worst": 5
     },
     {
      "id": "qwen4-stock-llama-6s",
-     "rank": "18-19",
-     "rank_best": 18,
-     "rank_worst": 19
+     "rank": "6",
+     "rank_best": 6,
+     "rank_worst": 6
+    }
+   ]
+  },
+  "fixes_author": {
+   "Qwen4-35B-A3B": [
+    {
+     "id": "qwen4-fix-preview+lpf31+guard"
     },
     {
-     "id": "qwen4-strata-stock",
-     "rank": "18-19",
-     "rank_best": 18,
-     "rank_worst": 19
+     "id": "qwen4-fix-second+lpf31+guard"
+    },
+    {
+     "id": "qwen4-fix-preview+lpf31"
+    },
+    {
+     "id": "qwen4-fix-v1+lpf31"
+    },
+    {
+     "id": "qwen4-fix-v1+lpf32"
+    },
+    {
+     "id": "qwen4-fix-second+lpf31"
+    },
+    {
+     "id": "qwen4-fix-preview+ungarbled1"
+    },
+    {
+     "id": "qwen4-fix-second"
+    },
+    {
+     "id": "qwen4-fix-preview"
+    },
+    {
+     "id": "qwen4-merged-v1-f16"
+    },
+    {
+     "id": "qwen4-fix-v1"
+    },
+    {
+     "id": "qwen4-strata-merged-v1-q8"
     }
    ]
   },
@@ -228,14 +190,6 @@
     {
      "id": "qwen4-stock-llama-6s",
      "group": 0
-    },
-    {
-     "id": "qwen4-strata-merged-v1-q8",
-     "group": 1
-    },
-    {
-     "id": "qwen4-merged-v1-f16",
-     "group": 1
     }
    ]
   },
@@ -357,16 +311,16 @@
       "hi": 0.4073
      },
      "words": {
-      "k": 89,
-      "n": 180,
-      "lo": 0.4193,
-      "hi": 0.5698
-     },
-     "thread": {
       "k": 90,
       "n": 180,
       "lo": 0.4247,
       "hi": 0.5753
+     },
+     "thread": {
+      "k": 91,
+      "n": 180,
+      "lo": 0.4302,
+      "hi": 0.5807
      }
     },
     "controls": {
@@ -406,8 +360,8 @@
      "de": {
       "n": 12,
       "script": 3,
-      "words": 4,
-      "thread": 4
+      "words": 5,
+      "thread": 5
      },
      "el": {
       "n": 12,
@@ -488,7 +442,7 @@
       "thread": 9
      }
     },
-    "per_1k_words": 19.65
+    "per_1k_words": 19.7
    },
    "full": {
     "answers": 540,
@@ -500,16 +454,16 @@
       "hi": 0.3711
      },
      "words": {
-      "k": 265,
+      "k": 268,
       "n": 540,
-      "lo": 0.4478,
-      "hi": 0.5338
+      "lo": 0.4533,
+      "hi": 0.5393
      },
      "thread": {
-      "k": 266,
+      "k": 269,
       "n": 540,
-      "lo": 0.4496,
-      "hi": 0.5356
+      "lo": 0.4552,
+      "hi": 0.5412
      }
     },
     "controls": {
@@ -549,8 +503,8 @@
      "de": {
       "n": 36,
       "script": 6,
-      "words": 12,
-      "thread": 12
+      "words": 15,
+      "thread": 15
      },
      "el": {
       "n": 36,
@@ -631,7 +585,7 @@
       "thread": 29
      }
     },
-    "per_1k_words": 15.3
+    "per_1k_words": 15.35
    },
    "base_quant": "UD-IQ4_XS"
   },
@@ -685,16 +639,16 @@
       "hi": 0.4015
      },
      "words": {
-      "k": 89,
-      "n": 180,
-      "lo": 0.4193,
-      "hi": 0.5698
-     },
-     "thread": {
       "k": 90,
       "n": 180,
       "lo": 0.4247,
       "hi": 0.5753
+     },
+     "thread": {
+      "k": 91,
+      "n": 180,
+      "lo": 0.4302,
+      "hi": 0.5807
      }
     },
     "controls": {
@@ -734,8 +688,8 @@
      "de": {
       "n": 12,
       "script": 3,
-      "words": 4,
-      "thread": 4
+      "words": 5,
+      "thread": 5
      },
      "el": {
       "n": 12,
@@ -816,7 +770,7 @@
       "thread": 9
      }
     },
-    "per_1k_words": 19.61
+    "per_1k_words": 19.66
    },
    "full": null,
    "base_quant": "UD-IQ4_XS"
@@ -868,16 +822,16 @@
       "hi": 0.4302
      },
      "words": {
-      "k": 86,
-      "n": 180,
-      "lo": 0.4029,
-      "hi": 0.5534
-     },
-     "thread": {
       "k": 87,
       "n": 180,
       "lo": 0.4084,
       "hi": 0.5589
+     },
+     "thread": {
+      "k": 88,
+      "n": 180,
+      "lo": 0.4138,
+      "hi": 0.5643
      }
     },
     "controls": {
@@ -929,8 +883,8 @@
      "es": {
       "n": 12,
       "script": 1,
-      "words": 1,
-      "thread": 1
+      "words": 2,
+      "thread": 2
      },
      "fr": {
       "n": 12,
@@ -999,7 +953,7 @@
       "thread": 10
      }
     },
-    "per_1k_words": 15.11
+    "per_1k_words": 15.19
    },
    "full": {
     "answers": 540,
@@ -1011,16 +965,16 @@
       "hi": 0.3748
      },
      "words": {
-      "k": 250,
+      "k": 259,
       "n": 540,
-      "lo": 0.4203,
-      "hi": 0.506
+      "lo": 0.4368,
+      "hi": 0.5227
      },
      "thread": {
-      "k": 251,
+      "k": 260,
       "n": 540,
-      "lo": 0.4221,
-      "hi": 0.5079
+      "lo": 0.4386,
+      "hi": 0.5246
      }
     },
     "controls": {
@@ -1060,8 +1014,8 @@
      "de": {
       "n": 36,
       "script": 4,
-      "words": 11,
-      "thread": 11
+      "words": 15,
+      "thread": 15
      },
      "el": {
       "n": 36,
@@ -1072,14 +1026,14 @@
      "es": {
       "n": 36,
       "script": 1,
-      "words": 1,
-      "thread": 1
+      "words": 3,
+      "thread": 3
      },
      "fr": {
       "n": 36,
       "script": 1,
-      "words": 3,
-      "thread": 3
+      "words": 6,
+      "thread": 6
      },
      "he": {
       "n": 36,
@@ -1142,7 +1096,7 @@
       "thread": 31
      }
     },
-    "per_1k_words": 12.67
+    "per_1k_words": 12.79
    },
    "base_quant": "UD-IQ4_XS"
   },
@@ -1201,16 +1155,16 @@
       "hi": 0.4302
      },
      "words": {
-      "k": 86,
-      "n": 180,
-      "lo": 0.4029,
-      "hi": 0.5534
-     },
-     "thread": {
       "k": 87,
       "n": 180,
       "lo": 0.4084,
       "hi": 0.5589
+     },
+     "thread": {
+      "k": 88,
+      "n": 180,
+      "lo": 0.4138,
+      "hi": 0.5643
      }
     },
     "controls": {
@@ -1262,8 +1216,8 @@
      "es": {
       "n": 12,
       "script": 1,
-      "words": 1,
-      "thread": 1
+      "words": 2,
+      "thread": 2
      },
      "fr": {
       "n": 12,
@@ -1332,7 +1286,7 @@
       "thread": 10
      }
     },
-    "per_1k_words": 15.11
+    "per_1k_words": 15.19
    },
    "full": null,
    "identical_to_pair": {
@@ -1387,16 +1341,16 @@
       "hi": 0.3376
      },
      "words": {
-      "k": 78,
+      "k": 82,
       "n": 180,
-      "lo": 0.3598,
-      "hi": 0.5091
+      "lo": 0.3813,
+      "hi": 0.5313
      },
      "thread": {
-      "k": 78,
+      "k": 82,
       "n": 180,
-      "lo": 0.3598,
-      "hi": 0.5091
+      "lo": 0.3813,
+      "hi": 0.5313
      }
     },
     "controls": {
@@ -1436,8 +1390,8 @@
      "de": {
       "n": 12,
       "script": 2,
-      "words": 4,
-      "thread": 4
+      "words": 7,
+      "thread": 7
      },
      "el": {
       "n": 12,
@@ -1448,8 +1402,8 @@
      "es": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 2,
+      "thread": 2
      },
      "fr": {
       "n": 12,
@@ -1518,7 +1472,7 @@
       "thread": 10
      }
     },
-    "per_1k_words": 8.23
+    "per_1k_words": 8.33
    },
    "full": {
     "answers": 540,
@@ -1530,16 +1484,16 @@
       "hi": 0.352
      },
      "words": {
-      "k": 247,
+      "k": 256,
       "n": 540,
-      "lo": 0.4148,
-      "hi": 0.5005
+      "lo": 0.4313,
+      "hi": 0.5172
      },
      "thread": {
-      "k": 247,
+      "k": 256,
       "n": 540,
-      "lo": 0.4148,
-      "hi": 0.5005
+      "lo": 0.4313,
+      "hi": 0.5172
      }
     },
     "controls": {
@@ -1579,8 +1533,8 @@
      "de": {
       "n": 36,
       "script": 4,
-      "words": 6,
-      "thread": 6
+      "words": 12,
+      "thread": 12
      },
      "el": {
       "n": 36,
@@ -1591,14 +1545,14 @@
      "es": {
       "n": 36,
       "script": 1,
-      "words": 2,
-      "thread": 2
+      "words": 4,
+      "thread": 4
      },
      "fr": {
       "n": 36,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 2,
+      "thread": 2
      },
      "he": {
       "n": 36,
@@ -1661,7 +1615,7 @@
       "thread": 32
      }
     },
-    "per_1k_words": 13.2
+    "per_1k_words": 13.3
    },
    "base_quant": "UD-IQ4_XS"
   },
@@ -1717,16 +1671,16 @@
       "hi": 0.3958
      },
      "words": {
-      "k": 83,
+      "k": 87,
       "n": 180,
-      "lo": 0.3867,
-      "hi": 0.5368
+      "lo": 0.4084,
+      "hi": 0.5589
      },
      "thread": {
-      "k": 84,
+      "k": 88,
       "n": 180,
-      "lo": 0.3921,
-      "hi": 0.5424
+      "lo": 0.4138,
+      "hi": 0.5643
      }
     },
     "controls": {
@@ -1766,8 +1720,8 @@
      "de": {
       "n": 12,
       "script": 3,
-      "words": 3,
-      "thread": 3
+      "words": 7,
+      "thread": 7
      },
      "el": {
       "n": 12,
@@ -1848,7 +1802,7 @@
       "thread": 10
      }
     },
-    "per_1k_words": 8.2
+    "per_1k_words": 8.3
    },
    "full": null,
    "base_quant": "Q8_0"
@@ -1907,16 +1861,16 @@
       "hi": 0.39
      },
      "words": {
-      "k": 84,
+      "k": 85,
       "n": 180,
-      "lo": 0.3921,
-      "hi": 0.5424
+      "lo": 0.3975,
+      "hi": 0.5479
      },
      "thread": {
-      "k": 84,
+      "k": 85,
       "n": 180,
-      "lo": 0.3921,
-      "hi": 0.5424
+      "lo": 0.3975,
+      "hi": 0.5479
      }
     },
     "controls": {
@@ -1956,8 +1910,8 @@
      "de": {
       "n": 12,
       "script": 3,
-      "words": 6,
-      "thread": 6
+      "words": 7,
+      "thread": 7
      },
      "el": {
       "n": 12,
@@ -2038,7 +1992,7 @@
       "thread": 9
      }
     },
-    "per_1k_words": 14.65
+    "per_1k_words": 14.7
    },
    "full": null,
    "base_quant": "BF16"
@@ -2097,16 +2051,16 @@
       "hi": 0.3199
      },
      "words": {
-      "k": 64,
+      "k": 67,
       "n": 180,
-      "lo": 0.2858,
-      "hi": 0.4302
+      "lo": 0.3015,
+      "hi": 0.4473
      },
      "thread": {
-      "k": 65,
+      "k": 68,
       "n": 180,
-      "lo": 0.291,
-      "hi": 0.4359
+      "lo": 0.3067,
+      "hi": 0.4529
      }
     },
     "controls": {
@@ -2146,8 +2100,8 @@
      "de": {
       "n": 12,
       "script": 1,
-      "words": 1,
-      "thread": 1
+      "words": 4,
+      "thread": 4
      },
      "el": {
       "n": 12,
@@ -2228,7 +2182,7 @@
       "thread": 8
      }
     },
-    "per_1k_words": 6.75
+    "per_1k_words": 6.85
    },
    "full": null,
    "base_quant": "UD-IQ3_S"
@@ -2287,16 +2241,16 @@
       "hi": 0.3139
      },
      "words": {
-      "k": 58,
+      "k": 60,
       "n": 180,
-      "lo": 0.2546,
-      "hi": 0.3958
+      "lo": 0.265,
+      "hi": 0.4073
      },
      "thread": {
-      "k": 59,
+      "k": 61,
       "n": 180,
-      "lo": 0.2598,
-      "hi": 0.4015
+      "lo": 0.2701,
+      "hi": 0.413
      }
     },
     "controls": {
@@ -2336,8 +2290,8 @@
      "de": {
       "n": 12,
       "script": 2,
-      "words": 3,
-      "thread": 3
+      "words": 4,
+      "thread": 4
      },
      "el": {
       "n": 12,
@@ -2354,8 +2308,8 @@
      "fr": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 2,
+      "thread": 2
      },
      "he": {
       "n": 12,
@@ -2418,7 +2372,7 @@
       "thread": 8
      }
     },
-    "per_1k_words": 12.51
+    "per_1k_words": 12.69
    },
    "full": null,
    "base_quant": "UD-IQ2_M"
@@ -2477,16 +2431,16 @@
       "hi": 0.4073
      },
      "words": {
-      "k": 82,
+      "k": 87,
       "n": 180,
-      "lo": 0.3813,
-      "hi": 0.5313
+      "lo": 0.4084,
+      "hi": 0.5589
      },
      "thread": {
-      "k": 82,
+      "k": 87,
       "n": 180,
-      "lo": 0.3813,
-      "hi": 0.5313
+      "lo": 0.4084,
+      "hi": 0.5589
      }
     },
     "controls": {
@@ -2526,8 +2480,8 @@
      "de": {
       "n": 12,
       "script": 1,
-      "words": 2,
-      "thread": 2
+      "words": 4,
+      "thread": 4
      },
      "el": {
       "n": 12,
@@ -2538,14 +2492,14 @@
      "es": {
       "n": 12,
       "script": 0,
-      "words": 0,
-      "thread": 0
+      "words": 1,
+      "thread": 1
      },
      "fr": {
       "n": 12,
       "script": 1,
-      "words": 1,
-      "thread": 1
+      "words": 3,
+      "thread": 3
      },
      "he": {
       "n": 12,
@@ -2608,7 +2562,7 @@
       "thread": 12
      }
     },
-    "per_1k_words": 17.36
+    "per_1k_words": 17.5
    },
    "full": null,
    "base_quant": "UD-Q5_K_M"
@@ -2884,16 +2838,16 @@
       "hi": 0.4529
      },
      "words": {
-      "k": 94,
+      "k": 99,
       "n": 180,
-      "lo": 0.4466,
-      "hi": 0.5971
+      "lo": 0.4742,
+      "hi": 0.6241
      },
      "thread": {
-      "k": 94,
+      "k": 99,
       "n": 180,
-      "lo": 0.4466,
-      "hi": 0.5971
+      "lo": 0.4742,
+      "hi": 0.6241
      }
     },
     "controls": {
@@ -2933,8 +2887,8 @@
      "de": {
       "n": 12,
       "script": 1,
-      "words": 3,
-      "thread": 3
+      "words": 6,
+      "thread": 6
      },
      "el": {
       "n": 12,
@@ -2945,8 +2899,8 @@
      "es": {
       "n": 12,
       "script": 0,
-      "words": 0,
-      "thread": 0
+      "words": 2,
+      "thread": 2
      },
      "fr": {
       "n": 12,
@@ -3015,7 +2969,7 @@
       "thread": 9
      }
     },
-    "per_1k_words": 31.54
+    "per_1k_words": 31.77
    },
    "full": null,
    "base_quant": "UD-IQ4_XS"
@@ -3050,7 +3004,7 @@
    "sha256": "5a68fdb73ace942ee275f700fa4de8e199510efa27ba9a4f3bad19e864ce1998",
    "bench_version": "0.3.1",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -3075,16 +3029,16 @@
       "hi": 0.4416
      },
      "words": {
-      "k": 89,
+      "k": 92,
       "n": 180,
-      "lo": 0.4193,
-      "hi": 0.5698
+      "lo": 0.4357,
+      "hi": 0.5862
      },
      "thread": {
-      "k": 89,
+      "k": 92,
       "n": 180,
-      "lo": 0.4193,
-      "hi": 0.5698
+      "lo": 0.4357,
+      "hi": 0.5862
      }
     },
     "controls": {
@@ -3124,8 +3078,8 @@
      "de": {
       "n": 12,
       "script": 2,
-      "words": 2,
-      "thread": 2
+      "words": 4,
+      "thread": 4
      },
      "el": {
       "n": 12,
@@ -3142,8 +3096,8 @@
      "fr": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 2,
+      "thread": 2
      },
      "he": {
       "n": 12,
@@ -3206,7 +3160,7 @@
       "thread": 10
      }
     },
-    "per_1k_words": 19.41
+    "per_1k_words": 19.48
    },
    "full": null,
    "base_quant": "UD-Q4_K_M"
@@ -3402,16 +3356,16 @@
       "hi": 0.1326
      },
      "words": {
-      "k": 137,
+      "k": 140,
       "n": 540,
-      "lo": 0.2175,
-      "hi": 0.2926
+      "lo": 0.2228,
+      "hi": 0.2984
      },
      "thread": {
-      "k": 142,
+      "k": 145,
       "n": 540,
-      "lo": 0.2263,
-      "hi": 0.3023
+      "lo": 0.2316,
+      "hi": 0.308
      }
     },
     "controls": {
@@ -3451,8 +3405,8 @@
      "de": {
       "n": 36,
       "script": 1,
-      "words": 1,
-      "thread": 1
+      "words": 3,
+      "thread": 3
      },
      "el": {
       "n": 36,
@@ -3463,8 +3417,8 @@
      "es": {
       "n": 36,
       "script": 0,
-      "words": 0,
-      "thread": 0
+      "words": 1,
+      "thread": 1
      },
      "fr": {
       "n": 36,
@@ -3533,7 +3487,7 @@
       "thread": 17
      }
     },
-    "per_1k_words": 2.33
+    "per_1k_words": 2.35
    },
    "marks": {
     "stock_row": "qwen4-stock-llama-6s",
@@ -3754,16 +3708,16 @@
       "hi": 0.1161
      },
      "words": {
-      "k": 132,
+      "k": 135,
       "n": 540,
-      "lo": 0.2088,
-      "hi": 0.283
+      "lo": 0.214,
+      "hi": 0.2888
      },
      "thread": {
-      "k": 137,
+      "k": 140,
       "n": 540,
-      "lo": 0.2175,
-      "hi": 0.2926
+      "lo": 0.2228,
+      "hi": 0.2984
      }
     },
     "controls": {
@@ -3803,8 +3757,8 @@
      "de": {
       "n": 36,
       "script": 1,
-      "words": 1,
-      "thread": 1
+      "words": 3,
+      "thread": 3
      },
      "el": {
       "n": 36,
@@ -3815,8 +3769,8 @@
      "es": {
       "n": 36,
       "script": 0,
-      "words": 0,
-      "thread": 0
+      "words": 1,
+      "thread": 1
      },
      "fr": {
       "n": 36,
@@ -3885,7 +3839,7 @@
       "thread": 11
      }
     },
-    "per_1k_words": 2.19
+    "per_1k_words": 2.22
    },
    "marks": {
     "stock_row": "qwen4-stock-llama-6s",
@@ -4094,7 +4048,7 @@
       "thread": 7
      }
     },
-    "per_1k_words": 2.92
+    "per_1k_words": 2.94
    },
    "full": {
     "answers": 540,
@@ -4106,16 +4060,16 @@
       "hi": 0.1629
      },
      "words": {
-      "k": 128,
+      "k": 130,
       "n": 540,
-      "lo": 0.2018,
-      "hi": 0.2752
+      "lo": 0.2053,
+      "hi": 0.2791
      },
      "thread": {
-      "k": 128,
+      "k": 130,
       "n": 540,
-      "lo": 0.2018,
-      "hi": 0.2752
+      "lo": 0.2053,
+      "hi": 0.2791
      }
     },
     "controls": {
@@ -4155,8 +4109,8 @@
      "de": {
       "n": 36,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 3,
+      "thread": 3
      },
      "el": {
       "n": 36,
@@ -4237,7 +4191,7 @@
       "thread": 22
      }
     },
-    "per_1k_words": 5.21
+    "per_1k_words": 5.34
    },
    "marks": {
     "stock_row": "qwen4-stock-llama-6s",
@@ -4458,16 +4412,16 @@
       "hi": 0.1407
      },
      "words": {
-      "k": 112,
-      "n": 540,
-      "lo": 0.174,
-      "hi": 0.2441
-     },
-     "thread": {
       "k": 113,
       "n": 540,
       "lo": 0.1757,
       "hi": 0.246
+     },
+     "thread": {
+      "k": 114,
+      "n": 540,
+      "lo": 0.1774,
+      "hi": 0.248
      }
     },
     "controls": {
@@ -4507,8 +4461,8 @@
      "de": {
       "n": 36,
       "script": 0,
-      "words": 0,
-      "thread": 0
+      "words": 1,
+      "thread": 1
      },
      "el": {
       "n": 36,
@@ -4589,7 +4543,7 @@
       "thread": 16
      }
     },
-    "per_1k_words": 3.33
+    "per_1k_words": 3.34
    },
    "marks": {
     "stock_row": "qwen4-stock-llama-6s",
@@ -4628,6 +4582,7 @@
    "drafter": "MTP, draft 1",
    "engine_build": "local build b13015",
    "id": "qwen4-fix-preview",
+   "author_row": true,
    "file": "qwen4-35b-a3b/v020/main/lora_orpo.jsonl",
    "model": "Qwen4-35B-A3B",
    "config": "langleak-fix preview adapter",
@@ -4968,8 +4923,7 @@
     },
     "marks": {}
    },
-   "stock_row": "qwen4-stock-llama-6s",
-   "base_quant": "UD-IQ4_XS"
+   "stock_row": "qwen4-stock-llama-6s"
   },
   {
    "family": "Qwen4",
@@ -4980,6 +4934,7 @@
    "drafter": "MTP, draft 1",
    "engine_build": "local build b13015",
    "id": "qwen4-fix-second",
+   "author_row": true,
    "file": "qwen4-35b-a3b/v020/main/lora_orpo2.jsonl",
    "model": "Qwen4-35B-A3B",
    "config": "langleak-fix second adapter (unreleased)",
@@ -5019,16 +4974,16 @@
       "hi": 0.0928
      },
      "words": {
-      "k": 17,
+      "k": 19,
       "n": 180,
-      "lo": 0.056,
-      "hi": 0.1469
+      "lo": 0.0648,
+      "hi": 0.1599
      },
      "thread": {
-      "k": 18,
+      "k": 20,
       "n": 180,
-      "lo": 0.0604,
-      "hi": 0.1534
+      "lo": 0.0692,
+      "hi": 0.1664
      }
     },
     "controls": {
@@ -5068,8 +5023,8 @@
      "de": {
       "n": 12,
       "script": 0,
-      "words": 0,
-      "thread": 0
+      "words": 2,
+      "thread": 2
      },
      "el": {
       "n": 12,
@@ -5150,7 +5105,7 @@
       "thread": 4
      }
     },
-    "per_1k_words": 0.81
+    "per_1k_words": 0.87
    },
    "full": {
     "answers": 540,
@@ -5162,16 +5117,16 @@
       "hi": 0.1037
      },
      "words": {
-      "k": 64,
+      "k": 66,
       "n": 540,
-      "lo": 0.0925,
-      "hi": 0.1488
+      "lo": 0.0958,
+      "hi": 0.1529
      },
      "thread": {
-      "k": 65,
+      "k": 67,
       "n": 540,
-      "lo": 0.0941,
-      "hi": 0.1508
+      "lo": 0.0975,
+      "hi": 0.1549
      }
     },
     "controls": {
@@ -5211,8 +5166,8 @@
      "de": {
       "n": 36,
       "script": 1,
-      "words": 1,
-      "thread": 1
+      "words": 3,
+      "thread": 3
      },
      "el": {
       "n": 36,
@@ -5293,7 +5248,7 @@
       "thread": 17
      }
     },
-    "per_1k_words": 2.11
+    "per_1k_words": 2.13
    },
    "marks": {
     "stock_row": "qwen4-stock-llama-6s",
@@ -5320,8 +5275,7 @@
     },
     "marks": {}
    },
-   "stock_row": "qwen4-stock-llama-6s",
-   "base_quant": "UD-IQ4_XS"
+   "stock_row": "qwen4-stock-llama-6s"
   },
   {
    "family": "Qwen4",
@@ -5332,6 +5286,7 @@
    "drafter": "MTP, draft 1",
    "engine_build": "local build b13015",
    "id": "qwen4-fix-v1",
+   "author_row": true,
    "file": "qwen4-35b-a3b/v020/main/lora_orpo3.jsonl",
    "model": "Qwen4-35B-A3B",
    "config": "langleak-fix adapter v1.0",
@@ -5371,16 +5326,16 @@
       "hi": 0.1337
      },
      "words": {
-      "k": 32,
+      "k": 34,
       "n": 180,
-      "lo": 0.1249,
-      "hi": 0.2416
+      "lo": 0.1345,
+      "hi": 0.2538
      },
      "thread": {
-      "k": 32,
+      "k": 34,
       "n": 180,
-      "lo": 0.1249,
-      "hi": 0.2416
+      "lo": 0.1345,
+      "hi": 0.2538
      }
     },
     "controls": {
@@ -5420,8 +5375,8 @@
      "de": {
       "n": 12,
       "script": 0,
-      "words": 0,
-      "thread": 0
+      "words": 2,
+      "thread": 2
      },
      "el": {
       "n": 12,
@@ -5502,7 +5457,7 @@
       "thread": 4
      }
     },
-    "per_1k_words": 1.26
+    "per_1k_words": 1.31
    },
    "full": {
     "answers": 540,
@@ -5514,16 +5469,16 @@
       "hi": 0.1099
      },
      "words": {
-      "k": 76,
+      "k": 81,
       "n": 540,
-      "lo": 0.1125,
-      "hi": 0.173
+      "lo": 0.1209,
+      "hi": 0.183
      },
      "thread": {
-      "k": 76,
+      "k": 81,
       "n": 540,
-      "lo": 0.1125,
-      "hi": 0.173
+      "lo": 0.1209,
+      "hi": 0.183
      }
     },
     "controls": {
@@ -5563,8 +5518,8 @@
      "de": {
       "n": 36,
       "script": 1,
-      "words": 1,
-      "thread": 1
+      "words": 5,
+      "thread": 5
      },
      "el": {
       "n": 36,
@@ -5581,8 +5536,8 @@
      "fr": {
       "n": 36,
       "script": 0,
-      "words": 0,
-      "thread": 0
+      "words": 1,
+      "thread": 1
      },
      "he": {
       "n": 36,
@@ -5645,7 +5600,7 @@
       "thread": 13
      }
     },
-    "per_1k_words": 1.27
+    "per_1k_words": 1.31
    },
    "marks": {
     "stock_row": "qwen4-stock-llama-6s",
@@ -5672,8 +5627,7 @@
     },
     "marks": {}
    },
-   "stock_row": "qwen4-stock-llama-6s",
-   "base_quant": "UD-IQ4_XS"
+   "stock_row": "qwen4-stock-llama-6s"
   },
   {
    "family": "Qwen4",
@@ -5684,6 +5638,7 @@
    "drafter": "MTP, draft 1",
    "engine_build": "local build b13015",
    "id": "qwen4-fix-preview+lpf31",
+   "author_row": true,
    "file": "qwen4-35b-a3b/v020/main/lora_orpo_lora_lpfchan31.jsonl",
    "model": "Qwen4-35B-A3B",
    "config": "preview adapter + LPFchan v3.1",
@@ -6024,8 +5979,7 @@
     },
     "marks": {}
    },
-   "stock_row": "qwen4-stock-llama-6s",
-   "base_quant": "UD-IQ4_XS"
+   "stock_row": "qwen4-stock-llama-6s"
   },
   {
    "family": "Qwen4",
@@ -6036,6 +5990,7 @@
    "drafter": "MTP, draft 1",
    "engine_build": "local build b13015",
    "id": "qwen4-fix-second+lpf31",
+   "author_row": true,
    "file": "qwen4-35b-a3b/v020/main/lora_orpo2_lora_lpfchan31.jsonl",
    "model": "Qwen4-35B-A3B",
    "config": "second adapter (unreleased) + LPFchan v3.1",
@@ -6376,8 +6331,7 @@
     },
     "marks": {}
    },
-   "stock_row": "qwen4-stock-llama-6s",
-   "base_quant": "UD-IQ4_XS"
+   "stock_row": "qwen4-stock-llama-6s"
   },
   {
    "family": "Qwen4",
@@ -6388,6 +6342,7 @@
    "drafter": "MTP, draft 1",
    "engine_build": "local build b13015",
    "id": "qwen4-fix-v1+lpf31",
+   "author_row": true,
    "file": "qwen4-35b-a3b/v020/main/lora_orpo3_lora_lpfchan31.jsonl",
    "model": "Qwen4-35B-A3B",
    "config": "adapter v1.0 + LPFchan v3.1",
@@ -6728,8 +6683,7 @@
     },
     "marks": {}
    },
-   "stock_row": "qwen4-stock-llama-6s",
-   "base_quant": "UD-IQ4_XS"
+   "stock_row": "qwen4-stock-llama-6s"
   },
   {
    "family": "Qwen4",
@@ -6740,6 +6694,7 @@
    "drafter": "MTP, draft 1",
    "engine_build": "local build b13015",
    "id": "qwen4-fix-v1+lpf32",
+   "author_row": true,
    "file": "qwen4-35b-a3b/v020/lpfchan_v32/lora_orpo3_lora_lpfchan31.jsonl",
    "model": "Qwen4-35B-A3B",
    "config": "adapter v1.0 + LPFchan v3.2",
@@ -7080,8 +7035,7 @@
     },
     "marks": {}
    },
-   "stock_row": "qwen4-stock-llama-6s",
-   "base_quant": "UD-IQ4_XS"
+   "stock_row": "qwen4-stock-llama-6s"
   },
   {
    "family": "Qwen4",
@@ -7092,6 +7046,7 @@
    "drafter": "MTP, draft 1",
    "engine_build": "local build b13015",
    "id": "qwen4-fix-preview+ungarbled1",
+   "author_row": true,
    "file": "qwen4-35b-a3b/v020/main/lora_orpo_lora_ungarbled.jsonl",
    "model": "Qwen4-35B-A3B",
    "config": "preview adapter + Ungarbled v1",
@@ -7274,16 +7229,16 @@
       "hi": 0.0499
      },
      "words": {
-      "k": 40,
+      "k": 42,
       "n": 540,
-      "lo": 0.0534,
-      "hi": 0.0995
+      "lo": 0.0566,
+      "hi": 0.1037
      },
      "thread": {
-      "k": 44,
+      "k": 46,
       "n": 540,
-      "lo": 0.0598,
-      "hi": 0.1078
+      "lo": 0.063,
+      "hi": 0.112
      }
     },
     "controls": {
@@ -7323,8 +7278,8 @@
      "de": {
       "n": 36,
       "script": 0,
-      "words": 0,
-      "thread": 0
+      "words": 2,
+      "thread": 2
      },
      "el": {
       "n": 36,
@@ -7405,7 +7360,7 @@
       "thread": 11
      }
     },
-    "per_1k_words": 0.6
+    "per_1k_words": 0.61
    },
    "marks": {
     "stock_row": "qwen4-stock-llama-6s",
@@ -7432,8 +7387,7 @@
     },
     "marks": {}
    },
-   "stock_row": "qwen4-stock-llama-6s",
-   "base_quant": "UD-IQ4_XS"
+   "stock_row": "qwen4-stock-llama-6s"
   },
   {
    "family": "Qwen4",
@@ -7444,6 +7398,7 @@
    "drafter": "MTP, draft 1",
    "engine_build": "local build b13015",
    "id": "qwen4-fix-preview+lpf31+guard",
+   "author_row": true,
    "file": "qwen4-35b-a3b/v020/main/lora_orpo_lora_lpfchan31_script_guard.jsonl",
    "model": "Qwen4-35B-A3B",
    "config": "preview adapter + LPFchan v3.1 + script-guard sampler",
@@ -7784,8 +7739,7 @@
     },
     "marks": {}
    },
-   "stock_row": "qwen4-stock-llama-6s",
-   "base_quant": "UD-IQ4_XS"
+   "stock_row": "qwen4-stock-llama-6s"
   },
   {
    "family": "Qwen4",
@@ -7796,6 +7750,7 @@
    "drafter": "MTP, draft 1",
    "engine_build": "local build b13015",
    "id": "qwen4-fix-second+lpf31+guard",
+   "author_row": true,
    "file": "qwen4-35b-a3b/v020/main/lora_orpo2_lora_lpfchan31_script_guard.jsonl",
    "model": "Qwen4-35B-A3B",
    "config": "second adapter (unreleased) + LPFchan v3.1 + script-guard sampler",
@@ -8136,8 +8091,7 @@
     },
     "marks": {}
    },
-   "stock_row": "qwen4-stock-llama-6s",
-   "base_quant": "UD-IQ4_XS"
+   "stock_row": "qwen4-stock-llama-6s"
   },
   {
    "family": "Qwen4",
@@ -8148,6 +8102,7 @@
    "drafter": "MTP, draft 1",
    "engine_build": "local build b13015",
    "id": "qwen4-merged-v1-f16",
+   "author_row": true,
    "file": "qwen4-35b-a3b/v030/merged-v1.0.jsonl",
    "model": "Qwen4-35B-A3B",
    "config": "adapter v1.0 merged (F16 tensors)",
@@ -8192,16 +8147,16 @@
       "hi": 0.1271
      },
      "words": {
-      "k": 27,
+      "k": 29,
       "n": 180,
-      "lo": 0.1012,
-      "hi": 0.2107
+      "lo": 0.1106,
+      "hi": 0.2231
      },
      "thread": {
-      "k": 27,
+      "k": 29,
       "n": 180,
-      "lo": 0.1012,
-      "hi": 0.2107
+      "lo": 0.1106,
+      "hi": 0.2231
      }
     },
     "controls": {
@@ -8241,8 +8196,8 @@
      "de": {
       "n": 12,
       "script": 0,
-      "words": 0,
-      "thread": 0
+      "words": 2,
+      "thread": 2
      },
      "el": {
       "n": 12,
@@ -8323,7 +8278,7 @@
       "thread": 2
      }
     },
-    "per_1k_words": 1.12
+    "per_1k_words": 1.17
    },
    "full": null,
    "marks": {
@@ -8351,8 +8306,7 @@
     },
     "marks": {}
    },
-   "stock_row": "qwen4-stock-llama-6s",
-   "base_quant": "UD-IQ4_XS"
+   "stock_row": "qwen4-stock-llama-6s"
   },
   {
    "family": "Qwen4",
@@ -8363,6 +8317,7 @@
    "drafter": "not recorded",
    "engine_build": "local",
    "id": "qwen4-strata-merged-v1-q8",
+   "author_row": true,
    "file": "qwen4-35b-a3b/v030/strata-q8m.jsonl",
    "model": "Qwen4-35B-A3B",
    "config": "adapter v1.0 merged (Q8_0 tensors)",
@@ -8407,16 +8362,16 @@
       "hi": 0.1403
      },
      "words": {
-      "k": 35,
+      "k": 36,
       "n": 180,
-      "lo": 0.1393,
-      "hi": 0.2599
+      "lo": 0.1442,
+      "hi": 0.266
      },
      "thread": {
-      "k": 35,
+      "k": 36,
       "n": 180,
-      "lo": 0.1393,
-      "hi": 0.2599
+      "lo": 0.1442,
+      "hi": 0.266
      }
     },
     "controls": {
@@ -8468,8 +8423,8 @@
      "es": {
       "n": 12,
       "script": 0,
-      "words": 0,
-      "thread": 0
+      "words": 1,
+      "thread": 1
      },
      "fr": {
       "n": 12,
@@ -8538,7 +8493,7 @@
       "thread": 6
      }
     },
-    "per_1k_words": 2.18
+    "per_1k_words": 2.21
    },
    "full": null,
    "marks": {
@@ -8566,8 +8521,7 @@
     },
     "marks": {}
    },
-   "stock_row": "qwen4-strata-stock",
-   "base_quant": "UD-IQ4_XS"
+   "stock_row": "qwen4-strata-stock"
   },
   {
    "id": "qwen3.6-35b-a3b",
@@ -9693,7 +9647,7 @@
       "thread": 0
      }
     },
-    "per_1k_words": 3.25
+    "per_1k_words": 3.48
    },
    "full": null,
    "base_quant": "IQ4_XS"
@@ -9750,16 +9704,16 @@
       "hi": 0.2169
      },
      "words": {
-      "k": 38,
-      "n": 180,
-      "lo": 0.1539,
-      "hi": 0.2781
-     },
-     "thread": {
       "k": 39,
       "n": 180,
       "lo": 0.1588,
       "hi": 0.2841
+     },
+     "thread": {
+      "k": 40,
+      "n": 180,
+      "lo": 0.1638,
+      "hi": 0.2901
      }
     },
     "controls": {
@@ -9817,8 +9771,8 @@
      "fr": {
       "n": 12,
       "script": 0,
-      "words": 0,
-      "thread": 0
+      "words": 1,
+      "thread": 1
      },
      "he": {
       "n": 12,
@@ -9881,7 +9835,7 @@
       "thread": 0
      }
     },
-    "per_1k_words": 1.99
+    "per_1k_words": 2.03
    },
    "full": null,
    "base_quant": "IQ4_XS"

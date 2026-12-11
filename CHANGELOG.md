@@ -3,7 +3,94 @@
 The version in `VERSION` is the version of the benchmark and of the package. The section "Versions" of the README
 says what a version change means for the comparability of results.
 
-## Unreleased
+## 0.4.0
+
+Changed (stamped files: a new version; every published row scored again from its stored answers)
+- New rule `english_word` (German, French, Spanish): a lowercase English word of five or more letters among the
+  5,000 most frequent English ones (OpenSubtitles counts of hermitdave/FrequencyWords) that the language's own
+  50,000-word list does not hold counts as an English word, outside the request, quotation marks, brackets and
+  code. The first half of a suspended compound ("inner- und") is skipped; a word inside a hyphenated compound counts
+  ("health-related"). It goes into the thread and strict rules and the second column ("plus foreign words").
+  Suggested in issue #1 (English glued onto German words); the glued-word part stays out of the verdict.
+- New data file `english_words.txt` (CC BY-SA 4.0, see NOTICE.md), made by `eval/make_english_words.py`; it is in
+  the detector hash of the stamp and in the wheel.
+- `LANGLEAK_OFF=english_word` gives the verdicts of 0.3.2 exactly (checked on all 38,587 stored answers).
+- The request hash does not change: files of 0.2.0 to 0.3.2 stay "asked the same way"; `STAMP1_SAME_REQUEST` keeps
+  0.3.2. The board of 0.3.2 is kept as it was under `docs/archive/0.3.2/` (page, JSON, CSV).
+- Checked before the release on text written by people (README, "Text written by people"): detector errors of the
+  new rule in German 0.15%, French 0.40%, Spanish 0 of 2,000 Wikipedia pieces each, read by an AI reader; script,
+  ids and read hits in `results/reference/floor/` (new: `eval/floor.py`). A longer French list
+  was tested under a rule written before the test and not adopted (it removed 6 of 9 errors and 23 of 48 English
+  words in stored answers). The skip of a hyphenated compound was narrowed to suspended compounds: the wider form
+  would have removed 11 English words from stored German and French answers; the narrow form removes none.
+- 17 of the 40 rows move on the ranked tier, by 0 to 5 answers of 180; five more move only on the six-seed tier
+  (0 to 9 of 540 in all). The ranks of the main board do not change;
+  on the Fixes board one end of the rank range moves by one place in four rows (preview + LPFchan v3.1 1-8 -> 1-7,
+  second build 3-13 -> 4-13, v1.0 merged F16 7-16 -> 7-17, kataguru No-CJK 11-17 -> 10-17; ranks of the board as it
+  was before the author's rows were taken out of it, below). On the board of 0.4.0 the five remaining fixes share
+  ranks 1 to 5. The pre-registered verdicts of the held-back sets and
+  the tables of the fix repository were scored under 0.3.2 and keep those numbers; they say so.
+
+Rows of other people and unchanged models:
+
+| row | ranked, of 180 | full, of 540 |
+|---|---:|---:|
+| `qwen4-stock-llama-6s` | 89 → 90 | 265 → 268 |
+| `qwen4-stock-standard` | 89 → 90 | – |
+| `qwen4-stock-nospec` | 86 → 87 | 250 → 259 |
+| `qwen4-nomtp-030` | 86 → 87 | – |
+| `qwen4-stock-dflash3` | 78 → 82 | 247 → 256 |
+| `qwen4-q8_0-a40` | 83 → 87 | – |
+| `qwen4-bf16-h200` | 84 → 85 | – |
+| `qwen4-iq3s` | 64 → 67 | – |
+| `qwen4-iq2m` | 58 → 60 | – |
+| `qwen4-q5km` | 82 → 87 | – |
+| `qwen4-kataguru-nocjk` | 50 → 50 | – |
+| `qwen4-strata-stock` | 94 → 99 | – |
+| `qwen4-strata-udq4km-ext` | 89 → 92 | – |
+| `qwen4-lpfchan31` | 46 → 46 | 137 → 140 |
+| `qwen4-lpfchan32` | 44 → 44 | 132 → 135 |
+| `qwen4-ungarbled1` | 44 → 44 | 128 → 130 |
+| `qwen4-ungarbled2` | 34 → 34 | 112 → 113 |
+| `qwen3.6-35b-a3b` | 11 → 11 | – |
+| `gemma4-26b-a4b` | 17 → 17 | – |
+| `gemma4-31b` | 24 → 24 | – |
+| `qwen3.8-27b` | 11 → 11 | – |
+| `mistral-small-4-119b` | 22 → 22 | – |
+| `mistral-small-3.2-24b` | 26 → 26 | – |
+| `ministral-3-14b` | 38 → 39 | – |
+| `llama-4-scout` | 9 → 9 | – |
+| `gemma4-31b-par4` | 21 → 21 | – |
+| `qwen3-4b` | 12 → 12 | 31 → 31 |
+| `gemma3-12b` | 7 → 7 | 10 → 10 |
+
+Rows of the benchmark's author (qwen4-langleak-fix, alone or stacked):
+
+| row | ranked, of 180 | full, of 540 |
+|---|---:|---:|
+| `qwen4-fix-preview` | 21 → 21 | 68 → 68 |
+| `qwen4-fix-second` | 17 → 19 | 64 → 66 |
+| `qwen4-fix-v1` | 32 → 34 | 76 → 81 |
+| `qwen4-fix-preview+lpf31` | 5 → 5 | 15 → 15 |
+| `qwen4-fix-second+lpf31` | 9 → 9 | 28 → 28 |
+| `qwen4-fix-v1+lpf31` | 7 → 7 | 22 → 22 |
+| `qwen4-fix-v1+lpf32` | 7 → 7 | 23 → 23 |
+| `qwen4-fix-preview+ungarbled1` | 12 → 12 | 40 → 42 |
+| `qwen4-fix-preview+lpf31+guard` | 0 → 0 | 2 → 2 |
+| `qwen4-fix-second+lpf31+guard` | 2 → 2 | 10 → 10 |
+| `qwen4-merged-v1-f16` | 27 → 29 | – |
+| `qwen4-strata-merged-v1-q8` | 35 → 36 | – |
+
+The outside row `qwen4-strata-udq4km-ext` moves from 89 to 92.
+
+Changed (no change to any score)
+- The fixes of the benchmark's author (field `author_row` in `results/leaderboard_rows.json`: qwen4-langleak-fix,
+  alone or stacked with another fix; 12 rows) are no longer ranked on the Fixes board. They sit in a collapsed block
+  of their own under it (`fixes_author` in `leaderboard.json`, column `author_row` in the CSV), without ranks, and
+  are left out of the charts and of the comparison boards (Engines, Sampling, Drafters, Quants): the Engines board
+  compared the author's merged build as F16 on llama.cpp with Q8_0 on Strata, a pair that also differs in storage
+  type; it now holds only the stock pair (the same UD-IQ4_XS file on both engines). The FAQ of the README, the page and llms.txt list every public fix measured here in
+  one neutral list instead of recommending the author's adapter. The fix project is finished.
 
 Added (no change to any score, rank or stamp)
 - Fix rows carry `tuned_on_public_prompts` (yes / no / unknown, as the submitter declared it; `picked_on_main_set`

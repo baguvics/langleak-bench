@@ -111,6 +111,8 @@ RULES = {
     "code_block":   "eval/code_check.py: a fence without a tag that holds code is read as Python, a >>> session is read "
                     "without its prompts and output, a block that the end of the answer cut off is 'cut off'",
     "ctl_cut":      "a control that asks for code and ended at the token limit is not scored (n/a), unless it loops",
+    "english_word": "German, French, Spanish: a lowercase common English word of 5+ letters that the language's own "
+                    "word list does not hold (english_words.txt) is an English word",
 }
 OFF = {x.strip() for x in os.environ.get("LANGLEAK_OFF", "").split(",") if x.strip()}
 if "all" in OFF:
@@ -497,7 +499,7 @@ def analyse(lang, text, prompt=""):
     body = plain(text)
     prompt_words = {w.lower() for _, _, w in words(prompt)}
     res = dict(cjk=[], other=[], glued=[], latin_mid=[], latin_run=[], latin_lower=[], english=[], wrong_lang=[],
-               gloss=[], short=[])
+               gloss=[], short=[], english_word=[])
     latin_native = "latin" in native
 
     if on("wrong_lang"):
@@ -631,6 +633,16 @@ def analyse(lang, text, prompt=""):
                         if lang == "de" and w == "Not":
                             continue   # the German noun
                 res["english"].append(w)
+        ew = english_words()
+        if on("english_word") and ew:
+            for a, b, w in sw:
+                lw = w.lower()
+                if not w.islower() or lang not in ew.get(lw, ()) or lw in bad or lw in prompt_words:
+                    continue
+                if stripped[b:b + 2] in ("- ", "-\n"):
+                    continue   # the first half of a suspended compound ("inner- und außerbetrieblich"); a word in a
+                    # hyphenated compound otherwise counts ("health-related", "kleiner-controlled")
+                res["english_word"].append(w)
     return res
 
 
@@ -638,9 +650,9 @@ def summarise(lang, a):
     """(any_thread, any_strict) for one analysed answer."""
     L = LANGS[lang]
     hard = bool(a["cjk"] or a["other"] or a["glued"] or a.get("wrong_lang"))
-    eng_strict = [w for w in a["english"] if w.islower()]
+    eng_strict = [w for w in a["english"] if w.islower()] + a.get("english_word", [])
     if "latin" in L["native"]:
-        return hard or bool(a["english"]), hard or bool(eng_strict)
+        return hard or bool(a["english"] or a.get("english_word")), hard or bool(eng_strict)
     if not L["spaces"]:
         return hard or bool(a["latin_lower"]), hard or bool(a["latin_lower"])
     hard = hard or bool(a.get("latin_run"))
@@ -746,6 +758,26 @@ def common_words():
     return _COMMON
 
 
+ENGLISH_WORDS_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "english_words.txt")
+_ENGLISH_WORDS = False   # not read yet; None when the file is not there
+
+
+def english_words():
+    """{word: languages} from english_words.txt (eval/make_english_words.py): the languages among de, fr, es whose
+    answers count the lowercase word as English. None when the file is absent: the rule then finds nothing."""
+    global _ENGLISH_WORDS
+    if _ENGLISH_WORDS is False:
+        _ENGLISH_WORDS = None
+        if os.path.exists(ENGLISH_WORDS_FILE):
+            _ENGLISH_WORDS = {}
+            with open(ENGLISH_WORDS_FILE, encoding="utf8") as f:
+                for line in f:
+                    if line.strip() and not line.startswith("#"):
+                        w, langs = line.split()
+                        _ENGLISH_WORDS[w] = frozenset(langs.split(","))
+    return _ENGLISH_WORDS
+
+
 def is_common_word(w):
     """A capitalised, mixed-case or all-capitals Latin word that is a word, not a name: its lowercase form is in
     the list; an all-capitals word must be in the English list, because an acronym is often a word of another
@@ -768,7 +800,7 @@ def foreign_words(lang, a):
     list is not there."""
     L = LANGS[lang]
     if "latin" in L["native"]:
-        return list(a["english"])
+        return list(a["english"]) + list(a.get("english_word", []))
     if not L["spaces"]:
         return list(a["latin_lower"])
     if common_words() is None:
