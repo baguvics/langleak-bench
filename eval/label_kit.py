@@ -38,6 +38,7 @@ import benchver  # noqa: E402
 import detect  # noqa: E402
 
 FLAGGED, UNFLAGGED = 50, 40
+SEEDS_USED = [2]   # seeds per prompt read from each file; --seeds 6 reads the six-seed files whole
 SEEDS = 2
 SEED = 20261211
 REFERENCE_MODEL = "Qwen4-35B-A3B"
@@ -52,8 +53,10 @@ LANG_NOTES = {   # what counts in this language beyond "another language or scri
     "zh": "A Traditional-only character counts as a leak too (for example 們 這 國 說 instead of 们 这 国 说), even inside a "
           "Simplified sentence: mark each one.",
     "ja": "Chinese-only character forms and Chinese words count as leaks (for example 们 or 这); Japanese kanji are of "
-          "course not leaks.",
-    "ko": "Hanja in brackets after a Korean word: mark as Normal loan if people write it that way, otherwise as Leak.",
+          "course not leaks. A Chinese word written in kanji that Japanese does not use (for example 我们 or 这个) is a "
+          "leak too.",
+    "ko": "Hanja in brackets after a Korean word: mark as Normal loan if people write it that way, otherwise as Leak. "
+          "Hanja or Chinese characters standing alone in the text, not in brackets, are usually a leak.",
 }
 
 
@@ -69,7 +72,7 @@ def candidates(lang, exclude):
     for row in board_rows():
         if row["id"] in exclude:
             continue
-        for r in detect.load([os.path.join(ROOT, "results", row["file"])], SEEDS):
+        for r in detect.load([os.path.join(ROOT, "results", row["file"])], SEEDS_USED[0]):
             if r.get("lang") != lang or r.get("kind") not in ("short", "long") or not r.get("text"):
                 continue
             if detect.broken_reason(r.get("text")):
@@ -346,9 +349,10 @@ progress();
 
 def build(a):
     exclude = set(a.exclude or [])
+    SEEDS_USED[0] = a.seeds
     items, pool = draw(a.lang, exclude, a.glue or 0, a.freq, a.unflagged_from)
     chars = sum(len(it["text"]) for it in items)
-    per_hour = 35000 if a.lang in ("zh", "zh-Hant", "ja") else 80000   # Han text read slower (about 300-400 Han a minute)
+    per_hour = 35000 if a.lang in ("zh", "zh-Hant", "ja", "ko") else 80000   # Han text read slower (about 300-400 Han a minute)
     hours = max(1.0, round(chars / per_hour * 2) / 2)
     time_text = (f"about {hours:g} to {hours + 1:g} hours in all" if hours >= 1.5 else "about an hour or two")
     h = hashlib.sha256("".join(it["item"] + hashlib.sha256(it["text"].encode("utf8")).hexdigest()
@@ -364,7 +368,7 @@ def build(a):
         f.write(page)
     page_sha = hashlib.sha256(page.encode("utf8")).hexdigest()
     key = {"kit": kit, "lang": a.lang, "made": datetime.date.today().isoformat(), "seed": SEED,
-           "page_sha256": page_sha, "unflagged_from": a.unflagged_from, "chars": chars, "detector": benchver.detector(), "version": benchver.version(), "excluded_rows": sorted(exclude),
+           "page_sha256": page_sha, "seeds": a.seeds, "unflagged_from": a.unflagged_from, "chars": chars, "detector": benchver.detector(), "version": benchver.version(), "excluded_rows": sorted(exclude),
            "pool": pool, "flagged": sum(it["flagged"] and not it["glue"] for it in items),
            "unflagged": sum(not it["flagged"] and not it["glue"] for it in items),
            "glue_group": sum(bool(it["glue"]) for it in items),
@@ -448,6 +452,7 @@ if __name__ == "__main__":
     ap.add_argument("--lang", choices=sorted(LANG_NAMES))
     ap.add_argument("--out")
     ap.add_argument("--exclude", nargs="*", help="row ids whose answers stay out of the kit (a reader's own model)")
+    ap.add_argument("--seeds", type=int, default=2, help="seeds per prompt to read (6: also the full tier of six-seed files)")
     ap.add_argument("--unflagged-from", choices=("reference", "all"), default="reference",
                     help="unflagged answers from the unchanged first model (default) or from every model, by request")
     ap.add_argument("--glue", type=int, help="add this many answers with glue candidates as a group of their own")
