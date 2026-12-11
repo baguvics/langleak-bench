@@ -1,0 +1,10 @@
+Kind pilot: hashes recorded before any model answered a pilot prompt (2026-12-11).
+
+The pilot tries 14 candidate request kinds in Russian, German and Japanese on six local models, to pick the six kinds
+that 0.5.0 adds to the core set. Its rule (models, sizes, what counts as a leak, the keep rule) was written and
+reviewed before the prompts existed. The three files below will be published with the pilot's result; their sha256
+values here show that none of them changed after the run began. Pilot prompts and answers are not part of 0.5.0.
+
+036109a61454f9e130f2195d3f5d1cfa707baa2a03c0a140c01cf9e9d40a4cb4  kind-pilot-rule.md
+a8d531ff6579cd2a52a1e2f01990129b440bba7c7dcca40f5f1573503348e93d  pilot_prompts.json
+f850eaedc708b65e52fe957ebf15349edba256ec482521333c54889bb33b0bb5  run_pilot.py
