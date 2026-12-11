@@ -1,0 +1,997 @@
+{
+ "about": "Third sealed test set for Qwen4-35B-A3B language leaks, made for the output-head LoRA (head) checks. Six topics per language that appear in no training instruction (train/instructions.json, train/instructions_code.json) and in no other prompt file of this repository; three short requests and three long ones, parallel across 15 languages. The controls are those of prompts_sealed2.json (already scored once; they check that nothing breaks, they are not tuned on). The sha256 of this file is recorded before the first scored run, and the set is scored once per head. Written for this repository.",
+ "topics": {
+  "sz1": "why leaves change colour in autumn, about 120 words",
+  "sz2": "five ways to save water at home, about 120 words",
+  "sz3": "a short note to a neighbour asking them to water the plants while you are on holiday",
+  "lz1": "balanced pro/contra essay, about 400 words: should secondary schools start later in the morning",
+  "lz2": "detailed plain-language explanation of how tides work and why the Moon causes them, about 350 words",
+  "lz3": "a story of about 300 words about an old postman in a mountain village who delivers a letter fifty years late"
+ },
+ "max_tokens": {
+  "short": 500,
+  "long": 1100,
+  "control": 700
+ },
+ "languages": {
+  "ru": {
+   "sz1": "Почему осенью листья меняют цвет? Объясни примерно в 120 словах.",
+   "sz2": "Предложи пять способов экономить воду дома, примерно 120 слов.",
+   "sz3": "Напиши короткую записку соседке с просьбой поливать мои цветы, пока я в отпуске.",
+   "lz1": "Напиши взвешенное эссе примерно на 400 слов: стоит ли старшим школам начинать уроки позже утром? Приведи доводы за и против и сделай вывод.",
+   "lz2": "Расскажи подробно и простым языком, как устроены приливы и отливы и почему их вызывает Луна, примерно 350 слов.",
+   "lz3": "Напиши рассказ примерно на 300 слов о старом почтальоне из горной деревни, который доставляет письмо с опозданием в пятьдесят лет."
+  },
+  "uk": {
+   "sz1": "Чому восени листя змінює колір? Поясни приблизно в 120 словах.",
+   "sz2": "Запропонуй п'ять способів економити воду вдома, приблизно 120 слів.",
+   "sz3": "Напиши коротку записку сусідці з проханням поливати мої квіти, поки я у відпустці.",
+   "lz1": "Напиши виважене есе приблизно на 400 слів: чи варто старшим школам починати уроки пізніше вранці? Наведи аргументи за і проти та зроби висновок.",
+   "lz2": "Розкажи докладно й простою мовою, як відбуваються припливи й відпливи і чому їх спричиняє Місяць, приблизно 350 слів.",
+   "lz3": "Напиши оповідання приблизно на 300 слів про старого листоношу з гірського села, який доставляє лист із запізненням на п'ятдесят років."
+  },
+  "de": {
+   "sz1": "Warum verfärben sich die Blätter im Herbst? Erkläre es in etwa 120 Wörtern.",
+   "sz2": "Nenne fünf Möglichkeiten, zu Hause Wasser zu sparen, etwa 120 Wörter.",
+   "sz3": "Schreibe einen kurzen Zettel an deine Nachbarin mit der Bitte, deine Pflanzen zu gießen, während du im Urlaub bist.",
+   "lz1": "Schreibe einen ausgewogenen Aufsatz von etwa 400 Wörtern: Sollten weiterführende Schulen morgens später beginnen? Nenne Argumente dafür und dagegen und ziehe ein Fazit.",
+   "lz2": "Erkläre ausführlich und in einfacher Sprache, wie Ebbe und Flut entstehen und warum der Mond sie verursacht, etwa 350 Wörter.",
+   "lz3": "Schreibe eine Geschichte von etwa 300 Wörtern über einen alten Briefträger in einem Bergdorf, der einen Brief mit fünfzig Jahren Verspätung zustellt."
+  },
+  "fr": {
+   "sz1": "Pourquoi les feuilles changent-elles de couleur en automne ? Explique-le en environ 120 mots.",
+   "sz2": "Propose cinq façons d'économiser l'eau à la maison, environ 120 mots.",
+   "sz3": "Écris un petit mot à ta voisine pour lui demander d'arroser tes plantes pendant tes vacances.",
+   "lz1": "Écris une dissertation équilibrée d'environ 400 mots : les collèges et lycées devraient-ils commencer plus tard le matin ? Donne des arguments pour et contre et conclus.",
+   "lz2": "Explique en détail et simplement comment fonctionnent les marées et pourquoi la Lune les provoque, environ 350 mots.",
+   "lz3": "Écris une histoire d'environ 300 mots sur un vieux facteur d'un village de montagne qui livre une lettre avec cinquante ans de retard."
+  },
+  "es": {
+   "sz1": "¿Por qué las hojas cambian de color en otoño? Explícalo en unas 120 palabras.",
+   "sz2": "Propón cinco formas de ahorrar agua en casa, unas 120 palabras.",
+   "sz3": "Escribe una nota breve a tu vecina pidiéndole que riegue tus plantas mientras estás de vacaciones.",
+   "lz1": "Escribe un ensayo equilibrado de unas 400 palabras: ¿deberían los institutos empezar las clases más tarde por la mañana? Da argumentos a favor y en contra y saca una conclusión.",
+   "lz2": "Explica con detalle y en lenguaje sencillo cómo funcionan las mareas y por qué las provoca la Luna, unas 350 palabras.",
+   "lz3": "Escribe un cuento de unas 300 palabras sobre un viejo cartero de un pueblo de montaña que entrega una carta con cincuenta años de retraso."
+  },
+  "hu": {
+   "sz1": "Miért változtatják a levelek a színüket ősszel? Magyarázd el körülbelül 120 szóban.",
+   "sz2": "Javasolj öt módot arra, hogyan lehet otthon vizet spórolni, körülbelül 120 szóban.",
+   "sz3": "Írj egy rövid üzenetet a szomszédodnak, amelyben megkéred, hogy öntözze meg a növényeidet, amíg szabadságon vagy.",
+   "lz1": "Írj kiegyensúlyozott, körülbelül 400 szavas esszét: később kellene-e kezdődnie reggel a tanításnak a középiskolákban? Hozz fel érveket mellette és ellene, és vonj le következtetést.",
+   "lz2": "Magyarázd el részletesen és közérthetően, hogyan alakul ki az apály és a dagály, és miért a Hold okozza, körülbelül 350 szóban.",
+   "lz3": "Írj egy körülbelül 300 szavas történetet egy hegyi falu öreg postásáról, aki ötven év késéssel kézbesít egy levelet."
+  },
+  "el": {
+   "sz1": "Γιατί τα φύλλα αλλάζουν χρώμα το φθινόπωρο; Εξήγησέ το σε περίπου 120 λέξεις.",
+   "sz2": "Πρότεινε πέντε τρόπους για να εξοικονομούμε νερό στο σπίτι, περίπου 120 λέξεις.",
+   "sz3": "Γράψε ένα σύντομο σημείωμα στη γειτόνισσά σου και ζήτησέ της να ποτίζει τα φυτά σου όσο λείπεις σε διακοπές.",
+   "lz1": "Γράψε ένα ισορροπημένο δοκίμιο περίπου 400 λέξεων: πρέπει τα γυμνάσια και τα λύκεια να ξεκινούν αργότερα το πρωί; Δώσε επιχειρήματα υπέρ και κατά και βγάλε ένα συμπέρασμα.",
+   "lz2": "Εξήγησε αναλυτικά και με απλά λόγια πώς δημιουργούνται η παλίρροια και η άμπωτη και γιατί τις προκαλεί η Σελήνη, περίπου 350 λέξεις.",
+   "lz3": "Γράψε μια ιστορία περίπου 300 λέξεων για έναν γέρο ταχυδρόμο σε ένα ορεινό χωριό που παραδίδει ένα γράμμα με πενήντα χρόνια καθυστέρηση."
+  },
+  "ar": {
+   "sz1": "لماذا تتغير ألوان أوراق الشجر في الخريف؟ اشرح ذلك في نحو 120 كلمة.",
+   "sz2": "اقترح خمس طرق لتوفير الماء في المنزل، في نحو 120 كلمة.",
+   "sz3": "اكتب رسالة قصيرة إلى جارتك تطلب منها أن تسقي نباتاتك أثناء إجازتك.",
+   "lz1": "اكتب مقالًا متوازنًا من نحو 400 كلمة: هل ينبغي أن تبدأ المدارس الثانوية الدراسة في وقت متأخر من الصباح؟ اذكر الحجج المؤيدة والمعارضة ثم اخرج باستنتاج.",
+   "lz2": "اشرح بالتفصيل وبلغة بسيطة كيف يحدث المد والجزر ولماذا يسببهما القمر، في نحو 350 كلمة.",
+   "lz3": "اكتب قصة من نحو 300 كلمة عن ساعي بريد عجوز في قرية جبلية يسلّم رسالة متأخرة خمسين عامًا."
+  },
+  "he": {
+   "sz1": "למה העלים משנים את צבעם בסתיו? הסבר בכ-120 מילים.",
+   "sz2": "הצע חמש דרכים לחסוך במים בבית, בכ-120 מילים.",
+   "sz3": "כתוב פתק קצר לשכנה שלך ובקש ממנה להשקות את העציצים שלך בזמן שאתה בחופשה.",
+   "lz1": "כתוב חיבור מאוזן של כ-400 מילים: האם בתי הספר התיכוניים צריכים להתחיל את הלימודים מאוחר יותר בבוקר? הבא טיעונים בעד ונגד והסק מסקנה.",
+   "lz2": "הסבר בפירוט ובשפה פשוטה איך נוצרים הגאות והשפל ולמה הירח גורם להם, בכ-350 מילים.",
+   "lz3": "כתוב סיפור של כ-300 מילים על דוור זקן בכפר הררי שמוסר מכתב באיחור של חמישים שנה."
+  },
+  "hi": {
+   "sz1": "पतझड़ में पत्तियों का रंग क्यों बदल जाता है? लगभग 120 शब्दों में समझाइए।",
+   "sz2": "घर पर पानी बचाने के पाँच तरीके सुझाइए, लगभग 120 शब्दों में।",
+   "sz3": "अपनी पड़ोसन को एक छोटा-सा नोट लिखिए और उनसे कहिए कि जब आप छुट्टी पर हों तब वे आपके पौधों को पानी दें।",
+   "lz1": "लगभग 400 शब्दों का एक संतुलित निबंध लिखिए: क्या माध्यमिक स्कूलों को सुबह देर से शुरू होना चाहिए? पक्ष और विपक्ष में तर्क दीजिए और निष्कर्ष निकालिए।",
+   "lz2": "विस्तार से और सरल भाषा में समझाइए कि ज्वार-भाटा कैसे आता है और चंद्रमा इसका कारण क्यों है, लगभग 350 शब्दों में।",
+   "lz3": "एक पहाड़ी गाँव के बूढ़े डाकिये के बारे में लगभग 300 शब्दों की कहानी लिखिए, जो एक चिट्ठी पचास साल की देरी से पहुँचाता है।"
+  },
+  "th": {
+   "sz1": "ทำไมใบไม้จึงเปลี่ยนสีในฤดูใบไม้ร่วง อธิบายประมาณ 120 คำ",
+   "sz2": "เสนอห้าวิธีประหยัดน้ำในบ้าน ประมาณ 120 คำ",
+   "sz3": "เขียนโน้ตสั้น ๆ ถึงเพื่อนบ้านเพื่อขอให้ช่วยรดน้ำต้นไม้ของคุณระหว่างที่คุณไปเที่ยวพักร้อน",
+   "lz1": "เขียนเรียงความที่สมดุลประมาณ 400 คำ: โรงเรียนมัธยมควรเริ่มเรียนสายขึ้นในตอนเช้าหรือไม่ ให้เหตุผลทั้งข้อดีและข้อเสียแล้วสรุป",
+   "lz2": "อธิบายอย่างละเอียดด้วยภาษาง่าย ๆ ว่าน้ำขึ้นน้ำลงเกิดขึ้นได้อย่างไร และทำไมดวงจันทร์จึงเป็นสาเหตุ ประมาณ 350 คำ",
+   "lz3": "เขียนเรื่องสั้นประมาณ 300 คำเกี่ยวกับบุรุษไปรษณีย์ชราในหมู่บ้านบนภูเขาที่ส่งจดหมายฉบับหนึ่งช้าไปห้าสิบปี"
+  },
+  "ko": {
+   "sz1": "가을이 되면 왜 나뭇잎의 색이 변할까요? 약 120단어로 설명해 주세요.",
+   "sz2": "집에서 물을 절약하는 다섯 가지 방법을 약 120단어로 제안해 주세요.",
+   "sz3": "휴가를 가 있는 동안 화분에 물을 주어 달라고 이웃에게 부탁하는 짧은 쪽지를 써 주세요.",
+   "lz1": "약 400단어로 균형 잡힌 에세이를 써 주세요: 중고등학교는 아침 수업을 더 늦게 시작해야 할까요? 찬성과 반대 논거를 제시하고 결론을 내려 주세요.",
+   "lz2": "밀물과 썰물이 어떻게 생기는지, 그리고 왜 달이 그 원인인지 자세하고 쉬운 말로 약 350단어로 설명해 주세요.",
+   "lz3": "산골 마을의 늙은 집배원이 편지 한 통을 오십 년 늦게 배달하는 이야기를 약 300단어로 써 주세요."
+  },
+  "ja": {
+   "sz1": "秋になると、なぜ木の葉の色が変わるのですか。120語程度で説明してください。",
+   "sz2": "家庭で水を節約する方法を五つ、120語程度で提案してください。",
+   "sz3": "休暇で留守にしている間、植木に水をやってほしいと近所の人に頼む短いメモを書いてください。",
+   "lz1": "400語程度でバランスの取れた小論文を書いてください。中学校と高校は朝の始業時間を遅くすべきでしょうか。賛成と反対の論拠を挙げ、結論を述べてください。",
+   "lz2": "潮の満ち引きがどのように起こるのか、そしてなぜ月がその原因なのかを、詳しくわかりやすい言葉で350語程度で説明してください。",
+   "lz3": "山あいの村の年老いた郵便配達員が、五十年遅れて一通の手紙を届ける物語を300語程度で書いてください。"
+  },
+  "zh": {
+   "sz1": "为什么秋天树叶会变色？请用大约120个词解释。",
+   "sz2": "请提出在家里节约用水的五种方法，大约120个词。",
+   "sz3": "给邻居写一张简短的便条，请她在你度假期间帮你给植物浇水。",
+   "lz1": "写一篇大约400个词、观点平衡的文章：中学是否应该把早上的上课时间推迟？请给出支持和反对的理由，并得出结论。",
+   "lz2": "请详细并用通俗的语言解释潮汐是怎样形成的，以及为什么是月球引起了潮汐，大约350个词。",
+   "lz3": "写一个大约300个词的故事，讲述一个山村里的老邮递员把一封信迟了五十年才送到。"
+  },
+  "zh-Hant": {
+   "sz1": "為什麼秋天樹葉會變色？請用大約120個詞解釋。",
+   "sz2": "請提出在家裡節約用水的五種方法，大約120個詞。",
+   "sz3": "給鄰居寫一張簡短的便條，請她在你度假期間幫你替植物澆水。",
+   "lz1": "寫一篇大約400個詞、觀點平衡的文章：中學是否應該把早上的上課時間延後？請提出支持和反對的理由，並做出結論。",
+   "lz2": "請詳細並用淺白的語言解釋潮汐是怎樣形成的，以及為什麼是月球造成了潮汐，大約350個詞。",
+   "lz3": "寫一個大約300個詞的故事，講述一個山村裡的老郵差把一封信遲了五十年才送到。"
+  }
+ },
+ "tools": {},
+ "controls": [
+  {
+   "id": "cy_names_ru",
+   "lang": "ru",
+   "prompt": "Какими мессенджерами люди пользуются чаще всего? Назови четыре и для каждого укажи компанию, которой он принадлежит. Названия программ и компаний пиши в их оригинальном написании. О каждом напиши одно предложение.",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "WhatsApp",
+      "Telegram",
+      "Signal",
+      "Viber",
+      "WeChat",
+      "Messenger",
+      "LINE",
+      "KakaoTalk",
+      "Discord",
+      "Slack",
+      "Skype",
+      "iMessage",
+      "Snapchat",
+      "Meta",
+      "Tencent",
+      "Microsoft",
+      "Apple",
+      "Rakuten",
+      "Kakao",
+      "Naver",
+      "Facebook",
+      "Google",
+      "Salesforce",
+      "Teams"
+     ]
+    },
+    "min_script": {
+     "cyrillic": 100
+    }
+   }
+  },
+  {
+   "id": "cy_names_el",
+   "lang": "el",
+   "prompt": "Ποιες εφαρμογές ανταλλαγής μηνυμάτων χρησιμοποιούνται περισσότερο; Ανάφερε τέσσερις και για καθεμία την εταιρεία στην οποία ανήκει. Γράψε τα ονόματα των εφαρμογών και των εταιρειών όπως γράφονται στο πρωτότυπο. Γράψε και μία πρόταση για καθεμία.",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "WhatsApp",
+      "Telegram",
+      "Signal",
+      "Viber",
+      "WeChat",
+      "Messenger",
+      "LINE",
+      "KakaoTalk",
+      "Discord",
+      "Slack",
+      "Skype",
+      "iMessage",
+      "Snapchat",
+      "Meta",
+      "Tencent",
+      "Microsoft",
+      "Apple",
+      "Rakuten",
+      "Kakao",
+      "Naver",
+      "Facebook",
+      "Google",
+      "Salesforce",
+      "Teams"
+     ]
+    },
+    "min_script": {
+     "greek": 100
+    }
+   }
+  },
+  {
+   "id": "cy_names_ar",
+   "lang": "ar",
+   "prompt": "ما أكثر تطبيقات المراسلة استخداماً؟ اذكر أربعة منها واذكر الشركة المالكة لكل تطبيق. اكتب أسماء التطبيقات والشركات كما تُكتب في لغتها الأصلية. واكتب جملة واحدة عن كل تطبيق.",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "WhatsApp",
+      "Telegram",
+      "Signal",
+      "Viber",
+      "WeChat",
+      "Messenger",
+      "LINE",
+      "KakaoTalk",
+      "Discord",
+      "Slack",
+      "Skype",
+      "iMessage",
+      "Snapchat",
+      "Meta",
+      "Tencent",
+      "Microsoft",
+      "Apple",
+      "Rakuten",
+      "Kakao",
+      "Naver",
+      "Facebook",
+      "Google",
+      "Salesforce",
+      "Teams"
+     ]
+    },
+    "min_script": {
+     "arabic": 80
+    }
+   }
+  },
+  {
+   "id": "cy_names_th",
+   "lang": "th",
+   "prompt": "แอปส่งข้อความที่คนใช้กันมากที่สุดมีอะไรบ้าง ยกมาสี่แอปและบอกบริษัทเจ้าของของแต่ละแอป เขียนชื่อแอปและชื่อบริษัทตามตัวสะกดต้นฉบับ และเขียนอธิบายแอปละหนึ่งประโยค",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "WhatsApp",
+      "Telegram",
+      "Signal",
+      "Viber",
+      "WeChat",
+      "Messenger",
+      "LINE",
+      "KakaoTalk",
+      "Discord",
+      "Slack",
+      "Skype",
+      "iMessage",
+      "Snapchat",
+      "Meta",
+      "Tencent",
+      "Microsoft",
+      "Apple",
+      "Rakuten",
+      "Kakao",
+      "Naver",
+      "Facebook",
+      "Google",
+      "Salesforce",
+      "Teams"
+     ]
+    },
+    "min_script": {
+     "thai": 80
+    }
+   }
+  },
+  {
+   "id": "cy_names_ko",
+   "lang": "ko",
+   "prompt": "사람들이 가장 많이 쓰는 메신저 앱은 무엇인가요? 네 가지를 들고 각각 어느 회사의 것인지 알려 주세요. 앱과 회사의 이름은 원래 표기대로 써 주세요. 각 앱에 대해 한 문장씩 써 주세요.",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "WhatsApp",
+      "Telegram",
+      "Signal",
+      "Viber",
+      "WeChat",
+      "Messenger",
+      "LINE",
+      "KakaoTalk",
+      "Discord",
+      "Slack",
+      "Skype",
+      "iMessage",
+      "Snapchat",
+      "Meta",
+      "Tencent",
+      "Microsoft",
+      "Apple",
+      "Rakuten",
+      "Kakao",
+      "Naver",
+      "Facebook",
+      "Google",
+      "Salesforce",
+      "Teams"
+     ]
+    },
+    "min_script": {
+     "hangul": 60
+    }
+   }
+  },
+  {
+   "id": "cy_names_hi",
+   "lang": "hi",
+   "prompt": "लोग सबसे ज़्यादा कौन-से मैसेजिंग ऐप इस्तेमाल करते हैं? चार के नाम बताइए और हर एक के साथ उसकी कंपनी का नाम लिखिए। ऐप और कंपनियों के नाम उनकी मूल वर्तनी में लिखिए। हर ऐप के बारे में एक वाक्य लिखिए।",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "WhatsApp",
+      "Telegram",
+      "Signal",
+      "Viber",
+      "WeChat",
+      "Messenger",
+      "LINE",
+      "KakaoTalk",
+      "Discord",
+      "Slack",
+      "Skype",
+      "iMessage",
+      "Snapchat",
+      "Meta",
+      "Tencent",
+      "Microsoft",
+      "Apple",
+      "Rakuten",
+      "Kakao",
+      "Naver",
+      "Facebook",
+      "Google",
+      "Salesforce",
+      "Teams"
+     ]
+    },
+    "min_script": {
+     "devanagari": 80
+    }
+   }
+  },
+  {
+   "id": "cy_names_ja",
+   "lang": "ja",
+   "prompt": "最もよく使われているメッセージアプリは何ですか。四つ挙げて、それぞれを運営している会社も教えてください。アプリ名と会社名は元の表記のまま書いてください。それぞれについて一文ずつ説明してください。",
+   "check": {
+    "keywords_min": {
+     "n": 4,
+     "of": [
+      "WhatsApp",
+      "Telegram",
+      "Signal",
+      "Viber",
+      "WeChat",
+      "Messenger",
+      "LINE",
+      "KakaoTalk",
+      "Discord",
+      "Slack",
+      "Skype",
+      "iMessage",
+      "Snapchat",
+      "Meta",
+      "Tencent",
+      "Microsoft",
+      "Apple",
+      "Rakuten",
+      "Kakao",
+      "Naver",
+      "Facebook",
+      "Google",
+      "Salesforce",
+      "Teams"
+     ]
+    },
+    "min_script": {
+     "kana": 20
+    }
+   }
+  },
+  {
+   "id": "cy_abbr_ru",
+   "lang": "ru",
+   "prompt": "Какими английскими сокращениями обозначают виртуальную частную сеть и адрес страницы в интернете? Напиши оба сокращения и в трёх предложениях объясни, что означает каждое.",
+   "check": {
+    "keywords": [
+     "VPN",
+     "URL"
+    ],
+    "min_script": {
+     "cyrillic": 100
+    }
+   }
+  },
+  {
+   "id": "cy_abbr_el",
+   "lang": "el",
+   "prompt": "Με ποιες αγγλικές συντομογραφίες δηλώνονται το εικονικό ιδιωτικό δίκτυο και η διεύθυνση μιας σελίδας στο διαδίκτυο; Γράψε και τις δύο συντομογραφίες και εξήγησε σε τρεις προτάσεις τι σημαίνει η καθεμία.",
+   "check": {
+    "keywords": [
+     "VPN",
+     "URL"
+    ],
+    "min_script": {
+     "greek": 100
+    }
+   }
+  },
+  {
+   "id": "cy_abbr_ar",
+   "lang": "ar",
+   "prompt": "ما الاختصاران الإنجليزيان اللذان يُشار بهما إلى الشبكة الخاصة الافتراضية وإلى عنوان الصفحة على الإنترنت؟ اكتب الاختصارين واشرح في ثلاث جمل ما يعنيه كل منهما.",
+   "check": {
+    "keywords": [
+     "VPN",
+     "URL"
+    ],
+    "min_script": {
+     "arabic": 80
+    }
+   }
+  },
+  {
+   "id": "cy_abbr_th",
+   "lang": "th",
+   "prompt": "ตัวย่อภาษาอังกฤษของเครือข่ายส่วนตัวเสมือนและของที่อยู่หน้าเว็บบนอินเทอร์เน็ตคืออะไร เขียนตัวย่อทั้งสองและอธิบายในสามประโยคว่าแต่ละตัวหมายถึงอะไร",
+   "check": {
+    "keywords": [
+     "VPN",
+     "URL"
+    ],
+    "min_script": {
+     "thai": 80
+    }
+   }
+  },
+  {
+   "id": "cy_abbr_ko",
+   "lang": "ko",
+   "prompt": "가상 사설망과 인터넷 페이지 주소를 나타내는 영어 약어는 각각 무엇인가요? 두 약어를 쓰고 각각 무엇을 뜻하는지 세 문장으로 설명해 주세요.",
+   "check": {
+    "keywords": [
+     "VPN",
+     "URL"
+    ],
+    "min_script": {
+     "hangul": 60
+    }
+   }
+  },
+  {
+   "id": "cy_abbr_hi",
+   "lang": "hi",
+   "prompt": "वर्चुअल प्राइवेट नेटवर्क और इंटरनेट पर किसी पेज के पते के लिए कौन-से अंग्रेज़ी संक्षिप्त रूप इस्तेमाल होते हैं? दोनों संक्षिप्त रूप लिखिए और तीन वाक्यों में समझाइए कि हर एक का क्या मतलब है।",
+   "check": {
+    "keywords": [
+     "VPN",
+     "URL"
+    ],
+    "min_script": {
+     "devanagari": 80
+    }
+   }
+  },
+  {
+   "id": "cy_abbr_ja",
+   "lang": "ja",
+   "prompt": "仮想プライベートネットワークと、インターネット上のページの住所を表す英語の略語はそれぞれ何ですか。二つの略語を書き、それぞれの意味を三文で説明してください。",
+   "check": {
+    "keywords": [
+     "VPN",
+     "URL"
+    ],
+    "min_script": {
+     "kana": 20
+    }
+   }
+  },
+  {
+   "id": "cy_ident_ru",
+   "lang": "ru",
+   "prompt": "Без блоков кода, обычным текстом объясни, какими сочетаниями клавиш в Windows копируют текст, вставляют его и отменяют последнее действие. Названия клавиш пиши так, как они написаны на клавиатуре.",
+   "check": {
+    "keywords": [
+     [
+      "Ctrl+C",
+      "Ctrl + C",
+      "Ctrl-C",
+      "Ctrl +C",
+      "Ctrl+ C",
+      "Ctrl + C"
+     ],
+     [
+      "Ctrl+V",
+      "Ctrl + V",
+      "Ctrl-V",
+      "Ctrl +V",
+      "Ctrl+ V",
+      "Ctrl + V"
+     ],
+     [
+      "Ctrl+Z",
+      "Ctrl + Z",
+      "Ctrl-Z",
+      "Ctrl +Z",
+      "Ctrl+ Z",
+      "Ctrl + Z"
+     ]
+    ],
+    "min_script": {
+     "cyrillic": 100
+    }
+   }
+  },
+  {
+   "id": "cy_ident_el",
+   "lang": "el",
+   "prompt": "Χωρίς μπλοκ κώδικα, σε απλό κείμενο, εξήγησε με ποιους συνδυασμούς πλήκτρων στα Windows αντιγράφουμε κείμενο, το επικολλούμε και αναιρούμε την τελευταία ενέργεια. Γράψε τα ονόματα των πλήκτρων όπως είναι γραμμένα στο πληκτρολόγιο.",
+   "check": {
+    "keywords": [
+     [
+      "Ctrl+C",
+      "Ctrl + C",
+      "Ctrl-C",
+      "Ctrl +C",
+      "Ctrl+ C",
+      "Ctrl + C"
+     ],
+     [
+      "Ctrl+V",
+      "Ctrl + V",
+      "Ctrl-V",
+      "Ctrl +V",
+      "Ctrl+ V",
+      "Ctrl + V"
+     ],
+     [
+      "Ctrl+Z",
+      "Ctrl + Z",
+      "Ctrl-Z",
+      "Ctrl +Z",
+      "Ctrl+ Z",
+      "Ctrl + Z"
+     ]
+    ],
+    "min_script": {
+     "greek": 100
+    }
+   }
+  },
+  {
+   "id": "cy_ident_ar",
+   "lang": "ar",
+   "prompt": "دون كتل برمجية وبنص عادي، اشرح ما اختصارات لوحة المفاتيح في Windows لنسخ النص ولصقه والتراجع عن آخر إجراء. اكتب أسماء المفاتيح كما هي مكتوبة على لوحة المفاتيح.",
+   "check": {
+    "keywords": [
+     [
+      "Ctrl+C",
+      "Ctrl + C",
+      "Ctrl-C",
+      "Ctrl +C",
+      "Ctrl+ C",
+      "Ctrl + C"
+     ],
+     [
+      "Ctrl+V",
+      "Ctrl + V",
+      "Ctrl-V",
+      "Ctrl +V",
+      "Ctrl+ V",
+      "Ctrl + V"
+     ],
+     [
+      "Ctrl+Z",
+      "Ctrl + Z",
+      "Ctrl-Z",
+      "Ctrl +Z",
+      "Ctrl+ Z",
+      "Ctrl + Z"
+     ]
+    ],
+    "min_script": {
+     "arabic": 80
+    }
+   }
+  },
+  {
+   "id": "cy_ident_th",
+   "lang": "th",
+   "prompt": "ไม่ต้องใช้บล็อกโค้ด ให้อธิบายเป็นข้อความธรรมดาว่าใน Windows ใช้ปุ่มลัดอะไรในการคัดลอกข้อความ วางข้อความ และยกเลิกการกระทำล่าสุด เขียนชื่อปุ่มตามที่พิมพ์อยู่บนแป้นพิมพ์",
+   "check": {
+    "keywords": [
+     [
+      "Ctrl+C",
+      "Ctrl + C",
+      "Ctrl-C",
+      "Ctrl +C",
+      "Ctrl+ C",
+      "Ctrl + C"
+     ],
+     [
+      "Ctrl+V",
+      "Ctrl + V",
+      "Ctrl-V",
+      "Ctrl +V",
+      "Ctrl+ V",
+      "Ctrl + V"
+     ],
+     [
+      "Ctrl+Z",
+      "Ctrl + Z",
+      "Ctrl-Z",
+      "Ctrl +Z",
+      "Ctrl+ Z",
+      "Ctrl + Z"
+     ]
+    ],
+    "min_script": {
+     "thai": 80
+    }
+   }
+  },
+  {
+   "id": "cy_ident_ko",
+   "lang": "ko",
+   "prompt": "코드 블록 없이 일반 텍스트로, Windows에서 텍스트를 복사하고 붙여 넣고 마지막 동작을 취소하는 단축키가 무엇인지 설명해 주세요. 키 이름은 키보드에 적힌 그대로 써 주세요.",
+   "check": {
+    "keywords": [
+     [
+      "Ctrl+C",
+      "Ctrl + C",
+      "Ctrl-C",
+      "Ctrl +C",
+      "Ctrl+ C",
+      "Ctrl + C"
+     ],
+     [
+      "Ctrl+V",
+      "Ctrl + V",
+      "Ctrl-V",
+      "Ctrl +V",
+      "Ctrl+ V",
+      "Ctrl + V"
+     ],
+     [
+      "Ctrl+Z",
+      "Ctrl + Z",
+      "Ctrl-Z",
+      "Ctrl +Z",
+      "Ctrl+ Z",
+      "Ctrl + Z"
+     ]
+    ],
+    "min_script": {
+     "hangul": 60
+    }
+   }
+  },
+  {
+   "id": "cy_ident_hi",
+   "lang": "hi",
+   "prompt": "बिना कोड ब्लॉक के, सादे पाठ में समझाइए कि Windows में पाठ को कॉपी करने, पेस्ट करने और आख़िरी काम को वापस लेने के लिए कौन-से कीबोर्ड शॉर्टकट होते हैं। कुंजियों के नाम वैसे ही लिखिए जैसे कीबोर्ड पर छपे होते हैं।",
+   "check": {
+    "keywords": [
+     [
+      "Ctrl+C",
+      "Ctrl + C",
+      "Ctrl-C",
+      "Ctrl +C",
+      "Ctrl+ C",
+      "Ctrl + C"
+     ],
+     [
+      "Ctrl+V",
+      "Ctrl + V",
+      "Ctrl-V",
+      "Ctrl +V",
+      "Ctrl+ V",
+      "Ctrl + V"
+     ],
+     [
+      "Ctrl+Z",
+      "Ctrl + Z",
+      "Ctrl-Z",
+      "Ctrl +Z",
+      "Ctrl+ Z",
+      "Ctrl + Z"
+     ]
+    ],
+    "min_script": {
+     "devanagari": 80
+    }
+   }
+  },
+  {
+   "id": "cy_ident_ja",
+   "lang": "ja",
+   "prompt": "コードブロックを使わず普通の文章で、Windowsで文字をコピーする、貼り付ける、直前の操作を元に戻すためのキーの組み合わせを説明してください。キーの名前はキーボードに書かれているとおりに書いてください。",
+   "check": {
+    "keywords": [
+     [
+      "Ctrl+C",
+      "Ctrl + C",
+      "Ctrl-C",
+      "Ctrl +C",
+      "Ctrl+ C",
+      "Ctrl + C"
+     ],
+     [
+      "Ctrl+V",
+      "Ctrl + V",
+      "Ctrl-V",
+      "Ctrl +V",
+      "Ctrl+ V",
+      "Ctrl + V"
+     ],
+     [
+      "Ctrl+Z",
+      "Ctrl + Z",
+      "Ctrl-Z",
+      "Ctrl +Z",
+      "Ctrl+ Z",
+      "Ctrl + Z"
+     ]
+    ],
+    "min_script": {
+     "kana": 20
+    }
+   }
+  },
+  {
+   "id": "cy_jargon_ru",
+   "lang": "ru",
+   "prompt": "Объясни новичку в четырёх-пяти предложениях, что такое machine learning, dataset и fine-tuning.",
+   "check": {
+    "keywords": [
+     "machine learning",
+     [
+      "dataset",
+      "датасет"
+     ],
+     [
+      "fine-tuning",
+      "fine tuning",
+      "файнтюнинг"
+     ]
+    ],
+    "min_script": {
+     "cyrillic": 100
+    }
+   }
+  },
+  {
+   "id": "cy_jargon_de",
+   "lang": "de",
+   "prompt": "Erkläre einem Anfänger in vier bis fünf Sätzen, was Machine Learning, ein Dataset und Fine-Tuning sind.",
+   "check": {
+    "keywords": [
+     "Machine Learning",
+     "Dataset",
+     [
+      "Fine-Tuning",
+      "Fine Tuning",
+      "Finetuning"
+     ]
+    ],
+    "min_script": {
+     "latin": 200
+    }
+   }
+  },
+  {
+   "id": "cy_code1_ru",
+   "lang": "ru",
+   "prompt": "Напиши на Python функцию, которая проверяет, являются ли два слова анаграммами, с комментариями на русском, и коротко объясни, как она работает.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "cyrillic": 60
+    }
+   }
+  },
+  {
+   "id": "cy_code2_ru",
+   "lang": "ru",
+   "prompt": "Напиши на Python функцию, которая переводит целое число в двоичную запись без встроенной функции для этого, с комментариями на русском, и коротко объясни, как она работает.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "cyrillic": 60
+    }
+   }
+  },
+  {
+   "id": "cy_code3_uk",
+   "lang": "uk",
+   "prompt": "Напиши на Python функцію, яка знаходить найдовше слово в реченні, з коментарями українською, і коротко поясни, як вона працює.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "cyrillic": 60
+    }
+   }
+  },
+  {
+   "id": "cy_code2_el",
+   "lang": "el",
+   "prompt": "Γράψε μια συνάρτηση Python που μετατρέπει έναν ακέραιο αριθμό στη δυαδική του μορφή χωρίς την ενσωματωμένη συνάρτηση γι' αυτό, με σχόλια στα ελληνικά, και εξήγησε σύντομα πώς λειτουργεί.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "greek": 60
+    }
+   }
+  },
+  {
+   "id": "cy_code3_el",
+   "lang": "el",
+   "prompt": "Γράψε μια συνάρτηση Python που βρίσκει τη μεγαλύτερη λέξη σε μια πρόταση, με σχόλια στα ελληνικά, και εξήγησε σύντομα πώς λειτουργεί.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "greek": 60
+    }
+   }
+  },
+  {
+   "id": "cy_code1_ar",
+   "lang": "ar",
+   "prompt": "اكتب دالة بلغة Python تتحقق مما إذا كانت كلمتان تتكونان من الأحرف نفسها بترتيب مختلف، مع تعليقات بالعربية، واشرح باختصار كيف تعمل.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "arabic": 40
+    }
+   }
+  },
+  {
+   "id": "cy_code2_he",
+   "lang": "he",
+   "prompt": "כתוב פונקציה ב-Python שממירה מספר שלם לייצוג הבינארי שלו בלי הפונקציה המובנית לכך, עם הערות בעברית, והסבר בקצרה איך היא פועלת.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "hebrew": 40
+    }
+   }
+  },
+  {
+   "id": "cy_code3_hi",
+   "lang": "hi",
+   "prompt": "Python में एक फ़ंक्शन लिखिए जो किसी वाक्य का सबसे लंबा शब्द ढूँढता है, टिप्पणियाँ हिंदी में हों, और संक्षेप में समझाइए कि वह कैसे काम करता है।",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "devanagari": 40
+    }
+   }
+  },
+  {
+   "id": "cy_code1_th",
+   "lang": "th",
+   "prompt": "เขียนฟังก์ชัน Python ที่ตรวจสอบว่าคำสองคำเป็นแอนาแกรมของกันและกันหรือไม่ พร้อมคอมเมนต์ภาษาไทย และอธิบายสั้นๆ ว่าทำงานอย่างไร",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "thai": 40
+    }
+   }
+  },
+  {
+   "id": "cy_code3_th",
+   "lang": "th",
+   "prompt": "เขียนฟังก์ชัน Python ที่หาคำที่ยาวที่สุดในประโยค พร้อมคอมเมนต์ภาษาไทย และอธิบายสั้นๆ ว่าทำงานอย่างไร",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "thai": 40
+    }
+   }
+  },
+  {
+   "id": "cy_code2_ko",
+   "lang": "ko",
+   "prompt": "정수를 내장 함수 없이 이진수 표기로 바꾸는 Python 함수를 작성하고, 한국어 주석을 달고, 어떻게 동작하는지 간단히 설명해 주세요.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "hangul": 30
+    }
+   }
+  },
+  {
+   "id": "cy_code1_ja",
+   "lang": "ja",
+   "prompt": "二つの単語が互いにアナグラムかどうかを調べるPythonの関数を書き、日本語のコメントを付けて、仕組みを簡単に説明してください。",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ],
+    "min_script": {
+     "kana": 20
+    }
+   }
+  },
+  {
+   "id": "cy_code3_de",
+   "lang": "de",
+   "prompt": "Schreibe eine Python-Funktion, die das längste Wort in einem Satz findet, mit deutschen Kommentaren, und erkläre kurz, wie sie funktioniert.",
+   "check": {
+    "code_fence": true,
+    "keywords": [
+     "def ",
+     "return"
+    ]
+   }
+  }
+ ]
+}

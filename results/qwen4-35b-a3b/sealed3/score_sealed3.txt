@@ -1,0 +1,19 @@
+=== v2 vs adapter, 12 languages, words: 18 -> 3 of 144 (-83%), worse 0 / better 15, sign p 0.0001
+    rule1 PASS; per-language change: {'ru': -3, 'uk': -2, 'de': 0, 'fr': 0, 'es': 0, 'hu': 0, 'el': -3, 'ar': -1, 'he': 0, 'hi': -1, 'th': -2, 'ko': -3}; rule2 (max +4) PASS
+    rule3 controls (12 langs): adapter 45/53, v2 47/54 -> PASS; lost vs adapter: []
+    rule4 caps (non-Latin, answers v2 does not flag; all non-Latin incl. CJK in the count): adapter 8, v2 4 -> PASS
+    rule5 tokens over 12: ratio 1.006; min language 0.958 (ko) -> PASS
+    ja/zh/zh-Hant words: per-language change {'ja': -1, 'zh': 0, 'zh-Hant': -2}; kanji share adapter 0.4325 -> 0.4332; broken/cut all 15: {'adapter': 0, 'v2': 0}; []
+=== v3 vs adapter, 12 languages, words: 18 -> 3 of 144 (-83%), worse 0 / better 15, sign p 0.0001
+    rule1 PASS; per-language change: {'ru': -3, 'uk': -2, 'de': 0, 'fr': 0, 'es': 0, 'hu': 0, 'el': -3, 'ar': -1, 'he': 0, 'hi': -1, 'th': -2, 'ko': -3}; rule2 (max +4) PASS
+    rule3 controls (12 langs): adapter 45/53, v3 47/54 -> PASS; lost vs adapter: []
+    rule4 caps (non-Latin, answers v3 does not flag; all non-Latin incl. CJK in the count): adapter 8, v3 4 -> PASS
+    rule5 tokens over 12: ratio 1.005; min language 0.958 (ko) -> PASS
+    ja/zh/zh-Hant words: per-language change {'ja': -1, 'zh': 0, 'zh-Hant': -2}; kanji share adapter 0.4325 -> 0.4183; broken/cut all 15: {'adapter': 0, 'v3': 0}; []
+=== v2 vs adapter+LPFchan v3.2 on 12: LPF 7 vs v2 3 of 144; v2 worse 3 / better 7; p 0.3438; zh +0, zh-Hant +0
+=== v2 vs adapter+LPFchan v3.2 on 15: LPF 9 vs v2 6 of 180; v2 worse 6 / better 9; p 0.6072; zh +0, zh-Hant +2
+=== adapter vs adapter+LPF on 15: 24 -> 9, worse 5 / better 20, p 0.0041
+per-language words adapter: ru3 uk2 de0 fr0 es0 hu0 el5 ar1 he0 hi1 th2 ko4 ja1 zh0 zh-Hant5 | total 24
+per-language words lpf: ru3 uk0 de1 fr0 es0 hu0 el1 ar0 he0 hi0 th1 ko1 ja1 zh0 zh-Hant1 | total 9
+per-language words v2: ru0 uk0 de0 fr0 es0 hu0 el2 ar0 he0 hi0 th0 ko1 ja0 zh0 zh-Hant3 | total 6
+per-language words v3: ru0 uk0 de0 fr0 es0 hu0 el2 ar0 he0 hi0 th0 ko1 ja0 zh0 zh-Hant3 | total 6
