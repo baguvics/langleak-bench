@@ -162,6 +162,10 @@ and every answer behind every published number.
 
 ## Status
 
+- **Rows are self-reported, on public prompts.** A submitter runs the prompts on their own server and sends the
+  answers; we score the answers again, but nothing shows that they came from the named model and settings. Fix rows
+  say whether the fix was tuned on these prompts (yes / no / unknown, as declared) and carry marks when the answers
+  changed in ways the leak columns do not see: see [Gaming the benchmark](#gaming-the-benchmark).
 - **Eleven models are on the [leaderboard](https://baguvics.github.io/langleak-bench/)**, each in one reference
   configuration. [Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md)
   is measured in depth, with the public fixes for it. Two of the eleven are [development rows](#results-across-models):
@@ -196,7 +200,8 @@ and every answer behind every published number.
 
 - more models, and rows from other engines (vLLM, transformers) next to the GGUF rows;
 - a real dictionary for English words inside text in Latin script (today a short word list, a lower bound);
-- a hidden part of the prompt set that no fix is tuned on, the author's own included;
+- a hidden part of the prompt set that no fix is tuned on, the author's own included, and a "verified" tier for
+  fix files that we run on it ourselves (see [Gaming the benchmark](#gaming-the-benchmark));
 - a quick mode: minutes, not tens of minutes per variant (today `--quick` is a smoke test, its numbers do not compare);
 - a viewer for the individual leaks;
 - more languages, each with a checked detector;
@@ -535,6 +540,41 @@ The rules added after 0.1.0, before the limits changed:
   miss and what they flag wrongly. On the two sealed sets, which were scored with them only after the rules were
   frozen, 23 of 49 newly flagged answers hold a real leak; most of the others come from one prompt where the model
   adds a second version of a message in English.
+
+## Gaming the benchmark
+
+The prompts and the detector are public, so a fix can lower the leak columns here without being better. It cannot be
+made impossible; the aim is to make it visible. What a fix can do, and what the board shows:
+
+| change in the answers that lowers the leak columns | what shows it |
+|---|---|
+| choosing, tuning or training the fix on the 90 public prompts or their published answers | the field "tuned on these prompts" (yes / no / unknown), as the submitter declared it; numbers on held-back prompts, when there are any |
+| editing the answer file | nothing: rows are self-reported; `check` only proves the file is complete and unchanged since `check` |
+| a ban of Latin or Han tokens | the controls (code, translations, names, tool calls), as long as the banned words are among those asked |
+| writing English with a capital, so the word list counts it as a name | mark "caps": non-Latin answers with a capitalised Latin word, against the stock row on the same answers (those the fix row does not flag script-level) |
+| removing Chinese characters from Japanese, or writing Chinese-style kanji | mark "kanji": the share of kanji among Japanese letters, against the stock row |
+| gluing English onto words in Latin-script languages | mark "glued" (a capital inside a word); English words in Latin-script text are a lower bound (see Status) |
+| writing names and terms in the native script to avoid Latin | mark "names": Latin names of the name controls that the answer keeps |
+| shorter answers | mark "size": median tokens (or characters) per answer, against the stock row |
+| transliterated or invented words in the right script, a wrong word of another language in the same script | nothing yet |
+| damage to quality the controls do not test | the optional quality fields (top-1 agreement and KL against the unchanged model, code that parses), in `leaderboard.json`, the CSV and the Fixes board when present |
+
+**Marks** (`eval/marks.py`) are computed from the answers already sent; nothing is run. A fix row is compared with a
+stock row of the same model, the same engine family and sampling, and when there is one, the same quant, drafter and
+thinking. A mark is printed only past what the answers of an unchanged model move between seeds: on the same setup
+size 20%, caps 7, kanji 0.04, glued 5, names 4, the largest range over all two-seed slices of the three six-seed stock
+rows of Qwen4; against a stock row of another setup the limits are a step wider and the mark says so. So a change of
+seeds alone does not produce a mark, and small changes are not marked. A mark states numbers, not a verdict: it asks
+a reader to read the answers and changes no rank. A mark does not say that a fix was made to game the benchmark; a
+fix can change these counts by design.
+
+One row has a mark today, `qwen4-kataguru-nocjk`, against a stock row of another quant: Japanese kanji share
+0.362 -> 0.001.
+
+**Planned: a verified tier.** For fix files on a base model we hold (weight files only, never code), we run the file
+ourselves on a held-back prompt set whose sha256 is published before the run, and publish the numbers and all
+answers when the set is retired. Our own fixes go through it the same way, one scored run per set with the rule
+written first. Until such a set exists, no row is "verified".
 
 ## The detector: rules and limits
 

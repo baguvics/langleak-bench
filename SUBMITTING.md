@@ -163,6 +163,18 @@ rented GPU server (`proxy.runpod.net`, `trycloudflare.com`, ngrok), warns about 
 does this for the description only: `<name>.run.json` is left as the runner wrote it and is not one of the files
 to send. Nothing else is cleaned for you, so look for a user name, a machine name or a key before sending.
 
+**For a fix** (an adapter, merged weights, edited weights), say in the description:
+- **Tuned on these prompts:** yes, no or unknown. "Yes" when the fix was chosen, tuned or trained while looking at
+  the 90 public prompts or their published answers, also when it was picked among several versions by their scores
+  here. It is shown next to the row as you declare it; a fix row without it is shown as "unknown". Rows we ran of
+  other people's fixes are "unknown" unless their author tells us.
+- **A stock row of the same setup**: the unchanged model on the same engine, quant, drafter, sampling and thinking, sent with
+  the fix or already on the board. The marks of a fix row (`eval/marks.py`) compare it with that row; against
+  another setup the limits are wider.
+- **Recommended, not required: quality numbers.** Top-1 agreement and mean KL against the unchanged model
+  (`eval/kl_agree.py`, with the prompts and token count used) and the share of code answers that parse
+  (`eval/code_check.py`). When present they are in `leaderboard.json`, the CSV and the Fixes board.
+
 ## 4. Send
 
 **With the command.** `langleak-bench submit langleak-results/<name>` opens a pull request on the

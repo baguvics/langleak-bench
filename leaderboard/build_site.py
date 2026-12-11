@@ -119,7 +119,36 @@ def col_defs(d, tier="ranked"):
         "Bench": lambda r: (r["bench_version"], r["bench_version"]),
         "Seeds": lambda r: (str(r["seeds_in_file"]), r["seeds_in_file"]),
         "Note": lambda r: (r.get("note", ""), r.get("note", "")),
+        "Tuned on prompts": lambda r: (r.get("tuned_on_public_prompts") or "", r.get("tuned_on_public_prompts") or ""),
+        "Marks": lambda r: marks_cell(r),
+        "Quality": lambda r: quality_cell(r),
     }
+
+
+def quality_cell(r):
+    """Top-1 agreement, mean KL and code that parses, when the row carries them."""
+    q = r.get("quality") or {}
+    parts = []
+    if q.get("top1_agreement") is not None:
+        parts.append(f"top-1 {q['top1_agreement']:.1%}")
+    if q.get("kl_mean") is not None:
+        parts.append(f"KL {q['kl_mean']:.3f}")
+    if q.get("code_pass") is not None:
+        parts.append(f"code {q['code_pass']:.0%}")
+    return ("; ".join(parts), q.get("top1_agreement") or 0)
+
+
+def marks_cell(r):
+    """The marks of a fix row (eval/marks.py): numbers against its stock row, or nothing."""
+    mk = r.get("marks") or {}
+    note = str((mk.get("marks") or {}).get("note", ""))
+    if note.startswith("not compared"):
+        return (note, 0)
+    items = [v for k, v in (mk.get("marks") or {}).items() if k != "note"]
+    if not items:
+        return ("", 0)
+    text = "; ".join(items) + f" (against {mk['stock_row']}" + ("" if mk.get("same_setup") else ", another setup") + ")"
+    return (text, len(items))
 
 
 def table(d, entries, cols, caption=None, tier="ranked", lead=()):
@@ -133,7 +162,7 @@ def table(d, entries, cols, caption=None, tier="ranked", lead=()):
     if caption:
         out.append(f"<caption>{E(caption)}</caption>")
     head = (['<th scope="col" data-type="num">Rank</th>'] if has_rank else []) + [
-        f'<th scope="col" data-type="{"num" if n not in ("Model", "Configuration", "Weights", "Quant", "Engine", "Sampling", "Drafter", "Thinking", "Family", "Bench", "Note") else "text"}">{E(n)}</th>'
+        f'<th scope="col" data-type="{"num" if n not in ("Model", "Configuration", "Weights", "Quant", "Engine", "Sampling", "Drafter", "Thinking", "Family", "Bench", "Note", "Tuned on prompts", "Marks", "Quality") else "text"}">{E(n)}</th>'
         for n in names]
     out.append("<thead><tr>" + "".join(head) + "</tr></thead><tbody>")
     for e in entries:
@@ -520,13 +549,16 @@ the detector's rules were tuned on this model; not ranked.</p>
 {table(d, main_board, score_cols(d) + cfg_cols)}
 </section>""")
 
-    fixes = "".join(f"<h3>{E(m)}</h3>\n" + table(d, entries, score_cols(d) + ["Weights", "Quant", "Sampling", "Drafter", "Seeds"], lead=("Engine",))
+    fixes = "".join(f"<h3>{E(m)}</h3>\n" + table(d, entries, score_cols(d) + ["Weights", "Quant", "Sampling", "Drafter", "Seeds", "Tuned on prompts", "Marks", "Quality"], lead=("Engine",))
                     for m, entries in lb["boards"]["fixes"].items())
     s.append(f"""<section class="tab" id="fixes">
 <h2>Fixes and weight variants</h2>
 <p>Adapters loaded at run time and adapters merged into the weights, next to the stock rows of the same model.
 † marks a fix that was picked on this prompt set (it flatters the fix; see the held-out sets on the
-<a href="{REPO}/blob/main/results/qwen4-35b-a3b/README.md">Qwen4 results page</a>).</p>
+<a href="{REPO}/blob/main/results/qwen4-35b-a3b/README.md">Qwen4 results page</a>).
+"Tuned on prompts" is what the submitter declared (unknown when not declared). "Marks" lists counts of the answers
+that moved against a stock row of the same model past what an unchanged model moves between seeds: they ask you to
+read the answers, change no rank, and do not say that a fix was made to game the benchmark (<a href="{REPO}#gaming-the-benchmark">Gaming the benchmark</a>).</p>
 {fixes}
 </section>""")
 

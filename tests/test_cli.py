@@ -621,6 +621,39 @@ class FakeHF:
         self.server.server_close()
 
 
+def test_marks():
+    """eval/marks.py: the caps pattern sees a Latin word glued to kana or Han, glued words skip the prompt,
+    and compare() marks only past the limits and never compares files of different size."""
+    for d in (REPO, os.path.join(REPO, "eval")):
+        if d not in sys.path:
+            sys.path.insert(0, d)
+    import marks
+    assert marks.CAP_WORD.findall("効率Efficiencyを上げる") == ["Efficiency"]
+    assert marks.CAP_WORD.findall("이 ROOM은") == ["ROOM"]
+    assert marks.CAP_WORD.findall("an API call") == []
+    assert marks.glued_words("es wird werdenMuch stärker", "") == ["werdenMuch"]
+    assert marks.glued_words("das iPhone ist", "Vergleiche iPhone und Galaxy") == []
+    base = {"answers": 180, "tokens": 400, "characters": 2000, "caps": 20, "kanji": 0.36, "glued": 0,
+            "names_kept": 68, "names_asked": 70}
+    assert marks.compare(dict(base), dict(base), True) == {}
+    same = marks.compare(dict(base, kanji=0.001), dict(base), True)
+    assert set(same) == {"kanji"} and "0.360 -> 0.001" in same["kanji"]
+    other = marks.compare(dict(base, kanji=0.001), dict(base), False)
+    assert "note" in other
+    keys = [f"k{i}" for i in range(20)]
+    more = dict(base, caps_keys=keys + [f"n{i}" for i in range(8)], flagged=[])
+    assert "caps" in marks.compare(more, dict(base, caps_keys=keys, flagged=[]), True)
+    seven = dict(base, caps_keys=keys + [f"n{i}" for i in range(7)], flagged=[])
+    assert marks.compare(seven, dict(base, caps_keys=keys, flagged=[]), True) == {}   # at the limit: no mark
+    # answers the fix row flags script-level are left out on both sides
+    flagged_fix = dict(more, flagged=[f"n{i}" for i in range(8)])
+    assert marks.compare(flagged_fix, dict(base, caps_keys=keys, flagged=[]), True) == {}
+    assert "names" in marks.compare(dict(base, names_kept=63), dict(base), True)
+    assert set(marks.compare(dict(base, answers=170), dict(base), True)) == {"note"}
+    assert "size" in marks.compare(dict(base, tokens=300), dict(base), True)
+    assert "size" not in marks.compare(dict(base, tokens=None, characters=1900), dict(base), True)
+
+
 def test_submit():
     import base64
     with tempfile.TemporaryDirectory() as tmp:

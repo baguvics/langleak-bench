@@ -3,6 +3,21 @@
 The version in `VERSION` is the version of the benchmark and of the package. The section "Versions" of the README
 says what a version change means for the comparability of results.
 
+## Unreleased
+
+Added (no change to any score, rank or stamp)
+- Fix rows carry `tuned_on_public_prompts` (yes / no / unknown, as the submitter declared it; `picked_on_main_set`
+  counts as yes; a fix row without it is "unknown").
+- `eval/marks.py` and the field `marks` of fix rows in `leaderboard.json` (columns `marks`, `marks_against` in the
+  CSV, "Marks" on the Fixes board): median size per answer, non-Latin answers not flagged script-level with a
+  capitalised Latin word, the Japanese kanji share, Latin-language answers with a capital inside a word, and the
+  names kept in the name controls, each against a stock row of the same model. Printed only past the largest range
+  over two-seed slices of the six-seed stock rows (same engine, quant, drafter, sampling and thinking), a step wider
+  for another setup. A mark is not a verdict. One current row has a mark.
+- Optional `quality` (top-1 agreement, mean KL, code that parses) in `leaderboard.json`, the CSV and the Fixes board.
+- README: "Rows are self-reported" in Status, a section "Gaming the benchmark", the verified tier as planned work.
+  SUBMITTING.md: what a fix row should declare.
+
 ## 0.3.2
 
 Added (no stamped file changes: stamp-2 rows are the same as in 0.3.1; stamp-1 rows of 0.3.1 are taken as before)

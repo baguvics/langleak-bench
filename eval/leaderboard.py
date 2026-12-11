@@ -31,6 +31,13 @@ Boards (lists of row ids in leaderboard.json):
   quants     per model: official weights on one engine at more than one quant
 Each comparison board varies one field and holds the others; its entries carry a group number.
   variants   weights modified by someone else; the Space hides this board until it is switched on
+Fix rows (an adapter, a merged adapter, modified weights) carry "tuned_on_public_prompts" as the submitter declared it
+(yes / no / unknown; "unknown" when not declared; rows we ran of other people's fixes are unknown unless their author
+says) and "marks": five counts from the answers against a stock row of the
+same model, printed when they move past what the answers of an unchanged model move between seeds (eval/marks.py). A
+mark asks a reader to read the answers; it is not a score, changes no rank and does not say the fix was made to game
+the benchmark. In the CSV an empty "marks" with "marks_against" filled means: compared, nothing past the limits. "quality" (optional, from the submitter or the maintainer):
+top-1 agreement and mean KL against the unchanged model (eval/kl_agree.py) and the share of code answers that parse.
 Rows that are not comparable with the current benchmark (another prompt set or detector, a partial run) are in
 "rows" with "comparable": false and on no board.
 """
@@ -45,6 +52,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 from langleak_bench import summary as S  # noqa: E402  (puts eval/ on the path)
+import marks as M  # noqa: E402
 
 COLUMNS = ("script", "words", "thread")
 COLUMN_NAMES = {"script": "script-level or broken", "words": "+ foreign words", "thread": "thread rule"}
@@ -55,6 +63,42 @@ LANG_NAMES = {"ru": "Russian", "uk": "Ukrainian", "de": "German", "fr": "French"
               "el": "Greek", "ar": "Arabic", "he": "Hebrew", "hi": "Hindi", "th": "Thai", "ko": "Korean",
               "ja": "Japanese", "zh": "Chinese (Simplified)", "zh-Hant": "Chinese (Traditional)"}
 COMPARABLE = ("same", "same requests", "same prompts and detector")
+FIX_WEIGHTS = ("lora", "merged", "modified")
+SETUP = ("quant", "drafter", "sampling", "thinking")   # with the engine family: the same setup gets the narrow limits
+UNKNOWN = (None, "", "not recorded")
+
+
+def same_field(a, b, k):
+    """A field that is missing or "not recorded" on either side is not a match."""
+    return a.get(k) not in UNKNOWN and b.get(k) not in UNKNOWN and str(a.get(k)) == str(b.get(k))
+
+
+def mark_rows(rows, base):
+    """Marks of every comparable fix row against a stock row of the same model (eval/marks.py): the stock row of the
+    same engine family, quant, drafter, sampling and thinking when there is one (narrow limits), else of the same engine family
+    and sampling (wide limits, and the mark says so). Counts are taken from the answer files; nothing is run."""
+    cache = {}
+
+    def counts(r):
+        if r["id"] not in cache:
+            cache[r["id"]] = M.counts(os.path.join(base, r["file"]))
+        return cache[r["id"]]
+    stock = [r for r in rows if r.get("weights") == "official" and r["comparable"]]
+    for r in rows:
+        if r.get("weights") not in FIX_WEIGHTS or not r["comparable"]:
+            continue
+        cand = [s for s in stock if s["model"] == r["model"] and engine_family(s) == engine_family(r)
+                and s.get("sampling") == r.get("sampling")]
+        same = [s for s in cand if all(same_field(s, r, k) for k in SETUP)]
+        # the closest stock row: most setup fields shared, then the most seeds
+        pick = max(same or cand, key=lambda s: (sum(same_field(s, r, k) for k in SETUP), s.get("source") != "outside",
+                                                 s["seeds_in_file"], s["id"]), default=None)
+        if pick is None:
+            continue
+        f, s_ = counts(r), counts(pick)
+        slim = lambda c: {k: v for k, v in c.items() if k not in ("caps_keys", "flagged")}  # noqa: E731
+        r["marks"] = {"stock_row": pick["id"], "same_setup": bool(same), "fix": slim(f), "stock": slim(s_),
+                      "marks": M.compare(f, s_, bool(same))}
 
 
 def sha256(path):
@@ -104,6 +148,11 @@ def score_row(entry, base, models, P, prompts_path):
     row.update({k: v for k, v in entry.items()})
     row.setdefault("status", "ranked")
     row.setdefault("picked_on_main_set", False)
+    if row.get("weights") in FIX_WEIGHTS:
+        # declared by the submitter; a fix row that does not say is shown as "unknown", never as "no"
+        if row["picked_on_main_set"]:
+            row["tuned_on_public_prompts"] = "yes"
+        row.setdefault("tuned_on_public_prompts", "unknown")
     row.setdefault("drafter", "not recorded")
     row["drafter_default"] = row["drafter"] == models.get(entry["model"], {}).get("drafter")
     row["hidden"] = row.get("weights") == "modified"
@@ -230,7 +279,15 @@ def flat(row):
     rk = row["ranked"]
     d = {k: row.get(k) for k in ("id", "model", "family", "params_total_b", "params_active_b", "config", "weights", "fix",
                                  "quant", "engine", "engine_version", "drafter", "thinking", "sampling", "bench_version", "stamp",
-                                 "tier", "seeds_in_file", "status", "picked_on_main_set", "comparable", "hidden")}
+                                 "tier", "seeds_in_file", "status", "picked_on_main_set", "tuned_on_public_prompts",
+                                 "comparable", "hidden")}
+    mk = row.get("marks")
+    not_compared = bool(mk) and str(mk["marks"].get("note", "")).startswith("not compared")
+    d["marks"] = (mk["marks"]["note"] if not_compared else
+                  "; ".join(v for k, v in mk["marks"].items() if k != "note")) if mk else None
+    d["marks_against"] = (mk["stock_row"] + ("" if mk["same_setup"] else " (another setup)")) if mk and not not_compared else None
+    q = row.get("quality") or {}
+    d["kl_top1"], d["kl_mean"], d["code_pass"] = q.get("top1_agreement"), q.get("kl_mean"), q.get("code_pass")
     for c in COLUMNS:
         v = rk["columns"][c]
         d[f"{c}_k"], d[f"{c}_n"] = (v["k"], v["n"]) if v else (None, None)
@@ -278,6 +335,7 @@ def build(rows_path, order_by="words"):
         raise SystemExit(f"{rows_path}: ids used twice: {sorted(dup)}")
     rows = [score_row(e, base, reg.get("models", {}), P, prompts_path) for e in reg["rows"]]
     by_id = {r["id"]: r for r in rows}
+    mark_rows(rows, base)
     for r in rows:   # a check of another row: how many answers are the same text
         if r.get("pair_with") in by_id:
             r["identical_to_pair"] = identical(os.path.join(base, r["file"]), os.path.join(base, by_id[r["pair_with"]]["file"]))
