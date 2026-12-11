@@ -676,6 +676,24 @@ bound on the detector's error.
   Spanish 0. On web text an error is rarer still (3 of 150 read hits, while 5 to 8% of pieces carry a hit). A
   longer French word list was tested under a rule written before the test and not adopted: it removed six of the
   nine errors found with a first implementation, but also 23 of 48 English words in the stored French answers.
+- **Reading by a native speaker, pilot** (Russian, one reader: the benchmark's author, blind to row and model;
+  his own fixes not in the sample; 90 answers from 6 requests; the scoring rule written before labelling): he
+  marked a leak in 43 of 50 flagged answers (86%, 73.8 to 93.0%); of the other 7, a second reading by an AI found
+  4 leaks he passed over, 2 detector errors and 1 unclear case. He marked a leak in 2 of 40 unflagged answers of
+  the unchanged first model (at least 5%). Known from it: a false alarm on LaTeX commands inside `$...$`; misses
+  of English inside a bracketed clause and of capitalised English words, which only the thread rule counts. No
+  foreign text was marked as a normal loan, so the loan question is not answered by it. Kit, key, labels and rule:
+  [`results/labels/ru/`](https://github.com/baguvics/langleak-bench/blob/main/results/labels/ru/result-ru.md);
+  the kit is made by `eval/label_kit.py`.
+- **Known errors of `english_word` on model answers** (found after the release, read by an AI reader; the rule
+  is not changed by hand, see the eight-week line under [Version 0.4.0](#version-040)): two German adjectives that
+  the subtitle list lacks in their inflected forms, "vulnerable" (*vulnerabel*: "vulnerable Haushalte") and
+  "smarter" (*smart*: "smarter Zähler"). The energy-tariff prompt invites both, so they repeat: on the ranked tier
+  they are the only flag of one answer in each of five rows (Q8_0, IQ2_M, Q5_K_M, the outside Strata row, the
+  merged adapter build), and on the six-seed tier of three more rows. The error rate on text written by people does
+  not bound such an error: one prompt repeats the same word. Words that the rule flags five or more times in the
+  stored answers were all read; the others ("controlled", "breathing", "leaving", "atmosphere", "related",
+  "humans", "interfere") are English.
 - **Lowercase English terms count** ("deep breathing", "smart meters"): the rule counts them as the detector
   counts a lowercase Latin word in the other scripts. It flags about 1.3% of Wikipedia pieces in each of the three
   languages, nearly all normal loans and titles ("cover", "opening", "clown"). Whether such terms are a leak will be

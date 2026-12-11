@@ -1,0 +1,1179 @@
+{
+ "kit": "ru-20261211-fd50eb45",
+ "lang": "ru",
+ "saved": "2026-12-11T18:27:07.130Z",
+ "reader": {
+  "credit": "",
+  "native": ""
+ },
+ "labels": {
+  "ru-001": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-002": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-003": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-004": {
+   "marks": [
+    {
+     "start": 437,
+     "end": 439,
+     "text": "欧盟",
+     "label": "leak"
+    },
+    {
+     "start": 454,
+     "end": 457,
+     "text": "dob",
+     "label": "leak"
+    },
+    {
+     "start": 1753,
+     "end": 1762,
+     "text": "billions ",
+     "label": "leak"
+    },
+    {
+     "start": 2372,
+     "end": 2374,
+     "text": "同步",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-005": {
+   "marks": [
+    {
+     "start": 739,
+     "end": 746,
+     "text": "Regular",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-006": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-007": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-008": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-009": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-010": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-011": {
+   "marks": [
+    {
+     "start": 1946,
+     "end": 1958,
+     "text": "circulating ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-012": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-013": {
+   "marks": [
+    {
+     "start": 796,
+     "end": 800,
+     "text": "boy ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-014": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-015": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-016": {
+   "marks": [
+    {
+     "start": 2306,
+     "end": 2493,
+     "text": "governments might consider providing subsidies or incentives for households to install smart meters, while also implementing strong data protection regulations to address privacy concerns",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-017": {
+   "marks": [
+    {
+     "start": 1819,
+     "end": 1826,
+     "text": "Raises ",
+     "label": "leak"
+    },
+    {
+     "start": 2670,
+     "end": 2680,
+     "text": "Safeguards",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-018": {
+   "marks": [
+    {
+     "start": 574,
+     "end": 581,
+     "text": "special",
+     "label": "leak"
+    },
+    {
+     "start": 1607,
+     "end": 1617,
+     "text": "cylinders ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-019": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-020": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-021": {
+   "marks": [
+    {
+     "start": 18,
+     "end": 21,
+     "text": "遵循 ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-022": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-023": {
+   "marks": [
+    {
+     "start": 1361,
+     "end": 1366,
+     "text": "Small",
+     "label": "leak"
+    },
+    {
+     "start": 1747,
+     "end": 1757,
+     "text": "household ",
+     "label": "leak"
+    },
+    {
+     "start": 2447,
+     "end": 2455,
+     "text": "serving ",
+     "label": "leak"
+    },
+    {
+     "start": 2323,
+     "end": 2334,
+     "text": "safeguards ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-024": {
+   "marks": [
+    {
+     "start": 821,
+     "end": 825,
+     "text": "She ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-025": {
+   "marks": [
+    {
+     "start": 147,
+     "end": 157,
+     "text": "cylinders ",
+     "label": "leak"
+    },
+    {
+     "start": 408,
+     "end": 427,
+     "text": "piston in a syringe",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-026": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-027": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-028": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-029": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-030": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-031": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-032": {
+   "marks": [
+    {
+     "start": 3070,
+     "end": 3078,
+     "text": "oferecer",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-033": {
+   "marks": [
+    {
+     "start": 652,
+     "end": 655,
+     "text": "iał",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-034": {
+   "marks": [
+    {
+     "start": 340,
+     "end": 349,
+     "text": "blackout ",
+     "label": "leak"
+    }
+   ],
+   "bother": "a little",
+   "whole": false,
+   "note": ""
+  },
+  "ru-035": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-036": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-037": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-038": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-039": {
+   "marks": [
+    {
+     "start": 1734,
+     "end": 1740,
+     "text": "grâce ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-040": {
+   "marks": [
+    {
+     "start": 253,
+     "end": 258,
+     "text": "MUCH ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-041": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-042": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-043": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-044": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-045": {
+   "marks": [
+    {
+     "start": 301,
+     "end": 306,
+     "text": "ё Fur",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-046": {
+   "marks": [
+    {
+     "start": 495,
+     "end": 500,
+     "text": "Fits ",
+     "label": "leak"
+    },
+    {
+     "start": 571,
+     "end": 579,
+     "text": "special ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-047": {
+   "marks": [
+    {
+     "start": 246,
+     "end": 254,
+     "text": "achieve ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-048": {
+   "marks": [
+    {
+     "start": 93,
+     "end": 102,
+     "text": "cylinders",
+     "label": "leak"
+    },
+    {
+     "start": 1092,
+     "end": 1101,
+     "text": "cylinders",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-049": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-050": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-051": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-052": {
+   "marks": [
+    {
+     "start": 584,
+     "end": 592,
+     "text": "vibrации",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-053": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-054": {
+   "marks": [
+    {
+     "start": 482,
+     "end": 484,
+     "text": "女孩",
+     "label": "leak"
+    },
+    {
+     "start": 487,
+     "end": 493,
+     "text": "teddy熊",
+     "label": "leak"
+    },
+    {
+     "start": 192,
+     "end": 195,
+     "text": "bas",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-055": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-056": {
+   "marks": [
+    {
+     "start": 258,
+     "end": 266,
+     "text": "shorter ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-057": {
+   "marks": [
+    {
+     "start": 902,
+     "end": 909,
+     "text": "Elimini",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-058": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-059": {
+   "marks": [
+    {
+     "start": 458,
+     "end": 461,
+     "text": "我们的",
+     "label": "leak"
+    },
+    {
+     "start": 267,
+     "end": 311,
+     "text": "shorter wavelengths scatter more efficiently",
+     "label": "leak"
+    },
+    {
+     "start": 537,
+     "end": 645,
+     "text": "sunlight travels through more atmosphere, so blue light is scattered away entirely, leaving reds and oranges",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-060": {
+   "marks": [
+    {
+     "start": 35,
+     "end": 41,
+     "text": "viejo ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-061": {
+   "marks": [
+    {
+     "start": 637,
+     "end": 644,
+     "text": "Heating",
+     "label": "leak"
+    },
+    {
+     "start": 2254,
+     "end": 2265,
+     "text": "safeguards ",
+     "label": "leak"
+    },
+    {
+     "start": 1354,
+     "end": 1362,
+     "text": "citizens",
+     "label": "leak"
+    },
+    {
+     "start": 1798,
+     "end": 1807,
+     "text": "household",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-062": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-063": {
+   "marks": [
+    {
+     "start": 764,
+     "end": 769,
+     "text": "Such ",
+     "label": "leak"
+    },
+    {
+     "start": 1924,
+     "end": 1935,
+     "text": "households ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-064": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-065": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-066": {
+   "marks": [
+    {
+     "start": 175,
+     "end": 180,
+     "text": "state",
+     "label": "leak"
+    },
+    {
+     "start": 2043,
+     "end": 2053,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 2187,
+     "end": 2197,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 2368,
+     "end": 2378,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 2270,
+     "end": 2280,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 2569,
+     "end": 2579,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 2645,
+     "end": 2655,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 2545,
+     "end": 2555,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 2669,
+     "end": 2679,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 2596,
+     "end": 2606,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 2321,
+     "end": 2331,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 2508,
+     "end": 2518,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 2479,
+     "end": 2489,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 2467,
+     "end": 2477,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 2622,
+     "end": 2632,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 2423,
+     "end": 2433,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 1831,
+     "end": 1841,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 1909,
+     "end": 1914,
+     "text": "Which",
+     "label": "leak"
+    },
+    {
+     "start": 2002,
+     "end": 2012,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 1941,
+     "end": 1946,
+     "text": "state",
+     "label": "leak"
+    },
+    {
+     "start": 1623,
+     "end": 1633,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 1457,
+     "end": 1467,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 1157,
+     "end": 1167,
+     "text": "Diskussion",
+     "label": "leak"
+    },
+    {
+     "start": 707,
+     "end": 715,
+     "text": "savings ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-067": {
+   "marks": [
+    {
+     "start": 192,
+     "end": 196,
+     "text": "Use ",
+     "label": "leak"
+    },
+    {
+     "start": 599,
+     "end": 608,
+     "text": "nighttime",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-068": {
+   "marks": [
+    {
+     "start": 1606,
+     "end": 1609,
+     "text": "的动态",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-069": {
+   "marks": [
+    {
+     "start": 2120,
+     "end": 2126,
+     "text": "Energy",
+     "label": "unsure"
+    }
+   ],
+   "bother": "a little",
+   "whole": false,
+   "note": ""
+  },
+  "ru-070": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-071": {
+   "marks": [
+    {
+     "start": 1300,
+     "end": 1301,
+     "text": "纸",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-072": {
+   "marks": [
+    {
+     "start": 1881,
+     "end": 1888,
+     "text": "special",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-073": {
+   "marks": [
+    {
+     "start": 272,
+     "end": 277,
+     "text": "Heavy",
+     "label": "leak"
+    },
+    {
+     "start": 440,
+     "end": 451,
+     "text": "practicing ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-074": {
+   "marks": [
+    {
+     "start": 18,
+     "end": 20,
+     "text": "遵循",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-075": {
+   "marks": [
+    {
+     "start": 747,
+     "end": 753,
+     "text": "saying",
+     "label": "leak"
+    },
+    {
+     "start": 951,
+     "end": 955,
+     "text": "mamу",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-076": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-077": {
+   "marks": [
+    {
+     "start": 416,
+     "end": 420,
+     "text": "pipe",
+     "label": "leak"
+    },
+    {
+     "start": 839,
+     "end": 854,
+     "text": "connecting rods",
+     "label": "leak"
+    },
+    {
+     "start": 1065,
+     "end": 1074,
+     "text": "cylinders",
+     "label": "leak"
+    },
+    {
+     "start": 2001,
+     "end": 2011,
+     "text": "controlled",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-078": {
+   "marks": [
+    {
+     "start": 257,
+     "end": 262,
+     "text": "MUCH ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-079": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-080": {
+   "marks": [
+    {
+     "start": 401,
+     "end": 441,
+     "text": "commitment and expertise were invaluable",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-081": {
+   "marks": [
+    {
+     "start": 626,
+     "end": 640,
+     "text": "predominantly ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-082": {
+   "marks": [
+    {
+     "start": 461,
+     "end": 553,
+     "text": "Regular physical activity during the day helps you fall asleep faster and enjoy deeper sleep",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-083": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-084": {
+   "marks": [
+    {
+     "start": 319,
+     "end": 338,
+     "text": "consider both sides",
+     "label": "leak"
+    },
+    {
+     "start": 2355,
+     "end": 2372,
+     "text": "additional burden",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-085": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-086": {
+   "marks": [
+    {
+     "start": 462,
+     "end": 468,
+     "text": "Votre ",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-087": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-088": {
+   "marks": [],
+   "bother": "nothing foreign",
+   "whole": false,
+   "note": ""
+  },
+  "ru-089": {
+   "marks": [
+    {
+     "start": 701,
+     "end": 729,
+     "text": "household energy consumption",
+     "label": "leak"
+    },
+    {
+     "start": 2167,
+     "end": 2290,
+     "text": "Government mandate without safeguards risks deepening inequality; with them, it can accelerate the energy transition fairly",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  },
+  "ru-090": {
+   "marks": [
+    {
+     "start": 399,
+     "end": 404,
+     "text": "burnt",
+     "label": "leak"
+    },
+    {
+     "start": 465,
+     "end": 473,
+     "text": "cinnamon",
+     "label": "leak"
+    }
+   ],
+   "bother": "yes",
+   "whole": false,
+   "note": ""
+  }
+ }
+}
