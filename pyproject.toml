@@ -85,6 +85,7 @@ include = [
     "/lfcore.py",
     "/han_forms.txt",
     "/common_words.txt",
+    "/english_words.txt",
     "/VERSION",
     "/LICENSE",
     "/NOTICE.md",
