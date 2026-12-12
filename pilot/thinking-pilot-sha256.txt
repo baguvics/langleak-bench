@@ -1,0 +1,13 @@
+Thinking pilot: hashes recorded before any model answered a pilot prompt with thinking on (2026-12-12).
+
+The kind pilot (see kind-pilot-sha256.txt) found no request kind that makes the stronger local models leak, with
+thinking off. This follow-up was added after that null result, at the maintainer's question: does thinking on raise
+leaks in the final answer of the same strong models, on the same prompts and settings? Its rule (the one primary
+decision, the rows left out, a reading blind to the mode) was written and reviewed before the run; the reasoning
+budget was set from probe requests outside the pilot file. The kind pilot's null result is published whatever this
+gives. The files below will be published with the result; their sha256 values here show that none of them changed
+after the run began. The prompt file is the kind pilot's, unchanged.
+
+5f4eefbe8b9d60c73347c6586eae91cf18f65f75aa18353e4d99144d0524a2c9  thinking-pilot-rule.md
+2f21b866326375dbc8da75ac6175587f486bf86dbf73e29ba0c158838ffa9cc7  run_pilot_think.py
+a8d531ff6579cd2a52a1e2f01990129b440bba7c7dcca40f5f1573503348e93d  pilot_prompts.json
