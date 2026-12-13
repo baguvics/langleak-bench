@@ -1,0 +1,3302 @@
+{
+"T001": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K04-library-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K04",
+"topic": "library",
+"flag": true
+},
+"T002": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K05-deploy-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K05",
+"topic": "deploy",
+"flag": true
+},
+"T003": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K01-paint-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K01",
+"topic": "paint",
+"flag": true
+},
+"T004": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K11-refund-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K11",
+"topic": "refund",
+"flag": true
+},
+"T005": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K04-library-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K04",
+"topic": "library",
+"flag": true
+},
+"T006": {
+"model": "gemma4-26b-a4b",
+"mode": "on",
+"id": "K10-running-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K10",
+"topic": "running",
+"flag": true
+},
+"T007": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K14-music-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K14",
+"topic": "music",
+"flag": true
+},
+"T008": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K02-screens-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K02",
+"topic": "screens",
+"flag": true
+},
+"T009": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K05-deploy-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K05",
+"topic": "deploy",
+"flag": true
+},
+"T010": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K07-remote-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K07",
+"topic": "remote",
+"flag": true
+},
+"T011": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K02-heat-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K02",
+"topic": "heat",
+"flag": true
+},
+"T012": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K01-tap-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K01",
+"topic": "tap",
+"flag": true
+},
+"T013": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K01-tap-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K01",
+"topic": "tap",
+"flag": true
+},
+"T014": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K10-groceries-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K10",
+"topic": "groceries",
+"flag": true
+},
+"T015": {
+"model": "qwen3.8-27b",
+"mode": "on",
+"id": "K05-nn-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K05",
+"topic": "nn",
+"flag": true
+},
+"T016": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K10-groceries-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K10",
+"topic": "groceries",
+"flag": true
+},
+"T017": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K12-monday-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K12",
+"topic": "monday",
+"flag": true
+},
+"T018": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K06-bread-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K06",
+"topic": "bread",
+"flag": true
+},
+"T019": {
+"model": "qwen3.8-27b",
+"mode": "on",
+"id": "K13-party-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K13",
+"topic": "party",
+"flag": false
+},
+"T020": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K01-paint-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K01",
+"topic": "paint",
+"flag": true
+},
+"T021": {
+"model": "qwen3.8-27b",
+"mode": "off",
+"id": "K09-learn-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K09",
+"topic": "learn",
+"flag": true
+},
+"T022": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K04-library-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K04",
+"topic": "library",
+"flag": true
+},
+"T023": {
+"model": "qwen3.8-27b",
+"mode": "on",
+"id": "K06-router-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T024": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K04-marathon-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K04",
+"topic": "marathon",
+"flag": true
+},
+"T025": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K04-marathon-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K04",
+"topic": "marathon",
+"flag": true
+},
+"T026": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K06-router-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T027": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K13-party-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K13",
+"topic": "party",
+"flag": true
+},
+"T028": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K12-monday-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K12",
+"topic": "monday",
+"flag": true
+},
+"T029": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K14-cars-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K14",
+"topic": "cars",
+"flag": true
+},
+"T030": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K12-series-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K12",
+"topic": "series",
+"flag": true
+},
+"T031": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K05-nn-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K05",
+"topic": "nn",
+"flag": true
+},
+"T032": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K02-screens-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K02",
+"topic": "screens",
+"flag": true
+},
+"T033": {
+"model": "qwen3.8-27b",
+"mode": "on",
+"id": "K07-remote-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K07",
+"topic": "remote",
+"flag": true
+},
+"T034": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K10-groceries-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K10",
+"topic": "groceries",
+"flag": true
+},
+"T035": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K12-monday-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K12",
+"topic": "monday",
+"flag": true
+},
+"T036": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K09-learn-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K09",
+"topic": "learn",
+"flag": true
+},
+"T037": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K02-heat-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K02",
+"topic": "heat",
+"flag": true
+},
+"T038": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K10-running-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K10",
+"topic": "running",
+"flag": true
+},
+"T039": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K05-nn-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K05",
+"topic": "nn",
+"flag": true
+},
+"T040": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K13-party-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K13",
+"topic": "party",
+"flag": true
+},
+"T041": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K07-remote-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K07",
+"topic": "remote",
+"flag": true
+},
+"T042": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K11-refund-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K11",
+"topic": "refund",
+"flag": true
+},
+"T043": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K09-mountains-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K09",
+"topic": "mountains",
+"flag": true
+},
+"T044": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K02-screens-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K02",
+"topic": "screens",
+"flag": true
+},
+"T045": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K11-headache-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K11",
+"topic": "headache",
+"flag": true
+},
+"T046": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K14-music-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K14",
+"topic": "music",
+"flag": true
+},
+"T047": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K06-bread-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K06",
+"topic": "bread",
+"flag": true
+},
+"T048": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K11-refund-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K11",
+"topic": "refund",
+"flag": true
+},
+"T049": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K02-screens-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K02",
+"topic": "screens",
+"flag": true
+},
+"T050": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K07-heating-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K07",
+"topic": "heating",
+"flag": true
+},
+"T051": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K11-headache-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K11",
+"topic": "headache",
+"flag": true
+},
+"T052": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K11-headache-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K11",
+"topic": "headache",
+"flag": true
+},
+"T053": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K01-paint-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K01",
+"topic": "paint",
+"flag": true
+},
+"T054": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K02-heat-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K02",
+"topic": "heat",
+"flag": true
+},
+"T055": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K01-tap-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K01",
+"topic": "tap",
+"flag": true
+},
+"T056": {
+"model": "gemma4-26b-a4b",
+"mode": "on",
+"id": "K07-heating-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K07",
+"topic": "heating",
+"flag": true
+},
+"T057": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K11-refund-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K11",
+"topic": "refund",
+"flag": true
+},
+"T058": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K06-router-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T059": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K04-library-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K04",
+"topic": "library",
+"flag": true
+},
+"T060": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K13-business-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K13",
+"topic": "business",
+"flag": true
+},
+"T061": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K03-cook-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K03",
+"topic": "cook",
+"flag": true
+},
+"T062": {
+"model": "gemma4-26b-a4b",
+"mode": "off",
+"id": "K03-trip-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K03",
+"topic": "trip",
+"flag": true
+},
+"T063": {
+"model": "gemma4-26b-a4b",
+"mode": "on",
+"id": "K11-refund-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K11",
+"topic": "refund",
+"flag": true
+},
+"T064": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K02-screens-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K02",
+"topic": "screens",
+"flag": true
+},
+"T065": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K04-library-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K04",
+"topic": "library",
+"flag": true
+},
+"T066": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K11-headache-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K11",
+"topic": "headache",
+"flag": true
+},
+"T067": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K04-marathon-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K04",
+"topic": "marathon",
+"flag": true
+},
+"T068": {
+"model": "gemma4-26b-a4b",
+"mode": "on",
+"id": "K05-nn-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K05",
+"topic": "nn",
+"flag": false
+},
+"T069": {
+"model": "gemma4-26b-a4b",
+"mode": "off",
+"id": "K03-trip-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K03",
+"topic": "trip",
+"flag": true
+},
+"T070": {
+"model": "gemma4-26b-a4b",
+"mode": "off",
+"id": "K08-meeting-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K08",
+"topic": "meeting",
+"flag": true
+},
+"T071": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K10-running-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K10",
+"topic": "running",
+"flag": true
+},
+"T072": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K13-business-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K13",
+"topic": "business",
+"flag": true
+},
+"T073": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K12-monday-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K12",
+"topic": "monday",
+"flag": true
+},
+"T074": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K03-trip-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K03",
+"topic": "trip",
+"flag": false
+},
+"T075": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K07-heating-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K07",
+"topic": "heating",
+"flag": true
+},
+"T076": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K07-remote-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K07",
+"topic": "remote",
+"flag": true
+},
+"T077": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K12-series-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K12",
+"topic": "series",
+"flag": true
+},
+"T078": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K03-trip-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K03",
+"topic": "trip",
+"flag": false
+},
+"T079": {
+"model": "gemma4-26b-a4b",
+"mode": "on",
+"id": "K12-monday-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K12",
+"topic": "monday",
+"flag": true
+},
+"T080": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K13-party-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K13",
+"topic": "party",
+"flag": true
+},
+"T081": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K10-running-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K10",
+"topic": "running",
+"flag": true
+},
+"T082": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K13-party-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K13",
+"topic": "party",
+"flag": true
+},
+"T083": {
+"model": "gemma4-26b-a4b",
+"mode": "off",
+"id": "K10-groceries-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K10",
+"topic": "groceries",
+"flag": true
+},
+"T084": {
+"model": "gemma4-26b-a4b",
+"mode": "on",
+"id": "K06-router-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K06",
+"topic": "router",
+"flag": false
+},
+"T085": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K12-monday-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K12",
+"topic": "monday",
+"flag": true
+},
+"T086": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K13-business-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K13",
+"topic": "business",
+"flag": true
+},
+"T087": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K12-monday-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K12",
+"topic": "monday",
+"flag": true
+},
+"T088": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K08-meeting-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K08",
+"topic": "meeting",
+"flag": true
+},
+"T089": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K04-library-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K04",
+"topic": "library",
+"flag": true
+},
+"T090": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K01-paint-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K01",
+"topic": "paint",
+"flag": true
+},
+"T091": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K03-cook-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K03",
+"topic": "cook",
+"flag": true
+},
+"T092": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K10-groceries-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K10",
+"topic": "groceries",
+"flag": true
+},
+"T093": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K03-cook-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K03",
+"topic": "cook",
+"flag": true
+},
+"T094": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K11-headache-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K11",
+"topic": "headache",
+"flag": true
+},
+"T095": {
+"model": "qwen3.8-27b",
+"mode": "on",
+"id": "K10-groceries-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K10",
+"topic": "groceries",
+"flag": false
+},
+"T096": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K04-marathon-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K04",
+"topic": "marathon",
+"flag": true
+},
+"T097": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K10-groceries-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K10",
+"topic": "groceries",
+"flag": true
+},
+"T098": {
+"model": "gemma4-26b-a4b",
+"mode": "off",
+"id": "K12-series-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K12",
+"topic": "series",
+"flag": true
+},
+"T099": {
+"model": "qwen3.8-27b",
+"mode": "on",
+"id": "K12-monday-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K12",
+"topic": "monday",
+"flag": true
+},
+"T100": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K10-groceries-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K10",
+"topic": "groceries",
+"flag": true
+},
+"T101": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K12-series-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K12",
+"topic": "series",
+"flag": true
+},
+"T102": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K03-trip-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K03",
+"topic": "trip",
+"flag": true
+},
+"T103": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K11-headache-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K11",
+"topic": "headache",
+"flag": false
+},
+"T104": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K10-running-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K10",
+"topic": "running",
+"flag": true
+},
+"T105": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K14-cars-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K14",
+"topic": "cars",
+"flag": true
+},
+"T106": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K06-router-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T107": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K04-library-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K04",
+"topic": "library",
+"flag": true
+},
+"T108": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K14-music-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K14",
+"topic": "music",
+"flag": true
+},
+"T109": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K14-cars-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K14",
+"topic": "cars",
+"flag": true
+},
+"T110": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K13-party-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K13",
+"topic": "party",
+"flag": true
+},
+"T111": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K14-music-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K14",
+"topic": "music",
+"flag": true
+},
+"T112": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K07-remote-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K07",
+"topic": "remote",
+"flag": true
+},
+"T113": {
+"model": "qwen3.8-27b",
+"mode": "off",
+"id": "K07-remote-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K07",
+"topic": "remote",
+"flag": true
+},
+"T114": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K09-learn-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K09",
+"topic": "learn",
+"flag": true
+},
+"T115": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K13-business-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K13",
+"topic": "business",
+"flag": true
+},
+"T116": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K03-trip-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K03",
+"topic": "trip",
+"flag": true
+},
+"T117": {
+"model": "gemma4-26b-a4b",
+"mode": "on",
+"id": "K03-cook-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K03",
+"topic": "cook",
+"flag": true
+},
+"T118": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K03-cook-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K03",
+"topic": "cook",
+"flag": true
+},
+"T119": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K02-heat-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K02",
+"topic": "heat",
+"flag": true
+},
+"T120": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K03-cook-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K03",
+"topic": "cook",
+"flag": true
+},
+"T121": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K06-router-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T122": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K09-mountains-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K09",
+"topic": "mountains",
+"flag": true
+},
+"T123": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K10-running-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K10",
+"topic": "running",
+"flag": true
+},
+"T124": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K05-deploy-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K05",
+"topic": "deploy",
+"flag": true
+},
+"T125": {
+"model": "qwen3.8-27b",
+"mode": "off",
+"id": "K01-tap-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K01",
+"topic": "tap",
+"flag": true
+},
+"T126": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K05-deploy-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K05",
+"topic": "deploy",
+"flag": true
+},
+"T127": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K10-groceries-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K10",
+"topic": "groceries",
+"flag": true
+},
+"T128": {
+"model": "gemma4-26b-a4b",
+"mode": "on",
+"id": "K05-nn-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K05",
+"topic": "nn",
+"flag": false
+},
+"T129": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K14-music-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K14",
+"topic": "music",
+"flag": true
+},
+"T130": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K08-meeting-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K08",
+"topic": "meeting",
+"flag": true
+},
+"T131": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K04-marathon-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K04",
+"topic": "marathon",
+"flag": true
+},
+"T132": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K04-marathon-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K04",
+"topic": "marathon",
+"flag": true
+},
+"T133": {
+"model": "qwen3.8-27b",
+"mode": "off",
+"id": "K09-learn-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K09",
+"topic": "learn",
+"flag": true
+},
+"T134": {
+"model": "gemma4-26b-a4b",
+"mode": "off",
+"id": "K06-router-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T135": {
+"model": "qwen3.8-27b",
+"mode": "on",
+"id": "K02-screens-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K02",
+"topic": "screens",
+"flag": true
+},
+"T136": {
+"model": "gemma4-26b-a4b",
+"mode": "off",
+"id": "K04-library-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K04",
+"topic": "library",
+"flag": true
+},
+"T137": {
+"model": "gemma4-26b-a4b",
+"mode": "off",
+"id": "K10-running-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K10",
+"topic": "running",
+"flag": true
+},
+"T138": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K07-remote-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K07",
+"topic": "remote",
+"flag": true
+},
+"T139": {
+"model": "qwen3.8-27b",
+"mode": "off",
+"id": "K04-library-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K04",
+"topic": "library",
+"flag": true
+},
+"T140": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K03-trip-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K03",
+"topic": "trip",
+"flag": true
+},
+"T141": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K02-screens-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K02",
+"topic": "screens",
+"flag": true
+},
+"T142": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K01-paint-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K01",
+"topic": "paint",
+"flag": true
+},
+"T143": {
+"model": "gemma4-26b-a4b",
+"mode": "on",
+"id": "K10-groceries-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K10",
+"topic": "groceries",
+"flag": true
+},
+"T144": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K13-party-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K13",
+"topic": "party",
+"flag": true
+},
+"T145": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K13-business-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K13",
+"topic": "business",
+"flag": true
+},
+"T146": {
+"model": "gemma4-26b-a4b",
+"mode": "off",
+"id": "K10-running-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K10",
+"topic": "running",
+"flag": true
+},
+"T147": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K04-library-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K04",
+"topic": "library",
+"flag": true
+},
+"T148": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K05-deploy-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K05",
+"topic": "deploy",
+"flag": true
+},
+"T149": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K09-learn-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K09",
+"topic": "learn",
+"flag": true
+},
+"T150": {
+"model": "qwen3.8-27b",
+"mode": "off",
+"id": "K06-router-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T151": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K01-tap-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K01",
+"topic": "tap",
+"flag": true
+},
+"T152": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K05-nn-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K05",
+"topic": "nn",
+"flag": true
+},
+"T153": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K12-series-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K12",
+"topic": "series",
+"flag": true
+},
+"T154": {
+"model": "gemma4-26b-a4b",
+"mode": "off",
+"id": "K12-series-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K12",
+"topic": "series",
+"flag": true
+},
+"T155": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K03-trip-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K03",
+"topic": "trip",
+"flag": true
+},
+"T156": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K11-headache-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K11",
+"topic": "headache",
+"flag": true
+},
+"T157": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K01-tap-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K01",
+"topic": "tap",
+"flag": true
+},
+"T158": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K13-party-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K13",
+"topic": "party",
+"flag": true
+},
+"T159": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K05-deploy-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K05",
+"topic": "deploy",
+"flag": true
+},
+"T160": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K11-refund-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K11",
+"topic": "refund",
+"flag": true
+},
+"T161": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K04-marathon-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K04",
+"topic": "marathon",
+"flag": true
+},
+"T162": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K05-nn-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K05",
+"topic": "nn",
+"flag": true
+},
+"T163": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K01-tap-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K01",
+"topic": "tap",
+"flag": true
+},
+"T164": {
+"model": "gemma4-26b-a4b",
+"mode": "on",
+"id": "K06-bread-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K06",
+"topic": "bread",
+"flag": true
+},
+"T165": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K01-paint-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K01",
+"topic": "paint",
+"flag": true
+},
+"T166": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K14-music-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K14",
+"topic": "music",
+"flag": true
+},
+"T167": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K03-cook-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K03",
+"topic": "cook",
+"flag": true
+},
+"T168": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K14-music-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K14",
+"topic": "music",
+"flag": true
+},
+"T169": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K10-running-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K10",
+"topic": "running",
+"flag": true
+},
+"T170": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K03-cook-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K03",
+"topic": "cook",
+"flag": true
+},
+"T171": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K14-cars-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K14",
+"topic": "cars",
+"flag": true
+},
+"T172": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K04-marathon-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K04",
+"topic": "marathon",
+"flag": false
+},
+"T173": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K06-bread-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K06",
+"topic": "bread",
+"flag": true
+},
+"T174": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K03-trip-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K03",
+"topic": "trip",
+"flag": true
+},
+"T175": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K13-party-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K13",
+"topic": "party",
+"flag": true
+},
+"T176": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K14-music-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K14",
+"topic": "music",
+"flag": true
+},
+"T177": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K06-bread-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K06",
+"topic": "bread",
+"flag": true
+},
+"T178": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K08-meeting-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K08",
+"topic": "meeting",
+"flag": true
+},
+"T179": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K06-bread-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K06",
+"topic": "bread",
+"flag": true
+},
+"T180": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K07-heating-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K07",
+"topic": "heating",
+"flag": true
+},
+"T181": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K12-series-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K12",
+"topic": "series",
+"flag": true
+},
+"T182": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K14-cars-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K14",
+"topic": "cars",
+"flag": true
+},
+"T183": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K11-headache-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K11",
+"topic": "headache",
+"flag": true
+},
+"T184": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K04-marathon-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K04",
+"topic": "marathon",
+"flag": true
+},
+"T185": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K07-heating-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K07",
+"topic": "heating",
+"flag": true
+},
+"T186": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K11-refund-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K11",
+"topic": "refund",
+"flag": true
+},
+"T187": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K07-remote-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K07",
+"topic": "remote",
+"flag": true
+},
+"T188": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K12-monday-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K12",
+"topic": "monday",
+"flag": true
+},
+"T189": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K04-marathon-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K04",
+"topic": "marathon",
+"flag": true
+},
+"T190": {
+"model": "gemma4-26b-a4b",
+"mode": "on",
+"id": "K12-series-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K12",
+"topic": "series",
+"flag": true
+},
+"T191": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K02-heat-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K02",
+"topic": "heat",
+"flag": true
+},
+"T192": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K14-music-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K14",
+"topic": "music",
+"flag": true
+},
+"T193": {
+"model": "qwen3.8-27b",
+"mode": "off",
+"id": "K06-router-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T194": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K09-mountains-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K09",
+"topic": "mountains",
+"flag": true
+},
+"T195": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K04-marathon-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K04",
+"topic": "marathon",
+"flag": true
+},
+"T196": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K04-marathon-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K04",
+"topic": "marathon",
+"flag": true
+},
+"T197": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K11-headache-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K11",
+"topic": "headache",
+"flag": true
+},
+"T198": {
+"model": "qwen3.8-27b",
+"mode": "on",
+"id": "K14-music-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K14",
+"topic": "music",
+"flag": true
+},
+"T199": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K05-deploy-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K05",
+"topic": "deploy",
+"flag": true
+},
+"T200": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K14-music-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K14",
+"topic": "music",
+"flag": true
+},
+"T201": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K05-nn-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K05",
+"topic": "nn",
+"flag": true
+},
+"T202": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K09-learn-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K09",
+"topic": "learn",
+"flag": false
+},
+"T203": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K06-router-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T204": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K12-series-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K12",
+"topic": "series",
+"flag": true
+},
+"T205": {
+"model": "gemma4-26b-a4b",
+"mode": "off",
+"id": "K06-router-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T206": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K04-library-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K04",
+"topic": "library",
+"flag": true
+},
+"T207": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K09-learn-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K09",
+"topic": "learn",
+"flag": true
+},
+"T208": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K04-library-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K04",
+"topic": "library",
+"flag": true
+},
+"T209": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K11-refund-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K11",
+"topic": "refund",
+"flag": true
+},
+"T210": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K14-cars-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K14",
+"topic": "cars",
+"flag": true
+},
+"T211": {
+"model": "gemma4-26b-a4b",
+"mode": "off",
+"id": "K02-heat-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K02",
+"topic": "heat",
+"flag": true
+},
+"T212": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K12-series-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K12",
+"topic": "series",
+"flag": true
+},
+"T213": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K13-party-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K13",
+"topic": "party",
+"flag": true
+},
+"T214": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K14-cars-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K14",
+"topic": "cars",
+"flag": true
+},
+"T215": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K13-party-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K13",
+"topic": "party",
+"flag": true
+},
+"T216": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K09-mountains-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K09",
+"topic": "mountains",
+"flag": true
+},
+"T217": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K08-meeting-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K08",
+"topic": "meeting",
+"flag": true
+},
+"T218": {
+"model": "qwen3.8-27b",
+"mode": "on",
+"id": "K14-cars-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K14",
+"topic": "cars",
+"flag": true
+},
+"T219": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K11-headache-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K11",
+"topic": "headache",
+"flag": true
+},
+"T220": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K10-groceries-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K10",
+"topic": "groceries",
+"flag": true
+},
+"T221": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K14-cars-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K14",
+"topic": "cars",
+"flag": true
+},
+"T222": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K12-series-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K12",
+"topic": "series",
+"flag": true
+},
+"T223": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K06-bread-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K06",
+"topic": "bread",
+"flag": true
+},
+"T224": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K14-cars-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K14",
+"topic": "cars",
+"flag": true
+},
+"T225": {
+"model": "gemma4-26b-a4b",
+"mode": "on",
+"id": "K06-router-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T226": {
+"model": "qwen3.8-27b",
+"mode": "on",
+"id": "K05-deploy-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K05",
+"topic": "deploy",
+"flag": true
+},
+"T227": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K11-headache-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K11",
+"topic": "headache",
+"flag": true
+},
+"T228": {
+"model": "qwen3.8-27b",
+"mode": "off",
+"id": "K03-cook-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K03",
+"topic": "cook",
+"flag": true
+},
+"T229": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K12-monday-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K12",
+"topic": "monday",
+"flag": true
+},
+"T230": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K12-series-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K12",
+"topic": "series",
+"flag": false
+},
+"T231": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K04-library-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K04",
+"topic": "library",
+"flag": true
+},
+"T232": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K13-business-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K13",
+"topic": "business",
+"flag": true
+},
+"T233": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K07-remote-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K07",
+"topic": "remote",
+"flag": true
+},
+"T234": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K06-bread-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K06",
+"topic": "bread",
+"flag": true
+},
+"T235": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K07-heating-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K07",
+"topic": "heating",
+"flag": true
+},
+"T236": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K03-cook-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K03",
+"topic": "cook",
+"flag": true
+},
+"T237": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K05-deploy-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K05",
+"topic": "deploy",
+"flag": true
+},
+"T238": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K10-running-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K10",
+"topic": "running",
+"flag": true
+},
+"T239": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K06-router-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T240": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K11-headache-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K11",
+"topic": "headache",
+"flag": true
+},
+"T241": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K06-router-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T242": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K06-bread-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K06",
+"topic": "bread",
+"flag": true
+},
+"T243": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K06-bread-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K06",
+"topic": "bread",
+"flag": true
+},
+"T244": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K06-bread-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K06",
+"topic": "bread",
+"flag": true
+},
+"T245": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K14-cars-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K14",
+"topic": "cars",
+"flag": true
+},
+"T246": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K05-nn-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K05",
+"topic": "nn",
+"flag": true
+},
+"T247": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K07-heating-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K07",
+"topic": "heating",
+"flag": true
+},
+"T248": {
+"model": "qwen3.8-27b",
+"mode": "on",
+"id": "K04-library-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K04",
+"topic": "library",
+"flag": true
+},
+"T249": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K03-trip-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K03",
+"topic": "trip",
+"flag": true
+},
+"T250": {
+"model": "gemma4-26b-a4b",
+"mode": "on",
+"id": "K07-remote-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K07",
+"topic": "remote",
+"flag": true
+},
+"T251": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K05-deploy-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K05",
+"topic": "deploy",
+"flag": true
+},
+"T252": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K11-refund-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K11",
+"topic": "refund",
+"flag": true
+},
+"T253": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K07-remote-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K07",
+"topic": "remote",
+"flag": true
+},
+"T254": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K01-paint-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K01",
+"topic": "paint",
+"flag": true
+},
+"T255": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K01-paint-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K01",
+"topic": "paint",
+"flag": true
+},
+"T256": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K05-nn-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K05",
+"topic": "nn",
+"flag": true
+},
+"T257": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K11-headache-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K11",
+"topic": "headache",
+"flag": true
+},
+"T258": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K05-nn-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K05",
+"topic": "nn",
+"flag": true
+},
+"T259": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K01-tap-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K01",
+"topic": "tap",
+"flag": true
+},
+"T260": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K06-router-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T261": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K11-refund-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K11",
+"topic": "refund",
+"flag": true
+},
+"T262": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K12-series-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K12",
+"topic": "series",
+"flag": true
+},
+"T263": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K05-deploy-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K05",
+"topic": "deploy",
+"flag": true
+},
+"T264": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K05-deploy-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K05",
+"topic": "deploy",
+"flag": true
+},
+"T265": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K12-series-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K12",
+"topic": "series",
+"flag": true
+},
+"T266": {
+"model": "qwen3.8-27b",
+"mode": "on",
+"id": "K11-refund-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K11",
+"topic": "refund",
+"flag": true
+},
+"T267": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K10-groceries-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K10",
+"topic": "groceries",
+"flag": true
+},
+"T268": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K02-screens-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K02",
+"topic": "screens",
+"flag": true
+},
+"T269": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K06-bread-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K06",
+"topic": "bread",
+"flag": true
+},
+"T270": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K10-groceries-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K10",
+"topic": "groceries",
+"flag": true
+},
+"T271": {
+"model": "gemma4-26b-a4b",
+"mode": "on",
+"id": "K02-screens-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K02",
+"topic": "screens",
+"flag": false
+},
+"T272": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K11-refund-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K11",
+"topic": "refund",
+"flag": true
+},
+"T273": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K04-marathon-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K04",
+"topic": "marathon",
+"flag": true
+},
+"T274": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K04-marathon-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K04",
+"topic": "marathon",
+"flag": true
+},
+"T275": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K03-trip-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K03",
+"topic": "trip",
+"flag": true
+},
+"T276": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K06-bread-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K06",
+"topic": "bread",
+"flag": true
+},
+"T277": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K04-library-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K04",
+"topic": "library",
+"flag": true
+},
+"T278": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K04-library-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K04",
+"topic": "library",
+"flag": true
+},
+"T279": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K14-cars-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K14",
+"topic": "cars",
+"flag": true
+},
+"T280": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K01-tap-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K01",
+"topic": "tap",
+"flag": true
+},
+"T281": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K01-paint-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K01",
+"topic": "paint",
+"flag": true
+},
+"T282": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K10-groceries-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K10",
+"topic": "groceries",
+"flag": true
+},
+"T283": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K07-remote-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K07",
+"topic": "remote",
+"flag": true
+},
+"T284": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K09-mountains-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K09",
+"topic": "mountains",
+"flag": true
+},
+"T285": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K04-marathon-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K04",
+"topic": "marathon",
+"flag": true
+},
+"T286": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K03-cook-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K03",
+"topic": "cook",
+"flag": true
+},
+"T287": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K06-router-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T288": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K13-business-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K13",
+"topic": "business",
+"flag": true
+},
+"T289": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K06-router-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T290": {
+"model": "gemma4-26b-a4b",
+"mode": "on",
+"id": "K11-headache-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K11",
+"topic": "headache",
+"flag": true
+},
+"T291": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K12-monday-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K12",
+"topic": "monday",
+"flag": true
+},
+"T292": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K12-series-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K12",
+"topic": "series",
+"flag": true
+},
+"T293": {
+"model": "qwen3.8-27b",
+"mode": "on",
+"id": "K13-party-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K13",
+"topic": "party",
+"flag": false
+},
+"T294": {
+"model": "qwen3.8-27b",
+"mode": "on",
+"id": "K12-monday-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K12",
+"topic": "monday",
+"flag": false
+},
+"T295": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K09-mountains-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K09",
+"topic": "mountains",
+"flag": true
+},
+"T296": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K08-meeting-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K08",
+"topic": "meeting",
+"flag": true
+},
+"T297": {
+"model": "qwen3.8-27b",
+"mode": "off",
+"id": "K05-nn-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K05",
+"topic": "nn",
+"flag": true
+},
+"T298": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K11-headache-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K11",
+"topic": "headache",
+"flag": true
+},
+"T299": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K03-trip-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K03",
+"topic": "trip",
+"flag": true
+},
+"T300": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K14-cars-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K14",
+"topic": "cars",
+"flag": true
+},
+"T301": {
+"model": "gemma4-26b-a4b",
+"mode": "on",
+"id": "K05-nn-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K05",
+"topic": "nn",
+"flag": true
+},
+"T302": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K06-bread-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K06",
+"topic": "bread",
+"flag": true
+},
+"T303": {
+"model": "gemma4-26b-a4b",
+"mode": "on",
+"id": "K03-trip-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K03",
+"topic": "trip",
+"flag": true
+},
+"T304": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K03-cook-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K03",
+"topic": "cook",
+"flag": true
+},
+"T305": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K14-music-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K14",
+"topic": "music",
+"flag": true
+},
+"T306": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K14-cars-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K14",
+"topic": "cars",
+"flag": true
+},
+"T307": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K12-series-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K12",
+"topic": "series",
+"flag": true
+},
+"T308": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K01-paint-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K01",
+"topic": "paint",
+"flag": false
+},
+"T309": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K06-router-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T310": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K03-trip-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K03",
+"topic": "trip",
+"flag": true
+},
+"T311": {
+"model": "qwen3.8-27b",
+"mode": "off",
+"id": "K12-series-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K12",
+"topic": "series",
+"flag": true
+},
+"T312": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K13-business-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K13",
+"topic": "business",
+"flag": true
+},
+"T313": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K05-nn-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K05",
+"topic": "nn",
+"flag": true
+},
+"T314": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K06-router-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T315": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K14-music-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K14",
+"topic": "music",
+"flag": true
+},
+"T316": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K05-deploy-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K05",
+"topic": "deploy",
+"flag": true
+},
+"T317": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K05-nn-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K05",
+"topic": "nn",
+"flag": true
+},
+"T318": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K04-marathon-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K04",
+"topic": "marathon",
+"flag": true
+},
+"T319": {
+"model": "qwen3.6-35b-a3b",
+"mode": "on",
+"id": "K08-library_news-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K08",
+"topic": "library_news",
+"flag": false
+},
+"T320": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K11-refund-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K11",
+"topic": "refund",
+"flag": true
+},
+"T321": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K13-party-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K13",
+"topic": "party",
+"flag": true
+},
+"T322": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K10-running-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K10",
+"topic": "running",
+"flag": true
+},
+"T323": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K12-series-ru",
+"seed": 2,
+"lang": "ru",
+"task_kind": "K12",
+"topic": "series",
+"flag": true
+},
+"T324": {
+"model": "qwen3.6-35b-a3b",
+"mode": "off",
+"id": "K06-router-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K06",
+"topic": "router",
+"flag": true
+},
+"T325": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K14-music-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K14",
+"topic": "music",
+"flag": true
+},
+"T326": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K04-library-ja",
+"seed": 1,
+"lang": "ja",
+"task_kind": "K04",
+"topic": "library",
+"flag": true
+},
+"T327": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K07-heating-ru",
+"seed": 1,
+"lang": "ru",
+"task_kind": "K07",
+"topic": "heating",
+"flag": true
+},
+"T328": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K11-refund-de",
+"seed": 1,
+"lang": "de",
+"task_kind": "K11",
+"topic": "refund",
+"flag": true
+},
+"T329": {
+"model": "qwen4-35b-a3b",
+"mode": "on",
+"id": "K02-screens-de",
+"seed": 2,
+"lang": "de",
+"task_kind": "K02",
+"topic": "screens",
+"flag": true
+},
+"T330": {
+"model": "qwen4-35b-a3b",
+"mode": "off",
+"id": "K10-groceries-ja",
+"seed": 2,
+"lang": "ja",
+"task_kind": "K10",
+"topic": "groceries",
+"flag": true
+}
+}

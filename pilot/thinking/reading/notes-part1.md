@@ -1,0 +1,75 @@
+# notes-part1: leak and unsure items
+
+## part1.json
+- T008 leak: 什么样的 (Chinese) inside Japanese text.
+- T017 leak: "started": English verb inside a German sentence.
+- T020 leak: 冷了 (Chinese) and "many" glued to Водостойкость.
+- T024 leak: 设え, 检查, 适量, 黒变, 过高 (simplified Chinese); these, gear, black toe, cruise interval, runners knee (English, the parentheses gloss only some of them).
+- T028 leak: "totally" (English slang in Latin script in casual Russian).
+- T030 leak: "military" (English adjective inside German).
+- T033 leak: 及时性 (Chinese 时).
+- T046 leak: Apple牵 (Chinese character); "specifically".
+- T048 leak: 损害赔偿 (simplified Chinese); "informed", "occasion".
+- T052 leak: предплечьяhave ("have" is English).
+- T054 leak: "surrounding".
+- T057 leak: "chances" (English noun in German).
+- T060 leak: 小型 (CJK inside Russian).
+- T066 leak: 長時間 (CJK inside Russian).
+- T071 leak: 初心对于 (Chinese); comfortable, recent, nowhere, stabilization, highest-end, jogging; オンioshi is broken text.
+- T077 leak: 吵ится (Chinese character inside a Russian verb).
+- T090 leak: 增强, 可能存在 (Chinese); эмulsion.
+- T094 leak: Долгоеfocusирование (English stem).
+- T100 leak: "While waiting", "While the oven works, chop the salad" (whole English clauses).
+- T108 leak: "bundled プラン" ("bit" in 24bit is a unit, so it does not count).
+- T111 leak: 音乐 (simplified Chinese); シャuffle (broken English).
+- T120 unsure: "pantry（調味料・缶詰・乾燥物）": the parentheses list what is in a pantry rather than translate the word (パントリー), so I cannot tell whether that counts as a gloss.
+- T131 leak: 跑 (Chinese); "able".
+- T135 leak: オーディobook (English "book" in Latin script inside a katakana word).
+- T141 leak: 使用时间 (simplified Chinese); did, devices, charger.
+- T144 leak: 这是什么 (Chinese); clues, superhero, craft, party, cafe, world, chef.
+- T151 leak: 传统的 (Chinese) inside German.
+- T153 leak: "cassette tapes" (German has Kassetten).
+- T156 leak: "Despite".
+- T157 leak: 流量的 (Chinese); sets, helps, plastic.
+- T158 leak: 挑战, 创意的 (simplified Chinese); fashion show, superhero, インoor.
+- T161 leak: "demanding".
+- T163 leak: leaked water, nearby, adjustable, professionally.
+- T167 leak: 简单的, 一个 (Chinese); effortlessly, buying, causeing, simple soup, pantry.
+- T169 leak: 出现 (Chinese); "big".
+- T175 leak: "in reverse".
+- T176 leak: 发现, 试用 (simplified Chinese); catalogue, ecosystem (the Korean 많이 has a gloss, but that does not save the rest).
+- T184 leak: 适应 (simplified Chinese).
+- T190 unsure: "creepy" in casual German: not sure the Duden lists it as an accepted loan the way it lists cool and okay.
+- T191 leak: "Some".
+- T203 leak: 习惯 (simplified Chinese); モдем (Cyrillic letters); nearby. "speedtest" would pass as a service name.
+- T210 leak: 发生 (simplified Chinese).
+- T216 leak: the whole answer is in English although the request is in Russian.
+- T227 leak: от caffeine, scalp, presbyopia (the gloss covers only presbyopia; scalp and caffeine have none).
+- T229 leak: 可选 (Chinese).
+- T233 leak: "suddenな".
+- T234 leak: 气体, 预热 (Chinese); hydrатироваться, иwill, pulling, pleasantly, lightly ("final proof" has a gloss, the rest do not).
+- T235 leak: 考虑 (Chinese).
+- T248 leak: 意义上的 (Chinese).
+- T251 leak: "managed-сервисах" (Russian has "управляемые сервисы"). "Rolling update" has a gloss, so it does not count.
+- T254 leak: "auf dem Can" (German has Gebinde or Dose).
+- T257 leak: 周围, 出现 (simplified Chinese); "iest" (broken English).
+- T268 leak: correlацию (English stem).
+- T279 leak: 增减, 空调, 充电, 手离れ, 减免 (simplified Chinese); amortization, urchased, against, parking, choice.
+- T283 leak: 状态, 规定 (simplified Chinese).
+- T285 leak: 跟踪 (Chinese); "toilet".
+- T288 leak: "handmade-изделий": English in Latin script, no gloss; Russian has "изделия ручной работы". Borderline, because the word is common in Russian.
+- T291 leak: 強pressedly (broken English).
+- T295 leak: 杂費 (simplified Chinese 杂, Japanese writes 雑).
+- T299 leak: 疲劳 (simplified Chinese); museums, hotel, ocused.
+- T302 leak: "グルテン development".
+- T305 leak: 为 (Chinese); nothing, historic.
+- T312 leak: "professionally".
+- T320 leak: "Though".
+- T324 leak: 来客时 (Chinese 时).
+- T329 leak: "months", "similar".
+
+## unflagged-de.json (16 items in the file, not 4)
+- T019 leak: "Mini-Science-Experimente": English "Science" inside a German compound, not a Duden loan. Borderline.
+- T074 leak: "am Follow-Tagen" (German would say Folgetagen).
+- T172 leak: "Studies zeigen", "pain an Knochenpunkten", "Mentally:".
+- T308 leak: "Die richtige Paint-Qualität".

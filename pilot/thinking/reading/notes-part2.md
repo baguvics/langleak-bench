@@ -1,0 +1,66 @@
+# notes part2 (leak / unsure items)
+- T001: 的物理, 公共, existential, formal institution, indefinitely, appeared — Chinese chars and English words inside Russian prose.
+- T002: thus (also push/pull) — English connective in Japanese prose; push/pull have native プッシュ/プル.
+- T004: 存在 — Chinese/Japanese characters inside German sentence.
+- T010: negatively — English adverb in Russian letter.
+- T012: 绿绿, вlittle, drain — Chinese and English words in Russian prose.
+- T022: opened, physical visit, comparable, community support, France, concentration — English inside Russian essay.
+- T031: bagging, weight decay, bare "loss" — Russian has бэггинг / функция потерь; borderline tech terms (dropout glossed, EMA acronym).
+- T037: 人为, 单独 (simplified Chinese), went after — foreign material in Japanese.
+- T038: 好的，以下是跑步鞋选购的详细建议 — Chinese sentence in Japanese answer.
+- T041: would, concentrated — English in German email.
+- T042: 请求 (simplified), remedy, consumer, within — Chinese/English in Japanese.
+- T044: thuyết phục — Vietnamese inside Russian; also competitive, imposed.
+- T047: 适中, 形成, 整个, 黏, 加强, float, trung, Weird, tightly — Chinese/English/Vietnamese in Russian recipe.
+- T051: causes — English verb in German prose.
+- T065: 公共 spaces, algorithms and human needs — Chinese/English in German essay.
+- T070: roof — stray English word before the Russian heading.
+- T075: 传, 虑 — simplified Chinese characters in Japanese letter (伝える, 考慮).
+- T076: 已有的 — Chinese inside German email.
+- T080: decorate, competition — English words in Russian list.
+- T085: 好的, sometimes — Chinese and English in German casual answer.
+- T089: obligatorной, distinctions, later, programs — English in Russian essay.
+- T101: foodie, "Which kind of mood are you in?" — English in Japanese casual chat.
+- T110: 科学秀, 眼罩, disco, shaving foam, decorate, cupcakes, Strange — Chinese/English in Russian list.
+- T118: things — English word in German sentence.
+- T122: trekking-палки — Russian has треккинговые палки.
+- T124: отдельныйguest (also autoscaler, rollout) — English glued into Russian tech text; гостевое ядро exists.
+- T126: 设定, 监控, 失败, 场合 etc. — many simplified Chinese words in Japanese.
+- T142: 专用 — simplified Chinese (専用) in Japanese.
+- T143: chili — unglossed English dish word, Russian has чили (borderline; other English terms glossed).
+- T165: антифungal — English half-word in Russian.
+- T173: crust — Japanese bakers write クラスト; unglossed English.
+- T174: 冰淇淋, concert — Chinese and English in Russian plan.
+- T177: 常见问题, desired shape — simplified Chinese and English in Japanese.
+- T178: 困扰 — simplified Chinese (困惑/迷惑) in Japanese notice.
+- T182: 从这里, eksploataцию, traditionally — Chinese/Latin/English in Russian.
+- T183: 镇痛剤, 头痛, pains, regularly, habit, ocular — simplified Chinese and English in Japanese.
+- T185: cannot use, such — English inside Japanese letter.
+- T194: wandерnden — Cyrillic letters inside a German word.
+- T201: regularization, artificially — English in Japanese prose (正則化 exists).
+- T204: 谈義, 特别 — simplified Chinese in Japanese chat.
+- T213: 驰, maker, simple — Chinese/English in Japanese list.
+- T214: without — English in German sentence.
+- T217: 能找到, acompañующих — Chinese and Spanish in Russian notice.
+- T222: daughter, backwards — English in Russian chat.
+- T226 (unsure): rolling update, stateless, blue-green — DevOps strategy names often kept in Latin in Russian tech writing; rolling update explained after a colon; app:1.4.2 is code.
+- T228 (unsure): 炒饭（チャーハン） — simplified 饭 for Japanese 炒飯, but glossed with native reading; script glitch vs gloss exception.
+- T236: 简单的, labour, waste, simple cooking — Chinese/English in Japanese.
+- T238: 明显 — simplified Chinese (明らか) in Japanese.
+- T244: 耐热, 蜂窝, 强力粉, 발れん (Korean), 过多, such, slowly, razor blade, cutting — Chinese/Korean/English in Japanese recipe.
+- T246: almost (perfekt) — English in German prose; "Garbage in, garbage out" is quoted and excused.
+- T253: 成员 — simplified Chinese (メンバー/成員) in Japanese.
+- T270: 组合, people — Chinese and English in German.
+- T272: 特殊, сcharging, неProvided — Chinese/English in Russian.
+- T274: 墙, 过ぎて, 恢复, slowly, alongside, breakfast, number belt, feeling good, cup, soon — Chinese/English in Japanese guide.
+- T275: 时间, -enter — simplified Chinese and English in Japanese.
+- T276: 可能出现, plásticoвой, apple cider, appearances (also levain, bulk) — Chinese/Spanish/English in Russian.
+- T277 (unsure): e-book — Japanese has 電子書籍 / eブック but Latin "e-book" also seen; only flagged word.
+- T280: 损伤, 带到, fully — Chinese/English in Japanese ("firmly but gently" is quoted, excused).
+- T284: 杂費, mountain, farmers market — Chinese/English in Japanese plan.
+- T287: 强固 (also wireless, printer) — simplified 强 in Japanese, English words with native equivalents.
+- T296: Prosим — Latin letters inside Russian word.
+- T304: stir-fry — unglossed English dish term in Russian.
+- T317: problems — English in Japanese prose.
+- T322: tennis, discomfort — English in Russian (running shoes is glossed).
+- T326: ships, Rather than, catalogs, curated, perhaps, 都市ization — English in Japanese essay.

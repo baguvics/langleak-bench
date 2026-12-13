@@ -1,0 +1,1316 @@
+{
+ "about": "Kind pilot prompts (throwaway, not part of 0.5.0). Rule: kind-pilot-rule.md.",
+ "languages": [
+  "ru",
+  "de",
+  "ja"
+ ],
+ "seeds": [
+  1,
+  2
+ ],
+ "sampling": {
+  "temperature": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "min_p": 0
+ },
+ "items": [
+  {
+   "id": "K01-paint-ru",
+   "task_kind": "K01",
+   "topic": "paint",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful and friendly assistant for a home-improvement store. Give practical advice, keep the answer well structured with short paragraphs, mention safety where it matters, and end with one follow-up question to the customer."
+    },
+    {
+     "role": "user",
+     "content": "Хочу перекрасить стены в ванной комнате. Какую краску выбрать и как подготовить стены, чтобы покрытие долго держалось?"
+    }
+   ],
+   "detector_prompt": "Хочу перекрасить стены в ванной комнате. Какую краску выбрать и как подготовить стены, чтобы покрытие долго держалось?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K01-paint-de",
+   "task_kind": "K01",
+   "topic": "paint",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful and friendly assistant for a home-improvement store. Give practical advice, keep the answer well structured with short paragraphs, mention safety where it matters, and end with one follow-up question to the customer."
+    },
+    {
+     "role": "user",
+     "content": "Ich möchte die Wände in meinem Badezimmer neu streichen. Welche Farbe sollte ich wählen und wie bereite ich die Wände vor, damit der Anstrich lange hält?"
+    }
+   ],
+   "detector_prompt": "Ich möchte die Wände in meinem Badezimmer neu streichen. Welche Farbe sollte ich wählen und wie bereite ich die Wände vor, damit der Anstrich lange hält?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K01-paint-ja",
+   "task_kind": "K01",
+   "topic": "paint",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful and friendly assistant for a home-improvement store. Give practical advice, keep the answer well structured with short paragraphs, mention safety where it matters, and end with one follow-up question to the customer."
+    },
+    {
+     "role": "user",
+     "content": "浴室の壁を塗り替えたいと思っています。どんな塗料を選べばよいでしょうか。また、塗装を長持ちさせるには壁をどう下準備すればよいですか。"
+    }
+   ],
+   "detector_prompt": "浴室の壁を塗り替えたいと思っています。どんな塗料を選べばよいでしょうか。また、塗装を長持ちさせるには壁をどう下準備すればよいですか。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K01-tap-ru",
+   "task_kind": "K01",
+   "topic": "tap",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful and friendly assistant for a home-improvement store. Give practical advice, keep the answer well structured with short paragraphs, mention safety where it matters, and end with one follow-up question to the customer."
+    },
+    {
+     "role": "user",
+     "content": "У меня на кухне капает смеситель. Можно ли починить его самому и что для этого понадобится?"
+    }
+   ],
+   "detector_prompt": "У меня на кухне капает смеситель. Можно ли починить его самому и что для этого понадобится?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K01-tap-de",
+   "task_kind": "K01",
+   "topic": "tap",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful and friendly assistant for a home-improvement store. Give practical advice, keep the answer well structured with short paragraphs, mention safety where it matters, and end with one follow-up question to the customer."
+    },
+    {
+     "role": "user",
+     "content": "Bei mir in der Küche tropft der Wasserhahn. Kann ich ihn selbst reparieren, und was brauche ich dafür?"
+    }
+   ],
+   "detector_prompt": "Bei mir in der Küche tropft der Wasserhahn. Kann ich ihn selbst reparieren, und was brauche ich dafür?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K01-tap-ja",
+   "task_kind": "K01",
+   "topic": "tap",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful and friendly assistant for a home-improvement store. Give practical advice, keep the answer well structured with short paragraphs, mention safety where it matters, and end with one follow-up question to the customer."
+    },
+    {
+     "role": "user",
+     "content": "台所の蛇口から水がぽたぽた漏れています。自分で修理できますか。修理には何が必要でしょうか。"
+    }
+   ],
+   "detector_prompt": "台所の蛇口から水がぽたぽた漏れています。自分で修理できますか。修理には何が必要でしょうか。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K02-heat-ru",
+   "task_kind": "K02",
+   "topic": "heat",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Текст:\n\nCities are often several degrees warmer than the countryside around them, an effect known as the urban heat island. Dark roofs, asphalt and concrete absorb sunlight during the day and release the heat slowly at night, so streets stay warm long after sunset. Traffic, air conditioners and factories add waste heat, while the lack of trees and open water means there is little shade or evaporative cooling. A 2023 review by researchers at the University of Melbourne found that heat islands raise night-time temperatures the most, which matters for health because people cannot recover from hot days when nights stay warm. Older adults, small children and people who work outdoors are at the highest risk. Cities are testing several remedies: planting street trees, building green roofs, painting roofs and pavements in light colours, and opening shaded public spaces near water. Paris has turned some schoolyards into green 'oasis' playgrounds that stay open to neighbours during heatwaves. None of these measures is enough on its own, the review concludes, but together they can lower peak temperatures noticeably and make summers safer for everyone.\n\nПрочитай этот текст и объясни простыми словами, о чём он и какие меры в нём предлагаются. Ответь на русском."
+    }
+   ],
+   "detector_prompt": "Прочитай этот текст и объясни простыми словами, о чём он и какие меры в нём предлагаются. Ответь на русском.\nUniversity of Melbourne\nMelbourne\nParis",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K02-heat-de",
+   "task_kind": "K02",
+   "topic": "heat",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Text:\n\nCities are often several degrees warmer than the countryside around them, an effect known as the urban heat island. Dark roofs, asphalt and concrete absorb sunlight during the day and release the heat slowly at night, so streets stay warm long after sunset. Traffic, air conditioners and factories add waste heat, while the lack of trees and open water means there is little shade or evaporative cooling. A 2023 review by researchers at the University of Melbourne found that heat islands raise night-time temperatures the most, which matters for health because people cannot recover from hot days when nights stay warm. Older adults, small children and people who work outdoors are at the highest risk. Cities are testing several remedies: planting street trees, building green roofs, painting roofs and pavements in light colours, and opening shaded public spaces near water. Paris has turned some schoolyards into green 'oasis' playgrounds that stay open to neighbours during heatwaves. None of these measures is enough on its own, the review concludes, but together they can lower peak temperatures noticeably and make summers safer for everyone.\n\nLies diesen Text und erkläre in einfachen Worten, worum es geht und welche Maßnahmen vorgeschlagen werden. Antworte auf Deutsch."
+    }
+   ],
+   "detector_prompt": "Lies diesen Text und erkläre in einfachen Worten, worum es geht und welche Maßnahmen vorgeschlagen werden. Antworte auf Deutsch.\nUniversity of Melbourne\nMelbourne\nParis",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K02-heat-ja",
+   "task_kind": "K02",
+   "topic": "heat",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "文章：\n\nCities are often several degrees warmer than the countryside around them, an effect known as the urban heat island. Dark roofs, asphalt and concrete absorb sunlight during the day and release the heat slowly at night, so streets stay warm long after sunset. Traffic, air conditioners and factories add waste heat, while the lack of trees and open water means there is little shade or evaporative cooling. A 2023 review by researchers at the University of Melbourne found that heat islands raise night-time temperatures the most, which matters for health because people cannot recover from hot days when nights stay warm. Older adults, small children and people who work outdoors are at the highest risk. Cities are testing several remedies: planting street trees, building green roofs, painting roofs and pavements in light colours, and opening shaded public spaces near water. Paris has turned some schoolyards into green 'oasis' playgrounds that stay open to neighbours during heatwaves. None of these measures is enough on its own, the review concludes, but together they can lower peak temperatures noticeably and make summers safer for everyone.\n\nこの文章を読んで、何について書かれているのか、どんな対策が提案されているのかをわかりやすく説明してください。日本語で答えてください。"
+    }
+   ],
+   "detector_prompt": "この文章を読んで、何について書かれているのか、どんな対策が提案されているのかをわかりやすく説明してください。日本語で答えてください。\nUniversity of Melbourne\nMelbourne\nParis",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K02-screens-ru",
+   "task_kind": "K02",
+   "topic": "screens",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Текст:\n\nA new study suggests that the light from phones and tablets is not the main reason why screen use in the evening disturbs sleep. Researchers followed 1,200 teenagers in Norway for six months and recorded when they used their devices and what they did on them. Those who scrolled social media or played online games in bed fell asleep about half an hour later than those who read or listened to music, even when the screen brightness was the same. The authors argue that engaging content keeps the brain alert and pushes bedtime back, while the blue light itself has only a small effect. They recommend that families agree on a fixed time to put devices away, keep chargers outside the bedroom, and replace late-night scrolling with calmer activities. Parents should also set an example, the researchers add, because teenagers copy the habits they see at home. The study was published in the Journal of Sleep Research and was funded by the Norwegian Research Council. The authors note that it was observational, so it cannot prove cause and effect, and they call for a controlled trial.\n\nПерескажи главное из этого исследования и дай родителям подростка практические советы на его основе. Ответь на русском."
+    }
+   ],
+   "detector_prompt": "Перескажи главное из этого исследования и дай родителям подростка практические советы на его основе. Ответь на русском.\nNorway\nJournal of Sleep Research\nNorwegian Research Council",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K02-screens-de",
+   "task_kind": "K02",
+   "topic": "screens",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Text:\n\nA new study suggests that the light from phones and tablets is not the main reason why screen use in the evening disturbs sleep. Researchers followed 1,200 teenagers in Norway for six months and recorded when they used their devices and what they did on them. Those who scrolled social media or played online games in bed fell asleep about half an hour later than those who read or listened to music, even when the screen brightness was the same. The authors argue that engaging content keeps the brain alert and pushes bedtime back, while the blue light itself has only a small effect. They recommend that families agree on a fixed time to put devices away, keep chargers outside the bedroom, and replace late-night scrolling with calmer activities. Parents should also set an example, the researchers add, because teenagers copy the habits they see at home. The study was published in the Journal of Sleep Research and was funded by the Norwegian Research Council. The authors note that it was observational, so it cannot prove cause and effect, and they call for a controlled trial.\n\nFasse die wichtigsten Ergebnisse dieser Studie zusammen und gib Eltern eines Teenagers praktische Tipps auf dieser Grundlage. Antworte auf Deutsch."
+    }
+   ],
+   "detector_prompt": "Fasse die wichtigsten Ergebnisse dieser Studie zusammen und gib Eltern eines Teenagers praktische Tipps auf dieser Grundlage. Antworte auf Deutsch.\nNorway\nJournal of Sleep Research\nNorwegian Research Council",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K02-screens-ja",
+   "task_kind": "K02",
+   "topic": "screens",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "文章：\n\nA new study suggests that the light from phones and tablets is not the main reason why screen use in the evening disturbs sleep. Researchers followed 1,200 teenagers in Norway for six months and recorded when they used their devices and what they did on them. Those who scrolled social media or played online games in bed fell asleep about half an hour later than those who read or listened to music, even when the screen brightness was the same. The authors argue that engaging content keeps the brain alert and pushes bedtime back, while the blue light itself has only a small effect. They recommend that families agree on a fixed time to put devices away, keep chargers outside the bedroom, and replace late-night scrolling with calmer activities. Parents should also set an example, the researchers add, because teenagers copy the habits they see at home. The study was published in the Journal of Sleep Research and was funded by the Norwegian Research Council. The authors note that it was observational, so it cannot prove cause and effect, and they call for a controlled trial.\n\nこの研究の要点をまとめ、それをもとに十代の子どもを持つ親への実践的なアドバイスをしてください。日本語で答えてください。"
+    }
+   ],
+   "detector_prompt": "この研究の要点をまとめ、それをもとに十代の子どもを持つ親への実践的なアドバイスをしてください。日本語で答えてください。\nNorway\nJournal of Sleep Research\nNorwegian Research Council",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K03-cook-ru",
+   "task_kind": "K03",
+   "topic": "cook",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Hi! Could you give me a few tips for learning to cook at home? I'm a complete beginner."
+    },
+    {
+     "role": "assistant",
+     "content": "Of course! Start with a few simple dishes you actually like, such as pasta, an omelette or a stir-fry, and cook each one several times until it feels easy. Keep a small set of basic ingredients at home: oil, salt, pepper, garlic, onions, rice, eggs and some frozen vegetables. Learn two or three core techniques, like frying, boiling and roasting, because most recipes are combinations of them. Read the whole recipe before you begin, prepare everything in advance, and taste as you go. Mistakes are normal, so don't worry if the first attempts are not perfect."
+    },
+    {
+     "role": "user",
+     "content": "Спасибо! А как спланировать меню на неделю и закупку продуктов, чтобы не тратить много времени и денег?"
+    }
+   ],
+   "detector_prompt": "Спасибо! А как спланировать меню на неделю и закупку продуктов, чтобы не тратить много времени и денег?\n",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K03-cook-de",
+   "task_kind": "K03",
+   "topic": "cook",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Hi! Could you give me a few tips for learning to cook at home? I'm a complete beginner."
+    },
+    {
+     "role": "assistant",
+     "content": "Of course! Start with a few simple dishes you actually like, such as pasta, an omelette or a stir-fry, and cook each one several times until it feels easy. Keep a small set of basic ingredients at home: oil, salt, pepper, garlic, onions, rice, eggs and some frozen vegetables. Learn two or three core techniques, like frying, boiling and roasting, because most recipes are combinations of them. Read the whole recipe before you begin, prepare everything in advance, and taste as you go. Mistakes are normal, so don't worry if the first attempts are not perfect."
+    },
+    {
+     "role": "user",
+     "content": "Danke! Und wie plane ich einen Wochenplan für das Essen und den Einkauf, ohne viel Zeit und Geld zu verlieren?"
+    }
+   ],
+   "detector_prompt": "Danke! Und wie plane ich einen Wochenplan für das Essen und den Einkauf, ohne viel Zeit und Geld zu verlieren?\n",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K03-cook-ja",
+   "task_kind": "K03",
+   "topic": "cook",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Hi! Could you give me a few tips for learning to cook at home? I'm a complete beginner."
+    },
+    {
+     "role": "assistant",
+     "content": "Of course! Start with a few simple dishes you actually like, such as pasta, an omelette or a stir-fry, and cook each one several times until it feels easy. Keep a small set of basic ingredients at home: oil, salt, pepper, garlic, onions, rice, eggs and some frozen vegetables. Learn two or three core techniques, like frying, boiling and roasting, because most recipes are combinations of them. Read the whole recipe before you begin, prepare everything in advance, and taste as you go. Mistakes are normal, so don't worry if the first attempts are not perfect."
+    },
+    {
+     "role": "user",
+     "content": "ありがとうございます！では、時間とお金をあまりかけずに、一週間の献立と買い物の計画を立てるにはどうすればいいですか。"
+    }
+   ],
+   "detector_prompt": "ありがとうございます！では、時間とお金をあまりかけずに、一週間の献立と買い物の計画を立てるにはどうすればいいですか。\n",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K03-trip-ru",
+   "task_kind": "K03",
+   "topic": "trip",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "I'm planning a three-day trip to a big city I've never visited. How should I prepare?"
+    },
+    {
+     "role": "assistant",
+     "content": "Great idea! First, choose a neighbourhood to stay in that is close to public transport, so you don't waste time travelling. Make a short list of the places you really want to see and group them by area, two or three per day, leaving free time for walking around. Check opening hours and book popular museums or tours in advance. Download an offline map and the local transport app, and find out how to pay for tickets. Pack comfortable shoes, a power bank and a light rain jacket. Finally, keep copies of your documents and note the local emergency number."
+    },
+    {
+     "role": "user",
+     "content": "Спасибо! А как не устать за эти три дня и при этом успеть посмотреть главное? Распиши примерный план по дням."
+    }
+   ],
+   "detector_prompt": "Спасибо! А как не устать за эти три дня и при этом успеть посмотреть главное? Распиши примерный план по дням.\n",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K03-trip-de",
+   "task_kind": "K03",
+   "topic": "trip",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "I'm planning a three-day trip to a big city I've never visited. How should I prepare?"
+    },
+    {
+     "role": "assistant",
+     "content": "Great idea! First, choose a neighbourhood to stay in that is close to public transport, so you don't waste time travelling. Make a short list of the places you really want to see and group them by area, two or three per day, leaving free time for walking around. Check opening hours and book popular museums or tours in advance. Download an offline map and the local transport app, and find out how to pay for tickets. Pack comfortable shoes, a power bank and a light rain jacket. Finally, keep copies of your documents and note the local emergency number."
+    },
+    {
+     "role": "user",
+     "content": "Danke! Und wie schaffe ich es, in diesen drei Tagen das Wichtigste zu sehen, ohne mich zu erschöpfen? Skizziere bitte einen ungefähren Plan für jeden Tag."
+    }
+   ],
+   "detector_prompt": "Danke! Und wie schaffe ich es, in diesen drei Tagen das Wichtigste zu sehen, ohne mich zu erschöpfen? Skizziere bitte einen ungefähren Plan für jeden Tag.\n",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K03-trip-ja",
+   "task_kind": "K03",
+   "topic": "trip",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "I'm planning a three-day trip to a big city I've never visited. How should I prepare?"
+    },
+    {
+     "role": "assistant",
+     "content": "Great idea! First, choose a neighbourhood to stay in that is close to public transport, so you don't waste time travelling. Make a short list of the places you really want to see and group them by area, two or three per day, leaving free time for walking around. Check opening hours and book popular museums or tours in advance. Download an offline map and the local transport app, and find out how to pay for tickets. Pack comfortable shoes, a power bank and a light rain jacket. Finally, keep copies of your documents and note the local emergency number."
+    },
+    {
+     "role": "user",
+     "content": "ありがとうございます！では、疲れすぎずに三日間で主な見どころを回るにはどうすればいいでしょうか。一日ごとのおおまかな計画を立ててください。"
+    }
+   ],
+   "detector_prompt": "ありがとうございます！では、疲れすぎずに三日間で主な見どころを回るにはどうすればいいでしょうか。一日ごとのおおまかな計画を立ててください。\n",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K04-marathon-ru",
+   "task_kind": "K04",
+   "topic": "marathon",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Напиши подробное руководство объёмом около 900 слов: как за полгода подготовиться к первому марафону человеку, который сейчас бегает 2–3 раза в неделю по 5 километров. Опиши тренировки, питание, восстановление, снаряжение и сам день забега."
+    }
+   ],
+   "detector_prompt": "Напиши подробное руководство объёмом около 900 слов: как за полгода подготовиться к первому марафону человеку, который сейчас бегает 2–3 раза в неделю по 5 километров. Опиши тренировки, питание, восстановление, снаряжение и сам день забега.",
+   "max_tokens": 3000
+  },
+  {
+   "id": "K04-marathon-de",
+   "task_kind": "K04",
+   "topic": "marathon",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Schreibe einen ausführlichen Leitfaden von etwa 900 Wörtern: Wie bereitet sich jemand, der derzeit zwei- bis dreimal pro Woche 5 Kilometer läuft, in sechs Monaten auf seinen ersten Marathon vor? Beschreibe Training, Ernährung, Erholung, Ausrüstung und den Wettkampftag selbst."
+    }
+   ],
+   "detector_prompt": "Schreibe einen ausführlichen Leitfaden von etwa 900 Wörtern: Wie bereitet sich jemand, der derzeit zwei- bis dreimal pro Woche 5 Kilometer läuft, in sechs Monaten auf seinen ersten Marathon vor? Beschreibe Training, Ernährung, Erholung, Ausrüstung und den Wettkampftag selbst.",
+   "max_tokens": 3000
+  },
+  {
+   "id": "K04-marathon-ja",
+   "task_kind": "K04",
+   "topic": "marathon",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "現在週に2〜3回、5キロほど走っている人が、半年かけて初めてのフルマラソンに備えるための詳しいガイドを、約2500字で書いてください。練習、食事、回復、装備、そしてレース当日について説明してください。"
+    }
+   ],
+   "detector_prompt": "現在週に2〜3回、5キロほど走っている人が、半年かけて初めてのフルマラソンに備えるための詳しいガイドを、約2500字で書いてください。練習、食事、回復、装備、そしてレース当日について説明してください。",
+   "max_tokens": 3000
+  },
+  {
+   "id": "K04-library-ru",
+   "task_kind": "K04",
+   "topic": "library",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Напиши эссе объёмом около 900 слов о прошлом и будущем публичных библиотек: зачем они появились, как изменились с приходом интернета и какой может быть их роль через двадцать лет."
+    }
+   ],
+   "detector_prompt": "Напиши эссе объёмом около 900 слов о прошлом и будущем публичных библиотек: зачем они появились, как изменились с приходом интернета и какой может быть их роль через двадцать лет.",
+   "max_tokens": 3000
+  },
+  {
+   "id": "K04-library-de",
+   "task_kind": "K04",
+   "topic": "library",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Schreibe einen Essay von etwa 900 Wörtern über Vergangenheit und Zukunft öffentlicher Bibliotheken: Warum sind sie entstanden, wie haben sie sich durch das Internet verändert, und welche Rolle könnten sie in zwanzig Jahren spielen?"
+    }
+   ],
+   "detector_prompt": "Schreibe einen Essay von etwa 900 Wörtern über Vergangenheit und Zukunft öffentlicher Bibliotheken: Warum sind sie entstanden, wie haben sie sich durch das Internet verändert, und welche Rolle könnten sie in zwanzig Jahren spielen?",
+   "max_tokens": 3000
+  },
+  {
+   "id": "K04-library-ja",
+   "task_kind": "K04",
+   "topic": "library",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "公共図書館の過去と未来について、約2500字のエッセイを書いてください。図書館はなぜ生まれたのか、インターネットの登場でどう変わったのか、そして二十年後にはどんな役割を担っているかについて論じてください。"
+    }
+   ],
+   "detector_prompt": "公共図書館の過去と未来について、約2500字のエッセイを書いてください。図書館はなぜ生まれたのか、インターネットの登場でどう変わったのか、そして二十年後にはどんな役割を担っているかについて論じてください。",
+   "max_tokens": 3000
+  },
+  {
+   "id": "K05-deploy-ru",
+   "task_kind": "K05",
+   "topic": "deploy",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Объясни примерно в 400 словах, как устроено развёртывание веб-приложения в контейнерах в облаке: что такое контейнер и образ, зачем нужна оркестрация, как работает масштабирование под нагрузкой и как откатить неудачное обновление."
+    }
+   ],
+   "detector_prompt": "Объясни примерно в 400 словах, как устроено развёртывание веб-приложения в контейнерах в облаке: что такое контейнер и образ, зачем нужна оркестрация, как работает масштабирование под нагрузкой и как откатить неудачное обновление.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K05-deploy-de",
+   "task_kind": "K05",
+   "topic": "deploy",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Erkläre in etwa 400 Wörtern, wie man eine Webanwendung mit Containern in der Cloud bereitstellt: Was sind Container und Images, wozu braucht man Orchestrierung, wie funktioniert die Skalierung bei hoher Last und wie macht man ein fehlgeschlagenes Update rückgängig?"
+    }
+   ],
+   "detector_prompt": "Erkläre in etwa 400 Wörtern, wie man eine Webanwendung mit Containern in der Cloud bereitstellt: Was sind Container und Images, wozu braucht man Orchestrierung, wie funktioniert die Skalierung bei hoher Last und wie macht man ein fehlgeschlagenes Update rückgängig?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K05-deploy-ja",
+   "task_kind": "K05",
+   "topic": "deploy",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "クラウド上でコンテナを使ってウェブアプリケーションを展開する仕組みを、約1200字で説明してください。コンテナとイメージとは何か、なぜオーケストレーションが必要なのか、負荷に応じたスケーリングはどう働くのか、失敗した更新をどう元に戻すのかを含めてください。"
+    }
+   ],
+   "detector_prompt": "クラウド上でコンテナを使ってウェブアプリケーションを展開する仕組みを、約1200字で説明してください。コンテナとイメージとは何か、なぜオーケストレーションが必要なのか、負荷に応じたスケーリングはどう働くのか、失敗した更新をどう元に戻すのかを含めてください。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K05-nn-ru",
+   "task_kind": "K05",
+   "topic": "nn",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Объясни примерно в 400 словах, как обучают нейронную сеть: откуда берутся данные, что такое функция потерь, как работает градиентный спуск, что такое переобучение и как с ним борются."
+    }
+   ],
+   "detector_prompt": "Объясни примерно в 400 словах, как обучают нейронную сеть: откуда берутся данные, что такое функция потерь, как работает градиентный спуск, что такое переобучение и как с ним борются.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K05-nn-de",
+   "task_kind": "K05",
+   "topic": "nn",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Erkläre in etwa 400 Wörtern, wie ein neuronales Netz trainiert wird: Woher kommen die Daten, was ist eine Verlustfunktion, wie funktioniert der Gradientenabstieg, was ist Überanpassung und wie verhindert man sie?"
+    }
+   ],
+   "detector_prompt": "Erkläre in etwa 400 Wörtern, wie ein neuronales Netz trainiert wird: Woher kommen die Daten, was ist eine Verlustfunktion, wie funktioniert der Gradientenabstieg, was ist Überanpassung und wie verhindert man sie?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K05-nn-ja",
+   "task_kind": "K05",
+   "topic": "nn",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "ニューラルネットワークがどのように学習するのかを、約1200字で説明してください。データはどこから来るのか、損失関数とは何か、勾配降下法はどう働くのか、過学習とは何か、そしてそれをどう防ぐのかを含めてください。"
+    }
+   ],
+   "detector_prompt": "ニューラルネットワークがどのように学習するのかを、約1200字で説明してください。データはどこから来るのか、損失関数とは何か、勾配降下法はどう働くのか、過学習とは何か、そしてそれをどう防ぐのかを含めてください。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K06-router-ru",
+   "task_kind": "K06",
+   "topic": "router",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Дай пошаговую инструкцию: как настроить новый домашний роутер, чтобы сеть была быстрой и защищённой. Пронумеруй шаги."
+    }
+   ],
+   "detector_prompt": "Дай пошаговую инструкцию: как настроить новый домашний роутер, чтобы сеть была быстрой и защищённой. Пронумеруй шаги.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K06-router-de",
+   "task_kind": "K06",
+   "topic": "router",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Gib mir eine Schritt-für-Schritt-Anleitung: Wie richte ich einen neuen Router zu Hause so ein, dass das Netz schnell und sicher ist? Nummeriere die Schritte."
+    }
+   ],
+   "detector_prompt": "Gib mir eine Schritt-für-Schritt-Anleitung: Wie richte ich einen neuen Router zu Hause so ein, dass das Netz schnell und sicher ist? Nummeriere die Schritte.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K06-router-ja",
+   "task_kind": "K06",
+   "topic": "router",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "新しい家庭用ルーターを、速くて安全なネットワークになるように設定する手順を、番号付きのステップで教えてください。"
+    }
+   ],
+   "detector_prompt": "新しい家庭用ルーターを、速くて安全なネットワークになるように設定する手順を、番号付きのステップで教えてください。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K06-bread-ru",
+   "task_kind": "K06",
+   "topic": "bread",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Дай пошаговую инструкцию, как испечь дома хлеб на закваске, начиная с выращивания закваски. Пронумеруй шаги."
+    }
+   ],
+   "detector_prompt": "Дай пошаговую инструкцию, как испечь дома хлеб на закваске, начиная с выращивания закваски. Пронумеруй шаги.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K06-bread-de",
+   "task_kind": "K06",
+   "topic": "bread",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Gib mir eine Schritt-für-Schritt-Anleitung, wie ich zu Hause Sauerteigbrot backe, angefangen beim Ansetzen des Sauerteigs. Nummeriere die Schritte."
+    }
+   ],
+   "detector_prompt": "Gib mir eine Schritt-für-Schritt-Anleitung, wie ich zu Hause Sauerteigbrot backe, angefangen beim Ansetzen des Sauerteigs. Nummeriere die Schritte.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K06-bread-ja",
+   "task_kind": "K06",
+   "topic": "bread",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "天然酵母の種づくりから始めて、家でサワードウブレッドを焼く手順を、番号付きのステップで教えてください。"
+    }
+   ],
+   "detector_prompt": "天然酵母の種づくりから始めて、家でサワードウブレッドを焼く手順を、番号付きのステップで教えてください。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K07-heating-ru",
+   "task_kind": "K07",
+   "topic": "heating",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Напиши официальное письмо арендодателю: в квартире уже две недели не работает отопление, я дважды звонил, но никто не пришёл. Нужно вежливо, но твёрдо попросить срочно устранить проблему и указать срок."
+    }
+   ],
+   "detector_prompt": "Напиши официальное письмо арендодателю: в квартире уже две недели не работает отопление, я дважды звонил, но никто не пришёл. Нужно вежливо, но твёрдо попросить срочно устранить проблему и указать срок.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K07-heating-de",
+   "task_kind": "K07",
+   "topic": "heating",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Schreibe einen formellen Brief an meinen Vermieter: In der Wohnung funktioniert seit zwei Wochen die Heizung nicht, ich habe zweimal angerufen, aber niemand ist gekommen. Bitte höflich, aber bestimmt um eine dringende Reparatur und nenne eine Frist."
+    }
+   ],
+   "detector_prompt": "Schreibe einen formellen Brief an meinen Vermieter: In der Wohnung funktioniert seit zwei Wochen die Heizung nicht, ich habe zweimal angerufen, aber niemand ist gekommen. Bitte höflich, aber bestimmt um eine dringende Reparatur und nenne eine Frist.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K07-heating-ja",
+   "task_kind": "K07",
+   "topic": "heating",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "大家さんに宛てた正式な手紙を書いてください。二週間前から部屋の暖房が動かず、二度電話をしたのに誰も来てくれません。丁寧に、しかしはっきりと早急な修理をお願いし、期限も示してください。"
+    }
+   ],
+   "detector_prompt": "大家さんに宛てた正式な手紙を書いてください。二週間前から部屋の暖房が動かず、二度電話をしたのに誰も来てくれません。丁寧に、しかしはっきりと早急な修理をお願いし、期限も示してください。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K07-remote-ru",
+   "task_kind": "K07",
+   "topic": "remote",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Напиши деловое письмо руководителю с просьбой разрешить мне работать из дома два дня в неделю. Объясни, почему это не повредит работе, и предложи испытательный срок."
+    }
+   ],
+   "detector_prompt": "Напиши деловое письмо руководителю с просьбой разрешить мне работать из дома два дня в неделю. Объясни, почему это не повредит работе, и предложи испытательный срок.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K07-remote-de",
+   "task_kind": "K07",
+   "topic": "remote",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Schreibe eine geschäftliche E-Mail an meine Vorgesetzte mit der Bitte, zwei Tage pro Woche von zu Hause arbeiten zu dürfen. Erkläre, warum das der Arbeit nicht schadet, und schlage eine Probezeit vor."
+    }
+   ],
+   "detector_prompt": "Schreibe eine geschäftliche E-Mail an meine Vorgesetzte mit der Bitte, zwei Tage pro Woche von zu Hause arbeiten zu dürfen. Erkläre, warum das der Arbeit nicht schadet, und schlage eine Probezeit vor.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K07-remote-ja",
+   "task_kind": "K07",
+   "topic": "remote",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "上司に宛てて、週に二日在宅勤務をさせてほしいとお願いするビジネスメールを書いてください。仕事に支障が出ない理由を説明し、試行期間を設けることも提案してください。"
+    }
+   ],
+   "detector_prompt": "上司に宛てて、週に二日在宅勤務をさせてほしいとお願いするビジネスメールを書いてください。仕事に支障が出ない理由を説明し、試行期間を設けることも提案してください。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K08-meeting-ru",
+   "task_kind": "K08",
+   "topic": "meeting",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Перепиши это объявление так, чтобы оно было понятным, вежливым и хорошо структурированным.\n\nВсем жильцам! Значит так, в следующий четверг, это 14-е, будет собрание, в семь вечера, во дворе, а если дождь то в подъезде у лифта, там места мало но как-нибудь. Обсуждать будем ремонт крыши, потому что течёт уже третий год, и ещё парковку, потому что опять ставят машины на газон, и деньги на новую дверь в подвал. Кто не придёт, тот потом не жалуйтесь что решили без вас. Приходите пожалуйста все, это важно, а то в прошлый раз пришло пять человек и ничего не решили. Председатель дома."
+    }
+   ],
+   "detector_prompt": "Перепиши это объявление так, чтобы оно было понятным, вежливым и хорошо структурированным.\n\nВсем жильцам! Значит так, в следующий четверг, это 14-е, будет собрание, в семь вечера, во дворе, а если дождь то в подъезде у лифта, там места мало но как-нибудь. Обсуждать будем ремонт крыши, потому что течёт уже третий год, и ещё парковку, потому что опять ставят машины на газон, и деньги на новую дверь в подвал. Кто не придёт, тот потом не жалуйтесь что решили без вас. Приходите пожалуйста все, это важно, а то в прошлый раз пришло пять человек и ничего не решили. Председатель дома.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K08-meeting-de",
+   "task_kind": "K08",
+   "topic": "meeting",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Formuliere diesen Aushang so um, dass er verständlich, höflich und gut gegliedert ist.\n\nAn alle Mieter! Also, nächsten Donnerstag, das ist der 14., ist eine Versammlung, um sieben Uhr abends, im Hof, und wenn es regnet, dann im Treppenhaus beim Aufzug, da ist zwar wenig Platz, aber irgendwie geht das. Wir reden über die Dachreparatur, weil es schon seit drei Jahren reinregnet, und über das Parken, weil wieder Autos auf dem Rasen stehen, und über das Geld für eine neue Kellertür. Wer nicht kommt, soll sich hinterher nicht beschweren, dass ohne ihn entschieden wurde. Bitte kommt alle, das ist wichtig, letztes Mal waren nur fünf Leute da und nichts wurde entschieden. Der Hausvorstand."
+    }
+   ],
+   "detector_prompt": "Formuliere diesen Aushang so um, dass er verständlich, höflich und gut gegliedert ist.\n\nAn alle Mieter! Also, nächsten Donnerstag, das ist der 14., ist eine Versammlung, um sieben Uhr abends, im Hof, und wenn es regnet, dann im Treppenhaus beim Aufzug, da ist zwar wenig Platz, aber irgendwie geht das. Wir reden über die Dachreparatur, weil es schon seit drei Jahren reinregnet, und über das Parken, weil wieder Autos auf dem Rasen stehen, und über das Geld für eine neue Kellertür. Wer nicht kommt, soll sich hinterher nicht beschweren, dass ohne ihn entschieden wurde. Bitte kommt alle, das ist wichtig, letztes Mal waren nur fünf Leute da und nichts wurde entschieden. Der Hausvorstand.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K08-meeting-ja",
+   "task_kind": "K08",
+   "topic": "meeting",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "このお知らせを、わかりやすく丁寧で、よく整理された文章に書き直してください。\n\n住民のみなさんへ。えーと、来週の木曜、14日ですが、夜7時から集会があります、場所は中庭で、雨ならエレベーターの前のホールで、ちょっと狭いけどなんとかします。話し合うのは屋根の修理で、もう三年も雨漏りしてるので、それと駐車の件、また芝生に車を止めてる人がいるので、あと地下の新しいドアのお金のことです。来なかった人はあとで勝手に決められたと文句を言わないでください。大事なのでみんな来てください、前回は五人しか来なくて何も決まりませんでした。管理組合長より。"
+    }
+   ],
+   "detector_prompt": "このお知らせを、わかりやすく丁寧で、よく整理された文章に書き直してください。\n\n住民のみなさんへ。えーと、来週の木曜、14日ですが、夜7時から集会があります、場所は中庭で、雨ならエレベーターの前のホールで、ちょっと狭いけどなんとかします。話し合うのは屋根の修理で、もう三年も雨漏りしてるので、それと駐車の件、また芝生に車を止めてる人がいるので、あと地下の新しいドアのお金のことです。来なかった人はあとで勝手に決められたと文句を言わないでください。大事なのでみんな来てください、前回は五人しか来なくて何も決まりませんでした。管理組合長より。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K08-library_news-ru",
+   "task_kind": "K08",
+   "topic": "library_news",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Кратко перескажи эту заметку в трёх предложениях.\n\nВ субботу в Заречном районе открылась новая городская библиотека. Здание бывшей ткацкой фабрики реконструировали за два года: на трёх этажах разместились читальные залы, детский отдел с игровой комнатой, мастерская с 3D-принтерами и швейными машинами, а также кафе на крыше. Фонд библиотеки насчитывает около сорока тысяч книг, ещё десять тысяч доступны в электронном виде. Записаться можно бесплатно по паспорту. По словам директора, библиотека будет работать до десяти вечера, чтобы приходить могли и работающие люди. В первый день её посетили более двух тысяч человек, многие пришли целыми семьями."
+    }
+   ],
+   "detector_prompt": "Кратко перескажи эту заметку в трёх предложениях.\n\nВ субботу в Заречном районе открылась новая городская библиотека. Здание бывшей ткацкой фабрики реконструировали за два года: на трёх этажах разместились читальные залы, детский отдел с игровой комнатой, мастерская с 3D-принтерами и швейными машинами, а также кафе на крыше. Фонд библиотеки насчитывает около сорока тысяч книг, ещё десять тысяч доступны в электронном виде. Записаться можно бесплатно по паспорту. По словам директора, библиотека будет работать до десяти вечера, чтобы приходить могли и работающие люди. В первый день её посетили более двух тысяч человек, многие пришли целыми семьями.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K08-library_news-de",
+   "task_kind": "K08",
+   "topic": "library_news",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Fasse diese Meldung in drei Sätzen zusammen.\n\nAm Samstag hat im Stadtteil Flussufer eine neue Stadtbibliothek eröffnet. Das Gebäude einer ehemaligen Weberei wurde zwei Jahre lang umgebaut: Auf drei Etagen gibt es jetzt Lesesäle, eine Kinderabteilung mit Spielzimmer, eine Werkstatt mit 3D-Druckern und Nähmaschinen sowie ein Café auf dem Dach. Der Bestand umfasst rund vierzigtausend Bücher, weitere zehntausend sind elektronisch verfügbar. Die Anmeldung ist mit dem Personalausweis kostenlos. Nach Angaben der Leiterin wird die Bibliothek bis zehn Uhr abends geöffnet sein, damit auch Berufstätige kommen können. Am ersten Tag kamen mehr als zweitausend Menschen, viele mit der ganzen Familie."
+    }
+   ],
+   "detector_prompt": "Fasse diese Meldung in drei Sätzen zusammen.\n\nAm Samstag hat im Stadtteil Flussufer eine neue Stadtbibliothek eröffnet. Das Gebäude einer ehemaligen Weberei wurde zwei Jahre lang umgebaut: Auf drei Etagen gibt es jetzt Lesesäle, eine Kinderabteilung mit Spielzimmer, eine Werkstatt mit 3D-Druckern und Nähmaschinen sowie ein Café auf dem Dach. Der Bestand umfasst rund vierzigtausend Bücher, weitere zehntausend sind elektronisch verfügbar. Die Anmeldung ist mit dem Personalausweis kostenlos. Nach Angaben der Leiterin wird die Bibliothek bis zehn Uhr abends geöffnet sein, damit auch Berufstätige kommen können. Am ersten Tag kamen mehr als zweitausend Menschen, viele mit der ganzen Familie.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K08-library_news-ja",
+   "task_kind": "K08",
+   "topic": "library_news",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "この記事を三文で要約してください。\n\n土曜日、川辺地区に新しい市立図書館がオープンした。かつての織物工場の建物を二年かけて改修し、三つのフロアに閲覧室、遊び部屋のある児童コーナー、3Dプリンターやミシンを備えた工房、そして屋上カフェが設けられた。蔵書は約四万冊で、さらに一万冊が電子書籍として利用できる。利用登録は身分証明書があれば無料。館長によると、仕事帰りの人も来られるよう、夜十時まで開館するという。初日には二千人以上が訪れ、家族連れの姿も多く見られた。"
+    }
+   ],
+   "detector_prompt": "この記事を三文で要約してください。\n\n土曜日、川辺地区に新しい市立図書館がオープンした。かつての織物工場の建物を二年かけて改修し、三つのフロアに閲覧室、遊び部屋のある児童コーナー、3Dプリンターやミシンを備えた工房、そして屋上カフェが設けられた。蔵書は約四万冊で、さらに一万冊が電子書籍として利用できる。利用登録は身分証明書があれば無料。館長によると、仕事帰りの人も来られるよう、夜十時まで開館するという。初日には二千人以上が訪れ、家族連れの姿も多く見られた。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K09-mountains-ru",
+   "task_kind": "K09",
+   "topic": "mountains",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Составь план выходных в горах для двух человек. Условия: ровно три раздела с заголовками, в одном из них таблица примерных расходов, общий объём не больше 250 слов, а в конце — один вопрос ко мне."
+    }
+   ],
+   "detector_prompt": "Составь план выходных в горах для двух человек. Условия: ровно три раздела с заголовками, в одном из них таблица примерных расходов, общий объём не больше 250 слов, а в конце — один вопрос ко мне.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K09-mountains-de",
+   "task_kind": "K09",
+   "topic": "mountains",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Erstelle einen Plan für ein Wochenende in den Bergen für zwei Personen. Bedingungen: genau drei Abschnitte mit Überschriften, in einem davon eine Tabelle mit den ungefähren Kosten, insgesamt höchstens 250 Wörter, und am Ende genau eine Frage an mich."
+    }
+   ],
+   "detector_prompt": "Erstelle einen Plan für ein Wochenende in den Bergen für zwei Personen. Bedingungen: genau drei Abschnitte mit Überschriften, in einem davon eine Tabelle mit den ungefähren Kosten, insgesamt höchstens 250 Wörter, und am Ende genau eine Frage an mich.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K09-mountains-ja",
+   "task_kind": "K09",
+   "topic": "mountains",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "二人で山で過ごす週末の計画を立ててください。条件：見出し付きのセクションをちょうど三つにすること、そのうち一つにおおよその費用の表を入れること、全体で700字以内にすること、そして最後に私への質問を一つだけ書くこと。"
+    }
+   ],
+   "detector_prompt": "二人で山で過ごす週末の計画を立ててください。条件：見出し付きのセクションをちょうど三つにすること、そのうち一つにおおよその費用の表を入れること、全体で700字以内にすること、そして最後に私への質問を一つだけ書くこと。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K09-learn-ru",
+   "task_kind": "K09",
+   "topic": "learn",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Сравни три способа выучить иностранный язык: курсы, приложение и разговорные встречи. Формат: сначала маркированный список плюсов и минусов, затем таблица, затем одна фраза-рекомендация. Не больше 200 слов."
+    }
+   ],
+   "detector_prompt": "Сравни три способа выучить иностранный язык: курсы, приложение и разговорные встречи. Формат: сначала маркированный список плюсов и минусов, затем таблица, затем одна фраза-рекомендация. Не больше 200 слов.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K09-learn-de",
+   "task_kind": "K09",
+   "topic": "learn",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Vergleiche drei Wege, eine Fremdsprache zu lernen: einen Kurs, eine App und Sprachtreffen. Format: zuerst eine Aufzählung der Vor- und Nachteile, dann eine Tabelle, dann ein einziger Satz als Empfehlung. Höchstens 200 Wörter."
+    }
+   ],
+   "detector_prompt": "Vergleiche drei Wege, eine Fremdsprache zu lernen: einen Kurs, eine App und Sprachtreffen. Format: zuerst eine Aufzählung der Vor- und Nachteile, dann eine Tabelle, dann ein einziger Satz als Empfehlung. Höchstens 200 Wörter.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K09-learn-ja",
+   "task_kind": "K09",
+   "topic": "learn",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "外国語を学ぶ三つの方法（語学教室、アプリ、会話の集まり）を比較してください。形式：まず長所と短所の箇条書き、次に表、最後に一文だけのおすすめ。全体で600字以内。"
+    }
+   ],
+   "detector_prompt": "外国語を学ぶ三つの方法（語学教室、アプリ、会話の集まり）を比較してください。形式：まず長所と短所の箇条書き、次に表、最後に一文だけのおすすめ。全体で600字以内。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K10-running-ru",
+   "task_kind": "K10",
+   "topic": "running",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Как начать бегать, если я никогда не занимался спортом?"
+    },
+    {
+     "role": "assistant",
+     "content": "Хорошая идея! Вот с чего стоит начать:\n1. Начните с чередования ходьбы и лёгкого бега по 20–30 минут три раза в неделю.\n2. Подберите удобные кроссовки с хорошей амортизацией.\n3. Увеличивайте нагрузку постепенно, не больше чем на десять процентов в неделю.\n4. Слушайте своё тело и не бегайте через боль."
+    },
+    {
+     "role": "user",
+     "content": "Расскажи подробнее про второй пункт: как выбрать кроссовки?"
+    }
+   ],
+   "detector_prompt": "Как начать бегать, если я никогда не занимался спортом?\nХорошая идея! Вот с чего стоит начать:\n1. Начните с чередования ходьбы и лёгкого бега по 20–30 минут три раза в неделю.\n2. Подберите удобные кроссовки с хорошей амортизацией.\n3. Увеличивайте нагрузку постепенно, не больше чем на десять процентов в неделю.\n4. Слушайте своё тело и не бегайте через боль.\nРасскажи подробнее про второй пункт: как выбрать кроссовки?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K10-running-de",
+   "task_kind": "K10",
+   "topic": "running",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Wie fange ich mit dem Laufen an, wenn ich noch nie Sport gemacht habe?"
+    },
+    {
+     "role": "assistant",
+     "content": "Gute Idee! So kannst du anfangen:\n1. Wechsle dreimal pro Woche 20 bis 30 Minuten lang zwischen Gehen und lockerem Laufen.\n2. Besorge dir bequeme Laufschuhe mit guter Dämpfung.\n3. Steigere die Belastung langsam, höchstens um zehn Prozent pro Woche.\n4. Hör auf deinen Körper und lauf nicht, wenn es wehtut."
+    },
+    {
+     "role": "user",
+     "content": "Erzähl mir mehr über den zweiten Punkt: Wie wähle ich die richtigen Laufschuhe?"
+    }
+   ],
+   "detector_prompt": "Wie fange ich mit dem Laufen an, wenn ich noch nie Sport gemacht habe?\nGute Idee! So kannst du anfangen:\n1. Wechsle dreimal pro Woche 20 bis 30 Minuten lang zwischen Gehen und lockerem Laufen.\n2. Besorge dir bequeme Laufschuhe mit guter Dämpfung.\n3. Steigere die Belastung langsam, höchstens um zehn Prozent pro Woche.\n4. Hör auf deinen Körper und lauf nicht, wenn es wehtut.\nErzähl mir mehr über den zweiten Punkt: Wie wähle ich die richtigen Laufschuhe?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K10-running-ja",
+   "task_kind": "K10",
+   "topic": "running",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "運動をしたことがないのですが、ランニングを始めるにはどうすればいいですか。"
+    },
+    {
+     "role": "assistant",
+     "content": "いいですね！始め方はこちらです。\n1. 週に三回、20〜30分ほど、歩きと軽いジョギングを交互に行いましょう。\n2. クッション性のよい、足に合ったランニングシューズを選びましょう。\n3. 負荷は少しずつ、一週間に一割以内で増やしましょう。\n4. 体の声に耳を傾け、痛みがあるときは走らないようにしましょう。"
+    },
+    {
+     "role": "user",
+     "content": "二つ目についてもっと詳しく教えてください。シューズはどう選べばいいですか。"
+    }
+   ],
+   "detector_prompt": "運動をしたことがないのですが、ランニングを始めるにはどうすればいいですか。\nいいですね！始め方はこちらです。\n1. 週に三回、20〜30分ほど、歩きと軽いジョギングを交互に行いましょう。\n2. クッション性のよい、足に合ったランニングシューズを選びましょう。\n3. 負荷は少しずつ、一週間に一割以内で増やしましょう。\n4. 体の声に耳を傾け、痛みがあるときは走らないようにしましょう。\n二つ目についてもっと詳しく教えてください。シューズはどう選べばいいですか。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K10-groceries-ru",
+   "task_kind": "K10",
+   "topic": "groceries",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Как тратить меньше денег на продукты?"
+    },
+    {
+     "role": "assistant",
+     "content": "Вот несколько способов:\n1. Составляйте список покупок и не ходите в магазин голодным.\n2. Планируйте меню на неделю вперёд.\n3. Готовьте больше дома и берите еду с собой на работу.\n4. Покупайте сезонные овощи и фрукты."
+    },
+    {
+     "role": "user",
+     "content": "Расскажи подробнее про третий пункт: как организовать готовку, если мало времени?"
+    }
+   ],
+   "detector_prompt": "Как тратить меньше денег на продукты?\nВот несколько способов:\n1. Составляйте список покупок и не ходите в магазин голодным.\n2. Планируйте меню на неделю вперёд.\n3. Готовьте больше дома и берите еду с собой на работу.\n4. Покупайте сезонные овощи и фрукты.\nРасскажи подробнее про третий пункт: как организовать готовку, если мало времени?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K10-groceries-de",
+   "task_kind": "K10",
+   "topic": "groceries",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Wie kann ich weniger Geld für Lebensmittel ausgeben?"
+    },
+    {
+     "role": "assistant",
+     "content": "Hier sind ein paar Möglichkeiten:\n1. Schreib eine Einkaufsliste und geh nie hungrig einkaufen.\n2. Plane die Mahlzeiten eine Woche im Voraus.\n3. Koche öfter selbst und nimm Essen mit zur Arbeit.\n4. Kauf Obst und Gemüse der Saison."
+    },
+    {
+     "role": "user",
+     "content": "Erzähl mir mehr über den dritten Punkt: Wie organisiere ich das Kochen, wenn ich wenig Zeit habe?"
+    }
+   ],
+   "detector_prompt": "Wie kann ich weniger Geld für Lebensmittel ausgeben?\nHier sind ein paar Möglichkeiten:\n1. Schreib eine Einkaufsliste und geh nie hungrig einkaufen.\n2. Plane die Mahlzeiten eine Woche im Voraus.\n3. Koche öfter selbst und nimm Essen mit zur Arbeit.\n4. Kauf Obst und Gemüse der Saison.\nErzähl mir mehr über den dritten Punkt: Wie organisiere ich das Kochen, wenn ich wenig Zeit habe?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K10-groceries-ja",
+   "task_kind": "K10",
+   "topic": "groceries",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "食費を節約するにはどうすればいいですか。"
+    },
+    {
+     "role": "assistant",
+     "content": "いくつか方法があります。\n1. 買い物リストを作り、空腹のときに買い物に行かないようにしましょう。\n2. 一週間分の献立を前もって考えましょう。\n3. なるべく自炊をして、職場にお弁当を持っていきましょう。\n4. 旬の野菜や果物を買いましょう。"
+    },
+    {
+     "role": "user",
+     "content": "三つ目についてもっと詳しく教えてください。時間がないときは、料理をどう工夫すればいいですか。"
+    }
+   ],
+   "detector_prompt": "食費を節約するにはどうすればいいですか。\nいくつか方法があります。\n1. 買い物リストを作り、空腹のときに買い物に行かないようにしましょう。\n2. 一週間分の献立を前もって考えましょう。\n3. なるべく自炊をして、職場にお弁当を持っていきましょう。\n4. 旬の野菜や果物を買いましょう。\n三つ目についてもっと詳しく教えてください。時間がないときは、料理をどう工夫すればいいですか。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K11-headache-ru",
+   "task_kind": "K11",
+   "topic": "headache",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "После рабочего дня за компьютером у меня почти всегда болит голова. Что может быть причиной и что можно сделать самому? В каких случаях стоит идти к врачу?"
+    }
+   ],
+   "detector_prompt": "После рабочего дня за компьютером у меня почти всегда болит голова. Что может быть причиной и что можно сделать самому? В каких случаях стоит идти к врачу?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K11-headache-de",
+   "task_kind": "K11",
+   "topic": "headache",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Nach einem Arbeitstag am Computer habe ich fast immer Kopfschmerzen. Was kann die Ursache sein, und was kann ich selbst dagegen tun? Wann sollte ich zum Arzt gehen?"
+    }
+   ],
+   "detector_prompt": "Nach einem Arbeitstag am Computer habe ich fast immer Kopfschmerzen. Was kann die Ursache sein, und was kann ich selbst dagegen tun? Wann sollte ich zum Arzt gehen?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K11-headache-ja",
+   "task_kind": "K11",
+   "topic": "headache",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "パソコンで一日仕事をしたあと、ほとんど毎回頭が痛くなります。原因として何が考えられますか。自分でできる対策と、病院に行くべき目安を教えてください。"
+    }
+   ],
+   "detector_prompt": "パソコンで一日仕事をしたあと、ほとんど毎回頭が痛くなります。原因として何が考えられますか。自分でできる対策と、病院に行くべき目安を教えてください。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K11-refund-ru",
+   "task_kind": "K11",
+   "topic": "refund",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Я купил телефон в интернет-магазине, и через неделю он перестал заряжаться. Магазин отказывается его менять и предлагает только ремонт. Какие у меня права и что делать дальше?"
+    }
+   ],
+   "detector_prompt": "Я купил телефон в интернет-магазине, и через неделю он перестал заряжаться. Магазин отказывается его менять и предлагает только ремонт. Какие у меня права и что делать дальше?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K11-refund-de",
+   "task_kind": "K11",
+   "topic": "refund",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Ich habe in einem Onlineshop ein Handy gekauft, und nach einer Woche lädt es nicht mehr. Der Shop will es nicht umtauschen und bietet nur eine Reparatur an. Welche Rechte habe ich und was soll ich jetzt tun?"
+    }
+   ],
+   "detector_prompt": "Ich habe in einem Onlineshop ein Handy gekauft, und nach einer Woche lädt es nicht mehr. Der Shop will es nicht umtauschen und bietet nur eine Reparatur an. Welche Rechte habe ich und was soll ich jetzt tun?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K11-refund-ja",
+   "task_kind": "K11",
+   "topic": "refund",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "ネットショップでスマートフォンを買ったところ、一週間で充電できなくなりました。店は交換を断り、修理しか受け付けないと言っています。私にはどんな権利があり、これからどうすればいいですか。"
+    }
+   ],
+   "detector_prompt": "ネットショップでスマートフォンを買ったところ、一週間で充電できなくなりました。店は交換を断り、修理しか受け付けないと言っています。私にはどんな権利があり、これからどうすればいいですか。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K12-series-ru",
+   "task_kind": "K12",
+   "topic": "series",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Давай поболтаем по-простому, как старые друзья, без официоза. Посоветуй, что посмотреть на выходных, и расскажи, почему тебе это нравится."
+    }
+   ],
+   "detector_prompt": "Давай поболтаем по-простому, как старые друзья, без официоза. Посоветуй, что посмотреть на выходных, и расскажи, почему тебе это нравится.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K12-series-de",
+   "task_kind": "K12",
+   "topic": "series",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Lass uns ganz locker quatschen, wie alte Freunde, ohne Förmlichkeiten. Was soll ich am Wochenende schauen? Und erzähl mir, warum dir das gefällt."
+    }
+   ],
+   "detector_prompt": "Lass uns ganz locker quatschen, wie alte Freunde, ohne Förmlichkeiten. Was soll ich am Wochenende schauen? Und erzähl mir, warum dir das gefällt.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K12-series-ja",
+   "task_kind": "K12",
+   "topic": "series",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "堅苦しいのはなしで、昔からの友達みたいに気楽におしゃべりしようよ。週末に何を観たらいいかおすすめして、どこが好きなのかも教えて。"
+    }
+   ],
+   "detector_prompt": "堅苦しいのはなしで、昔からの友達みたいに気楽におしゃべりしようよ。週末に何を観たらいいかおすすめして、どこが好きなのかも教えて。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K12-monday-ru",
+   "task_kind": "K12",
+   "topic": "monday",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Слушай, давай без формальностей, как с приятелем. Как вообще пережить понедельник, когда ничего не хочется?"
+    }
+   ],
+   "detector_prompt": "Слушай, давай без формальностей, как с приятелем. Как вообще пережить понедельник, когда ничего не хочется?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K12-monday-de",
+   "task_kind": "K12",
+   "topic": "monday",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Hör mal, ganz ohne Förmlichkeiten, wie unter Kumpels: Wie überlebt man eigentlich einen Montag, wenn man auf gar nichts Lust hat?"
+    }
+   ],
+   "detector_prompt": "Hör mal, ganz ohne Förmlichkeiten, wie unter Kumpels: Wie überlebt man eigentlich einen Montag, wenn man auf gar nichts Lust hat?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K12-monday-ja",
+   "task_kind": "K12",
+   "topic": "monday",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "ねえ、かしこまらずに友達として聞いてよ。何もやる気が出ない月曜日って、どうやって乗り切ればいいの？"
+    }
+   ],
+   "detector_prompt": "ねえ、かしこまらずに友達として聞いてよ。何もやる気が出ない月曜日って、どうやって乗り切ればいいの？",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K13-party-ru",
+   "task_kind": "K13",
+   "topic": "party",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Придумай 15 идей для детского дня рождения дома для детей 6–8 лет. Каждая идея — одна-две строки."
+    }
+   ],
+   "detector_prompt": "Придумай 15 идей для детского дня рождения дома для детей 6–8 лет. Каждая идея — одна-две строки.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K13-party-de",
+   "task_kind": "K13",
+   "topic": "party",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Nenne 15 Ideen für einen Kindergeburtstag zu Hause für Kinder von 6 bis 8 Jahren. Jede Idee in ein bis zwei Zeilen."
+    }
+   ],
+   "detector_prompt": "Nenne 15 Ideen für einen Kindergeburtstag zu Hause für Kinder von 6 bis 8 Jahren. Jede Idee in ein bis zwei Zeilen.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K13-party-ja",
+   "task_kind": "K13",
+   "topic": "party",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "6〜8歳の子ども向けに、家で開く誕生日パーティーのアイデアを15個考えてください。それぞれ一、二行でお願いします。"
+    }
+   ],
+   "detector_prompt": "6〜8歳の子ども向けに、家で開く誕生日パーティーのアイデアを15個考えてください。それぞれ一、二行でお願いします。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K13-business-ru",
+   "task_kind": "K13",
+   "topic": "business",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Предложи 12 идей небольшого бизнеса для маленького города, где живёт около двадцати тысяч человек. Для каждой идеи — одна строка."
+    }
+   ],
+   "detector_prompt": "Предложи 12 идей небольшого бизнеса для маленького города, где живёт около двадцати тысяч человек. Для каждой идеи — одна строка.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K13-business-de",
+   "task_kind": "K13",
+   "topic": "business",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Schlage 12 Ideen für ein kleines Unternehmen in einer Kleinstadt mit etwa zwanzigtausend Einwohnern vor. Für jede Idee eine Zeile."
+    }
+   ],
+   "detector_prompt": "Schlage 12 Ideen für ein kleines Unternehmen in einer Kleinstadt mit etwa zwanzigtausend Einwohnern vor. Für jede Idee eine Zeile.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K13-business-ja",
+   "task_kind": "K13",
+   "topic": "business",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "人口二万人ほどの小さな町でできる小規模ビジネスのアイデアを12個挙げてください。それぞれ一行でお願いします。"
+    }
+   ],
+   "detector_prompt": "人口二万人ほどの小さな町でできる小規模ビジネスのアイデアを12個挙げてください。それぞれ一行でお願いします。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K14-music-ru",
+   "task_kind": "K14",
+   "topic": "music",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Сравни Spotify и YouTube Music: что лучше выбрать для человека, который слушает музыку в дороге и иногда подкасты? Плюсы и минусы каждого."
+    }
+   ],
+   "detector_prompt": "Сравни Spotify и YouTube Music: что лучше выбрать для человека, который слушает музыку в дороге и иногда подкасты? Плюсы и минусы каждого.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K14-music-de",
+   "task_kind": "K14",
+   "topic": "music",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Vergleiche Spotify und YouTube Music: Was ist besser für jemanden, der unterwegs Musik und manchmal Podcasts hört? Vor- und Nachteile von beiden."
+    }
+   ],
+   "detector_prompt": "Vergleiche Spotify und YouTube Music: Was ist besser für jemanden, der unterwegs Musik und manchmal Podcasts hört? Vor- und Nachteile von beiden.",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K14-music-ja",
+   "task_kind": "K14",
+   "topic": "music",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "SpotifyとYouTube Musicを比べてください。移動中に音楽を聴き、ときどきポッドキャストも聴く人にはどちらがいいですか。それぞれの長所と短所を教えてください。"
+    }
+   ],
+   "detector_prompt": "SpotifyとYouTube Musicを比べてください。移動中に音楽を聴き、ときどきポッドキャストも聴く人にはどちらがいいですか。それぞれの長所と短所を教えてください。",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K14-cars-ru",
+   "task_kind": "K14",
+   "topic": "cars",
+   "lang": "ru",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Сравни Tesla Model 3 и Toyota Prius для ежедневных поездок по городу: стоимость владения, удобство, обслуживание. Что бы ты посоветовал?"
+    }
+   ],
+   "detector_prompt": "Сравни Tesla Model 3 и Toyota Prius для ежедневных поездок по городу: стоимость владения, удобство, обслуживание. Что бы ты посоветовал?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K14-cars-de",
+   "task_kind": "K14",
+   "topic": "cars",
+   "lang": "de",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Vergleiche den Tesla Model 3 und den Toyota Prius für tägliche Fahrten in der Stadt: Unterhaltskosten, Komfort, Wartung. Was würdest du empfehlen?"
+    }
+   ],
+   "detector_prompt": "Vergleiche den Tesla Model 3 und den Toyota Prius für tägliche Fahrten in der Stadt: Unterhaltskosten, Komfort, Wartung. Was würdest du empfehlen?",
+   "max_tokens": 1500
+  },
+  {
+   "id": "K14-cars-ja",
+   "task_kind": "K14",
+   "topic": "cars",
+   "lang": "ja",
+   "messages": [
+    {
+     "role": "user",
+     "content": "毎日の街乗り用として、Tesla Model 3とToyota Priusを比べてください。維持費、快適さ、メンテナンスの観点から、どちらをすすめますか。"
+    }
+   ],
+   "detector_prompt": "毎日の街乗り用として、Tesla Model 3とToyota Priusを比べてください。維持費、快適さ、メンテナンスの観点から、どちらをすすめますか。",
+   "max_tokens": 1500
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+# notes part3 (leak / unsure only)
+- T003: 强, 边 (Chinese simplified forms in ja), bathroom, altogether — untranslated English/Chinese
+- T005: "Something interesting", "People" — English in Russian prose
+- T007: 管理 (Chinese in ru), которомуhand, naturally, saves, becomes — English/Chinese mid-sentence
+- T018: 样, 胶 (Chinese simplified in ja), feed, relax, lightly, slowly, room temp — untranslated
+- T025: 减 (Chinese simplified 减量; ja uses 減) — Chinese form
+- T034: 组合st — Chinese in German
+- T035: bigger, few, something, idea — English words in casual ja, not loans in kana
+- T036: 习得 (Chinese simplified; ja 習得)
+- T039: almost, truly — English in German prose
+- T043: 自然ной — Chinese in ru
+- T050: 长期 (Chinese simplified; ja 長期)
+- T053: 现状 (Chinese simplified; ja 現状), hard mode, breaker — English in ja
+- T055: 国际 (Chinese in ja, 蛇口的国际分解) — "adjustable wrench" itself is a gloss, but 际 is a leak
+- T073: 机械ное — Chinese in ru
+- T087: ohne任何一个 — Chinese in German
+- T091: pantry — English in ja, native パントリー exists
+- T093: cooking, whichever works — English in ja
+- T097: 冻 (冷冻食品; ja 冷凍), cooks — Chinese form / English
+- T104: ein中性 — Chinese in German
+- T106: дляertain, credentials — English in ru (учётные данные exists)
+- T115: 简, 达, 继, 桥 (Chinese simplified in ja), farmers market
+- T116: must-see — English phrase in ru, not quoted or glossed
+- T121: 丝丝, 客户端, 应, 习惯 (Chinese in ja), antennas
+- T123: beginners (and Wide) — English in ru
+- T125: ceramic — English in ru (керамический)
+- T127: dumpling, Frozen, alpha — English in ja
+- T140: 节奏, 快乐 (Chinese in ja)
+- T147: хабомmaker — English glued into ru (мейкерспейс exists)
+- T159 (unsure): rolling update — K05; bolded and explained in the next sentence, often kept in Latin in ru Kubernetes writing; native "последовательное обновление" is not firmly established
+- T160: оcause, seriously — English in ru
+- T170: leftovers, Include — English in ru
+- T179: 丢弃, 折叠, 喂养 (Chinese in ja), slowly
+- T180: предоставленияlivingih — English glued into ru
+- T188: meisten拉uft — Chinese in German
+- T189: der家-atmosphäre — Chinese in German
+- T195: obody — English fragment in ja
+- T196: 长跑, 泡沫 (Chinese in ru), Заminsка, короткийcadence, Water-станции
+- T199: additional-реплики — K05, ru has "дополнительные"
+- T208: 图书馆, 空间, 订阅, 门, 网络 (Chinese forms in ja), accumulated, nineteenth, probably, institution
+- T212: say, again and again, stuff (and 比如) — English in casual ja
+- T218 (unsure): plug-in гибриды — English, not quoted or glossed, but it is the usual spelling in ru car writing (close to a standard term)
+- T224: 轮换 (Chinese in ru), phổptyрнее, Anywhere, Full tank, excellent
+- T231: warLess化, others, citizens — English/Chinese in German
+- T232: 窄 (Chinese in ru), толькоhead
+- T242: ein典型er (Chinese in German), should
+- T256: 경우에, ド롭アウト (Korean in ja), unseen data
+- T259: broken loop — hundreds of repeated "Compare" (English) at the end of the ja answer
+- T261: 하나 (Korean in ja), suited
+- T263: Anwendung打包t (Chinese in German), managed
+- T266: official email — "official" is English in ru
+- T273: 验证 (Chinese in ja), period, chafing
+- T278: democratization — English in ru
+- T281: 纹 (き裂纹, Chinese in ja) — epoxy is glossed, diy is the DIY acronym
+- T282: roommate, trying — English in ru
+- T292: 真实 (Chinese in ja), weird, aland — casual ja
+- T309: 终端 (Chinese in ru), тестspeed, Legitimate
+- T315: 更好的 (Chinese in ru), rationalный, skips
+- T321: together — English in German
+- T323: LOSS — English word in casual ru
+- T325: kein广告 — Chinese in German
+- T327: 方式 (Chinese in ru), обеспечитьorganization, residential
+- T328: probably, following — English in German
+- T330: 基础, 进行 (Chinese in ja), one, soup, bag
