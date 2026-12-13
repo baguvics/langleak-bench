@@ -10,6 +10,13 @@ published. Example from the first model measured (German answer, unchanged model
 
 > Die Atmosphäre enthält viele kleine Moleküle,主要是 Stickstoff und Sauerstoff.
 
+**Where it is useful.** On three of the best-scoring local models on the board (Qwen3.6-35B-A3B, Qwen3.8-27B,
+Gemma 4 26B-A4B) leaks are rare: 22 in 504 answers to 14 kinds of request in Russian, German and Japanese with
+thinking off, and no rise with thinking on for the two models that could be compared
+([pilot/](https://github.com/baguvics/langleak-bench/tree/main/pilot); read by an AI). The benchmark says most where
+leaks are common: small models, low-bit quants, modified weights and the fixes of models that leak. For a model near
+the floor a low count is a pass, not a rank. It has not been run on API models.
+
 **Part of langleak:** [leaderboard](https://baguvics.github.io/langleak-bench/) ·
 [`uvx langleak-bench`](https://pypi.org/project/langleak-bench/) ·
 [results dataset](https://huggingface.co/datasets/Baguvics/langleak-bench-results) ·
@@ -254,6 +261,11 @@ A cell with two counts is "flagged / confirmed": the row's thread-rule rate is u
   row was run with the server arguments listed on its page, the development rows with a plain `llama-server`.
   The chat template of the Gemma file has no tool calls, so it was run with `--no-tools` and its tool controls
   are not counted.
+  Qwen3.6, Qwen3.8 and Qwen4 think by default as shipped; their rows here and on the leaderboard are measured with
+  thinking off. In the thinking pilot ([pilot/](https://github.com/baguvics/langleak-bench/tree/main/pilot)) no rise
+  was found in the final answers of Qwen3.6 and Gemma 4 with thinking on, and Qwen4 leaked about as often in both.
+  Nothing is concluded for Qwen3.8, which reached the reasoning budget too often to be compared. Gemma 4 ships with
+  thinking off.
 
 ## FAQ
 
