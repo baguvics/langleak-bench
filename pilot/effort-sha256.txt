@@ -1,0 +1,4 @@
+Effort run: sha256 of the rule and the runner, committed after the probe and before the first benchmark answer (probe result in probe-result.md).
+
+ca7f094a9f6ca648aaf4d8bdd6a0280ad26694d0cdad78afa0dd9e18bac58a41  effort-rule.md
+df2cbeb9718169d6d6b36864dbd1f8bcff50d5bf7cfb9202a1ba6f02d413f177  run_effort.py
