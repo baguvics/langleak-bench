@@ -411,7 +411,8 @@ def wave_table(name, spec, root, bare=False):
         ctl = controls_cell(s) if s["controls"] or s["na"] else "\u2013"
         counted = collections.Counter(f.split(" (")[0] for f in s["fails"])
         failed = ", ".join(k + (f" \u00d7{n}" if n > 1 else "") for k, n in counted.items()) or "\u2013"
-        out.append(f"| {label} | {build} | {s['n']} | {cell(s['lvl1'])} | {span} | {cell(s['lvl2']) if have_list else '\u2013'} | "
+        words_cell = cell(s["lvl2"]) if have_list else "\u2013"   # no backslash inside an f-string expression (Python 3.9)
+        out.append(f"| {label} | {build} | {s['n']} | {cell(s['lvl1'])} | {span} | {words_cell} | "
                    f"{cell(s['bad'])} | {1000 * s['items2'] / max(1, s['words']):.2f} | {broken} | "
                    f"{flagged} of {s['n'] - broken} | {s['cut']} ({100 * s['cut'] / max(1, s['n']):.1f}%) | {ctl} | {failed} |")
     if "read" in notes:
