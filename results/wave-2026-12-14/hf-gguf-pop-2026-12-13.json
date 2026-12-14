@@ -1,0 +1,9662 @@
+[
+{
+"id": "unsloth/Qwen4-35B-A3B-GGUF",
+"dl": 28462711,
+"likes": 3676,
+"created": "2026-12-03",
+"trend": 1078,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "audio-cpp/audio.cpp-gguf",
+"dl": 11136937,
+"likes": 367,
+"created": "2026-07-14",
+"trend": 20,
+"pipe": "text-to-speech",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+"dl": 10046735,
+"likes": 3380,
+"created": "2026-12-04",
+"trend": 1036,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3.8-27B-GGUF",
+"dl": 9404628,
+"likes": 6221,
+"created": "2026-08-13",
+"trend": 36,
+"pipe": null,
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+"dl": 8224451,
+"likes": 1268,
+"created": "2026-09-07",
+"trend": 26,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/Inkling-2-Mini-GGUF",
+"dl": 8120507,
+"likes": 2296,
+"created": "2026-11-20",
+"trend": 66,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3.8-Flash-Next-GGUF",
+"dl": 7749239,
+"likes": 1871,
+"created": "2026-08-26",
+"trend": 22,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF",
+"dl": 6723739,
+"likes": 569,
+"created": "2026-12-04",
+"trend": 79.8,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/gemma-4-26B-A4B-it-GGUF",
+"dl": 5944018,
+"likes": 1402,
+"created": "2026-04-01",
+"trend": 27,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+"dl": 5609525,
+"likes": 1065,
+"created": "2026-12-04",
+"trend": 266,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+"dl": 5107407,
+"likes": 2852,
+"created": "2026-08-16",
+"trend": 39.5,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ornith-ai/Ornith-1.5-9B-GGUF",
+"dl": 4912778,
+"likes": 3425,
+"created": "2026-08-19",
+"trend": 19,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+"dl": 4503840,
+"likes": 1372,
+"created": "2026-11-20",
+"trend": 29.4,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+"dl": 4099129,
+"likes": 2008,
+"created": "2026-12-05",
+"trend": 1188,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ornith-ai/Ornith-1.5-35B-A3B-GGUF",
+"dl": 3929357,
+"likes": 2114,
+"created": "2026-08-18",
+"trend": 12,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "synthetic0x/Qwen4-35B-A3B-Heretic-GGUF",
+"dl": 3865511,
+"likes": 338,
+"created": "2026-12-04",
+"trend": 41.3,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "handy-computer/Qwen3-ASR-1.7B-gguf",
+"dl": 3848218,
+"likes": 16,
+"created": "2026-04-20",
+"trend": 1,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/MiniMax-H3-GGUF",
+"dl": 3772184,
+"likes": 461,
+"created": "2026-08-07",
+"trend": 11,
+"pipe": "image-text-to-video",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "handy-computer/parakeet-ultra-gguf",
+"dl": 3601639,
+"likes": 22,
+"created": "2026-10-05",
+"trend": 0,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads"
+]
+},
+{
+"id": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+"dl": 3572570,
+"likes": 1095,
+"created": "2026-10-02",
+"trend": 18.2,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "agentionai/Qwen3.8-Flash-Next-Gyro-GGUF",
+"dl": 3420771,
+"likes": 292,
+"created": "2026-09-30",
+"trend": 8,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
+"dl": 3343689,
+"likes": 1080,
+"created": "2026-05-11",
+"trend": 6,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "Qwen/Qwen3-VL-8B-Instruct-GGUF",
+"dl": 3070127,
+"likes": 235,
+"created": "2025-10-31",
+"trend": 3,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+"dl": 3056171,
+"likes": 1015,
+"created": "2026-08-14",
+"trend": 13.299999999999999,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3.5-9B-GGUF",
+"dl": 2968704,
+"likes": 1186,
+"created": "2026-02-28",
+"trend": 19,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+"dl": 2775550,
+"likes": 309,
+"created": "2026-09-24",
+"trend": 5,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "byteshape/Qwen3.8-27B-GGUF",
+"dl": 2696168,
+"likes": 220,
+"created": "2026-08-18",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "turintech/gemma-4-E2B-it-Artemis-GGUF",
+"dl": 2561927,
+"likes": 24,
+"created": "2026-10-12",
+"trend": 2,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+"dl": 2550359,
+"likes": 119,
+"created": "2026-06-05",
+"trend": 3,
+"pipe": "text-to-speech",
+"in": [
+"downloads"
+]
+},
+{
+"id": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+"dl": 2549857,
+"likes": 249,
+"created": "2026-09-23",
+"trend": 7,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen-Image-2.1-Turbo-GGUF",
+"dl": 2539631,
+"likes": 133,
+"created": "2026-10-10",
+"trend": 12,
+"pipe": "text-to-image",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "turintech/Nemotron-3.5-Bolt-E4B-Artemis-GGUF",
+"dl": 2458550,
+"likes": 15,
+"created": "2026-10-28",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+"dl": 2450220,
+"likes": 71,
+"created": "2026-09-23",
+"trend": 2,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "peasantsmith/GLM-5.3-Flash-Maya-GGUF",
+"dl": 2388231,
+"likes": 148,
+"created": "2026-10-07",
+"trend": 6,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "cdiamond/Qwen3.8-27B-iMatrix-NVFP4-MTP-GGUF",
+"dl": 2311252,
+"likes": 41,
+"created": "2026-08-17",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+"dl": 2276973,
+"likes": 3780,
+"created": "2026-09-01",
+"trend": 39.199999999999996,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "mradermacher/Ornith-1.5-9B-uncensored-GGUF",
+"dl": 2251671,
+"likes": 309,
+"created": "2026-08-20",
+"trend": 10.5,
+"pipe": null,
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3.6-35B-A3B-GGUF",
+"dl": 2242016,
+"likes": 1874,
+"created": "2026-04-16",
+"trend": 5,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP",
+"dl": 2214813,
+"likes": 357,
+"created": "2026-08-24",
+"trend": 4,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/gemma-4-12b-it-GGUF",
+"dl": 2187087,
+"likes": 1008,
+"created": "2026-05-29",
+"trend": 8,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "handy-computer/parakeet-unified-en-0.6b-gguf",
+"dl": 2113542,
+"likes": 16,
+"created": "2026-05-10",
+"trend": 0,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads"
+]
+},
+{
+"id": "bartowski/TheDrummer_Artemis-31B-v1.2-GGUF",
+"dl": 2012628,
+"likes": 44,
+"created": "2026-09-25",
+"trend": 3,
+"pipe": "any-to-any",
+"in": [
+"downloads"
+]
+},
+{
+"id": "city96/umt5-xxl-encoder-gguf",
+"dl": 2007913,
+"likes": 199,
+"created": "2025-03-04",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "turintech/gemma-4-E4B-it-Artemis-GGUF",
+"dl": 1988900,
+"likes": 23,
+"created": "2026-10-12",
+"trend": 4,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+"dl": 1944581,
+"likes": 548,
+"created": "2026-09-24",
+"trend": 6,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+"dl": 1923861,
+"likes": 658,
+"created": "2026-10-23",
+"trend": 14,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "JonathanColetti/Qwen3.8-27B-Uncensored-GGUF",
+"dl": 1913613,
+"likes": 2115,
+"created": "2026-08-14",
+"trend": 8.399999999999999,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+"dl": 1868115,
+"likes": 1964,
+"created": "2026-07-19",
+"trend": 13.5,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "migtissera/Tess-4.5-27B-GGUF",
+"dl": 1859203,
+"likes": 77,
+"created": "2026-10-18",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "DeepBeepMeep/MiniMax-H3",
+"dl": 1844889,
+"likes": 97,
+"created": "2026-08-02",
+"trend": 2,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "mixedbread-ai/mxbai-embed-large-v1",
+"dl": 1819142,
+"likes": 835,
+"created": "2024-03-07",
+"trend": 1,
+"pipe": "feature-extraction",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "ornith-ai/Ornith-1.0-9B-GGUF",
+"dl": 1799508,
+"likes": 683,
+"created": "2026-06-25",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "strata-engine/Qwen4-35B-A3B-Strata",
+"dl": 1772063,
+"likes": 938,
+"created": "2026-12-04",
+"trend": 245,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "Serveurperso/Qwen3-TTS-GGUF",
+"dl": 1771870,
+"likes": 80,
+"created": "2026-05-11",
+"trend": 1,
+"pipe": "text-to-speech",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/Qwen3.5-4B-GGUF",
+"dl": 1725411,
+"likes": 651,
+"created": "2026-03-02",
+"trend": 16,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF",
+"dl": 1712788,
+"likes": 251,
+"created": "2026-08-14",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "turintech/Qwen3.5-4B-Artemis-GGUF",
+"dl": 1700479,
+"likes": 15,
+"created": "2026-10-14",
+"trend": 2,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "turintech/Qwen3.5-9B-Artemis-GGUF",
+"dl": 1673778,
+"likes": 11,
+"created": "2026-10-15",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+"dl": 1593743,
+"likes": 1659,
+"created": "2026-11-24",
+"trend": 82,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive",
+"dl": 1585129,
+"likes": 4240,
+"created": "2026-04-17",
+"trend": 25.2,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ggml-org/Qwen4-35B-A3B-GGUF",
+"dl": 1577833,
+"likes": 141,
+"created": "2026-12-04",
+"trend": 29,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "OsaurusAI/Diplodocus-preview-GGUF",
+"dl": 1576078,
+"likes": 3,
+"created": "2026-10-15",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF",
+"dl": 1543812,
+"likes": 208,
+"created": "2026-09-21",
+"trend": 3,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF",
+"dl": 1502815,
+"likes": 39,
+"created": "2026-09-29",
+"trend": 1.4,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+"dl": 1498129,
+"likes": 98,
+"created": "2026-10-09",
+"trend": 2.0999999999999996,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2-GGUF",
+"dl": 1455360,
+"likes": 370,
+"created": "2026-10-11",
+"trend": 9.799999999999999,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+"dl": 1452155,
+"likes": 234,
+"created": "2025-08-06",
+"trend": 3,
+"pipe": null,
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+"dl": 1447830,
+"likes": 533,
+"created": "2026-12-04",
+"trend": 98,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "lmstudio-community/Qwen4-35B-A3B-GGUF",
+"dl": 1422047,
+"likes": 28,
+"created": "2026-12-04",
+"trend": 8,
+"pipe": null,
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "DeepBeepMeep/Wan2.1",
+"dl": 1402249,
+"likes": 69,
+"created": "2025-02-28",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "tencent/Hy-MT2-7B-GGUF",
+"dl": 1391069,
+"likes": 104,
+"created": "2026-05-20",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF",
+"dl": 1379468,
+"likes": 391,
+"created": "2026-11-12",
+"trend": 31.499999999999996,
+"pipe": null,
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "QuantStack/Wan2.2-I2V-A14B-GGUF",
+"dl": 1371105,
+"likes": 485,
+"created": "2025-07-28",
+"trend": 3,
+"pipe": "image-to-video",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+"dl": 1351394,
+"likes": 1651,
+"created": "2026-11-03",
+"trend": 117,
+"pipe": "text-to-image",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF",
+"dl": 1348252,
+"likes": 44,
+"created": "2026-09-16",
+"trend": 1,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+"dl": 1322264,
+"likes": 1228,
+"created": "2025-07-31",
+"trend": 8,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+"dl": 1313252,
+"likes": 2612,
+"created": "2026-08-28",
+"trend": 11,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen-Image-2.1-GGUF",
+"dl": 1310670,
+"likes": 493,
+"created": "2026-09-21",
+"trend": 6,
+"pipe": "text-to-image",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "Serveurperso/YuE2-GGUF",
+"dl": 1299633,
+"likes": 26,
+"created": "2026-09-12",
+"trend": 2,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+"dl": 1292751,
+"likes": 2481,
+"created": "2026-08-17",
+"trend": 14.7,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "mradermacher/Qwen3.5-9B-Kimi-k3-Distilled-GGUF",
+"dl": 1288196,
+"likes": 27,
+"created": "2026-09-16",
+"trend": 2,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/Ornith-1.5-122B-GGUF",
+"dl": 1264228,
+"likes": 119,
+"created": "2026-10-20",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "handy-computer/whisper-large-v3-gguf",
+"dl": 1251355,
+"likes": 3,
+"created": "2026-04-27",
+"trend": 0,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads"
+]
+},
+{
+"id": "ggml-org/Inkling-2-Mini-GGUF",
+"dl": 1241996,
+"likes": 97,
+"created": "2026-11-20",
+"trend": 6,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "Hearthscale/MiniMax-H3-Image-GGUF",
+"dl": 1237227,
+"likes": 29,
+"created": "2026-11-10",
+"trend": 0,
+"pipe": "text-to-image",
+"in": [
+"downloads"
+]
+},
+{
+"id": "google/gemma-4-12B-it-qat-q4_0-gguf",
+"dl": 1236078,
+"likes": 462,
+"created": "2026-06-05",
+"trend": 14,
+"pipe": "any-to-any",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ggml-org/Qwen3.8-27B-GGUF",
+"dl": 1235500,
+"likes": 162,
+"created": "2026-08-14",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF",
+"dl": 1186871,
+"likes": 71,
+"created": "2026-10-13",
+"trend": 2,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "DavidAU/Qwen3.8-27B-Turbo-Brilliance-50X-Reasoning-Instruct-NEO-MAX-MTP-GGUF",
+"dl": 1185240,
+"likes": 322,
+"created": "2026-09-29",
+"trend": 3,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "handy-computer/cohere-transcribe-2.0-gguf",
+"dl": 1184437,
+"likes": 18,
+"created": "2026-11-29",
+"trend": 18,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+"dl": 1164202,
+"likes": 3008,
+"created": "2026-09-16",
+"trend": 5,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP",
+"dl": 1163895,
+"likes": 446,
+"created": "2026-08-31",
+"trend": 7,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ttindall/Qwen3.8-27B-Defiance-Uncensored-MTP-GGUF",
+"dl": 1163690,
+"likes": 226,
+"created": "2026-10-17",
+"trend": 1.4,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "turintech/Qwen3.5-2B-Artemis-GGUF",
+"dl": 1162011,
+"likes": 15,
+"created": "2026-10-15",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "ornith-ai/Ornith-1.5-397B-GGUF",
+"dl": 1158632,
+"likes": 243,
+"created": "2026-08-18",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "unsloth/Z-Image-Turbo-GGUF",
+"dl": 1136317,
+"likes": 305,
+"created": "2025-12-21",
+"trend": 4,
+"pipe": "text-to-image",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/gemma-4-E2B-it-GGUF",
+"dl": 1123177,
+"likes": 384,
+"created": "2026-04-01",
+"trend": 4,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "agentionai/Qwen3.8-Flash-Next-Gyro-abliterated-Huihui-GGUF",
+"dl": 1117673,
+"likes": 110,
+"created": "2026-10-01",
+"trend": 4.8999999999999995,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+"dl": 1107475,
+"likes": 230,
+"created": "2024-09-17",
+"trend": 4,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "peculiar-ragdoll/Sharp-Spark-X2.5-4B-GGUF",
+"dl": 1105576,
+"likes": 152,
+"created": "2026-09-03",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "bottlecapai/ThinkingCap-Qwen3.8-27B-GGUF",
+"dl": 1104206,
+"likes": 108,
+"created": "2026-09-23",
+"trend": 2,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "ornith-ai/Ornith-1.0-35B-GGUF",
+"dl": 1095888,
+"likes": 1054,
+"created": "2026-06-25",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "mradermacher/Simplicio-27B-GGUF",
+"dl": 1094445,
+"likes": 5,
+"created": "2026-10-06",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "turintech/Qwen3.5-0.8B-Artemis-GGUF",
+"dl": 1085847,
+"likes": 27,
+"created": "2026-10-15",
+"trend": 3,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+"dl": 1083895,
+"likes": 583,
+"created": "2026-10-04",
+"trend": 1.4,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+"dl": 1080749,
+"likes": 655,
+"created": "2026-09-26",
+"trend": 9,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "Jackrong/Qwopus3.8-27B-Flash-V2-GGUF",
+"dl": 1074927,
+"likes": 80,
+"created": "2026-09-19",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "Qwen/Qwen3-4B-GGUF",
+"dl": 1048782,
+"likes": 236,
+"created": "2025-05-05",
+"trend": 4,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "agentionai/Qwen3.8-27B-AP-GGUF",
+"dl": 1044758,
+"likes": 103,
+"created": "2026-09-22",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "bartowski/OpenUncensored_Qwen4-35B-A3B-Uncensored-GGUF",
+"dl": 1043143,
+"likes": 41,
+"created": "2026-12-04",
+"trend": 13.299999999999999,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "XHToken/Spark-X2.6-4B-GGUF",
+"dl": 1042962,
+"likes": 341,
+"created": "2026-10-19",
+"trend": 14,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+"dl": 1042437,
+"likes": 442,
+"created": "2026-12-05",
+"trend": 150.5,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "mradermacher/Cyber-Ornith-1.5-9B-OBLITERATED-i1-GGUF",
+"dl": 1035511,
+"likes": 89,
+"created": "2026-09-25",
+"trend": 6,
+"pipe": null,
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "rippertnt/HyperCLOVAX-SEED-Text-Instruct-1.5B-Q4_K_M-GGUF",
+"dl": 1032224,
+"likes": 6,
+"created": "2025-04-24",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "CompendiumLabs/bge-large-en-v1.5-gguf",
+"dl": 1029562,
+"likes": 10,
+"created": "2024-02-17",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/Qwen-Image-Edit-2511-GGUF",
+"dl": 1004907,
+"likes": 665,
+"created": "2025-12-20",
+"trend": 3,
+"pipe": "image-to-image",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "AtomicChat/Qwen3.8-Flash-Next-GGUF",
+"dl": 990859,
+"likes": 206,
+"created": "2026-08-26",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "DavidAU/Qwen3.8-27B-Jumbo-Fusion-IQ-747-900-Turbo-Brilliance-50X-Reasoning-Instruct-NEO-MAX-MTP-GGUF",
+"dl": 981977,
+"likes": 61,
+"created": "2026-10-18",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "CompendiumLabs/bge-small-en-v1.5-gguf",
+"dl": 979001,
+"likes": 8,
+"created": "2024-02-17",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "huihui-ai/Huihui-DeepSeek-V4-Flash-abliterated-ds4-GGUF",
+"dl": 955943,
+"likes": 185,
+"created": "2026-05-26",
+"trend": 4.8999999999999995,
+"pipe": null,
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "drbaph/Higgs-Audio-v3-Studio",
+"dl": 947281,
+"likes": 10,
+"created": "2026-07-02",
+"trend": 1,
+"pipe": "text-to-speech",
+"in": [
+"downloads"
+]
+},
+{
+"id": "Qwen/Qwen3-8B-GGUF",
+"dl": 946405,
+"likes": 436,
+"created": "2025-05-03",
+"trend": 7,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "CompendiumLabs/bge-base-en-v1.5-gguf",
+"dl": 946029,
+"likes": 20,
+"created": "2024-02-17",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "handy-computer/parakeet-tdt-0.6b-v3-gguf",
+"dl": 944727,
+"likes": 12,
+"created": "2026-04-15",
+"trend": 0,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads"
+]
+},
+{
+"id": "Maximilian228/Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata",
+"dl": 938496,
+"likes": 76,
+"created": "2026-10-09",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "Serveurperso/ACE-Step-1.5-GGUF",
+"dl": 938015,
+"likes": 113,
+"created": "2026-02-20",
+"trend": 1,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/gemma-4-E4B-it-GGUF",
+"dl": 931880,
+"likes": 719,
+"created": "2026-04-01",
+"trend": 5,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "Serveurperso/OmniVoice-GGUF",
+"dl": 924841,
+"likes": 95,
+"created": "2026-04-27",
+"trend": 1,
+"pipe": "text-to-speech",
+"in": [
+"downloads"
+]
+},
+{
+"id": "mradermacher/AdaVaR-3B-GGUF",
+"dl": 909748,
+"likes": 3,
+"created": "2025-10-18",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/GLM-5.3-Flash-GGUF",
+"dl": 882092,
+"likes": 552,
+"created": "2026-08-26",
+"trend": 8,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "google/gemma-4-E4B-it-qat-q4_0-gguf",
+"dl": 872635,
+"likes": 204,
+"created": "2026-05-01",
+"trend": 1,
+"pipe": "any-to-any",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+"dl": 863786,
+"likes": 442,
+"created": "2026-12-07",
+"trend": 261,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "VideoRebirthAI/hyperflow-h3-flash",
+"dl": 849647,
+"likes": 341,
+"created": "2026-11-04",
+"trend": 10,
+"pipe": "image-text-to-video",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3.5-2B-GGUF",
+"dl": 839635,
+"likes": 196,
+"created": "2026-02-28",
+"trend": 5,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-GGUF",
+"dl": 831933,
+"likes": 61,
+"created": "2026-10-12",
+"trend": 0.7,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "Abiray/MiniMax-H3-Pruned-GGUF",
+"dl": 831031,
+"likes": 92,
+"created": "2026-08-07",
+"trend": 0,
+"pipe": "image-text-to-video",
+"in": [
+"downloads"
+]
+},
+{
+"id": "openbmb/MiniCPM5-2B-GGUF",
+"dl": 821043,
+"likes": 403,
+"created": "2026-09-05",
+"trend": 11,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced",
+"dl": 816834,
+"likes": 664,
+"created": "2026-06-22",
+"trend": 11.2,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/LFM2.5-24B-A2B-GGUF",
+"dl": 805247,
+"likes": 135,
+"created": "2026-10-13",
+"trend": 2,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "Maximilian228/Qwen3.8-Flash-Next-NVIDIA-NVFP4-Strata",
+"dl": 794182,
+"likes": 14,
+"created": "2026-10-09",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "handy-computer/whisper-large-v3-turbo-gguf",
+"dl": 780732,
+"likes": 9,
+"created": "2026-04-27",
+"trend": 1,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads"
+]
+},
+{
+"id": "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF",
+"dl": 772576,
+"likes": 158,
+"created": "2026-12-04",
+"trend": 80.5,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+"dl": 765282,
+"likes": 171,
+"created": "2024-09-17",
+"trend": 3,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/gemma-4-31B-it-GGUF",
+"dl": 757867,
+"likes": 704,
+"created": "2026-04-01",
+"trend": 4,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "DeepBeepMeep/LTX-2",
+"dl": 757213,
+"likes": 32,
+"created": "2026-01-06",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "lmstudio-community/Qwen3.8-27B-GGUF",
+"dl": 756645,
+"likes": 102,
+"created": "2026-08-14",
+"trend": 2,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "OBLITERATUS/Qwen3.8-27B-OBLITERATED",
+"dl": 750410,
+"likes": 1808,
+"created": "2026-08-19",
+"trend": 11.899999999999999,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+"dl": 745366,
+"likes": 301,
+"created": "2026-12-09",
+"trend": 146.29999999999998,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "soyaakinohara/Spark-X2.5-4B-Heretic-jp-gguf",
+"dl": 743367,
+"likes": 23,
+"created": "2026-09-04",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+"dl": 742170,
+"likes": 456,
+"created": "2026-10-17",
+"trend": 14,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "SC117/Qwen4-35B-A3B-abliterated-Strata",
+"dl": 736683,
+"likes": 623,
+"created": "2026-12-04",
+"trend": 109.89999999999999,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "Jmica/Drama-3-GGUF",
+"dl": 728519,
+"likes": 55,
+"created": "2026-10-13",
+"trend": 3,
+"pipe": "text-to-speech",
+"in": [
+"downloads"
+]
+},
+{
+"id": "Qwen/Qwen3-VL-4B-Instruct-GGUF",
+"dl": 726136,
+"likes": 91,
+"created": "2025-10-31",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "empero-ai/Qwen3.8-35B-A3B-Distill-GGUF",
+"dl": 720251,
+"likes": 293,
+"created": "2026-09-16",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive",
+"dl": 718749,
+"likes": 2704,
+"created": "2026-03-04",
+"trend": 25.2,
+"pipe": null,
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "philbert440/Qwen3.8-27B-Uncensored-Cyber-GGUF",
+"dl": 718602,
+"likes": 90,
+"created": "2026-08-17",
+"trend": 2.0999999999999996,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "empero-ai/Qwen3.8-4B-Distill-GGUF",
+"dl": 708756,
+"likes": 220,
+"created": "2026-08-15",
+"trend": 3,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "ornith-ai/Ornith-1.5-122B-GGUF",
+"dl": 707587,
+"likes": 234,
+"created": "2026-10-20",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF",
+"dl": 702995,
+"likes": 29,
+"created": "2026-08-30",
+"trend": 6.3,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+"dl": 699438,
+"likes": 280,
+"created": "2025-07-28",
+"trend": 10,
+"pipe": "text-to-video",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "AtomicChat/Qwen4-35B-A3B-GGUF",
+"dl": 695978,
+"likes": 172,
+"created": "2026-12-04",
+"trend": 43,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "InternScience/Sage-A1.5-Q8_0-GGUF",
+"dl": 689711,
+"likes": 17,
+"created": "2026-10-21",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "prism-ml/Ternary-Bonsai-2-4B-gguf",
+"dl": 681076,
+"likes": 57,
+"created": "2026-09-23",
+"trend": 3,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/gemma-4-E2B-it-qat-mobile-GGUF",
+"dl": 680999,
+"likes": 50,
+"created": "2026-06-05",
+"trend": 0,
+"pipe": "any-to-any",
+"in": [
+"downloads"
+]
+},
+{
+"id": "Kujirachan/Underdog-Saluki-27B-1.0-MTP-Abliterated-GGUF",
+"dl": 673310,
+"likes": 70,
+"created": "2026-10-09",
+"trend": 0.7,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/MiniMax-H3-Image-GGUF",
+"dl": 670188,
+"likes": 69,
+"created": "2026-11-12",
+"trend": 9,
+"pipe": "text-to-image",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "unsloth/Qwen3.5-0.8B-GGUF",
+"dl": 669042,
+"likes": 260,
+"created": "2026-03-01",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "ggml-org/gpt-oss-20b-GGUF",
+"dl": 659298,
+"likes": 212,
+"created": "2025-08-02",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "lmstudio-community/Qwen3.5-9B-GGUF",
+"dl": 654148,
+"likes": 92,
+"created": "2026-03-02",
+"trend": 3,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+"dl": 641782,
+"likes": 256,
+"created": "2026-10-23",
+"trend": 7,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF",
+"dl": 641608,
+"likes": 175,
+"created": "2026-05-19",
+"trend": 5.6,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "InternScience/Sage-A1.5-Q4_K_M-GGUF",
+"dl": 633809,
+"likes": 89,
+"created": "2026-10-21",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "ggml-org/gemma-3-1b-it-GGUF",
+"dl": 632869,
+"likes": 69,
+"created": "2025-03-12",
+"trend": 1,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/LTX-2.5-GGUF",
+"dl": 626426,
+"likes": 76,
+"created": "2026-10-13",
+"trend": 6,
+"pipe": "image-to-video",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "handy-computer/Qwen3-ASR-0.6B-gguf",
+"dl": 619588,
+"likes": 4,
+"created": "2026-04-20",
+"trend": 0,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads"
+]
+},
+{
+"id": "bartowski/Qwen4-35B-A3B-GGUF",
+"dl": 618560,
+"likes": 92,
+"created": "2026-12-04",
+"trend": 16,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "audio-cpp/MiniMax-Music3-GGUF",
+"dl": 618224,
+"likes": 56,
+"created": "2026-08-14",
+"trend": 1,
+"pipe": "text-to-audio",
+"in": [
+"downloads"
+]
+},
+{
+"id": "handy-computer/canary-1b-v2-gguf",
+"dl": 618077,
+"likes": 3,
+"created": "2026-05-08",
+"trend": 0,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads"
+]
+},
+{
+"id": "empero-ai/Qwen3.8-2B-Distill-GGUF",
+"dl": 609775,
+"likes": 188,
+"created": "2026-08-15",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF",
+"dl": 609094,
+"likes": 6,
+"created": "2026-01-06",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive",
+"dl": 602943,
+"likes": 1713,
+"created": "2026-04-02",
+"trend": 15.399999999999999,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/flux-3-image-klein-GGUF",
+"dl": 601822,
+"likes": 71,
+"created": "2026-10-16",
+"trend": 8,
+"pipe": "image-to-image",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "empero-ai/Qwen3.8-9B-Distill-GGUF",
+"dl": 601568,
+"likes": 375,
+"created": "2026-08-15",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "lmstudio-community/gemma-4-E4B-it-GGUF",
+"dl": 596288,
+"likes": 78,
+"created": "2026-04-01",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF",
+"dl": 588953,
+"likes": 415,
+"created": "2026-11-12",
+"trend": 130.9,
+"pipe": null,
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ccore/Qwen3.5-4B-3D-Coder",
+"dl": 586944,
+"likes": 1069,
+"created": "2026-10-25",
+"trend": 8,
+"pipe": null,
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3-1.7B-GGUF",
+"dl": 584523,
+"likes": 92,
+"created": "2025-04-28",
+"trend": 3,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/Ornith-1.0-9B-GGUF",
+"dl": 578741,
+"likes": 66,
+"created": "2026-07-17",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "lmstudio-community/Inkling-2-Mini-GGUF",
+"dl": 577844,
+"likes": 15,
+"created": "2026-11-20",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "ggml-org/gpt-oss-120b-GGUF",
+"dl": 574262,
+"likes": 87,
+"created": "2025-08-02",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "mradermacher/B1-9B-GGUF",
+"dl": 573978,
+"likes": 0,
+"created": "2026-09-06",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/Qwen3-4B-GGUF",
+"dl": 571879,
+"likes": 261,
+"created": "2025-04-28",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "mudler/Ornith-1.5-35B-A3B-APEX-MTP-GGUF",
+"dl": 571151,
+"likes": 106,
+"created": "2026-08-19",
+"trend": 1,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF",
+"dl": 569790,
+"likes": 692,
+"created": "2024-09-18",
+"trend": 3,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen-Image-2512-GGUF",
+"dl": 568022,
+"likes": 422,
+"created": "2025-12-30",
+"trend": 0,
+"pipe": "text-to-image",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "ampixa/sanoTTS",
+"dl": 562457,
+"likes": 93,
+"created": "2026-07-13",
+"trend": 0,
+"pipe": "text-to-speech",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/gpt-oss-20b-GGUF",
+"dl": 554366,
+"likes": 943,
+"created": "2025-08-05",
+"trend": 6,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ggml-org/models-moved",
+"dl": 550614,
+"likes": 14,
+"created": "2023-12-18",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "ibm-granite/granite-4.1-30b-fp8",
+"dl": 550547,
+"likes": 7,
+"created": "2026-04-20",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "nvidia/parakeet-tdt-0.6b-v3",
+"dl": 547810,
+"likes": 1333,
+"created": "2025-08-04",
+"trend": 15,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "nokeepai/Inkling-2-Mini-Unbound-GGUF",
+"dl": 546369,
+"likes": 232,
+"created": "2026-11-21",
+"trend": 6.3,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "peasantsmith/Hy4-Flash-Maya-GGUF",
+"dl": 540994,
+"likes": 63,
+"created": "2026-11-18",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "sergiogmn/Inkling-2-Mini-Cyber-GGUF",
+"dl": 540051,
+"likes": 159,
+"created": "2026-11-26",
+"trend": 14,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "jialinyyzz/humanizer",
+"dl": 539049,
+"likes": 1682,
+"created": "2026-09-11",
+"trend": 8,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "abenzerps/Apodex-1.1-mini-GGUF",
+"dl": 528877,
+"likes": 21,
+"created": "2026-08-24",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/medgemma-2-26B-A4B-it-GGUF",
+"dl": 527924,
+"likes": 157,
+"created": "2026-12-02",
+"trend": 23,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "unsloth/FLUX.2-klein-4B-GGUF",
+"dl": 522261,
+"likes": 252,
+"created": "2026-01-15",
+"trend": 0,
+"pipe": "image-to-image",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "AtomicChat/Qwen4-35B-A3B-Pi-LoRA",
+"dl": 521516,
+"likes": 61,
+"created": "2026-12-06",
+"trend": 53,
+"pipe": "reinforcement-learning",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "LiquidAI/LFM2.5-Audio-1.5B-JP-GGUF",
+"dl": 513446,
+"likes": 39,
+"created": "2026-05-27",
+"trend": 0,
+"pipe": "audio-to-audio",
+"in": [
+"downloads"
+]
+},
+{
+"id": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+"dl": 512567,
+"likes": 945,
+"created": "2026-10-09",
+"trend": 17.5,
+"pipe": "text-to-image",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP",
+"dl": 512552,
+"likes": 419,
+"created": "2026-06-24",
+"trend": 8.399999999999999,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "farbodtavakkoli/OTel-2.0-Decision-26B-A4B-4bit",
+"dl": 511246,
+"likes": 10,
+"created": "2026-10-06",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "SyndicateLabs/GLM-5.3-Flash-CYBERSECURITY-GGUF",
+"dl": 505318,
+"likes": 58,
+"created": "2026-09-13",
+"trend": 4.8999999999999995,
+"pipe": null,
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF",
+"dl": 505073,
+"likes": 145,
+"created": "2026-03-10",
+"trend": 9.1,
+"pipe": null,
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+"dl": 502889,
+"likes": 241,
+"created": "2024-09-17",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "unsloth/LTX-2.3-GGUF",
+"dl": 498464,
+"likes": 602,
+"created": "2026-03-05",
+"trend": 3,
+"pipe": "image-to-video",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "unsloth/FLUX.2-klein-9B-GGUF",
+"dl": 496696,
+"likes": 391,
+"created": "2026-01-15",
+"trend": 1,
+"pipe": "image-to-image",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+"dl": 494490,
+"likes": 41,
+"created": "2026-08-11",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "antirez/deepseek-v4-gguf",
+"dl": 488756,
+"likes": 479,
+"created": "2026-04-26",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "tracinginsights/tif1-lfm3-runs",
+"dl": 488451,
+"likes": 0,
+"created": "2026-11-05",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "handy-computer/cohere-transcribe-03-2026-gguf",
+"dl": 487274,
+"likes": 4,
+"created": "2026-04-15",
+"trend": 0,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads"
+]
+},
+{
+"id": "handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf",
+"dl": 471828,
+"likes": 24,
+"created": "2026-06-07",
+"trend": 0,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads"
+]
+},
+{
+"id": "ukisai/Swift-Qwen3.8-27B-GGUF",
+"dl": 467558,
+"likes": 451,
+"created": "2026-09-11",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "LoyalAI/Underdog-Saluki-27B-1.0",
+"dl": 466941,
+"likes": 689,
+"created": "2026-10-08",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+"dl": 461943,
+"likes": 443,
+"created": "2024-07-23",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3.5-35B-A3B-GGUF",
+"dl": 460666,
+"likes": 877,
+"created": "2026-02-24",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "DavidAU/Qwen3.8-Flash-Next-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-GGUF",
+"dl": 458321,
+"likes": 50,
+"created": "2026-10-13",
+"trend": 2,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/Qwen3.5-27B-GGUF",
+"dl": 455458,
+"likes": 509,
+"created": "2026-02-24",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "cyjin-yl/Qwen3.8-27B-Uncensored-Cyber-agentic-imatrix-GGUF",
+"dl": 449123,
+"likes": 273,
+"created": "2026-08-19",
+"trend": 2.0999999999999996,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "gradium/phonon-31m-en",
+"dl": 443685,
+"likes": 209,
+"created": "2026-10-19",
+"trend": 15,
+"pipe": "text-to-speech",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/MOSS-Image-SFT-GGUF",
+"dl": 440166,
+"likes": 48,
+"created": "2026-10-22",
+"trend": 3,
+"pipe": "text-to-image",
+"in": [
+"downloads"
+]
+},
+{
+"id": "bartowski/thomsonreuters_Thomson-1.0-Small-GGUF",
+"dl": 438565,
+"likes": 21,
+"created": "2026-08-26",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "tencent/Hy-MT2-1.8B-GGUF",
+"dl": 436355,
+"likes": 266,
+"created": "2026-05-20",
+"trend": 2,
+"pipe": null,
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "ggml-org/gemma-4-E2B-it-GGUF",
+"dl": 436335,
+"likes": 102,
+"created": "2026-04-01",
+"trend": 2,
+"pipe": "any-to-any",
+"in": [
+"downloads"
+]
+},
+{
+"id": "LiquidAI/LFM2.5-Audio-1.5B-GGUF",
+"dl": 434341,
+"likes": 131,
+"created": "2026-01-06",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+"dl": 433251,
+"likes": 1177,
+"created": "2026-11-26",
+"trend": 49,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "Qwen/Qwen3-VL-2B-Instruct-GGUF",
+"dl": 433250,
+"likes": 66,
+"created": "2025-10-31",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+"dl": 428154,
+"likes": 1588,
+"created": "2026-12-04",
+"trend": 217.7,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "Qwen/Qwen3-14B-GGUF",
+"dl": 426152,
+"likes": 162,
+"created": "2025-05-01",
+"trend": 4,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+"dl": 421813,
+"likes": 799,
+"created": "2026-12-04",
+"trend": 120.39999999999999,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "QuantStack/Wan2.2-Animate-14B-GGUF",
+"dl": 419915,
+"likes": 241,
+"created": "2025-09-19",
+"trend": 0,
+"pipe": "video-to-video",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "abenzerps/Spark-X2.5-4B-GGUF",
+"dl": 417811,
+"likes": 29,
+"created": "2026-09-01",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "ggml-org/gemma-4-E4B-it-GGUF",
+"dl": 416234,
+"likes": 121,
+"created": "2026-04-01",
+"trend": 2,
+"pipe": "any-to-any",
+"in": [
+"downloads"
+]
+},
+{
+"id": "ggml-org/Qwen3.5-4B-GGUF",
+"dl": 414767,
+"likes": 12,
+"created": "2026-11-12",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/Wan2.2-TI2V-5B-GGUF",
+"dl": 414271,
+"likes": 36,
+"created": "2026-08-06",
+"trend": 1,
+"pipe": "text-to-video",
+"in": [
+"downloads"
+]
+},
+{
+"id": "handy-computer/Voxtral-Mini-4B-Realtime-2602-gguf",
+"dl": 412980,
+"likes": 13,
+"created": "2026-06-05",
+"trend": 1,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads"
+]
+},
+{
+"id": "OBLITERATUS/Ornith-1.5-9B-OBLITERATED",
+"dl": 406879,
+"likes": 95,
+"created": "2026-08-27",
+"trend": 2.0999999999999996,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/GLM-5.3-GGUF",
+"dl": 405966,
+"likes": 124,
+"created": "2026-08-28",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "LiquidAI/LFM3-Audio-2B-GGUF",
+"dl": 405950,
+"likes": 53,
+"created": "2026-10-27",
+"trend": 2,
+"pipe": "any-to-any",
+"in": [
+"downloads"
+]
+},
+{
+"id": "ggml-org/Qwen2.5-VL-3B-Instruct-GGUF",
+"dl": 404741,
+"likes": 22,
+"created": "2025-04-30",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+"dl": 403780,
+"likes": 224,
+"created": "2024-09-17",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "tencent/HY-MT1.5-1.8B-GGUF",
+"dl": 401667,
+"likes": 116,
+"created": "2025-12-30",
+"trend": 0,
+"pipe": "translation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "nomic-ai/nomic-embed-text-v1.5-GGUF",
+"dl": 400838,
+"likes": 145,
+"created": "2024-02-14",
+"trend": 1,
+"pipe": "sentence-similarity",
+"in": [
+"downloads"
+]
+},
+{
+"id": "Zyphra/ZONOS3-Mini",
+"dl": 400465,
+"likes": 494,
+"created": "2026-11-09",
+"trend": 14,
+"pipe": "text-to-speech",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "Kujirachan/Underdog-Saluki-27B-1.0-MTP-GGUF",
+"dl": 400091,
+"likes": 47,
+"created": "2026-10-08",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "google/gemma-4-26B-A4B-it-qat-q4_0-gguf",
+"dl": 399389,
+"likes": 234,
+"created": "2026-05-01",
+"trend": 2,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "LiquidAI/LFM3-1.7B-GGUF",
+"dl": 398928,
+"likes": 375,
+"created": "2026-10-24",
+"trend": 18,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive",
+"dl": 397201,
+"likes": 933,
+"created": "2026-03-03",
+"trend": 11.899999999999999,
+"pipe": null,
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+"dl": 395111,
+"likes": 1296,
+"created": "2026-05-15",
+"trend": 8,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "FINAL-Bench/POCKET-Darwin-180B-GGUF",
+"dl": 394681,
+"likes": 72,
+"created": "2026-10-02",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "leejet/Z-Image-Turbo-GGUF",
+"dl": 394660,
+"likes": 65,
+"created": "2025-11-30",
+"trend": 1,
+"pipe": "text-to-image",
+"in": [
+"downloads"
+]
+},
+{
+"id": "mudler/Ornith-1.5-35B-A3B-APEX-GGUF",
+"dl": 393405,
+"likes": 42,
+"created": "2026-08-20",
+"trend": 1,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "SC117/Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF",
+"dl": 389130,
+"likes": 152,
+"created": "2026-12-06",
+"trend": 56.699999999999996,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "leejet/MiniMax-H3-GGUF",
+"dl": 388032,
+"likes": 36,
+"created": "2026-08-03",
+"trend": 0,
+"pipe": "image-to-video",
+"in": [
+"downloads"
+]
+},
+{
+"id": "peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF",
+"dl": 383375,
+"likes": 442,
+"created": "2026-08-19",
+"trend": 3,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "runmyai/Qwen3.8-Flash-Next-TokenWing",
+"dl": 380385,
+"likes": 3,
+"created": "2026-11-17",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "google/gemma-4-E2B-it-qat-q4_0-gguf",
+"dl": 379757,
+"likes": 177,
+"created": "2026-05-01",
+"trend": 2,
+"pipe": "any-to-any",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/Muse-Glimmer-30B-GGUF",
+"dl": 378316,
+"likes": 593,
+"created": "2026-08-10",
+"trend": 3,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "Kujirachan/Qwen4-35B-A3B-CHiPS-Abliterated-GGUF",
+"dl": 373172,
+"likes": 109,
+"created": "2026-12-04",
+"trend": 54.599999999999994,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "ggml-org/Qwen3.6-35B-A3B-GGUF",
+"dl": 371118,
+"likes": 32,
+"created": "2026-04-18",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "AtomicChat/Inkling-2-Mini-GGUF",
+"dl": 363109,
+"likes": 117,
+"created": "2026-11-20",
+"trend": 5,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "bartowski/Qwen2.5-32B-Instruct-GGUF",
+"dl": 359770,
+"likes": 83,
+"created": "2024-09-17",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "abhishek085/spark-s1-4b-v6-GGUF",
+"dl": 359355,
+"likes": 1,
+"created": "2026-10-10",
+"trend": 0,
+"pipe": "text-classification",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/Qwen3-0.6B-GGUF",
+"dl": 356291,
+"likes": 152,
+"created": "2025-04-28",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "esatapedico/Qwen3.8-27B-NVFP4-MTP-GGUF",
+"dl": 354610,
+"likes": 123,
+"created": "2026-08-14",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "calcuis/wan-1.3b-gguf",
+"dl": 354170,
+"likes": 47,
+"created": "2025-03-14",
+"trend": 1,
+"pipe": "text-to-video",
+"in": [
+"downloads"
+]
+},
+{
+"id": "Viggle/Viggle-Remake",
+"dl": 352375,
+"likes": 448,
+"created": "2026-10-22",
+"trend": 8,
+"pipe": "video-to-video",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+"dl": 350720,
+"likes": 5713,
+"created": "2026-09-20",
+"trend": 43,
+"pipe": "text-to-image",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "handy-computer/cohere-transcribe-2.0-nano-gguf",
+"dl": 349782,
+"likes": 9,
+"created": "2026-11-29",
+"trend": 9,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "ibm-granite/granite-4.2-8b-GGUF",
+"dl": 344992,
+"likes": 56,
+"created": "2026-08-12",
+"trend": 4,
+"pipe": null,
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-NEO-MAX-MTP-GGUF",
+"dl": 342694,
+"likes": 2476,
+"created": "2026-07-17",
+"trend": 4.8999999999999995,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF",
+"dl": 342473,
+"likes": 532,
+"created": "2026-09-26",
+"trend": 18.9,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "Abiray/Qwen4-35B-A3B-Uncensored-abliterated-i1-GGUF",
+"dl": 335010,
+"likes": 37,
+"created": "2026-12-04",
+"trend": 10.5,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "datalab-to/surya-ocr-2-gguf",
+"dl": 334835,
+"likes": 24,
+"created": "2026-05-14",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/Qwen3.6-27B-GGUF",
+"dl": 334826,
+"likes": 976,
+"created": "2026-04-22",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "AngelSlim/Hy4-flash-GGUF",
+"dl": 333771,
+"likes": 116,
+"created": "2026-11-16",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "ibm-granite/granite-4.2-3b-GGUF",
+"dl": 332706,
+"likes": 55,
+"created": "2026-08-12",
+"trend": 1,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "janhq/Jan-v3.5-4B-gguf",
+"dl": 330908,
+"likes": 43,
+"created": "2026-03-23",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "bartowski/Qwen2.5-7B-Instruct-GGUF",
+"dl": 327964,
+"likes": 94,
+"created": "2024-09-16",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "therickcain/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+"dl": 327943,
+"likes": 2,
+"created": "2026-10-29",
+"trend": 1.4,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "DavidAU/Qwen3.8-27B-Cold-Fusion-GAIN-V1.1-NM-DAU-NEO-MAX-MTP-GGUF",
+"dl": 325537,
+"likes": 348,
+"created": "2026-08-17",
+"trend": 2,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "AngelSlim/Hy4-preview-GGUF",
+"dl": 323115,
+"likes": 104,
+"created": "2026-08-28",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "QuantStack/Wan2.2-T2V-A14B-GGUF",
+"dl": 321959,
+"likes": 332,
+"created": "2025-07-28",
+"trend": 0,
+"pipe": "text-to-video",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "city96/t5-v1_1-xxl-encoder-gguf",
+"dl": 321157,
+"likes": 558,
+"created": "2024-08-19",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "llm-jp/llm-jp-4-33b-thinking-gguf",
+"dl": 319937,
+"likes": 11,
+"created": "2026-08-18",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/medgemma-2-E4B-it-GGUF",
+"dl": 319459,
+"likes": 47,
+"created": "2026-12-02",
+"trend": 10,
+"pipe": "any-to-any",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "ggml-org/embeddinggemma-300M-GGUF",
+"dl": 318254,
+"likes": 56,
+"created": "2025-09-04",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "realrebelai/MiniMax-H3_GGUFs",
+"dl": 317920,
+"likes": 239,
+"created": "2026-08-03",
+"trend": 1,
+"pipe": null,
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "huihui-ai/Huihui-DeepSeek-V4-Flash-0731-abliterated-GGUF",
+"dl": 317627,
+"likes": 255,
+"created": "2026-08-02",
+"trend": 2.0999999999999996,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "webAI-Official/TwIL-LM3",
+"dl": 316712,
+"likes": 103,
+"created": "2026-08-03",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "XHToken/Spark-X2.5-4B-GGUF",
+"dl": 314214,
+"likes": 291,
+"created": "2026-08-28",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "alesha-pro/Qwen3.8-Flash-Next-abliterated-GSQ-RCO-Strata-GGUF",
+"dl": 311268,
+"likes": 301,
+"created": "2026-10-04",
+"trend": 4.199999999999999,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "handy-computer/silero-vad-v6.2-gguf",
+"dl": 311102,
+"likes": 2,
+"created": "2026-10-10",
+"trend": 0,
+"pipe": "audio-classification",
+"in": [
+"downloads"
+]
+},
+{
+"id": "lmstudio-community/gemma-4-12B-it-QAT-GGUF",
+"dl": 310936,
+"likes": 28,
+"created": "2026-06-04",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "bartowski/Llama-3.2-1B-Instruct-GGUF",
+"dl": 309689,
+"likes": 196,
+"created": "2024-09-25",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "leejet/Qwen-Image-2.1-GGUF",
+"dl": 308877,
+"likes": 49,
+"created": "2026-09-20",
+"trend": 4,
+"pipe": "text-to-image",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "empero-ai/Qwen3.8-27B-Ridge-GGUF",
+"dl": 308701,
+"likes": 358,
+"created": "2026-08-15",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "bartowski/Qwen3.8-27B-GGUF",
+"dl": 307008,
+"likes": 249,
+"created": "2026-08-14",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "Cdfee/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+"dl": 306008,
+"likes": 1,
+"created": "2026-12-02",
+"trend": 0.7,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "z-lab/Qwen3.8-27B-DFlash2-GGUF",
+"dl": 305067,
+"likes": 177,
+"created": "2026-08-18",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "ibm-granite/granite-4.2-30b-GGUF",
+"dl": 304863,
+"likes": 32,
+"created": "2026-08-12",
+"trend": 2,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "ccore/Inkling-2-Mini-3D-Coder",
+"dl": 302943,
+"likes": 279,
+"created": "2026-11-29",
+"trend": 10,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "audio-cpp/AuK-Base-and-Flash-GGUF",
+"dl": 302312,
+"likes": 7,
+"created": "2026-09-20",
+"trend": 0,
+"pipe": "text-to-speech",
+"in": [
+"downloads"
+]
+},
+{
+"id": "ggml-org-dev/test-model-router-download",
+"dl": 301715,
+"likes": 0,
+"created": "2026-11-11",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "antirez/deepseek-v4.1-flash-gguf",
+"dl": 299223,
+"likes": 86,
+"created": "2026-09-11",
+"trend": 1,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "Muyuxiao/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+"dl": 298554,
+"likes": 0,
+"created": "2026-10-14",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "mradermacher/Qwen3.8-9B-Distill-uncensored-heretic-GGUF",
+"dl": 296901,
+"likes": 57,
+"created": "2026-08-24",
+"trend": 1.4,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+"dl": 296643,
+"likes": 251,
+"created": "2026-10-06",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "unsloth/Phi-4-mini-instruct-GGUF",
+"dl": 296516,
+"likes": 174,
+"created": "2025-02-28",
+"trend": 2,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "superwhisper/s1-mini-GGUF",
+"dl": 295586,
+"likes": 47,
+"created": "2026-08-12",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "bloomer010/Ling-3.0-tiny-GGUF",
+"dl": 294037,
+"likes": 123,
+"created": "2026-08-11",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-IQ2_XXS-GGUF",
+"dl": 293180,
+"likes": 157,
+"created": "2026-10-24",
+"trend": 5.6,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "AtomicChat/Ling-3.0-flash-GGUF",
+"dl": 292680,
+"likes": 68,
+"created": "2026-08-04",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "trklou/audio.cpp",
+"dl": 292471,
+"likes": 0,
+"created": "2026-08-21",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "jimmy31chen/RVN-Qwen3.8-Flash-Next-Abliterated-Uncensored-IQ3_S-Strata",
+"dl": 290385,
+"likes": 71,
+"created": "2026-10-01",
+"trend": 0.7,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "Abiray/MiniMax-H3-Image-GGUF",
+"dl": 290354,
+"likes": 219,
+"created": "2026-11-10",
+"trend": 4,
+"pipe": "text-to-image",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "audio-cpp/SAM-Audio-GGUF",
+"dl": 287689,
+"likes": 11,
+"created": "2026-09-27",
+"trend": 0,
+"pipe": "audio-to-audio",
+"in": [
+"downloads"
+]
+},
+{
+"id": "mradermacher/Hemmingway-1-GGUF",
+"dl": 286972,
+"likes": 10,
+"created": "2026-09-20",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
+"dl": 286123,
+"likes": 277,
+"created": "2026-11-02",
+"trend": 12,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "SC117/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+"dl": 286003,
+"likes": 200,
+"created": "2026-10-03",
+"trend": 4.199999999999999,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
+"dl": 283488,
+"likes": 273,
+"created": "2026-11-07",
+"trend": 1,
+"pipe": null,
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "XHToken/Spark-X2.5-1.7B-GGUF",
+"dl": 283473,
+"likes": 64,
+"created": "2026-08-28",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF",
+"dl": 281337,
+"likes": 58,
+"created": "2026-03-08",
+"trend": 1.4,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+"dl": 277821,
+"likes": 631,
+"created": "2026-10-22",
+"trend": 32.199999999999996,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ggml-org/gemma-4-26B-A4B-it-GGUF",
+"dl": 277110,
+"likes": 105,
+"created": "2026-04-01",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "ggml-org/Qwen2.5-Omni-3B-GGUF",
+"dl": 272293,
+"likes": 16,
+"created": "2025-05-26",
+"trend": 0,
+"pipe": "any-to-any",
+"in": [
+"downloads"
+]
+},
+{
+"id": "Esobold/EsoTest_GGUFs",
+"dl": 272005,
+"likes": 0,
+"created": "2026-05-27",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "bartowski/Qwen_Qwen3.6-35B-A3B-GGUF",
+"dl": 271115,
+"likes": 183,
+"created": "2026-04-16",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "xannie1/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+"dl": 269506,
+"likes": 3,
+"created": "2026-10-03",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF",
+"dl": 268340,
+"likes": 368,
+"created": "2026-12-06",
+"trend": 88.89999999999999,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "HuggingFaceBio/Carbon-8B-GGUF",
+"dl": 267495,
+"likes": 14,
+"created": "2026-05-20",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "leejet/FLUX.2-klein-4B-GGUF",
+"dl": 265033,
+"likes": 20,
+"created": "2026-01-17",
+"trend": 1,
+"pipe": "text-to-image",
+"in": [
+"downloads"
+]
+},
+{
+"id": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+"dl": 264985,
+"likes": 1716,
+"created": "2026-08-26",
+"trend": 17.5,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3-Coder-Next-GGUF",
+"dl": 264593,
+"likes": 902,
+"created": "2026-02-03",
+"trend": 2,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "Delgon/Qwen3.8-Flash-Next-PLE-GGUF",
+"dl": 264211,
+"likes": 18,
+"created": "2026-10-07",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "Qwen/Qwen3-Embedding-0.6B-GGUF",
+"dl": 263493,
+"likes": 588,
+"created": "2025-06-05",
+"trend": 1,
+"pipe": null,
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+"dl": 261269,
+"likes": 243,
+"created": "2026-01-04",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "master-is-six/Qwen4-35B-A3B-RP-Uncensored-GGUF",
+"dl": 260830,
+"likes": 20,
+"created": "2026-12-05",
+"trend": 10.5,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "unsloth/Qwen2.5-VL-7B-Instruct-GGUF",
+"dl": 260628,
+"likes": 255,
+"created": "2025-05-11",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "unsloth/GLM-4.7-Flash-GGUF",
+"dl": 259299,
+"likes": 755,
+"created": "2026-01-20",
+"trend": 3,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "lmstudio-community/Qwen3.5-4B-GGUF",
+"dl": 257702,
+"likes": 43,
+"created": "2026-03-02",
+"trend": 2,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "HuggingFaceBio/Carbon-3B-GGUF",
+"dl": 256449,
+"likes": 12,
+"created": "2026-05-20",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/gemma-4-26B-A4B-it-qat-GGUF",
+"dl": 255285,
+"likes": 528,
+"created": "2026-06-05",
+"trend": 4,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF",
+"dl": 254335,
+"likes": 327,
+"created": "2025-07-29",
+"trend": 1,
+"pipe": null,
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "handy-computer/Voxtral-Mini-3B-2507-gguf",
+"dl": 254080,
+"likes": 3,
+"created": "2026-06-04",
+"trend": 0,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads"
+]
+},
+{
+"id": "city96/FLUX.1-schnell-gguf",
+"dl": 253744,
+"likes": 381,
+"created": "2024-08-15",
+"trend": 0,
+"pipe": "text-to-image",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "mradermacher/Qwen2.5-7B-Instruct-abliterated-i1-GGUF",
+"dl": 253511,
+"likes": 3,
+"created": "2024-09-20",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "Abiray/Inkling-2-Mini-Uncensored-GGUF",
+"dl": 252760,
+"likes": 39,
+"created": "2026-11-21",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "audio-cpp/Audio-Flamingo-GGUF",
+"dl": 252354,
+"likes": 7,
+"created": "2026-10-02",
+"trend": 0,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads"
+]
+},
+{
+"id": "Cudecnik/Qwen4-35B-A3B-steering-matrix",
+"dl": 251674,
+"likes": 11,
+"created": "2026-12-04",
+"trend": 5.6,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "handy-computer/cohere-transcribe-arabic-07-2026-gguf",
+"dl": 251451,
+"likes": 2,
+"created": "2026-07-08",
+"trend": 0,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads"
+]
+},
+{
+"id": "Jmica/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF",
+"dl": 248727,
+"likes": 2,
+"created": "2026-10-29",
+"trend": 0,
+"pipe": "automatic-speech-recognition",
+"in": [
+"downloads"
+]
+},
+{
+"id": "antflydb/gliner2-base-v1",
+"dl": 247839,
+"likes": 0,
+"created": "2026-06-06",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "ilintar/trellis2-gguf",
+"dl": 245754,
+"likes": 27,
+"created": "2026-06-28",
+"trend": 1,
+"pipe": "image-to-3d",
+"in": [
+"downloads"
+]
+},
+{
+"id": "miaomiao1233/Qwen4-35B-A3B-Uncensored-Q8-GGUF",
+"dl": 245448,
+"likes": 24,
+"created": "2026-12-04",
+"trend": 6.3,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "LiquidAI/LFM3-Omni-2B-GGUF",
+"dl": 244799,
+"likes": 225,
+"created": "2026-10-27",
+"trend": 10,
+"pipe": "any-to-any",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ggml-org/Qwen3.5-0.8B-GGUF",
+"dl": 244093,
+"likes": 39,
+"created": "2026-04-28",
+"trend": 2,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "ENOSYS/GigaChat3.1-10B-A1.8B-750-v1-GGUF",
+"dl": 243179,
+"likes": 4,
+"created": "2026-04-13",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/Qwen3-VL-8B-Instruct-GGUF",
+"dl": 243120,
+"likes": 107,
+"created": "2025-10-30",
+"trend": 3,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "city96/FLUX.1-dev-gguf",
+"dl": 242163,
+"likes": 1525,
+"created": "2024-08-15",
+"trend": 2,
+"pipe": "text-to-image",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "Edge0/Edge0-145B-q3k",
+"dl": 241578,
+"likes": 112,
+"created": "2026-11-11",
+"trend": 0.2,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "AtomicChat/Inkling-2-Mini-Hermes-Agent-LoRA",
+"dl": 241373,
+"likes": 85,
+"created": "2026-12-01",
+"trend": 9,
+"pipe": null,
+"in": [
+"downloads",
+"trending_score"
+]
+},
+{
+"id": "Qwen/Qwen3-0.6B-GGUF",
+"dl": 241324,
+"likes": 118,
+"created": "2025-05-05",
+"trend": 2,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "antirez/ergo-gguf",
+"dl": 240950,
+"likes": 10,
+"created": "2026-12-02",
+"trend": 3,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF",
+"dl": 240368,
+"likes": 228,
+"created": "2026-04-07",
+"trend": 7.699999999999999,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+"dl": 239563,
+"likes": 779,
+"created": "2026-10-05",
+"trend": 29,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "LiquidAI/LFM2.5-350M-GGUF",
+"dl": 239171,
+"likes": 120,
+"created": "2026-03-25",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "audio-cpp/Yue2-3B-GGUF",
+"dl": 237771,
+"likes": 110,
+"created": "2026-09-10",
+"trend": 0,
+"pipe": "text-to-audio",
+"in": [
+"downloads"
+]
+},
+{
+"id": "DavidAU/Qwen3.8-27B-Ultimate-Heretic-Uncensored-Turbo-Brilliance-V2.0-50x-NEO-GGUF",
+"dl": 235238,
+"likes": 214,
+"created": "2026-11-04",
+"trend": 5.6,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF",
+"dl": 234831,
+"likes": 205,
+"created": "2025-11-28",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3-8B-GGUF",
+"dl": 234117,
+"likes": 165,
+"created": "2025-04-28",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "huihui-ai/Huihui-DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+"dl": 232304,
+"likes": 337,
+"created": "2026-10-25",
+"trend": 10.5,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "Abiray/MiniMax-H3-GGUF",
+"dl": 232171,
+"likes": 167,
+"created": "2026-08-03",
+"trend": 2,
+"pipe": "image-to-video",
+"in": [
+"downloads"
+]
+},
+{
+"id": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+"dl": 232058,
+"likes": 384,
+"created": "2026-10-27",
+"trend": 10.5,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+"dl": 231826,
+"likes": 428,
+"created": "2026-11-18",
+"trend": 44,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "Hcompany/Holo-3.1-35B-A3B-GGUF",
+"dl": 231474,
+"likes": 55,
+"created": "2026-06-02",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "city96/Wan2.1-I2V-14B-480P-gguf",
+"dl": 228350,
+"likes": 291,
+"created": "2025-02-27",
+"trend": 0,
+"pipe": "image-to-video",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "DavidAU/Qwen4-35B-A3B-Turbo-Brilliance-V2.0-200x-NEO-GGUF",
+"dl": 228249,
+"likes": 209,
+"created": "2026-12-04",
+"trend": 68,
+"pipe": "image-text-to-text",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled-GGUF",
+"dl": 228194,
+"likes": 2,
+"created": "2026-12-06",
+"trend": 2,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "caveman-so/caveling-2-mini-GGUF",
+"dl": 227127,
+"likes": 188,
+"created": "2026-11-30",
+"trend": 2,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
+"dl": 226112,
+"likes": 737,
+"created": "2026-10-28",
+"trend": 53.9,
+"pipe": "text-generation",
+"in": [
+"downloads",
+"trending_score",
+"likes"
+]
+},
+{
+"id": "lmstudio-community/gemma-3-1b-it-GGUF",
+"dl": 225802,
+"likes": 13,
+"created": "2025-03-12",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "bartowski/Qwen_Qwen3.5-9B-GGUF",
+"dl": 225735,
+"likes": 139,
+"created": "2026-02-27",
+"trend": 2,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "HoppouAI/Breeze-TTS-2.cpp",
+"dl": 223539,
+"likes": 50,
+"created": "2026-08-28",
+"trend": 0,
+"pipe": "text-to-speech",
+"in": [
+"downloads"
+]
+},
+{
+"id": "unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF",
+"dl": 222168,
+"likes": 176,
+"created": "2025-01-20",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "bartowski/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+"dl": 221512,
+"likes": 34,
+"created": "2026-08-11",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"downloads"
+]
+},
+{
+"id": "hum-ma/Wan2.2-TI2V-5B-Turbo-GGUF",
+"dl": 216917,
+"likes": 73,
+"created": "2025-11-16",
+"trend": 2,
+"pipe": "image-to-video",
+"in": [
+"downloads"
+]
+},
+{
+"id": "sensenova/SenseNova-Loop-9B-GGUF",
+"dl": 216767,
+"likes": 181,
+"created": "2026-11-18",
+"trend": 2.5,
+"pipe": "image-text-to-text",
+"in": [
+"downloads"
+]
+},
+{
+"id": "Viggle/Qwen-Image-2.1-viggle-turbo",
+"dl": 215741,
+"likes": 794,
+"created": "2026-09-22",
+"trend": 3,
+"pipe": "text-to-image",
+"in": [
+"downloads",
+"likes"
+]
+},
+{
+"id": "lmstudio-community/Qwen3.6-35B-A3B-GGUF",
+"dl": 214820,
+"likes": 35,
+"created": "2026-04-16",
+"trend": 0,
+"pipe": null,
+"in": [
+"downloads"
+]
+},
+{
+"id": "Nanbeige/Nanbeige4.3-3B-GGUF",
+"dl": 112818,
+"likes": 261,
+"created": "2026-12-08",
+"trend": 157,
+"pipe": "text-generation",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+"dl": 42683,
+"likes": 495,
+"created": "2026-12-04",
+"trend": 143,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+"dl": 25707,
+"likes": 120,
+"created": "2026-12-10",
+"trend": 117,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+"dl": 94968,
+"likes": 127,
+"created": "2026-12-11",
+"trend": 116,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "oracomputing/Qwen4-35B-A3B-Ora-GGUF",
+"dl": 69558,
+"likes": 181,
+"created": "2026-12-09",
+"trend": 106,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "goldhub/YuE2-RS-FTW-4.6B",
+"dl": 51406,
+"likes": 278,
+"created": "2026-11-26",
+"trend": 89,
+"pipe": "text-to-audio",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "davidondrej/Qwen4-35B-A3B-Cloudroom-GGUF",
+"dl": 159334,
+"likes": 179,
+"created": "2026-12-07",
+"trend": 82.6,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "ukisai/Swift-Qwen4-35B-A3B-GGUF",
+"dl": 197836,
+"likes": 87,
+"created": "2026-12-10",
+"trend": 78,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "herimor/voxtream3",
+"dl": 15160,
+"likes": 56,
+"created": "2026-12-06",
+"trend": 54,
+"pipe": "text-to-speech",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+"dl": 6195,
+"likes": 56,
+"created": "2026-12-08",
+"trend": 49,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+"dl": 41537,
+"likes": 105,
+"created": "2026-11-18",
+"trend": 48,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "aimlapi/Qwen4-35B-A3B-Uncensored-Abliterated-GSQ-RCO-GGUF",
+"dl": 63037,
+"likes": 229,
+"created": "2026-12-09",
+"trend": 44.8,
+"pipe": "text-generation",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "Abiray/Ideogram-4.6-dev-GGUF",
+"dl": 15161,
+"likes": 50,
+"created": "2026-12-09",
+"trend": 41,
+"pipe": "text-to-image",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "QUASAR-QAT/Qwen4-35B-A3B-GGUF",
+"dl": 19752,
+"likes": 44,
+"created": "2026-12-11",
+"trend": 39,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "audio-cpp/Magenta-RealTime-3-GGUF",
+"dl": 9298,
+"likes": 30,
+"created": "2026-12-09",
+"trend": 30,
+"pipe": "audio-to-audio",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "SyzygyResearch/Majorana-1-GGUF",
+"dl": 9361,
+"likes": 30,
+"created": "2026-12-09",
+"trend": 29,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "orcarouter/Qwen3.8-27B-Uncensored-GGUF",
+"dl": 145152,
+"likes": 2180,
+"created": "2026-08-16",
+"trend": 28,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "Abiray/Qwen4-35B-A3B-GSQ-RCO-Uncensored-abliterated-GGUF",
+"dl": 108631,
+"likes": 48,
+"created": "2026-12-06",
+"trend": 28,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Da7em/Golden-Qwen4-35B-A3B-8GB-GGUF",
+"dl": 17723,
+"likes": 31,
+"created": "2026-12-11",
+"trend": 27,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "yasono-enpitsu/Qwen4-35B-A3B-Enpitsu-JA-GGUF",
+"dl": 48305,
+"likes": 39,
+"created": "2026-12-08",
+"trend": 26.599999999999998,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "DavidAU/Qwen4-35B-A3B-Heavy-Deckard-Turbo-Brilliance-2.0-200x-GGUF",
+"dl": 10540,
+"likes": 30,
+"created": "2026-12-09",
+"trend": 26,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "NoMusic/LSLM-1",
+"dl": 2143,
+"likes": 35,
+"created": "2026-12-05",
+"trend": 25,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "realrebelai/Ideogram-4.6-Dev_GGUFs",
+"dl": 10586,
+"likes": 27,
+"created": "2026-12-05",
+"trend": 24,
+"pipe": "text-to-image",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "ciruai/Qwen4-35B-A3B-Ciru-MASTERCLASS",
+"dl": 19408,
+"likes": 24,
+"created": "2026-12-08",
+"trend": 24,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "0xHgageface/Qwen4-35B-A3B-Russian-Fix-LoRA",
+"dl": 3719,
+"likes": 33,
+"created": "2026-12-07",
+"trend": 23.099999999999998,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "nokeepai/Qwen4-35B-A3B-Unbound-Strata",
+"dl": 73526,
+"likes": 39,
+"created": "2026-12-07",
+"trend": 23.099999999999998,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "alesha-pro/Looped-Qwen3.8-Flash-Next",
+"dl": 0,
+"likes": 521,
+"created": "2026-12-01",
+"trend": 21,
+"pipe": null,
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "bottlecapai/ThinkingCap-Qwen4-35B-A3B-GGUF",
+"dl": 13519,
+"likes": 24,
+"created": "2026-12-09",
+"trend": 21,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "AtomicChat/Qwen4-35B-A3B-Uncensored-Strata-GSQ-RCO",
+"dl": 13766,
+"likes": 111,
+"created": "2026-12-11",
+"trend": 20.299999999999997,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "webAI-Official/TwIL-8B",
+"dl": 104263,
+"likes": 458,
+"created": "2026-10-14",
+"trend": 18,
+"pipe": "text-generation",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA",
+"dl": 18130,
+"likes": 25,
+"created": "2026-12-04",
+"trend": 18,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "bartowski/Gryphe_Qwen4-35B-A3B-StyleTune-GGUF",
+"dl": 102410,
+"likes": 19,
+"created": "2026-12-06",
+"trend": 18,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "AGofficial/Qwen4-9b-Preview",
+"dl": 19154,
+"likes": 39,
+"created": "2026-12-04",
+"trend": 17,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED-GGUF",
+"dl": 9042,
+"likes": 41,
+"created": "2026-12-05",
+"trend": 17,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "gradium/phonon-40m-ar",
+"dl": 1118,
+"likes": 20,
+"created": "2026-12-09",
+"trend": 17,
+"pipe": "text-to-speech",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "bartowski/ukisai_Swift-Qwen4-35B-A3B-GGUF",
+"dl": 62101,
+"likes": 20,
+"created": "2026-12-11",
+"trend": 17,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "gradium/phonon-40m-multilingual",
+"dl": 25473,
+"likes": 176,
+"created": "2026-10-19",
+"trend": 16,
+"pipe": "text-to-speech",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Xylolabs/Unlimited-SVG-GGUF",
+"dl": 24436,
+"likes": 33,
+"created": "2026-12-01",
+"trend": 16,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "chenwainuo/Qwen4-35B-A3B-qwen4_fast",
+"dl": 20619,
+"likes": 20,
+"created": "2026-12-08",
+"trend": 16,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "yasono-enpitsu/Qwen4-35B-A3B-Enpitsu-JA-v2",
+"dl": 32927,
+"likes": 25,
+"created": "2026-12-10",
+"trend": 15.399999999999999,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "qvac/VisionPsy2-850M-GGUF",
+"dl": 52647,
+"likes": 113,
+"created": "2026-10-15",
+"trend": 15,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "YTan2000/Qwen4.0-35B-A3B-TQ",
+"dl": 17943,
+"likes": 16,
+"created": "2026-12-04",
+"trend": 15,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "wolfiesch/Qwen4-35B-A3B-omp-v3-lora",
+"dl": 2521,
+"likes": 15,
+"created": "2026-12-08",
+"trend": 15,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Zyphra/ZAYA1.5-8B-Diffusion-GGUF",
+"dl": 10528,
+"likes": 15,
+"created": "2026-12-09",
+"trend": 15,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "gr0010/Qwen4-35B-A3B-TableFree-GGUF",
+"dl": 9630,
+"likes": 15,
+"created": "2026-12-09",
+"trend": 15,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Lucebox/LuceQwen4-35B-Fast-GGUF",
+"dl": 6405,
+"likes": 16,
+"created": "2026-12-10",
+"trend": 15,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
+"dl": 44549,
+"likes": 559,
+"created": "2026-11-23",
+"trend": 14,
+"pipe": "text-generation",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "higurashi-ai/Haru-122B-A10B-Preview-GGUF",
+"dl": 52708,
+"likes": 34,
+"created": "2026-12-02",
+"trend": 14,
+"pipe": "audio-to-audio",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "heabsy/Qwen4-35B-A3B-Uncensored-GGUF",
+"dl": 18994,
+"likes": 44,
+"created": "2026-12-05",
+"trend": 14,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "lightx2v/SenseNova-Realita-V1.0-GGUF",
+"dl": 9828,
+"likes": 15,
+"created": "2026-12-08",
+"trend": 14,
+"pipe": "image-text-to-video",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "headroomlabs/LeanQwen-35B-A3B-GGUF",
+"dl": 14334,
+"likes": 14,
+"created": "2026-12-09",
+"trend": 14,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "OS-Software/Swift-Qwen4-35B-A3B-Uncensored-Heretic-GGUF",
+"dl": 33397,
+"likes": 21,
+"created": "2026-12-12",
+"trend": 13.299999999999999,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "tencent/Hy-MT3-1.8B-GGUF",
+"dl": 142970,
+"likes": 78,
+"created": "2026-11-17",
+"trend": 13,
+"pipe": "translation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "LuffyTheFox/Qwen4-35B-A3B-Genesis-BF16-GGUF",
+"dl": 8474,
+"likes": 14,
+"created": "2026-11-24",
+"trend": 13,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "HauhauCS/Qwen4-35B-A3B-Uncensored-HauhauCS-Balanced-RC1",
+"dl": 3,
+"likes": 26,
+"created": "2026-12-12",
+"trend": 12.6,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "rwb-ai/BerryLM-OS-GGUF",
+"dl": 7734,
+"likes": 12,
+"created": "2026-10-05",
+"trend": 12,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "voxnexusai/VoxNexus-MT-0.6B-GGUF",
+"dl": 354,
+"likes": 16,
+"created": "2026-11-25",
+"trend": 12,
+"pipe": "translation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "markldn/Unlimited-SVG-GGUF",
+"dl": 40381,
+"likes": 42,
+"created": "2026-12-01",
+"trend": 12,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "bartowski/MiniCPM5-15B-A2.5B-GGUF",
+"dl": 60207,
+"likes": 37,
+"created": "2026-12-03",
+"trend": 12,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "agentionai/Qwen4-35B-A3B-AP-GGUF",
+"dl": 47512,
+"likes": 25,
+"created": "2026-12-04",
+"trend": 12,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Blackfrost-AI/Dark-Frost-35B-GGUF",
+"dl": 2300,
+"likes": 14,
+"created": "2026-12-06",
+"trend": 12,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "TernaryNet/T-Qwen4-35B-A3B-GGUF",
+"dl": 2364,
+"likes": 12,
+"created": "2026-12-08",
+"trend": 12,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "audio-cpp/ACE-Music-V1-Flash-GGUF",
+"dl": 7445,
+"likes": 12,
+"created": "2026-12-11",
+"trend": 12,
+"pipe": "text-to-audio",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "AtomicChat/Inkling-2-Mini-Base-GGUF",
+"dl": 14202,
+"likes": 17,
+"created": "2026-12-12",
+"trend": 12,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF",
+"dl": 203260,
+"likes": 400,
+"created": "2026-04-05",
+"trend": 11.2,
+"pipe": "any-to-any",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "huihui-ai/Huihui-Inkling-2-Mini-abliterated-GGUF",
+"dl": 129141,
+"likes": 72,
+"created": "2026-12-01",
+"trend": 11.2,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "soyaakinohara/Qwen4-35B-A3B-Uncensored-ja-fixed-MXFP4-GGUF",
+"dl": 156443,
+"likes": 120,
+"created": "2026-12-04",
+"trend": 11.2,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "YatharthS/VelvetVoice",
+"dl": 6542,
+"likes": 37,
+"created": "2026-11-28",
+"trend": 11,
+"pipe": "text-to-speech",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "RTorney/Qwen4-35B-A3B-Tarkh-Mobile-GGUF",
+"dl": 77555,
+"likes": 13,
+"created": "2026-12-04",
+"trend": 11,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "mudler/Qwen4-35B-A3B-APEX-GGUF",
+"dl": 38537,
+"likes": 25,
+"created": "2026-12-04",
+"trend": 11,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "freakyskittle/Cyber-Frost-35B-GGUF",
+"dl": 53196,
+"likes": 18,
+"created": "2026-12-04",
+"trend": 11,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "TokenBender/Apprentice-19B-A3B-GGUF",
+"dl": 13478,
+"likes": 33,
+"created": "2026-12-05",
+"trend": 11,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "lethalbeats/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-Strata-GGUF",
+"dl": 55331,
+"likes": 11,
+"created": "2026-12-07",
+"trend": 11,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "adventists-ai/Sophon-Realtime-v2-29B-GGUF",
+"dl": 7755,
+"likes": 11,
+"created": "2026-12-08",
+"trend": 11,
+"pipe": "audio-to-audio",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Aleph-Alpha/Bienenelfe-Mini-GGUF",
+"dl": 2729,
+"likes": 11,
+"created": "2026-12-10",
+"trend": 11,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "QUASAR-QAT/Swift-Qwen4-35B-A3B-GGUF",
+"dl": 1521,
+"likes": 11,
+"created": "2026-12-13",
+"trend": 11,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "yuxinlu1/gemma-4-12B-agentic-fable5-composer2.5-v2-3.5x-tau2-GGUF",
+"dl": 68465,
+"likes": 1814,
+"created": "2026-06-19",
+"trend": 10,
+"pipe": "text-generation",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "nvidia/Nemotron-3-Diarization",
+"dl": 210122,
+"likes": 828,
+"created": "2026-09-01",
+"trend": 10,
+"pipe": "voice-activity-detection",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "WaveCut/Qwen4-35B-A3B-UD-IQ4_XS-NInfer-v3",
+"dl": 111431,
+"likes": 14,
+"created": "2026-12-04",
+"trend": 10,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "jamesarslan/Qwen4-35B-A3B-Pi-Agent-GGUF",
+"dl": 17907,
+"likes": 12,
+"created": "2026-12-04",
+"trend": 10,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "LPFchan/Qwen3.8-Flash-Next-Multilingual-Fix-LoRA",
+"dl": 830,
+"likes": 16,
+"created": "2026-12-05",
+"trend": 10,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "WaveCut/Qwen4-35B-A3B-GSQ-RCO-IQ3_S-NInfer-v3",
+"dl": 23237,
+"likes": 12,
+"created": "2026-12-06",
+"trend": 10,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "p1atdev/Irodori-TTS-v4.1-Small-Sref-GGUF",
+"dl": 1235,
+"likes": 10,
+"created": "2026-12-07",
+"trend": 10,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Nanbeige/Nanbeige4.3-3B-Dflash2-GGUF",
+"dl": 4782,
+"likes": 11,
+"created": "2026-12-09",
+"trend": 10,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "WonseokJayJung/ZERA-35B-GGUF",
+"dl": 299,
+"likes": 10,
+"created": "2026-12-13",
+"trend": 10,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "barozp/Nanbeige4.3-3B-Uncensored-GGUF",
+"dl": 10122,
+"likes": 15,
+"created": "2026-12-09",
+"trend": 9.1,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "PaddlePaddle/PaddleOCR-VL-1.8-GGUF",
+"dl": 33017,
+"likes": 29,
+"created": "2026-09-07",
+"trend": 9,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "n4ze3m/tiny-voca",
+"dl": 41908,
+"likes": 324,
+"created": "2026-11-14",
+"trend": 9,
+"pipe": "text-to-speech",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "tencent/Hy-MT3-7B-GGUF",
+"dl": 190670,
+"likes": 63,
+"created": "2026-11-17",
+"trend": 9,
+"pipe": "translation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "caveman-so/caveling-2-mini-GSQ-RCO-GGUF",
+"dl": 14586,
+"likes": 21,
+"created": "2026-12-03",
+"trend": 9,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "ukisai/Swift-Qwen4-35B-A3B-MLX-4bit",
+"dl": 2103,
+"likes": 9,
+"created": "2026-12-10",
+"trend": 9,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Mincofficial/Minico-M2-1.7B-GGUF",
+"dl": 85,
+"likes": 10,
+"created": "2026-12-12",
+"trend": 9,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "AtomicChat/FLUX-3-Image-Klein-TE-Uncensored-GGUF",
+"dl": 54436,
+"likes": 63,
+"created": "2026-10-20",
+"trend": 8.399999999999999,
+"pipe": "text-to-image",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "huihui-ai/Huihui-GLM-5.3-abliterated-GGUF",
+"dl": 60868,
+"likes": 99,
+"created": "2026-10-29",
+"trend": 8.399999999999999,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "OBLITERATUS/Inkling-2-Mini-OBLITERATED",
+"dl": 84077,
+"likes": 152,
+"created": "2026-11-26",
+"trend": 8.399999999999999,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF",
+"dl": 19412,
+"likes": 25,
+"created": "2026-12-04",
+"trend": 8.399999999999999,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "tanarchy/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+"dl": 54723,
+"likes": 14,
+"created": "2026-12-07",
+"trend": 8.399999999999999,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "ccore/Qwen3.5-4B-GLB-3D-Coder",
+"dl": 57489,
+"likes": 353,
+"created": "2026-11-01",
+"trend": 8,
+"pipe": "text-generation",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "kandinskylab/Kandinsky-ImageSR-2.0-GGUF",
+"dl": 36488,
+"likes": 104,
+"created": "2026-11-28",
+"trend": 8,
+"pipe": "image-to-image",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "magnitudedev/Qwen4-35B-A3B-GGUF",
+"dl": 198870,
+"likes": 12,
+"created": "2026-12-04",
+"trend": 8,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "ScarletKc/ScarletKc-3.0-Flash-GGUF",
+"dl": 42214,
+"likes": 27,
+"created": "2026-12-05",
+"trend": 8,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "milemileman/MileOne-RP-Qwen4-35B-A3B",
+"dl": 20648,
+"likes": 9,
+"created": "2026-12-05",
+"trend": 8,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "omko-ai/Qwen4-35B-A3B-llama_cpp-GGUF",
+"dl": 12976,
+"likes": 10,
+"created": "2026-12-06",
+"trend": 8,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "agentionai/Qwen4-35B-A3B-Gyro-GGUF",
+"dl": 8440,
+"likes": 10,
+"created": "2026-12-06",
+"trend": 8,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "msuiche/qwen4-cyber",
+"dl": 313,
+"likes": 11,
+"created": "2026-12-06",
+"trend": 8,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Safasfly/Swiftfly-2.0-Qwen4-35B-A3B",
+"dl": 9057,
+"likes": 8,
+"created": "2026-12-07",
+"trend": 8,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "SanookAi/drama-3-thai",
+"dl": 2422,
+"likes": 8,
+"created": "2026-12-07",
+"trend": 8,
+"pipe": "text-to-speech",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "webbrain-one/WebBrain-LingLoop-2-8B-A1.3B",
+"dl": 316,
+"likes": 8,
+"created": "2026-12-08",
+"trend": 8,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "richardyoung/Qwen3-14B-abliterated-GGUF",
+"dl": 2036,
+"likes": 85,
+"created": "2025-12-01",
+"trend": 7.699999999999999,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-GGUF",
+"dl": 49713,
+"likes": 272,
+"created": "2026-06-25",
+"trend": 7.699999999999999,
+"pipe": "text-generation",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ponpoke/flux2-klein-9b-uncensored-text-encoder",
+"dl": 19096,
+"likes": 851,
+"created": "2026-04-30",
+"trend": 7,
+"pipe": "text-to-image",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "qvac/VisionPsy2-490M-GGUF",
+"dl": 12026,
+"likes": 28,
+"created": "2026-10-14",
+"trend": 7,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "gradium/phonon-40m-de",
+"dl": 95922,
+"likes": 112,
+"created": "2026-10-19",
+"trend": 7,
+"pipe": "text-to-speech",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF",
+"dl": 23246,
+"likes": 23,
+"created": "2026-11-23",
+"trend": 7,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+"dl": 139702,
+"likes": 233,
+"created": "2026-11-24",
+"trend": 7,
+"pipe": "text-generation",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "vaultpls/LFM3-1.7B-Looped",
+"dl": 11799,
+"likes": 48,
+"created": "2026-11-27",
+"trend": 7,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "ponzles/Agentic-Harness-3D-Coder-GGUF",
+"dl": 109434,
+"likes": 10,
+"created": "2026-11-27",
+"trend": 7,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "oracomputing/Inkling-2-Mini-Ora-GGUF",
+"dl": 43969,
+"likes": 291,
+"created": "2026-11-30",
+"trend": 7,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "AtomicChat/MiniCPM5-15B-A2.5B-Uncensored-GGUF",
+"dl": 45206,
+"likes": 29,
+"created": "2026-12-03",
+"trend": 7,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "IsValorum/Qwen4-35B-A3B-VAL-APEX-MiniPlus-V3-GGUF",
+"dl": 31175,
+"likes": 33,
+"created": "2026-12-04",
+"trend": 7,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "benthecarman/Qwen4-35B-A3B-uncensored-GGUF",
+"dl": 168304,
+"likes": 11,
+"created": "2026-12-04",
+"trend": 7,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "alphaZimuth/Qwen4-35B-A3B-Uncensored-APEX-Strata",
+"dl": 65744,
+"likes": 11,
+"created": "2026-12-05",
+"trend": 7,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA",
+"dl": 2411,
+"likes": 7,
+"created": "2026-12-05",
+"trend": 7,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "kaitchup/Qwen4-35B-A3B-chimachima-kaiPTQ",
+"dl": 5616,
+"likes": 9,
+"created": "2026-12-05",
+"trend": 7,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "botnick/Srida-v2-Qwen4-35B-TH-Uncensored-GGUF",
+"dl": 19859,
+"likes": 11,
+"created": "2026-12-09",
+"trend": 7,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Aikimi/Huihui-Qwen4-35B-A3B-Abliterated-JP-GGUF",
+"dl": 8212,
+"likes": 12,
+"created": "2026-12-10",
+"trend": 7,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "OBLITERATUS/gemma-4-E4B-it-OBLITERATED",
+"dl": 56663,
+"likes": 857,
+"created": "2026-04-15",
+"trend": 6.3,
+"pipe": "text-generation",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+"dl": 20456,
+"likes": 637,
+"created": "2026-09-26",
+"trend": 6.3,
+"pipe": "text-generation",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "mrfakename/DeepSeek-V4.1-Flash-1017-abliterated",
+"dl": 19362,
+"likes": 78,
+"created": "2026-10-17",
+"trend": 6.3,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "gbuzhf/Qwen4-35B-A3B-UD-Q4_K_XL-abliterated-GGUF",
+"dl": 59484,
+"likes": 17,
+"created": "2026-12-04",
+"trend": 6.3,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "mistralai/Ministral-3-14B-Instruct-2512-GGUF",
+"dl": 56366,
+"likes": 89,
+"created": "2025-10-31",
+"trend": 6,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "openbmb/MiniCPM-o-4_5-gguf",
+"dl": 142035,
+"likes": 191,
+"created": "2026-02-02",
+"trend": 6,
+"pipe": "any-to-any",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "SulphurAI/Sulphur-2-base",
+"dl": 72962,
+"likes": 2235,
+"created": "2026-05-03",
+"trend": 6,
+"pipe": "text-to-video",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "unsloth/embeddinggemma-2-GGUF",
+"dl": 75812,
+"likes": 376,
+"created": "2026-10-06",
+"trend": 6,
+"pipe": "feature-extraction",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "gradium/phonon-40m-en",
+"dl": 15680,
+"likes": 149,
+"created": "2026-10-19",
+"trend": 6,
+"pipe": "text-to-speech",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "sakasegawa/Haru-4B-GGUF",
+"dl": 94038,
+"likes": 135,
+"created": "2026-11-14",
+"trend": 6,
+"pipe": "audio-to-audio",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "speakleash/Bielik-11B-v3.2-Instruct-GGUF",
+"dl": 25785,
+"likes": 18,
+"created": "2026-11-15",
+"trend": 6,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Abiray/Sulphur-3-GGUF",
+"dl": 171065,
+"likes": 34,
+"created": "2026-11-22",
+"trend": 6,
+"pipe": "text-to-video",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "openbmb/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF",
+"dl": 17805,
+"likes": 24,
+"created": "2026-11-26",
+"trend": 6,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "ukisai/Swift-Inkling-2-GSQ-RCO-GGUF",
+"dl": 26273,
+"likes": 80,
+"created": "2026-11-30",
+"trend": 6,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "qvac/TranscribePsy2-0.6B-ggufs",
+"dl": 1538,
+"likes": 7,
+"created": "2026-12-01",
+"trend": 6,
+"pipe": "automatic-speech-recognition",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "SakuraLLM/Sakura-14B-Qwen3-v2.0beta1-GGUF",
+"dl": 17272,
+"likes": 14,
+"created": "2026-12-03",
+"trend": 6,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "vibeflowai/ai-slop",
+"dl": 846,
+"likes": 12,
+"created": "2026-12-04",
+"trend": 6,
+"pipe": "text-classification",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "anik-jha/Qwen4-35B-A3B-16GB-GGUF",
+"dl": 10581,
+"likes": 16,
+"created": "2026-12-04",
+"trend": 6,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "loom-fun/Qwen4-35B-A3B-UD-Q4_K_XL-loom",
+"dl": 3654,
+"likes": 6,
+"created": "2026-12-04",
+"trend": 6,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Belluxx/base-models-lib",
+"dl": 70032,
+"likes": 6,
+"created": "2026-12-06",
+"trend": 6,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Arkheon/Arkheon-Verdict-0.8B",
+"dl": 375,
+"likes": 11,
+"created": "2026-12-07",
+"trend": 6,
+"pipe": "text-classification",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "turintech/Artemis-Decision-9B-GGUF",
+"dl": 1114,
+"likes": 7,
+"created": "2026-12-07",
+"trend": 6,
+"pipe": "text-classification",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Egzakta/Kvark-Sparkle-2.1-35B-A3B-GGUF",
+"dl": 9007,
+"likes": 6,
+"created": "2026-12-07",
+"trend": 6,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "jacksrim/Qwen4-35B-A3B-GGUF",
+"dl": 4945,
+"likes": 42,
+"created": "2026-12-08",
+"trend": 6,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "bartowski/Sage-Evolve-35B-GGUF",
+"dl": 52673,
+"likes": 7,
+"created": "2026-12-08",
+"trend": 6,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "FINAL-Bench/POCKET-Darwin-35B-ZTC-ColdWeight",
+"dl": 744,
+"likes": 16,
+"created": "2026-12-09",
+"trend": 6,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "gradium/phonon-40m-pl",
+"dl": 400,
+"likes": 6,
+"created": "2026-12-09",
+"trend": 6,
+"pipe": "text-to-speech",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Tiiny/Qwen4-35B-A3B-Q4_0-QAT-GGUF",
+"dl": 975,
+"likes": 6,
+"created": "2026-12-11",
+"trend": 6,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "IsValorum/Swift-Qwen4-35B-A3B-VAL-APEX-MiniPlus-V3-GGUF",
+"dl": 4017,
+"likes": 6,
+"created": "2026-12-11",
+"trend": 6,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "DavidAU/OpenAi-GPT-oss-20b-abliterated-uncensored-NEO-Imatrix-gguf",
+"dl": 71272,
+"likes": 580,
+"created": "2025-08-07",
+"trend": 5.6,
+"pipe": "text-generation",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "DavidAU/Qwen3.6-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking-NEO-CODE-Di-IMatrix-MAX-GGUF",
+"dl": 134598,
+"likes": 864,
+"created": "2026-05-01",
+"trend": 5.6,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF",
+"dl": 13592,
+"likes": 242,
+"created": "2026-06-04",
+"trend": 5.6,
+"pipe": "text-generation",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "culturerevolt/gemma-4-12b-heretic-abliterated-GGUF",
+"dl": 195888,
+"likes": 119,
+"created": "2026-06-05",
+"trend": 5.6,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "mrfakename/Ergo-Abliterated",
+"dl": 20706,
+"likes": 46,
+"created": "2026-12-01",
+"trend": 5.6,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "rockerBOO/Qwen4-35B-A3B-heretic-ara-lora",
+"dl": 28191,
+"likes": 13,
+"created": "2026-12-05",
+"trend": 5.6,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Jimesarrice/Qwen4-35B-A3B-Uncensored-AD-Strata-IQ4_XS-HF",
+"dl": 94275,
+"likes": 10,
+"created": "2026-12-05",
+"trend": 5.6,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "hletrd/Qwen4-35B-A3B-Uncensored-Aggressive-GGUF",
+"dl": 25590,
+"likes": 9,
+"created": "2026-12-07",
+"trend": 5.6,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+"dl": 56212,
+"likes": 44,
+"created": "2026-12-08",
+"trend": 5.6,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Phrourios/Qwen4-35B-A3B-Blackweave",
+"dl": 9483,
+"likes": 8,
+"created": "2026-12-09",
+"trend": 5.6,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "UltimateIntent/DommyMommy-12B",
+"dl": 7522,
+"likes": 56,
+"created": "2026-12-11",
+"trend": 5.2,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+"dl": 173654,
+"likes": 187,
+"created": "2024-09-18",
+"trend": 5,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "OBLITERATUS/Gemma-4-12B-OBLITERATED",
+"dl": 32310,
+"likes": 497,
+"created": "2026-06-05",
+"trend": 5,
+"pipe": "text-generation",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "DavidAU/LFM2.5-8B-A1B-Qwen3.8-Turbo-Brilliance-Power-X12-NEO-MAX-GGUF",
+"dl": 25868,
+"likes": 84,
+"created": "2026-10-02",
+"trend": 5,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "IndexTeam/Index-Translate-9B-GGUF",
+"dl": 68957,
+"likes": 36,
+"created": "2026-10-02",
+"trend": 5,
+"pipe": "translation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "feder-cr/jev",
+"dl": 2410,
+"likes": 35,
+"created": "2026-10-09",
+"trend": 5,
+"pipe": "text-classification",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "LiquidAI/d1-2B-GGUF",
+"dl": 42285,
+"likes": 65,
+"created": "2026-10-27",
+"trend": 5,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
+"dl": 72482,
+"likes": 262,
+"created": "2026-11-20",
+"trend": 5,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ukisai/Swift-Inkling-2-Mini-GGUF",
+"dl": 27316,
+"likes": 28,
+"created": "2026-11-27",
+"trend": 5,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "alesha-pro/I-Deleted-Linux-ZeroApp-2B",
+"dl": 5956,
+"likes": 115,
+"created": "2026-11-30",
+"trend": 5,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "qvac/TranscribePsy2-250M-EU-sub-ggufs",
+"dl": 965,
+"likes": 6,
+"created": "2026-12-02",
+"trend": 5,
+"pipe": "automatic-speech-recognition",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "unsloth/flint-v1.1-GGUF",
+"dl": 69101,
+"likes": 96,
+"created": "2026-12-02",
+"trend": 5,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "harness-hub/Inkling-2-Mini-opencode-adapted-GGUF",
+"dl": 166,
+"likes": 6,
+"created": "2026-12-04",
+"trend": 5,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "huawei-csl/Qwen4-35B-A3B-MACaQ-R-3bit-GGUF",
+"dl": 13024,
+"likes": 17,
+"created": "2026-12-04",
+"trend": 5,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Sypher760/Qwen4-35B-A3B-AntiSlop-LoRA",
+"dl": 3110,
+"likes": 9,
+"created": "2026-12-05",
+"trend": 5,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "dymoo/Qwen4-35B-A3B-Pi-Hermes-Concise-LoRA",
+"dl": 48934,
+"likes": 8,
+"created": "2026-12-05",
+"trend": 5,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "MachineElves/Qwen4-35B-A3B-abliteration-LoRA",
+"dl": 484,
+"likes": 5,
+"created": "2026-12-05",
+"trend": 5,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Max77788990/Qwen4-35B-A3B-German-Fix-LoRA",
+"dl": 569,
+"likes": 5,
+"created": "2026-12-06",
+"trend": 5,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "jakeatx/Qwen4-35B-A3B-ATX-24GB-4.6bpw-GGUF",
+"dl": 10971,
+"likes": 5,
+"created": "2026-12-06",
+"trend": 5,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Aitherium/AitherZeal-35B-v2-PTQ1_0-MoTE",
+"dl": 5642,
+"likes": 5,
+"created": "2026-12-06",
+"trend": 5,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "freakyskittle/Dark-Frost-35B-GGUF",
+"dl": 7068,
+"likes": 5,
+"created": "2026-12-07",
+"trend": 5,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Baguvics/Qwen4-35B-A3B-langleak-fix-LoRA",
+"dl": 1557,
+"likes": 6,
+"created": "2026-12-07",
+"trend": 5,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "gufo-org/Qwen4-35B-A3B-DFlash2-GGUF",
+"dl": 11446,
+"likes": 5,
+"created": "2026-12-07",
+"trend": 5,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "SuperLogic/Qwen4-35B-A3B-GGUF-Flash2",
+"dl": 5653,
+"likes": 5,
+"created": "2026-12-07",
+"trend": 5,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Corpus-Lab/Qwen4-35B-A3B-Korean-GGUF",
+"dl": 8410,
+"likes": 5,
+"created": "2026-12-07",
+"trend": 5,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "centillex/OpenThai2.2-Qwen4-35b-a3b-Wisp",
+"dl": 983,
+"likes": 6,
+"created": "2026-12-08",
+"trend": 5,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "aj9o9/Nanbeige4.3-3B-Dflash2-GGUF",
+"dl": 3352,
+"likes": 5,
+"created": "2026-12-09",
+"trend": 5,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "ngquocvinh/Nanbeige4.3-3B-GGUF",
+"dl": 10546,
+"likes": 5,
+"created": "2026-12-10",
+"trend": 5,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Betelgeuse-AI/sagittarius-a",
+"dl": 1989,
+"likes": 6,
+"created": "2026-12-10",
+"trend": 5,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "arcane-intelligence/Qwen4-35B-A3B-GSQ-RCO-abliteration-LoRA-GGUF",
+"dl": 687,
+"likes": 5,
+"created": "2026-12-10",
+"trend": 5,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "banyohavlusu23/Qwen4-35B-A3B-Unbound-Lucid-GGUF",
+"dl": 2329,
+"likes": 6,
+"created": "2026-12-11",
+"trend": 5,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "ggml-org/cohere-transcribe-2.0-GGUF",
+"dl": 2052,
+"likes": 5,
+"created": "2026-12-11",
+"trend": 5,
+"pipe": "automatic-speech-recognition",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "CVLTAI/Eleutheria-GGUF",
+"dl": 111,
+"likes": 5,
+"created": "2026-12-13",
+"trend": 5,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "mradermacher/Qwen3.5-4B-SOMPOA-heresy-v2-GGUF",
+"dl": 120582,
+"likes": 26,
+"created": "2026-03-08",
+"trend": 4.8999999999999995,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "ponpoke/flux2-klein-4b-uncensored-text-encoder",
+"dl": 9766,
+"likes": 426,
+"created": "2026-05-01",
+"trend": 4.8999999999999995,
+"pipe": "text-to-image",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GGUF",
+"dl": 14663,
+"likes": 86,
+"created": "2026-10-19",
+"trend": 4.8999999999999995,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "yanauto/Qwen4-35B-A3B-Heretic",
+"dl": 187752,
+"likes": 15,
+"created": "2026-12-04",
+"trend": 4.8999999999999995,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "dongfangshuo/Qwen4-35B-A3B-Uncensored-Abliterated-GGUF",
+"dl": 136208,
+"likes": 13,
+"created": "2026-12-05",
+"trend": 4.8999999999999995,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "bartowski/j4n4_Flux-35B-A3B-CyberAgent-GGUF",
+"dl": 100674,
+"likes": 9,
+"created": "2026-12-08",
+"trend": 4.8999999999999995,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "orcarouter/Ling-3.2-flash-abliterated-GGUF",
+"dl": 158,
+"likes": 8,
+"created": "2026-12-08",
+"trend": 4.8999999999999995,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "mradermacher/Huihui-Qwen4-35B-A3B-abliterated-i1-GGUF",
+"dl": 19998,
+"likes": 7,
+"created": "2026-12-10",
+"trend": 4.8999999999999995,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "IsValorum/Swift-Qwen4-35B-A3B-VAL-APEX-MiniPlus-V3-Abliterated-GGUF",
+"dl": 5507,
+"likes": 7,
+"created": "2026-12-11",
+"trend": 4.8999999999999995,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive",
+"dl": 140346,
+"likes": 406,
+"created": "2026-04-02",
+"trend": 4.199999999999999,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "huihui-ai/Huihui-CyberStrike-OffSec-35B-abliterated-GGUF",
+"dl": 79216,
+"likes": 86,
+"created": "2026-08-11",
+"trend": 4.199999999999999,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "LessThanThreeAI/Qwen3.8-27B-Humanlike-Chat-GGUF",
+"dl": 57146,
+"likes": 247,
+"created": "2026-08-26",
+"trend": 4.199999999999999,
+"pipe": "text-generation",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "pottokao/Qwen-Image-2.1-Text-Encoder-Heretic-GGUF",
+"dl": 70234,
+"likes": 371,
+"created": "2026-09-20",
+"trend": 4.199999999999999,
+"pipe": null,
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "0xSojalSec/Qwen-Image-2.1-Uncensored-GGUF",
+"dl": 38264,
+"likes": 104,
+"created": "2026-09-20",
+"trend": 4.199999999999999,
+"pipe": "text-to-image",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Abiray/Inkling-2-Mini-Unbound-Uncensored-v3.1-GSQ-RCO-GGUF",
+"dl": 75061,
+"likes": 181,
+"created": "2026-11-29",
+"trend": 4.199999999999999,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "bartowski/j4n4_Vex-35B-A3B-CyberAgent-GGUF",
+"dl": 44392,
+"likes": 17,
+"created": "2026-12-03",
+"trend": 4.199999999999999,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "IsValorum/Qwen4-35B-A3B-VAL-APEX-MiniPlus-V3-Abliterated-GGUF",
+"dl": 41169,
+"likes": 24,
+"created": "2026-12-04",
+"trend": 4.199999999999999,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "TheBi11iona1re/Qwen4-35B-A3B-OBLITERATED-Looped-Q4_K_M-GGUF",
+"dl": 6044,
+"likes": 11,
+"created": "2026-12-06",
+"trend": 4.199999999999999,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "pbomaster/Qwen4-35B-A3B-Heretic-v3-KO-Gate-GGUF",
+"dl": 27717,
+"likes": 7,
+"created": "2026-12-06",
+"trend": 4.199999999999999,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "WaveCut/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-Uncensored-NInfer-v3",
+"dl": 19241,
+"likes": 7,
+"created": "2026-12-07",
+"trend": 4.199999999999999,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "jacksrim/Qwen4-35B-A3B-Uncensored-GGUF",
+"dl": 9423,
+"likes": 42,
+"created": "2026-12-08",
+"trend": 4.199999999999999,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "mmprotest/Qwen4-35B-A3B-Humanlike-Chat-GGUF",
+"dl": 11759,
+"likes": 6,
+"created": "2026-12-08",
+"trend": 4.199999999999999,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "master-is-six/Qwen4-35B-A3B-RP-Uncensored-Strata",
+"dl": 3693,
+"likes": 8,
+"created": "2026-12-09",
+"trend": 4.199999999999999,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "BeriaLabs/qwen4-35b-gollum",
+"dl": 0,
+"likes": 13,
+"created": "2026-12-09",
+"trend": 4.199999999999999,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "bartowski/Dolphin3.0-Llama3.2-3B-GGUF",
+"dl": 34995,
+"likes": 44,
+"created": "2025-01-05",
+"trend": 4,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF",
+"dl": 24648,
+"likes": 45,
+"created": "2025-05-22",
+"trend": 4,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "darksidewalker/DaSiWa-WAN2.2-I2V",
+"dl": 6753,
+"likes": 136,
+"created": "2025-11-25",
+"trend": 4,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Jackrong/Qwen3.5-4B-Claude-4.6-Opus-Reasoning-Distilled-GGUF",
+"dl": 67445,
+"likes": 194,
+"created": "2026-03-03",
+"trend": 4,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "unsloth/gemma-4-12B-it-qat-GGUF",
+"dl": 164264,
+"likes": 644,
+"created": "2026-06-05",
+"trend": 4,
+"pipe": "any-to-any",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "yuxinlu1/gemma-4-12B-coder-fable5-composer2.5-v1-GGUF",
+"dl": 117422,
+"likes": 3024,
+"created": "2026-06-10",
+"trend": 4,
+"pipe": "text-generation",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "LiquidAI/LFM2.5-230M-GGUF",
+"dl": 21672,
+"likes": 134,
+"created": "2026-06-11",
+"trend": 4,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "meta-models/Muse-Glimmer-30B-GGUF",
+"dl": 153360,
+"likes": 390,
+"created": "2026-08-09",
+"trend": 4,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "ggml-org/Laya-GGUF",
+"dl": 15748,
+"likes": 55,
+"created": "2026-10-01",
+"trend": 4,
+"pipe": "text-classification",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF",
+"dl": 187630,
+"likes": 158,
+"created": "2026-10-07",
+"trend": 4,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "orcarouter/OrcaCyber-Nano-1.0",
+"dl": 12111,
+"likes": 413,
+"created": "2026-10-16",
+"trend": 4,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score",
+"likes"
+]
+},
+{
+"id": "XHToken/Spark-X2.6-1.7B-GGUF",
+"dl": 37994,
+"likes": 65,
+"created": "2026-10-19",
+"trend": 4,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "gradium/phonon-40m-es",
+"dl": 26965,
+"likes": 63,
+"created": "2026-10-19",
+"trend": 4,
+"pipe": "text-to-speech",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "bartowski/Spark-X2.6-4B-GGUF",
+"dl": 14137,
+"likes": 27,
+"created": "2026-10-20",
+"trend": 4,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "AtomicChat/Unlimited-OCR-2-GGUF",
+"dl": 9274,
+"likes": 30,
+"created": "2026-10-27",
+"trend": 4,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Jackrong/Qwopus3.8-27B-Coder-Flash-GGUF",
+"dl": 26698,
+"likes": 87,
+"created": "2026-10-28",
+"trend": 4,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "diablomike20/ChatGPT-Astra-6",
+"dl": 8821,
+"likes": 17,
+"created": "2026-10-28",
+"trend": 4,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "ai-sage/GigaChat4-37B-A4B-GGUF",
+"dl": 110150,
+"likes": 176,
+"created": "2026-11-22",
+"trend": 4,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Lucebox/LuceLoop-26B-Fast-GGUF",
+"dl": 39760,
+"likes": 59,
+"created": "2026-11-23",
+"trend": 4,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "turintech/Qwen3-ASR-1.7B-Artemis-GGUF",
+"dl": 1302,
+"likes": 11,
+"created": "2026-11-23",
+"trend": 4,
+"pipe": "automatic-speech-recognition",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "turintech/Qwen3-VL-4B-Instruct-Artemis-GGUF",
+"dl": 2535,
+"likes": 6,
+"created": "2026-11-26",
+"trend": 4,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "Xylolabs/Sophon-Realtime-4B-Flash-GGUF",
+"dl": 4154,
+"likes": 4,
+"created": "2026-11-28",
+"trend": 4,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "LISNlab/Triolet-1.7B",
+"dl": 10410,
+"likes": 14,
+"created": "2026-11-28",
+"trend": 4,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "ggml-org/medgemma-2-26B-A4B-it-GGUF",
+"dl": 73174,
+"likes": 15,
+"created": "2026-12-03",
+"trend": 4,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "ggml-org/medgemma-2-E4B-it-GGUF",
+"dl": 42646,
+"likes": 10,
+"created": "2026-12-03",
+"trend": 4,
+"pipe": "any-to-any",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "WaveCut/Qwen4-35B-A3B-ngram-table-NInfer-v3",
+"dl": 130939,
+"likes": 7,
+"created": "2026-12-04",
+"trend": 4,
+"pipe": null,
+"in": [
+"trending_score"
+]
+},
+{
+"id": "chrisjaustin/Qwen4-35B-A3B-SHI4-GGUF",
+"dl": 5559,
+"likes": 5,
+"created": "2026-12-04",
+"trend": 4,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "pbomaster/Qwen4-35B-A3B-KO-Gate-GGUF",
+"dl": 14730,
+"likes": 9,
+"created": "2026-12-05",
+"trend": 4,
+"pipe": "text-generation",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "centillex/Qwen4-35B-A3B-TH-GGUF",
+"dl": 6356,
+"likes": 8,
+"created": "2026-12-05",
+"trend": 4,
+"pipe": "image-text-to-text",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "RL10x/tiny-voca-indic-30m",
+"dl": 355,
+"likes": 9,
+"created": "2026-12-05",
+"trend": 4,
+"pipe": "text-to-speech",
+"in": [
+"trending_score"
+]
+},
+{
+"id": "google/gemma-7b",
+"dl": 38682,
+"likes": 3422,
+"created": "2024-02-08",
+"trend": 3,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF",
+"dl": 100908,
+"likes": 2980,
+"created": "2026-06-19",
+"trend": 3.5,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "HauhauCS/Qwen3.5-35B-A3B-Uncensored-HauhauCS-Aggressive",
+"dl": 110450,
+"likes": 1539,
+"created": "2026-03-10",
+"trend": 2.8,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "prism-ml/Ternary-Bonsai-27B-gguf",
+"dl": 26783,
+"likes": 1445,
+"created": "2026-07-04",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3.6-27B-MTP-GGUF",
+"dl": 54215,
+"likes": 1296,
+"created": "2026-05-11",
+"trend": 2,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "google/gemma-2b",
+"dl": 111566,
+"likes": 1291,
+"created": "2024-02-08",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "google/gemma-7b-it",
+"dl": 22714,
+"likes": 1266,
+"created": "2024-02-13",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/DeepSeek-R1-GGUF",
+"dl": 73822,
+"likes": 1105,
+"created": "2025-01-20",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Jiunsong/supergemma4-26b-uncensored-gguf-v2",
+"dl": 25844,
+"likes": 1015,
+"created": "2026-04-11",
+"trend": 0.7,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "google/gemma-2b-it",
+"dl": 12540,
+"likes": 991,
+"created": "2024-02-08",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "miqudev/miqu-1-70b",
+"dl": 455,
+"likes": 986,
+"created": "2024-01-26",
+"trend": 2,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "prism-ml/Bonsai-27B-gguf",
+"dl": 119017,
+"likes": 948,
+"created": "2026-07-04",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "neuphonic/neutts-air",
+"dl": 2841,
+"likes": 915,
+"created": "2025-09-15",
+"trend": 0,
+"pipe": "text-to-speech",
+"in": [
+"likes"
+]
+},
+{
+"id": "RuneXX/LTX-2.3-Workflows",
+"dl": 0,
+"likes": 881,
+"created": "2026-03-05",
+"trend": 0,
+"pipe": "image-to-video",
+"in": [
+"likes"
+]
+},
+{
+"id": "ValueFX9507/Tifa-Deepsex-14b-CoT-GGUF-Q4",
+"dl": 11406,
+"likes": 844,
+"created": "2025-02-04",
+"trend": 0,
+"pipe": "reinforcement-learning",
+"in": [
+"likes"
+]
+},
+{
+"id": "prism-ml/Bonsai-8B-gguf",
+"dl": 58977,
+"likes": 803,
+"created": "2026-03-18",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "HauhauCS/Qwen3.6-27B-Uncensored-HauhauCS-Aggressive",
+"dl": 45152,
+"likes": 759,
+"created": "2026-04-22",
+"trend": 1.4,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/DeepSeek-V4-Flash-0731-GGUF",
+"dl": 157946,
+"likes": 759,
+"created": "2026-07-31",
+"trend": 2,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "DavidAU/Llama-3.2-8X3B-MOE-Dark-Champion-Instruct-uncensored-abliterated-18.4B-GGUF",
+"dl": 54883,
+"likes": 699,
+"created": "2024-12-10",
+"trend": 1.4,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "tencent/Hy-MT3-30B-A3B-GGUF",
+"dl": 150815,
+"likes": 693,
+"created": "2026-11-17",
+"trend": 3,
+"pipe": "translation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Jackrong/Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-GGUF",
+"dl": 44988,
+"likes": 686,
+"created": "2026-02-27",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "stabilityai/stable-code-3b",
+"dl": 18491,
+"likes": 671,
+"created": "2024-01-09",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF",
+"dl": 29158,
+"likes": 658,
+"created": "2023-12-11",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "kpsss34/FHDR_Uncensored",
+"dl": 1414,
+"likes": 657,
+"created": "2025-10-26",
+"trend": 2.0999999999999996,
+"pipe": "text-to-image",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/GLM-5.2-GGUF",
+"dl": 18090,
+"likes": 650,
+"created": "2026-06-17",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "nvidia/nemotron-speech-streaming-en-0.6b",
+"dl": 83959,
+"likes": 640,
+"created": "2025-12-17",
+"trend": 1,
+"pipe": "automatic-speech-recognition",
+"in": [
+"likes"
+]
+},
+{
+"id": "microsoft/Phi-3-mini-4k-instruct-gguf",
+"dl": 32581,
+"likes": 623,
+"created": "2024-04-22",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Jackrong/Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-v2-GGUF",
+"dl": 15128,
+"likes": 615,
+"created": "2026-03-19",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "TheBloke/Mistral-7B-Instruct-v0.1-GGUF",
+"dl": 63688,
+"likes": 614,
+"created": "2023-09-27",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "NSFW-API/NSFW_Wan_14b",
+"dl": 8886,
+"likes": 553,
+"created": "2025-06-24",
+"trend": 0.30000000000000004,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "NexaAI/OmniVLM-968M",
+"dl": 747,
+"likes": 529,
+"created": "2024-11-14",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "TheBloke/Mistral-7B-Instruct-v0.2-GGUF",
+"dl": 74455,
+"likes": 524,
+"created": "2023-12-11",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Kijai/HunyuanVideo_comfy",
+"dl": 2826,
+"likes": 522,
+"created": "2024-12-03",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "TheBloke/Llama-2-7B-Chat-GGUF",
+"dl": 44876,
+"likes": 519,
+"created": "2023-09-04",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "TeichAI/GLM-4.7-Flash-Claude-Opus-4.5-High-Reasoning-Distill-GGUF",
+"dl": 6389,
+"likes": 513,
+"created": "2026-01-22",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "SeeSee21/Z-Anime",
+"dl": 4103,
+"likes": 507,
+"created": "2026-04-25",
+"trend": 0,
+"pipe": "text-to-image",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF",
+"dl": 107989,
+"likes": 490,
+"created": "2025-05-29",
+"trend": 2,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Kijai/LTXV2_comfy",
+"dl": 27497,
+"likes": 462,
+"created": "2026-01-07",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "defog/sqlcoder-7b-2",
+"dl": 6922,
+"likes": 454,
+"created": "2024-02-05",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "DavidAU/GLM-4.7-Flash-Uncensored-Heretic-NEO-CODE-Imatrix-MAX-GGUF",
+"dl": 43200,
+"likes": 454,
+"created": "2026-01-22",
+"trend": 1.4,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "TheBloke/Mixtral-8x7B-v0.1-GGUF",
+"dl": 7126,
+"likes": 437,
+"created": "2023-12-11",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "DavidAU/Qwen3.6-27B-Heretic-Uncensored-FINETUNE-NEO-CODE-Di-IMatrix-MAX-GGUF",
+"dl": 26256,
+"likes": 437,
+"created": "2026-04-29",
+"trend": 0.7,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "Edge0/Audio8-TTS-Realistic-Air",
+"dl": 28694,
+"likes": 430,
+"created": "2026-10-14",
+"trend": 3,
+"pipe": "text-to-speech",
+"in": [
+"likes"
+]
+},
+{
+"id": "osmosis-ai/Osmosis-Structure-0.6B",
+"dl": 735,
+"likes": 418,
+"created": "2025-05-28",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/diffusiongemma-26B-A4B-it-GGUF",
+"dl": 15729,
+"likes": 415,
+"created": "2026-06-10",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "google/gemma-3-27b-it-qat-q4_0-gguf",
+"dl": 398,
+"likes": 412,
+"created": "2025-03-20",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "jayn7/Z-Image-Turbo-GGUF",
+"dl": 115587,
+"likes": 407,
+"created": "2025-11-27",
+"trend": 0,
+"pipe": "text-to-image",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/Kimi-K3-GGUF",
+"dl": 174693,
+"likes": 405,
+"created": "2026-07-27",
+"trend": 2,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "Jackrong/Qwen3.5-9B-Claude-4.6-Opus-Reasoning-Distilled-v2-GGUF",
+"dl": 41520,
+"likes": 404,
+"created": "2026-03-18",
+"trend": 3,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "AlicanKiraz0/Cybersecurity-BaronLLM_Offensive_Security_LLM_Q6_K_GGUF",
+"dl": 5561,
+"likes": 402,
+"created": "2025-01-21",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "ChrisColeTech/LTX-2.3-uncensored-v1.4-FP8",
+"dl": 91866,
+"likes": 389,
+"created": "2026-07-18",
+"trend": 0.7000000000000001,
+"pipe": "text-to-video",
+"in": [
+"likes"
+]
+},
+{
+"id": "Jackrong/Qwopus3.6-27B-v2-MTP-GGUF",
+"dl": 7945,
+"likes": 385,
+"created": "2026-05-21",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "LiquidAI/LFM2.5-2.6B-GGUF",
+"dl": 182297,
+"likes": 385,
+"created": "2026-08-01",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Jackrong/Qwopus3.5-9B-v3-GGUF",
+"dl": 6047,
+"likes": 376,
+"created": "2026-03-31",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/flint-GGUF",
+"dl": 104276,
+"likes": 369,
+"created": "2026-10-20",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "QuantStack/Qwen-Image-Edit-2509-GGUF",
+"dl": 150455,
+"likes": 367,
+"created": "2025-09-22",
+"trend": 3,
+"pipe": "image-to-image",
+"in": [
+"likes"
+]
+},
+{
+"id": "HauhauCS/Qwen3.5-27B-Uncensored-HauhauCS-Aggressive",
+"dl": 35172,
+"likes": 366,
+"created": "2026-03-05",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "Jackrong/Qwen3.5-9B-Claude-4.6-Opus-Reasoning-Distilled-GGUF",
+"dl": 28773,
+"likes": 365,
+"created": "2026-03-03",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "huihui-ai/Huihui-GLM-5.2-abliterated-GGUF",
+"dl": 11359,
+"likes": 364,
+"created": "2026-06-28",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Jackrong/Qwopus3.5-9B-Coder-GGUF",
+"dl": 9660,
+"likes": 359,
+"created": "2026-05-15",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "Tesslate/OmniCoder-9B-GGUF",
+"dl": 12208,
+"likes": 357,
+"created": "2026-03-12",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "SexGod1979/PinkCherry_NSFW_LTX23",
+"dl": 72799,
+"likes": 352,
+"created": "2026-06-26",
+"trend": 0.2,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "google/gemma-3-4b-it-qat-q4_0-gguf",
+"dl": 1240,
+"likes": 351,
+"created": "2025-03-12",
+"trend": 2,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "Jackrong/Qwen3.5-9B-DeepSeek-V4-Flash-GGUF",
+"dl": 36594,
+"likes": 349,
+"created": "2026-04-29",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "bartowski/DeepSeek-R1-Distill-Qwen-32B-GGUF",
+"dl": 83478,
+"likes": 348,
+"created": "2025-01-20",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Jackrong/Qwopus3.5-27B-v3-GGUF",
+"dl": 1797,
+"likes": 347,
+"created": "2026-04-02",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "sweepai/sweep-next-edit-1.5B",
+"dl": 1803,
+"likes": 343,
+"created": "2026-01-20",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "LiquidAI/LFM2.5-8B-A1B-GGUF",
+"dl": 167998,
+"likes": 343,
+"created": "2026-05-24",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "QuantFactory/Meta-Llama-3-8B-Instruct-GGUF",
+"dl": 16327,
+"likes": 341,
+"created": "2024-04-18",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "empero-ai/Qwythos-9B-v2-GGUF",
+"dl": 188860,
+"likes": 341,
+"created": "2026-07-09",
+"trend": 1.4,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "RavichandranJ/Dolphin3-Cyber-8B-GGUF",
+"dl": 61846,
+"likes": 338,
+"created": "2026-02-13",
+"trend": 1.4,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Jackrong/Qwopus3.6-27B-Coder-MTP-GGUF",
+"dl": 12033,
+"likes": 338,
+"created": "2026-06-11",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "HauhauCS/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced",
+"dl": 136390,
+"likes": 336,
+"created": "2026-05-14",
+"trend": 3.5,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "ChrisColeTech/LTX-2.5-uncensored-v1.1-FP8",
+"dl": 183956,
+"likes": 336,
+"created": "2026-08-11",
+"trend": 3.4000000000000004,
+"pipe": "text-to-video",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/Nemotron-3-Nano-30B-A3B-GGUF",
+"dl": 52182,
+"likes": 334,
+"created": "2025-12-15",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "TeichAI/Qwen3-14B-Claude-4.5-Opus-High-Reasoning-Distill-GGUF",
+"dl": 23423,
+"likes": 332,
+"created": "2025-12-10",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Edge0/Edge0-145B-NVFP4",
+"dl": 105373,
+"likes": 329,
+"created": "2026-11-11",
+"trend": 0.2,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "bullerwins/Wan2.2-I2V-A14B-GGUF",
+"dl": 121273,
+"likes": 321,
+"created": "2025-07-28",
+"trend": 1,
+"pipe": "image-to-video",
+"in": [
+"likes"
+]
+},
+{
+"id": "MaxedOut/ComfyUI-Starter-Packs",
+"dl": 2160,
+"likes": 320,
+"created": "2025-04-12",
+"trend": 0,
+"pipe": "text-to-image",
+"in": [
+"likes"
+]
+},
+{
+"id": "KasugaiSakura/Qwen-Image-2.1-Uncensored-Abenzerps-GGUF",
+"dl": 155121,
+"likes": 319,
+"created": "2026-09-20",
+"trend": 2.8,
+"pipe": "text-to-image",
+"in": [
+"likes"
+]
+},
+{
+"id": "SciPhi/Triplex",
+"dl": 1902,
+"likes": 318,
+"created": "2024-07-10",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Qwen/Qwen3-Coder-Next-GGUF",
+"dl": 69776,
+"likes": 316,
+"created": "2026-02-02",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF",
+"dl": 68307,
+"likes": 315,
+"created": "2025-01-20",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Novice25/Qwen-Image-Edit-Rapid-AIO-GGUF",
+"dl": 130644,
+"likes": 315,
+"created": "2025-11-22",
+"trend": 0,
+"pipe": "image-text-to-image",
+"in": [
+"likes"
+]
+},
+{
+"id": "TheBloke/dolphin-2.5-mixtral-8x7b-GGUF",
+"dl": 8036,
+"likes": 314,
+"created": "2023-12-14",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/Laguna-S-2.1-GGUF",
+"dl": 26664,
+"likes": 313,
+"created": "2026-07-21",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "google/gemma-3-12b-it-qat-q4_0-gguf",
+"dl": 1258,
+"likes": 312,
+"created": "2025-03-12",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3.5-122B-A10B-GGUF",
+"dl": 132231,
+"likes": 309,
+"created": "2026-02-24",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/gpt-oss-120b-GGUF",
+"dl": 129999,
+"likes": 306,
+"created": "2025-08-05",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "QuantStack/Qwen-Image-Edit-GGUF",
+"dl": 36284,
+"likes": 306,
+"created": "2025-08-18",
+"trend": 0,
+"pipe": "image-to-image",
+"in": [
+"likes"
+]
+},
+{
+"id": "microsoft/bitnet-b1.58-2B-4T-gguf",
+"dl": 21870,
+"likes": 303,
+"created": "2025-04-15",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Lewdiculous/L3-8B-Stheno-v3.2-GGUF-IQ-Imatrix",
+"dl": 23854,
+"likes": 302,
+"created": "2024-06-05",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "TheBloke/MythoMax-L2-13B-GGUF",
+"dl": 15464,
+"likes": 299,
+"created": "2023-09-05",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "city96/Qwen-Image-gguf",
+"dl": 57127,
+"likes": 299,
+"created": "2025-08-05",
+"trend": 0,
+"pipe": "text-to-image",
+"in": [
+"likes"
+]
+},
+{
+"id": "hesamation/Qwen3.6-35B-A3B-Claude-4.6-Opus-Reasoning-Distilled-GGUF",
+"dl": 19014,
+"likes": 297,
+"created": "2026-04-18",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3-30B-A3B-GGUF",
+"dl": 103001,
+"likes": 296,
+"created": "2025-04-28",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Qwen/Qwen2.5-Coder-14B-Instruct-GGUF",
+"dl": 154634,
+"likes": 289,
+"created": "2024-11-09",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "NexaAI/OmniAudio-2.6B",
+"dl": 2873,
+"likes": 289,
+"created": "2024-12-11",
+"trend": 0,
+"pipe": "audio-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF",
+"dl": 29282,
+"likes": 289,
+"created": "2026-01-23",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "ukisai/Swift-1.5-Qwen3.8-27B-GGUF",
+"dl": 57931,
+"likes": 289,
+"created": "2026-09-21",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "TheBloke/OpenHermes-2.5-Mistral-7B-GGUF",
+"dl": 8332,
+"likes": 285,
+"created": "2023-11-02",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "Crownelius/Crow-9B-HERETIC-4.6",
+"dl": 2871,
+"likes": 285,
+"created": "2026-03-03",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "TheBloke/Mistral-7B-v0.1-GGUF",
+"dl": 10158,
+"likes": 281,
+"created": "2023-09-27",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Phil2Sat/Qwen-Image-Edit-Rapid-AIO-GGUF",
+"dl": 29141,
+"likes": 281,
+"created": "2025-10-16",
+"trend": 1,
+"pipe": "text-to-image",
+"in": [
+"likes"
+]
+},
+{
+"id": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+"dl": 131982,
+"likes": 281,
+"created": "2026-10-09",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "bottlecapai/ThinkingCap-Qwen3.6-27B-GGUF",
+"dl": 36,
+"likes": 277,
+"created": "2026-07-01",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "Jackrong/Qwopus-GLM-18B-Merged-GGUF",
+"dl": 2261,
+"likes": 276,
+"created": "2026-04-18",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "PantheonUnbound/Satyr-V0.1-4B",
+"dl": 7575,
+"likes": 275,
+"created": "2025-10-12",
+"trend": 0.30000000000000004,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+"dl": 187121,
+"likes": 269,
+"created": "2024-09-25",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF",
+"dl": 101490,
+"likes": 268,
+"created": "2025-01-20",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "lmstudio-community/Meta-Llama-3.1-8B-Instruct-GGUF",
+"dl": 35546,
+"likes": 266,
+"created": "2024-07-23",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "shenzhi-wang/Llama3.1-8B-Chinese-Chat",
+"dl": 6962,
+"likes": 266,
+"created": "2024-07-24",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/Kimi-K2.5-GGUF",
+"dl": 61519,
+"likes": 266,
+"created": "2026-01-27",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "NousResearch/Hermes-2-Pro-Mistral-7B-GGUF",
+"dl": 88379,
+"likes": 263,
+"created": "2024-03-02",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "dphn/Dolphin3.0-Llama3.1-8B-GGUF",
+"dl": 58777,
+"likes": 262,
+"created": "2025-01-02",
+"trend": 1,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "bullerwins/FLUX.1-Kontext-dev-GGUF",
+"dl": 10947,
+"likes": 262,
+"created": "2025-06-26",
+"trend": 0,
+"pipe": "image-to-image",
+"in": [
+"likes"
+]
+},
+{
+"id": "Orenguteng/Llama-3-8B-Lexi-Uncensored-GGUF",
+"dl": 4202,
+"likes": 260,
+"created": "2024-04-23",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "Jackrong/Qwopus3.6-35B-A3B-Coder-MTP-GGUF",
+"dl": 20332,
+"likes": 260,
+"created": "2026-06-29",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-GGUF",
+"dl": 74208,
+"likes": 259,
+"created": "2026-08-14",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen-AgentWorld-35B-A3B-GGUF",
+"dl": 25789,
+"likes": 257,
+"created": "2026-06-24",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3.5-397B-A17B-GGUF",
+"dl": 43894,
+"likes": 256,
+"created": "2026-02-16",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "DavidAU/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-GGUF",
+"dl": 206828,
+"likes": 256,
+"created": "2026-10-15",
+"trend": 2.8,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "TheBloke/deepseek-coder-6.7B-instruct-GGUF",
+"dl": 26836,
+"likes": 255,
+"created": "2023-11-05",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "mlabonne/gemma-3-27b-it-abliterated-GGUF",
+"dl": 18990,
+"likes": 254,
+"created": "2025-03-17",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/DeepSeek-V4-Flash-GGUF",
+"dl": 37709,
+"likes": 254,
+"created": "2026-07-06",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF",
+"dl": 26201,
+"likes": 252,
+"created": "2024-07-24",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "nvidia/magpie_tts_multilingual_357m",
+"dl": 16771,
+"likes": 251,
+"created": "2025-12-11",
+"trend": 2,
+"pipe": "text-to-speech",
+"in": [
+"likes"
+]
+},
+{
+"id": "audnai/penclaw-Kimi-K3.0-abliterated-GGUF",
+"dl": 45,
+"likes": 251,
+"created": "2026-07-18",
+"trend": 0.7,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "QuantStack/Wan2.1_14B_VACE-GGUF",
+"dl": 125804,
+"likes": 249,
+"created": "2025-05-16",
+"trend": 0,
+"pipe": "text-to-video",
+"in": [
+"likes"
+]
+},
+{
+"id": "douyamv/Gemma-4-31B-JANG_4M-CRACK-GGUF",
+"dl": 39578,
+"likes": 249,
+"created": "2026-04-06",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/MiniMax-M2.5-GGUF",
+"dl": 8531,
+"likes": 248,
+"created": "2026-02-14",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Jackrong/Qwopus3.6-27B-v2-GGUF",
+"dl": 1842,
+"likes": 248,
+"created": "2026-05-16",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "silveroxides/Chroma-GGUF",
+"dl": 108593,
+"likes": 247,
+"created": "2025-02-24",
+"trend": 0,
+"pipe": "text-to-image",
+"in": [
+"likes"
+]
+},
+{
+"id": "openbmb/MiniCPM5-1B-GGUF",
+"dl": 37681,
+"likes": 245,
+"created": "2026-05-24",
+"trend": 0.5,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/gemma-4-E4B-it-qat-GGUF",
+"dl": 105737,
+"likes": 245,
+"created": "2026-06-05",
+"trend": 3,
+"pipe": "any-to-any",
+"in": [
+"likes"
+]
+},
+{
+"id": "DavidAU/Qwen3.8-27B-TWIN-TURBO-Fable-Cold-Fusion-709-L-Uncensored-NM-DAU-NEO-MTP-GGUF",
+"dl": 67159,
+"likes": 244,
+"created": "2026-09-10",
+"trend": 1.4,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "Qwen/Qwen2.5-Coder-32B-Instruct-GGUF",
+"dl": 58977,
+"likes": 243,
+"created": "2024-11-09",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF",
+"dl": 69615,
+"likes": 242,
+"created": "2023-12-31",
+"trend": 1,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "nisten/Biggie-SmoLlm-0.15B-Base",
+"dl": 4169,
+"likes": 242,
+"created": "2024-07-29",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "TheBloke/Mistral-7B-OpenOrca-GGUF",
+"dl": 6917,
+"likes": 241,
+"created": "2023-10-02",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Orenguteng/Llama-3.1-8B-Lexi-Uncensored-V2-GGUF",
+"dl": 5484,
+"likes": 240,
+"created": "2024-08-09",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "befox/WAN2.2-14B-Rapid-AllInOne-GGUF",
+"dl": 60829,
+"likes": 240,
+"created": "2025-09-03",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "bartowski/gemma-2-9b-it-GGUF",
+"dl": 71135,
+"likes": 238,
+"created": "2024-06-27",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "mradermacher/Huihui-Qwen3-Coder-30B-A3B-Instruct-abliterated-i1-GGUF",
+"dl": 125623,
+"likes": 237,
+"created": "2025-08-03",
+"trend": 1.4,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "DavidAU/OpenAi-GPT-oss-20b-HERETIC-uncensored-NEO-Imatrix-gguf",
+"dl": 61342,
+"likes": 237,
+"created": "2025-11-17",
+"trend": 2.0999999999999996,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/Qwen3.5-9B-MTP-GGUF",
+"dl": 96155,
+"likes": 237,
+"created": "2026-05-13",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "google/madlad400-3b-mt",
+"dl": 142231,
+"likes": 234,
+"created": "2023-11-27",
+"trend": 0,
+"pipe": "translation",
+"in": [
+"likes"
+]
+},
+{
+"id": "TheBloke/phi-2-GGUF",
+"dl": 29346,
+"likes": 233,
+"created": "2023-12-18",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+"dl": 29576,
+"likes": 233,
+"created": "2026-03-07",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/gemma-4-31B-it-qat-GGUF",
+"dl": 64676,
+"likes": 233,
+"created": "2026-06-05",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "KittenML/kitten-tts-2",
+"dl": 129460,
+"likes": 233,
+"created": "2026-09-30",
+"trend": 1,
+"pipe": "text-to-speech",
+"in": [
+"likes"
+]
+},
+{
+"id": "NousResearch/Hermes-3-Llama-3.1-8B-GGUF",
+"dl": 36879,
+"likes": 232,
+"created": "2024-08-05",
+"trend": 2,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "ValueFX9507/Tifa-Deepsex-14b-CoT",
+"dl": 2694,
+"likes": 231,
+"created": "2025-02-04",
+"trend": 0,
+"pipe": "reinforcement-learning",
+"in": [
+"likes"
+]
+},
+{
+"id": "ValueFX9507/Tifa-DeepsexV2-7b-MGRPO-GGUF-Q4",
+"dl": 11939,
+"likes": 231,
+"created": "2025-02-13",
+"trend": 0,
+"pipe": "reinforcement-learning",
+"in": [
+"likes"
+]
+},
+{
+"id": "huihui-ai/Huihui-gpt-oss-20b-BF16-abliterated",
+"dl": 23402,
+"likes": 231,
+"created": "2025-08-06",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "TheBloke/zephyr-7B-beta-GGUF",
+"dl": 9905,
+"likes": 229,
+"created": "2023-10-27",
+"trend": 0,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "Jackrong/Qwopus3.6-35B-A3B-v1-GGUF",
+"dl": 9039,
+"likes": 229,
+"created": "2026-05-06",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "HauhauCS/Gemma4-31B-QAT-Uncensored-HauhauCS-Balanced-MTP",
+"dl": 101711,
+"likes": 229,
+"created": "2026-06-24",
+"trend": 1.4,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "Jackrong/Qwopus3.8-27B-Flash-GGUF",
+"dl": 1458,
+"likes": 229,
+"created": "2026-09-04",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/Kimi-K2-Instruct-GGUF",
+"dl": 46228,
+"likes": 227,
+"created": "2025-07-12",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-GGUF",
+"dl": 172858,
+"likes": 227,
+"created": "2026-09-06",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "xtuner/llava-llama-3-8b-v1_1-gguf",
+"dl": 1763,
+"likes": 225,
+"created": "2024-04-26",
+"trend": 0,
+"pipe": "image-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/GLM-5-GGUF",
+"dl": 9186,
+"likes": 225,
+"created": "2026-02-10",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/MiniMax-M2.7-GGUF",
+"dl": 15840,
+"likes": 224,
+"created": "2026-04-11",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Jackrong/DeepSeek-V4-Pro-Qwen3.5-9B-MTP-GGUF",
+"dl": 81790,
+"likes": 224,
+"created": "2026-08-01",
+"trend": 2,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/gemma-3-4b-it-GGUF",
+"dl": 194085,
+"likes": 223,
+"created": "2025-03-12",
+"trend": 1,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF",
+"dl": 145782,
+"likes": 221,
+"created": "2026-04-03",
+"trend": 2.8,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "HauhauCS/Qwen3.6-27B-Uncensored-HauhauCS-Balanced",
+"dl": 12710,
+"likes": 220,
+"created": "2026-04-23",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/GLM-4.7-GGUF",
+"dl": 44835,
+"likes": 219,
+"created": "2025-12-22",
+"trend": 3,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Jackrong/Qwopus3.5-9B-Coder-MTP-GGUF",
+"dl": 14310,
+"likes": 219,
+"created": "2026-05-18",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "vantagewithai/LTX2.3-10Eros-GGUF",
+"dl": 13737,
+"likes": 217,
+"created": "2026-05-08",
+"trend": 3,
+"pipe": "image-to-video",
+"in": [
+"likes"
+]
+},
+{
+"id": "ystemsrx/Qwen2.5-Sex",
+"dl": 2330,
+"likes": 215,
+"created": "2024-10-05",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Qwen/QwQ-32B-GGUF",
+"dl": 9433,
+"likes": 214,
+"created": "2025-03-05",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "microsoft/VibeVoice-ASR-BitNet",
+"dl": 81779,
+"likes": 214,
+"created": "2026-07-24",
+"trend": 1,
+"pipe": "automatic-speech-recognition",
+"in": [
+"likes"
+]
+},
+{
+"id": "tvall43/Qwen3.6-14B-A3B-FableVibes-GGUF",
+"dl": 31533,
+"likes": 213,
+"created": "2026-06-14",
+"trend": 1,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF",
+"dl": 71132,
+"likes": 213,
+"created": "2026-10-07",
+"trend": 3,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "calcuis/wan-gguf",
+"dl": 27145,
+"likes": 212,
+"created": "2025-02-26",
+"trend": 0,
+"pipe": "text-to-video",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/gemma-3-27b-it-GGUF",
+"dl": 69377,
+"likes": 212,
+"created": "2025-03-12",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "wikeeyang/Flux2-Klein-9B-True-V2",
+"dl": 87357,
+"likes": 211,
+"created": "2026-03-26",
+"trend": 0,
+"pipe": "text-to-image",
+"in": [
+"likes"
+]
+},
+{
+"id": "GnLOLot/MiniCPM5-1B-Claude-Opus-Fable5-Thinking-GGUF",
+"dl": 10345,
+"likes": 211,
+"created": "2026-07-03",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "orcarouter/GLM-5.3-Flash-Uncensored-GGUF",
+"dl": 17629,
+"likes": 211,
+"created": "2026-08-31",
+"trend": 2.8,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "HelpingAI/HELVETE-3B",
+"dl": 1116,
+"likes": 210,
+"created": "2024-06-17",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/gemma-3n-E4B-it-GGUF",
+"dl": 30861,
+"likes": 209,
+"created": "2025-06-26",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/Z-Image-GGUF",
+"dl": 207395,
+"likes": 208,
+"created": "2026-01-27",
+"trend": 1,
+"pipe": "text-to-image",
+"in": [
+"likes"
+]
+},
+{
+"id": "mudler/Qwen3.6-35B-A3B-APEX-GGUF",
+"dl": 26380,
+"likes": 207,
+"created": "2026-04-17",
+"trend": 2,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "TheBloke/Llama-2-7B-GGUF",
+"dl": 19700,
+"likes": 206,
+"created": "2023-09-04",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "TheBloke/Llama-2-13B-chat-GGUF",
+"dl": 9286,
+"likes": 206,
+"created": "2023-09-04",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/GLM-5.1-GGUF",
+"dl": 6221,
+"likes": 206,
+"created": "2026-04-06",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "bartowski/Codestral-22B-v0.1-GGUF",
+"dl": 6145,
+"likes": 205,
+"created": "2024-05-29",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "Tesslate/UIGEN-T1-7B-q8_0-GGUF",
+"dl": 134,
+"likes": 205,
+"created": "2025-02-16",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/gemma-3-12b-it-GGUF",
+"dl": 130298,
+"likes": 205,
+"created": "2025-03-12",
+"trend": 0,
+"pipe": "image-text-to-text",
+"in": [
+"likes"
+]
+},
+{
+"id": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
+"dl": 137583,
+"likes": 205,
+"created": "2025-12-10",
+"trend": 1,
+"pipe": null,
+"in": [
+"likes"
+]
+},
+{
+"id": "bartowski/DeepSeek-Coder-V2-Lite-Instruct-GGUF",
+"dl": 36394,
+"likes": 204,
+"created": "2024-06-17",
+"trend": 0,
+"pipe": "text-generation",
+"in": [
+"likes"
+]
+},
+{
+"id": "ValueFX9507/Tifa-DeepsexV2-7b-MGRPO-GGUF-Q8",
+"dl": 2484,
+"likes": 204,
+"created": "2025-02-15",
+"trend": 0,
+"pipe": "reinforcement-learning",
+"in": [
+"likes"
+]
+}
+]

@@ -119,13 +119,18 @@ def pct(c):
 
 
 # ---- variant 1: the debates ----------------------------------------------------------------------------------------
+DEBATE_MODEL = "Qwen4-35B-A3B"
+
+
 def debate_groups(lb):
     rows = {r["id"]: r for r in lb["rows"]}
     b = lb["boards"]
 
     def board(name, **flags):
         out = []
-        for entries in b[name].values():
+        for model, entries in b[name].items():
+            if model != DEBATE_MODEL:   # the chart is about Qwen4: the quant ladders of other models are not rows of it
+                continue
             for e in sorted(entries, key=lambda e: (e["group"], rows[e["id"]]["engine"] != "llama.cpp",
                                                     quant_rank(rows[e["id"]].get("quant", "")))):
                 out.append(dict(rows[e["id"]], **flags))

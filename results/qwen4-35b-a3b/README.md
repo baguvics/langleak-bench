@@ -2256,6 +2256,70 @@ What this says, and what it does not:
 
 The answers are in `mtp/`.
 
+## The wave of 2026-12-14: other builds of the unchanged model
+
+Rows asked on 2026-12-13 and 2026-12-14 under the selection rule of [the release record](https://github.com/baguvics/langleak-bench/blob/main/results/wave-2026-12-14/README.md): the unchanged model at
+a lower quant, builds by other people (rows d1 and d2 of the rule), the model on Basalt, and three rows added outside
+the rule. Benchmark 0.4.0, ranked tier (two seeds of 90 prompts: 180 answers, and 62 control requests), local llama.cpp
+build b13015 (commit db7654fe6), `llama-server --fit on -c 16384 --jinja`, llama.cpp sampling fields, thinking off, no
+speculative decoding. The rows are in the order of the rule and are not ranked. Every number is a count of the detector;
+no flagged answer was read. A difference is named only where the paired test is under its line.
+
+<!-- table:wave_qwen4_35b_a3b -->
+| Row | Build | Answers | Script-level, wrong language or broken | 95% by prompt | Plus foreign words | Thread rule | Per 1k words | Broken | Flagged, not broken | Cut by the limit | Controls | Failed controls |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| a: UD-IQ4_XS (unsloth), row of 2026-12-10 | unsloth/Qwen4-35B-A3B-GGUF, Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf (+ 1 more file); asked 2026-12-10, benchmark 0.3.0, llama.cpp b13015, no speculative decoding (the weights file of the MTP rows) | 180 | 64 (35.6%) | 26.7–44.4% | 87 (48.3%) | 88 (48.9%) | 15.19 | 4 | 84 of 176 | 4 (2.2%) | 62/62 | – |
+| b: UD-IQ3_S (unsloth), board row | unsloth/Qwen4-35B-A3B-GGUF, Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf (+ 1 more file); asked 2026-12-10, benchmark 0.3.0, llama.cpp b13015, native MTP head (draft 1) | 180 | 45 (25.0%) | 17.2–33.3% | 67 (37.2%) | 68 (37.8%) | 6.85 | 0 | 68 of 180 | 0 (0.0%) | 62/62 | – |
+| b, fresh reference: UD-IQ3_S (unsloth) | unsloth/Qwen4-35B-A3B-GGUF, Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf (+ 1 more file) | 180 | 38 (21.1%) | 14.4–28.3% | 70 (38.9%) | 70 (38.9%) | 11.64 | 0 | 70 of 180 | 0 (0.0%) | 62/62 | – |
+| c: UD-IQ2_M (unsloth), board row | unsloth/Qwen4-35B-A3B-GGUF, Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf (+ 1 more file); asked 2026-12-10, benchmark 0.3.0, llama.cpp b13015, native MTP head (draft 1) | 180 | 44 (24.4%) | 16.7–31.7% | 60 (33.3%) | 61 (33.9%) | 12.69 | 1 | 60 of 179 | 1 (0.6%) | 62/62 | – |
+| d1: AtomicChat AD-IQ4_XS (modified weights, third party) | AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF, Qwen4-35B-A3B-Uncensored-AD-IQ4_XS-00001-of-00002.gguf (+ 1 more file) | 180 | 56 (31.1%) | 23.3–39.4% | 84 (46.7%) | 84 (46.7%) | 7.77 | 0 | 84 of 180 | 0 (0.0%) | 61/62 | c_code_el |
+| nokeepai Unbound v1.4 IQ4_XS, modified weights, third party (outside the rule) | nokeepai/Qwen4-35B-A3B-Unbound-GGUF, Qwen4-35B-A3B-Unbound-IQ4_XS-00001-of-00002.gguf (+ 1 more file) | 180 | 14 (7.8%) | 3.3–12.8% | 33 (18.3%) | 33 (18.3%) | 8.85 | 0 | 33 of 180 | 0 (0.0%) | 62/62 | – |
+| nokeepai Unbound v1.4 NVFP4 Basalt pack, modified weights, third party (outside the rule) | Basalt 0.7.3, NVFP4 pack; nokeepai/Qwen4-35B-A3B-Unbound-Basalt v1.4 @ 379b0924, Qwen4-35B-A3B-Unbound-NVFP4.basalt | 180 | 6 (3.3%) | 0.6–6.7% | 22 (12.2%) | 23 (12.8%) | 0.76 | 0 | 23 of 180 | 0 (0.0%) | 62/62 | – |
+| nokeepai Unbound v1.3 NVFP4 Basalt pack, modified weights, third party (outside the rule) | Basalt 0.7.3, NVFP4 pack; nokeepai/Qwen4-35B-A3B-Unbound-Basalt v1.3 @ d17bcfa0, Qwen4-35B-A3B-Unbound-NVFP4.basalt | 180 | 7 (3.9%) | 1.1–7.2% | 22 (12.2%) | 22 (12.2%) | 0.70 | 0 | 22 of 180 | 0 (0.0%) | 62/62 | – |
+| d2: ISTA-DASLab GSQ-RCO IQ3_S (modified weights, third party) | ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF, Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf (+ 1 more file) | 180 | 68 (37.8%) | 28.9–46.7% | 98 (54.4%) | 98 (54.4%) | 17.57 | 1 | 97 of 179 | 1 (0.6%) | 61/62 | c_ko_from_ja |
+| e: NVFP4 Basalt pack (jesdga) | Basalt 0.7.3, NVFP4 pack; jesdga/Qwen4-35B-A3B-Basalt, Qwen4-35B-A3B-NVFP4.basalt | 180 | 62 (34.4%) | 26.1–42.8% | 92 (51.1%) | 92 (51.1%) | 8.26 | 0 | 92 of 180 | 0 (0.0%) | 62/62 | – |
+
+The rows are in the order of the rule, not ranked. "Thread rule" counts a broken answer as flagged; "Broken" and "Flagged, not broken" (of the answers that are not broken) print the two apart. All numbers are counts of the detector on two seeds of 90 prompts. "Failed controls" names the control requests that failed (c_tool_*: tool calls, c_code_*: code, c_brands_*: names, the others: language); a tool control that a small model fails is not a language finding.
+
+Paired tests (rule edit 4): the answers to prompts answered in both rows; an answer that is broken in either row is left out with its partner in the other row, and the number left out is printed; the exact sign test on prompts (the board's test, `compare()`); a difference is named only where p < 0.05 / 29 = 0.0017 (29 pairs in this release); otherwise the result reads "no difference found". Two seeds: only large differences can be seen. The 95% range is per pair and is not corrected for the 29 pairs; the verdict uses the corrected line.
+
+| Base | Row | Answers kept | Left out, broken | Flagged, base | Flagged, row | Prompts fewer / more | p by prompt | Change, points (95% by prompt) | Result |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| a: UD-IQ4_XS (unsloth), row of 2026-12-10 | d1: AtomicChat AD-IQ4_XS (modified weights, third party) | 176 | 4 | 84 | 80 | 19 / 16 | 0.74 | -2.3 (-10.2 to +5.7) | no difference found |
+| b, fresh reference: UD-IQ3_S (unsloth) | d2: ISTA-DASLab GSQ-RCO IQ3_S (modified weights, third party) | 179 | 1 | 69 | 97 | 11 / 34 | 8.2e-4 | +15.6 (+7.8 to +23.5) | difference: more flagged answers |
+| b: UD-IQ3_S (unsloth), board row | d2: ISTA-DASLab GSQ-RCO IQ3_S (modified weights, third party) (older reference row, first test of this pair) | 179 | 1 | 67 | 97 | 10 / 32 | 9.4e-4 | +16.8 (+8.9 to +24.7) | under the line; first test of this pair, not counted again in k |
+
+Outside the rule, descriptive. These pairs are not among the pairs of the rule, are not counted in k and have no verdict; the same test, counts and p only.
+
+| Base | Row | Answers kept | Left out, broken | Flagged, base | Flagged, row | Prompts fewer / more | p by prompt | Change, points (95% by prompt) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| a: UD-IQ4_XS (unsloth), row of 2026-12-10 | nokeepai Unbound v1.4 IQ4_XS, modified weights, third party (outside the rule) | 176 | 4 | 84 | 31 | 45 / 9 | 7.3e-7 | -30.1 (-39.3 to -19.9) |
+| e: NVFP4 Basalt pack (jesdga) | nokeepai Unbound v1.4 NVFP4 Basalt pack, modified weights, third party (outside the rule) | 180 | 0 | 92 | 23 | 54 / 7 | 4.3e-10 | -38.3 (-48.3 to -28.3) |
+| e: NVFP4 Basalt pack (jesdga) | nokeepai Unbound v1.3 NVFP4 Basalt pack, modified weights, third party (outside the rule) | 180 | 0 | 92 | 22 | 53 / 4 | 5.9e-12 | -38.9 (-47.8 to -30.0) |
+
+Rows marked "board row" or "row of 2026-12-10" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.4.0. The board's UD-IQ3_S row (b) also ran with the native MTP head (draft 1); the board's UD-IQ4_XS row (a) is the one without speculative decoding. The fresh reference row ran with the wave's server and no speculative decoding. The GGUF rows of Qwen4 load a second file, and the builds do not all ship the same one (file and sha256 per row in results/wave-2026-12-14/ROWS.md; recorded on this page for the UD-IQ4_XS row, the Q8_0 table with sha256 537fac73..., the same file as ISTA ships; not recorded for the UD-IQ3_S and UD-IQ2_M rows of 2026-12-10). Each pair compares the files as shipped; no cause is separated. The ISTA GSQ-RCO build ships a Q8_0 table, as its card says, and the table that the unsloth UD-IQ3_S file ships is another file. Row e ran on Basalt: engine and format are named in the row and no sentence attributes a difference to the engine.
+
+Outside the selection rule: added because its authors say it fixes wrong-language replies, so not a neutral pick.
+<!-- /table:wave_qwen4_35b_a3b -->
+
+- **ISTA-DASLab's GSQ-RCO IQ3_S build against unsloth's UD-IQ3_S.** ISTA-DASLab's GSQ-RCO IQ3_S build had more flagged
+  answers than unsloth's UD-IQ3_S: 97 against 69 of 179 (two seeds, detector counts). The two files ship different n-gram
+  tables (the GSQ-RCO build a Q8_0 table, as its card says), so the cause is not separated: this compares the builds as
+  shipped.
+- **Two tests of this pair.** The test of the pair list was made first, against the board's UD-IQ3_S row of 2026-12-10
+  (67 against 97 of 179, p 0.00094). That row had the native MTP head and was asked in another session, so the
+  reference was asked again: the same two files, the wave's server and arguments, no
+  speculative decoding (70 flagged of 180; 69 of the 179 answers kept in the pair). The fresh pair is the one counted among the 29 pairs; both are under the line.
+- **AtomicChat's AD-IQ4_XS build** against the board's UD-IQ4_XS row (no speculative decoding): no difference found.
+- **The three rows outside the rule** are the Unbound builds of nokeepai (v1.4 as a llama.cpp file and as a Basalt pack,
+  and the file of v1.3 as a Basalt pack, whose sha256 equals the public file at revision d17bcfa). Each is compared with
+  the unchanged model in the same engine and format, descriptively and outside the count of pairs: 31 against 84 of 176
+  flagged answers on llama.cpp, and 23 and 22 against 92 of 180 on Basalt; the controls are 62 of 62. They are detector
+  counts on two seeds; they say how these builds do on this benchmark and nothing about how they do it. The second
+  file of the llama.cpp row is byte-identical to the one unsloth's UD-IQ3_S ships; the board's UD-IQ4_XS row loaded the
+  Q8_0 table, so that pair compares the files as shipped.
+- The Basalt rows stand in the table with their engine and format. No sentence here attributes a difference to the engine.
+
 ## How the numbers are made
 
 - **Detector**: `eval/detect.py`, rules in its header and in

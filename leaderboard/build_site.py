@@ -45,7 +45,7 @@ SUBMIT = 'uvx langleak-bench submit langleak-results/<name> --model "Some-Model-
 EXAMPLE = ("Die Atmosphäre enthält viele kleine Moleküle,主要是 Stickstoff und Sauerstoff.",
            "A German answer of the unchanged Qwen4-35B-A3B, with a Chinese phrase in the middle "
            "(row “stock, standard sampling” below).")
-WEIGHTS = {"official": "official", "lora": "adapter (LoRA)", "merged": "adapter merged", "modified": "modified"}
+WEIGHTS = {"official": "official", "lora": "adapter (LoRA)", "merged": "adapter merged", "modified": "modified weights, third party"}
 SAMPLING = {"standard": "standard (t 0.7, top-p 0.8)", "llama": "+ top_k 20, min_p 0"}
 E = html.escape
 
@@ -83,7 +83,7 @@ def params(r):
     t, a = r.get("params_total_b"), r.get("params_active_b")
     if t is None:
         return "", 0
-    return (f"{t}B" if a in (t, None) else f"{t}B / {a}B active"), t
+    return (f"{t}B" if a in (t, None) else f"{t}B / {a}B {r.get('params_active_label') or 'active'}"), t
 
 
 def model_name(r):
@@ -123,6 +123,8 @@ def col_defs(d, tier="ranked"):
         "Params": lambda r: params(r),
         "Cut": lambda r: (str(rk(r)["cut"]), rk(r)["cut"]),
         "Leak items / 1k words": lambda r: (f"{rk(r)['per_1k_words']:.2f}", rk(r)["per_1k_words"]),
+        "Broken": lambda r: (str(rk(r).get("broken")) if rk(r).get("broken") is not None else "", rk(r).get("broken") or 0),
+        "tok/s": lambda r: (str(r.get("tok_s", "")), r.get("tok_s") or 0),
         "Bench": lambda r: (r["bench_version"], r["bench_version"]),
         "Seeds": lambda r: (str(r["seeds_in_file"]), r["seeds_in_file"]),
         "Note": lambda r: (r.get("note", ""), r.get("note", "")),
@@ -158,7 +160,11 @@ def marks_cell(r):
     return (text, len(items))
 
 
-def table(d, entries, cols, caption=None, tier="ranked", lead=()):
+def slug(model):
+    return re.sub(r"[^a-z0-9.]+", "-", model.lower()).strip("-")
+
+
+def table(d, entries, cols, caption=None, tier="ranked", lead=(), link_models=False, row_prefix="row-"):
     """An HTML table: the rank (when the entries carry one), then the columns. Every cell carries its sort value."""
     defs = col_defs(d, tier)
     names = [c for c in ("Model", "Configuration") + tuple(lead)] + [c for c in cols if c not in lead]
@@ -179,9 +185,12 @@ def table(d, entries, cols, caption=None, tier="ranked", lead=()):
             tds.append(f'<td data-v="{e.get("rank_best") or 999}">{E(e.get("rank") or "–")}</td>')
         for n in names:
             text, v = defs[n](r)
-            tds.append(f'<td data-v="{E(str(v))}">{E(text)}</td>')
+            body = E(text)
+            if link_models and n == "Model":
+                body = f'<a href="#m-{slug(r["model"])}">{body}</a>'
+            tds.append(f'<td data-v="{E(str(v))}">{body}</td>')
         cls = ' class="dev"' if r.get("status") == "development" else ""
-        out.append(f'<tr id="row-{E(r["id"])}"{cls}>' + "".join(tds) + "</tr>")
+        out.append(f'<tr id="{row_prefix}{E(r["id"])}"{cls}>' + "".join(tds) + "</tr>")
     out.append("</tbody></table></div>")
     return "\n".join(out)
 
@@ -354,6 +363,8 @@ table.board{border-collapse:collapse;font-size:.88rem;white-space:nowrap}
 table.board th,table.board td{padding:.38rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 table.board th{background:var(--bg2);font-weight:600;position:relative}
 .js table.board th{cursor:pointer}
+.js table.board thead th::after{content:" \\21C5";opacity:.3;font-size:.8em}
+.js table.board th:focus{outline:2px solid var(--accent);outline-offset:-2px}
 .js table.board th[aria-sort=ascending]::after{content:" \\25B2";font-size:.7em}
 .js table.board th[aria-sort=descending]::after{content:" \\25BC";font-size:.7em}
 table.board tr.dev td{color:var(--ink2)}
@@ -363,6 +374,17 @@ table.lang td:nth-child(-n+3){text-align:left}
 td.h1{background:var(--h1)}td.h2{background:var(--h2)}td.h3{background:var(--h3)}td.h4{background:var(--h4);color:#fff}
 caption{text-align:left;font-weight:600;padding:.3rem 0}
 .note{font-size:.9rem;color:var(--ink2)}
+table.board.wrap{white-space:normal}
+table.board.grouped{table-layout:fixed;max-width:none}
+table.grouped td.nw{white-space:nowrap;overflow:hidden}
+table.grouped td.rowlab{overflow-wrap:anywhere}
+table.grouped td.note{font-size:.82rem;color:var(--ink2)}
+tr.grp th{background:#eef3fb;text-align:left;font-weight:600;position:static;cursor:default}
+.js table.board.sorted tr.grp{display:none}
+.reset{display:none;margin:.3rem 0}.js .reset{display:block}table.board.wrap td,table.board.wrap th{min-width:4.5rem}
+.pick{display:none}.js .pick{display:block}
+.mblock{margin:1.5rem 0}.js .mblock{display:none}.js .mblock.active{display:block}
+h4{font-size:.98rem;margin:1.1rem 0 .2rem}
 .js section.tab{display:none}
 .js section.tab.active{display:block}
 footer{margin-top:3rem;font-size:.88rem;color:var(--ink2)}
@@ -377,29 +399,66 @@ document.documentElement.classList.add('js');
     tabs.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.setAttribute('aria-selected',on);if(on)found=true;});
     if(!found)return false;
     [].forEach.call(document.querySelectorAll('section.tab'),function(s){s.classList.toggle('active',s.id===id);});
+    if(id==='models'&&!document.querySelector('.mblock.active')){pick(location.hash.slice(1).indexOf('m-')===0?location.hash.slice(1):null);}
     return true;
   }
+  var sel=document.getElementById('modelpick');
+  function pick(m){
+    var blocks=[].slice.call(document.querySelectorAll('.mblock'));
+    if(!blocks.length)return false;
+    var b=m&&document.getElementById(m);if(!b||!b.classList.contains('mblock'))b=blocks[0];
+    blocks.forEach(function(x){x.classList.toggle('active',x===b);});
+    if(sel)sel.value=b.id;
+    return true;
+  }
+  if(sel)sel.addEventListener('change',function(){pick(sel.value);history.replaceState(null,'','#'+sel.value);});
   tabs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var id=a.getAttribute('href').slice(1);show(id);history.replaceState(null,'','#'+id);});});
   function fromHash(){
     var h=location.hash.slice(1);if(!h){show('main');return;}
+    if(h.indexOf('m-')===0&&document.getElementById(h)){show('models');pick(h);document.getElementById(h).scrollIntoView();return;}
     if(show(h))return;
     var el=document.getElementById(h);var s=el&&el.closest('section.tab');
     if(s){show(s.id);el.scrollIntoView();}else{show('main');}
   }
   window.addEventListener('hashchange',fromHash);fromHash();
+  function reset(t){
+    var b=t.tBodies[0],rows=[].slice.call(b.rows);
+    rows.sort(function(x,y){return (+x.getAttribute('data-i')||0)-(+y.getAttribute('data-i')||0);});
+    rows.forEach(function(r){b.appendChild(r);});
+    [].forEach.call(t.tHead.rows[0].cells,function(o){o.removeAttribute('aria-sort');});
+    t.classList.remove('sorted');
+  }
   [].forEach.call(document.querySelectorAll('table.board'),function(t){
+    var grouped=t.classList.contains('grouped');
+    if(grouped){[].forEach.call(t.tBodies[0].rows,function(r,n){if(!r.hasAttribute('data-i'))r.setAttribute('data-i',n);});}
+    else{[].forEach.call(t.tBodies[0].rows,function(r,n){r.setAttribute('data-i',n);});}
+    function val(r,i){var c=r.cells[i],a=c.getAttribute('data-v');return a===null?c.textContent:a;}
     [].forEach.call(t.tHead.rows[0].cells,function(th,i){
-      th.addEventListener('click',function(){
+      th.setAttribute('tabindex','0');th.setAttribute('role','button');
+      function sort(){
         var asc=th.getAttribute('aria-sort')!=='ascending';
         [].forEach.call(t.tHead.rows[0].cells,function(o){o.removeAttribute('aria-sort');});
         th.setAttribute('aria-sort',asc?'ascending':'descending');
         var num=th.getAttribute('data-type')==='num',b=t.tBodies[0];
-        var rows=[].slice.call(b.rows);
-        rows.sort(function(x,y){var a=x.cells[i].getAttribute('data-v'),c=y.cells[i].getAttribute('data-v');
-          var r=num?(parseFloat(a)-parseFloat(c)):String(a).localeCompare(String(c));return asc?r:-r;});
+        var rows=[].slice.call(b.rows).filter(function(r){return !r.classList.contains('grp');});
+        var byType=grouped&&th.hasAttribute('data-group')&&asc;
+        if(byType){reset(t);th.setAttribute('aria-sort','ascending');return;}
+        rows.sort(function(x,y){
+          var a=val(x,i),c=val(y,i),ea=(a===''),ec=(c===''),r;
+          if(num){var A=parseFloat(a),C=parseFloat(c);ea=isNaN(A);ec=isNaN(C);r=(ea||ec)?0:A-C;}
+          else{r=String(a).localeCompare(String(c));}
+          if(ea||ec){return ea&&ec?0:(ea?1:-1);}   // empty cells last, whatever the direction
+          return (asc?r:-r)||((+x.getAttribute('data-i'))-(+y.getAttribute('data-i')));
+        });
         rows.forEach(function(r){b.appendChild(r);});
-      });
+        if(grouped)t.classList.add('sorted');
+      }
+      th.addEventListener('click',sort);
+      th.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sort();}});
     });
+  });
+  [].forEach.call(document.querySelectorAll('.resetbtn'),function(btn){
+    btn.addEventListener('click',function(){var t=btn.parentElement.nextElementSibling.querySelector('table');reset(t);});
   });
 })();
 """
@@ -477,7 +536,240 @@ def png_size(path):
     return struct.unpack(">II", head[16:24])
 
 
-def page(d, today, hero_size=(1920, 1934)):
+OUTSIDE_FOOTNOTE = "Outside the selection rule: added because its authors say it fixes wrong-language replies, so not a neutral pick."
+PAIRS_ABOUT = ("The exact sign test on prompts (the board's test): the answers given in both rows of a pair, an answer that is "
+               "broken in either row left out with its partner (the number left out is printed); a difference is named only where "
+               "p is under 0.05 / {k} = {alpha:.4f} ({k} pairs in the release of 2026-12-14); otherwise the result reads "
+               "\"no difference found\". Two seeds: only large differences can be seen. The 95% range is per pair and is not "
+               "corrected for the {k} pairs.")
+# the sentences the record allows, by model: they say what the printed tests say, by build, on these 180 requests
+MODEL_NOTES = {
+    "Gemma 4 E2B it": ["The UD-Q2_K_XL file had more flagged answers than the IQ4_XS file: 46 against 14 of 178. The other 4-bit "
+                       "against 2-bit pairs of the release show no difference, so this is not read as a statement about 2-bit files."],
+    "Qwen3.5-9B": ["The Q2_0 file of Ternary-Bonsai-2-9B had more flagged answers than the UD-IQ3_XXS file of the unchanged model: "
+                   "42 against 16 of 171; 7 of its answers were broken. The two are at different bit levels and the build is a "
+                   "retrained ternary model, so the pair shows the two files, not a method.",
+                   "The UD-Q2_K_XL file has 15 of 180 answers broken (empty or looping): the 2-bit finding is that count."],
+    "Ornith-1.5-9B": ["The IQ2_M file has 48 of 180 answers broken (empty or looping): the 2-bit finding is the broken count."],
+    "Qwen4-35B-A3B": ["ISTA-DASLab's GSQ-RCO IQ3_S build had more flagged answers than unsloth's UD-IQ3_S: 97 against 69 of 179 (two "
+                      "seeds, detector counts). The two files ship different n-gram tables (the GSQ-RCO build a Q8_0 table, as its "
+                      "card says), so the cause is not separated: this compares the builds as shipped. Both tests of the pair are "
+                      "printed; the reference row was asked again because the first one had another set-up.",
+                      "Each pair of the GGUF rows compares the files as shipped; the builds do not all ship the same second file."],
+}
+
+
+def models_section(d, pairs):
+    """The Models tab: one block per model with every row of the model, without ranks, and the paired tests of the release."""
+    lb = d.lb
+    models = sorted({r["model"] for r in lb["rows"]})
+    by_model = {}
+    for r in lb["rows"]:
+        by_model.setdefault(r["model"], []).append({"id": r["id"]})
+    sets = {}
+    for s in (pairs or {}).values():
+        sets[s.get("title")] = s
+    out = ['<section class="tab" id="models">', "<h2>Models</h2>",
+           "<p>Every row of one model, in the order of the rule where there is one, without ranks. Third-party builds are named "
+           "by build and labelled modified weights. Cells are <em>answers flagged / answers · share (95% range)</em>; "
+           "<em>Broken</em> counts empty or looping answers, which the first three columns count as flagged. "
+           "<em>tok/s</em> is the generation speed measured at the start of each run on one 16 GB GPU: a rough note, not a "
+           "speed benchmark and not a comparison of engines. Sorting a table is a reading aid, not a rank; the "
+           "<em>Type</em> column shows what each row is (official weights, the author's fixes, other people's fixes, "
+           "third-party builds, rows outside the rule).</p>",
+           '<p class="pick"><label>Model <select id="modelpick">'
+           + "".join(f'<option value="m-{slug(m)}">{E(m)}</option>' for m in models) + "</select></label></p>"]
+    for m in models:
+        entries = by_model[m]
+        rs = [d.rows[e["id"]] for e in entries]
+        folder = rs[0]["file"].split("/")[0]
+        readme = os.path.join(ROOT, "results", folder, "README.md")
+        link = (f' <a href="{REPO}/blob/main/results/{folder}/README.md">Full tables and tests on GitHub</a>'
+                if os.path.exists(readme) else "")
+        out.append(f'<div class="mblock" id="m-{slug(m)}">\n<h3>{E(m)}</h3>\n<p class="note">{len(rs)} rows.{link}</p>')
+        out.append(model_table(d, rs))
+        if any("outside the rule" in (r.get("config") or "") for r in rs):
+            out.append(f'<p class="note">{E(OUTSIDE_FOOTNOTE)}</p>')
+        ps = sets.get(m)
+        if ps:
+            out.append("<h4>Paired tests</h4>")
+            out.append(f'<p class="note">{E(PAIRS_ABOUT.format(k=ps["k"], alpha=ps["alpha"]))}</p>')
+            out.append(pairs_table(ps, rule=True))
+            if ps.get("descriptive"):
+                out.append("<h4>Outside the rule, descriptive</h4>")
+                out.append('<p class="note">Not among the pairs of the rule, not counted in k, no verdict: the same test, counts and p only.</p>')
+                out.append(pairs_table(ps, rule=False))
+        for t in MODEL_NOTES.get(m, []):
+            out.append(f"<p>{E(t)}</p>")
+        out.append("</div>")
+    out.append("</section>")
+    return "\n".join(out)
+
+
+def short_engine(r):
+    v = (r.get("engine_version") or "")
+    if v.lower().startswith(r["engine"].lower()):
+        v = v[len(r["engine"]):].strip()
+    return (r["engine"] + " " + v.split("-")[0]).strip()
+
+
+SAMPLING_SHORT = {"standard": "standard sampling", "llama": "+ top_k, min_p"}
+TYPES = [("official", "Official weights: quants"),
+         ("setup", "Engines, drafters, sampling"),
+         ("fix", "Fixes (adapters and merged)"),
+         ("author's fix", "Fixes by the author of this benchmark"),
+         ("third party", "Third-party builds (modified weights)"),
+         ("Basalt", "Other engines (Basalt)"),
+         ("outside rule", "Outside the selection rule")]
+
+
+def block_reference(rs):
+    """The settings the rows of a model share most: the main-board row's drafter and engine, the most common sampling."""
+    off = [r for r in rs if r["weights"] == "official" and r["engine"] == "llama.cpp"] or rs
+    samp = {}
+    for r in off:
+        samp[r.get("sampling")] = samp.get(r.get("sampling"), 0) + 1
+    ref = next((r for r in off if r.get("drafter_default")), off[0])
+    return {"drafter": ref.get("drafter"), "engine": ref["engine"], "engine_build": ref.get("engine_build"),
+            "sampling": max(samp, key=samp.get)}
+
+
+def row_type(r, ref):
+    if r["weights"] == "modified":
+        return 6 if "outside the rule" in (r.get("config") or "") else 4
+    if r["weights"] in ("lora", "merged"):
+        return 3 if r.get("author_row") else 2
+    if r["engine"] == "Basalt":
+        return 5
+    if r["engine"] != "llama.cpp" or r.get("sampling") != ref["sampling"] or (
+            r.get("drafter") not in (None, "", "not recorded", ref["drafter"])):
+        return 1
+    return 0
+
+
+def row_label(r, ref):
+    """What the row is, in a few words: quant and source, then what differs from the usual rows of the model."""
+    q = r.get("quant") or ""
+    src = r.get("weights_source") or ""
+    owner = src.split("/")[0] if src else ""
+    if r["weights"] == "modified":
+        base = src.split("/")[-1] if "/" in src else r["config"]
+        name = (owner + " " if owner else "") + re.sub(r"[-_.]?(GGUF|gguf|Basalt)(-MTP)?$", "", base)
+        ver = re.search(r" (v1\.\d)", r.get("config") or "")
+        head = name + (" " + ver.group(1) if ver else "") + (f", {q}" if q else "")
+    elif r["weights"] in ("lora", "merged"):
+        head = config_name(r) + (f", {q}" if q else "")
+    else:
+        head = q + (f" ({owner})" if owner and r["engine"] == "llama.cpp" else "")
+    parts = [head]
+    if r["engine"] != ref["engine"]:
+        parts.append(short_engine(r))
+    elif r.get("engine_build") and r.get("engine_build") != ref.get("engine_build"):
+        parts.append(r["engine_build"])
+    dr = r.get("drafter")
+    if r["engine"] == "llama.cpp" and dr not in (None, "", "not recorded") and dr != ref["drafter"]:
+        parts.append("no speculation" if dr == "none" else dr)
+    if r.get("sampling") != ref["sampling"]:
+        parts.append(SAMPLING_SHORT.get(r.get("sampling"), str(r.get("sampling"))))
+    if (r.get("parallel") or 1) > 1:
+        parts.append(f"{r['parallel']} requests at a time")
+    if (r.get("seeds_in_file") or 2) >= 6:
+        parts.append("six seeds")
+    if r.get("source") == "outside":
+        parts.append("outside submission")
+    suffix = ""
+    if r["weights"] == "modified":
+        suffix = " (third party, outside the rule)" if "outside the rule" in (r.get("config") or "") else " (third party)"
+    return " \u00b7 ".join(parts) + suffix
+
+
+def model_table(d, rs):
+    """One table per model: Row, Type, the three columns, broken, controls, engine, speed, note. No rank. In the built
+    order the rows stand in groups under header rows; the script hides the headers while another order is shown."""
+    ref = block_reference(rs)
+    names = [d.names["words"], d.names["script"], d.names["thread"]]
+    defs = col_defs(d)
+    th = lambda n, t: f'<th scope="col" data-type="{t}">{E(n)}</th>'   # noqa: E731
+    head = [th("Row", "text"), '<th scope="col" data-type="num" data-group="1">Type</th>'] + [th(n, "num") for n in names] + [
+        th("Broken", "num"), th("Controls", "num"), th("Engine", "text"), th("tok/s", "num"), th("Note", "text")]
+    ncols = len(head)
+    labels, seen, items = {}, {}, []
+    for r in rs:
+        lab = row_label(r, ref)
+        seen[lab] = seen.get(lab, 0) + 1
+        items.append((row_type(r, ref), lab, r))
+    widths = [16, 6.5, 11, 11, 11, 4.5, 5.5, 12, 4.5, 22]   # rem, in the order of the columns
+    cg = "<colgroup>" + "".join(f'<col style="width:{w}rem">' for w in widths) + "</colgroup>"
+    out = ['<p class="reset"><button type="button" class="resetbtn">Reset order</button></p>',
+           f'<div class="scroll"><table class="board grouped wrap" style="width:{sum(widths)}rem">{cg}<thead><tr>' + "".join(head) + "</tr></thead><tbody>"]
+    n = 0
+    for ti, (tname, ttitle) in enumerate(TYPES):
+        grp = [(lab, r) for t, lab, r in items if t == ti]
+        if not grp:
+            continue
+        out.append(f'<tr class="grp" data-i="{n}"><th colspan="{ncols}" scope="colgroup">{E(ttitle)}</th></tr>')
+        n += 1
+        for lab, r in grp:
+            if seen[lab] > 1:   # still the same as another row: the file name tells them apart
+                lab += f" [{os.path.splitext(os.path.basename(r['file']))[0]}]"
+            tds = [f'<td class="rowlab" data-v="{E(lab)}" title="{E((r.get("weights_source") or "") + " | " + r["id"])}">{E(lab)}</td>',
+                   f'<td class="nw" data-v="{ti}">{E(tname)}</td>']
+            for c in names + ["Broken", "Controls"]:
+                text, v = defs[c](r)
+                tds.append(f'<td class="nw" data-v="{E(str(v)) if text != "" else ""}">{E(text)}</td>')
+            tds.append(f'<td class="nw" data-v="{E(short_engine(r))}">{E(short_engine(r))}</td>')
+            tok = r.get("tok_s")
+            tds.append(f'<td class="nw" data-v="{tok if tok else ""}">{E(str(tok) if tok else "")}</td>')
+            note = (r.get("note") or "")
+            tds.append(f'<td class="note" data-v="{E(note)}">{E(note)}</td>')
+            out.append(f'<tr id="mrow-{E(r["id"])}" data-i="{n}"' + (' class="dev"' if r.get("status") == "development" else "") + ">"
+                       + "".join(tds) + "</tr>")
+            n += 1
+    out.append("</tbody></table></div>")
+    return "\n".join(out)
+
+
+def short_label(label):
+    """a pair side in a few words: 'a: IQ4_XS (unsloth)' -> 'a IQ4_XS'"""
+    if ": " in label:
+        role, rest = label.split(": ", 1)
+        role = role.replace(", fresh reference", " fresh ref")
+        return f"{role} " + re.sub(r" \(.*$|, .*$", "", rest)
+    outside = " (outside the rule)" if "outside the rule" in label else ""
+    return label.split(", modified")[0] + outside
+
+
+def p_text(p):
+    return "1" if p >= 0.995 else f"{p:.2g}" if p >= 0.001 else f"{p:.1e}".replace("e-0", "e-")
+
+
+def pairs_table(ps, rule):
+    items = ps["rule"] if rule else ps["descriptive"]
+    cols = [("Pair", "text"), ("Flagged", "num"), ("Prompts fewer / more", "num"), ("p", "num")] + ([("Result", "text")] if rule else []) + [
+        ("Left out, broken", "num"), ("Change, points (95% range)", "num"), ("Rows as named in the table", "text")]
+    out = ['<div class="scroll"><table class="board wrap"><thead><tr>'
+           + "".join(f'<th scope="col" data-type="{t}">{E(h)}</th>' for h, t in cols) + "</tr></thead><tbody>"]
+    for r in items:
+        verdict = ""
+        if rule:
+            if r.get("counted", True):
+                verdict = ("difference: " + ("more" if r["prompts_more"] > r["prompts_fewer"] else "fewer") + " flagged answers"
+                           if r["difference"] else "no difference found")
+            else:
+                verdict = ("under the line" if r["difference"] else "not under the line") + "; first test of this pair, not counted again in k"
+        cells = [(f"{short_label(r['base'])} \u2192 {short_label(r['row'])}", None),
+                 (f"{r['base_leaks']} \u2192 {r['row_leaks']} of {r['n']}", r["row_leaks"]),
+                 (f"{r['prompts_fewer']} / {r['prompts_more']}", r["prompts_more"] - r["prompts_fewer"]),
+                 (p_text(r["p"]), r["p"])] + ([(verdict, None)] if rule else []) + [
+                 (str(r["left_out_broken"]), r["left_out_broken"]),
+                 (f"{r['diff_pts']:+.1f} ({r['ci'][0]:+.1f} to {r['ci'][1]:+.1f})", r["diff_pts"]),
+                 (f"{r['base']} \u2192 {r['row']}" + (f" ({r['note']})" if r.get("note") else ""), None)]
+        out.append("<tr>" + "".join(f'<td data-v="{E(str(v if v is not None else t))}">{E(t)}</td>' for t, v in cells) + "</tr>")
+    out.append("</tbody></table></div>")
+    return "\n".join(out)
+
+
+def page(d, today, hero_size=(1920, 1934), pairs=None):
     lb = d.lb
     main_board = lb["boards"]["main"]
     n_ranked = sum(1 for e in main_board if e.get("rank"))
@@ -485,7 +777,7 @@ def page(d, today, hero_size=(1920, 1934)):
     desc = ("How often does a model put foreign words or characters into answers in 15 languages? Leaderboard of "
             f"{len(main_board)} models and {len(lb['rows'])} configurations (quant, engine, sampling, drafter, fixes); "
             "one command against llama.cpp, Ollama, LM Studio or vLLM; every answer published.")
-    tabs = [("main", "Leaderboard"), ("fixes", "Fixes"), ("engines", "Engines"), ("sampling", "Sampling"),
+    tabs = [("main", "Leaderboard"), ("models", "Models"), ("qwen4", "Qwen4: what moves it"), ("fixes", "Fixes"), ("engines", "Engines"), ("sampling", "Sampling"),
             ("drafters", "Drafters"), ("quants", "Quant ladder"), ("languages", "Per language"), ("six", "Six seeds"),
             ("faq", "FAQ"), ("method", "Method")]
     s = []
@@ -512,25 +804,8 @@ def page(d, today, hero_size=(1920, 1934)):
 <div class="narrow">
 <h1>langleak-bench leaderboard</h1>
 <p class="pitch">How often does a model put Chinese characters or English words into answers in other languages?
-15 languages, one command, every answer published.</p>
-<blockquote lang="de">{E(EXAMPLE[0])}</blockquote>
-<p class="note">{E(EXAMPLE[1])}</p>
+15 languages, one command, every answer published. <a href="#add">Add your model</a>.</p>
 </div>
-<div class="box narrow" id="add">
-<h2>Add your model</h2>
-<p>Start any OpenAI-compatible server (llama.cpp, vLLM, LM Studio, Ollama, Strata) with thinking off, then:</p>
-<pre><code>{E(COMMAND)}
-{E(SUBMIT)}</code></pre>
-<p>About 240 requests: 15 languages × 6 prompts × 2 seeds, plus 62 controls. <code>submit</code> checks the file,
-shows what goes out, asks, and opens a pull request on the <a href="{DATASET}">results dataset</a> (a Hugging Face
-token with write access; without one it prints the browser route). Every row is scored again from its answers. Details:
-<a href="{REPO}/blob/main/SUBMITTING.md">SUBMITTING.md</a>.</p>
-</div>
-<figure>
-<a href="hero-debates.svg"><img src="hero-debates.png" width="{hero_size[0]}" height="{hero_size[1]}" alt="Chart: share of Qwen4-35B-A3B answers with a leak, 180 answers per row, compared across engine, sampling settings, speculative drafter, quantization and public fixes, and against other models."></a>
-<figcaption>Is it the engine, the sampling, the drafter, the quant? Dots: measured share of answers with a leak; lines:
-95% range. <a href="hero-debates.svg">SVG</a> · <a href="hero-languages.png">by language</a></figcaption>
-</figure>
 <nav class="tabs" aria-label="Tables">""" + "".join(f'<a href="#{i}">{E(t)}</a>' for i, t in tabs) + "</nav>")
 
     cfg_cols = ["Family", "Params", "Quant", "Engine", "Sampling", "Drafter", "Thinking", "Cut", "Leak items / 1k words",
@@ -542,7 +817,20 @@ token with write access; without one it prints the browser route). Every row is 
 Ranks are ranges: rows whose ranges overlap share ranks ({n_ranked} ranked rows). <em>(dev)</em>: development row,
 the detector's rules were tuned on this model; not ranked. The board of version 0.3.2, before the detector change of
 0.4.0, is kept as it was: <a href="archive/0.3.2/">archive/0.3.2</a>; the CHANGELOG lists every row's old and new number.</p>
-{table(d, main_board, score_cols(d) + cfg_cols)}
+{table(d, main_board, score_cols(d) + cfg_cols, link_models=True)}
+</section>""")
+
+    s.append(models_section(d, pairs))
+
+    s.append(f"""<section class="tab" id="qwen4">
+<h2>Qwen4: what moves it</h2>
+<blockquote lang="de">{E(EXAMPLE[0])}</blockquote>
+<p class="note">{E(EXAMPLE[1])}</p>
+<figure>
+<a href="hero-debates.svg"><img src="hero-debates.png" width="{hero_size[0]}" height="{hero_size[1]}" alt="Chart: share of Qwen4-35B-A3B answers with a leak, 180 answers per row, compared across engine, sampling settings, speculative drafter, quantization and public fixes, and against other models."></a>
+<figcaption>Is it the engine, the sampling, the drafter, the quant? Dots: measured share of answers with a leak; lines:
+95% range. <a href="hero-debates.svg">SVG</a> · <a href="hero-languages.png">by language</a></figcaption>
+</figure>
 </section>""")
 
     fix_cols = score_cols(d) + ["Weights", "Quant", "Sampling", "Drafter", "Seeds", "Tuned on prompts", "Marks", "Quality"]
@@ -646,6 +934,17 @@ non-CJK languages, Chinese output broken at the damping it uses); the row is on 
 </div>
 </section>""")
 
+    s.append(f"""<div class="box narrow" id="add">
+<h2>Add your model</h2>
+<p>Start any OpenAI-compatible server (llama.cpp, vLLM, LM Studio, Ollama, Strata) with thinking off, then:</p>
+<pre><code>{E(COMMAND)}
+{E(SUBMIT)}</code></pre>
+<p>About 240 requests: 15 languages × 6 prompts × 2 seeds, plus 62 controls. <code>submit</code> checks the file,
+shows what goes out, asks, and opens a pull request on the <a href="{DATASET}">results dataset</a> (a Hugging Face
+token with write access; without one it prints the browser route). Every row is scored again from its answers. Details:
+<a href="{REPO}/blob/main/SUBMITTING.md">SUBMITTING.md</a>.</p>
+</div>""")
+
     s.append(f"""<footer>Built {today} by <code>leaderboard/build_site.py</code> from <code>leaderboard.json</code>
 ({E(lb['generated_by'])}). Apache-2.0 · baguvics ·
 <a href="{SPACE}">mirror on Hugging Face</a> · <a href="{DOI_URL}">DOI {DOI}</a></footer>
@@ -703,11 +1002,17 @@ def main(argv=None):
     ap.add_argument("--pages", help="the GitHub Pages folder, e.g. docs")
     ap.add_argument("--space", help="the Hugging Face Space folder")
     ap.add_argument("--date", default=datetime.date.today().isoformat())
+    ap.add_argument("--pairs", default=os.path.join(ROOT, "results", "wave-2026-12-14", "pairs-result.json"),
+                    help="the paired tests of the release (eval/tables.py --wave-json); the Models tab leaves them out if the file is missing")
     a = ap.parse_args(argv)
     with open(a.lb, encoding="utf8") as f:
         lb = json.load(f)
     d = Data(lb)
-    html_text = page(d, a.date, png_size(os.path.join(a.charts, "hero-debates.png")))
+    pairs = None
+    if os.path.exists(a.pairs):
+        with open(a.pairs, encoding="utf8") as f:
+            pairs = json.load(f)
+    html_text = page(d, a.date, png_size(os.path.join(a.charts, "hero-debates.png")), pairs)
     charts = ["hero-debates.png", "hero-debates.svg", "hero-languages.png"]
     if a.pages:
         write(os.path.join(a.pages, "index.html"), html_text)

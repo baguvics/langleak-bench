@@ -159,8 +159,8 @@ by an AI assistant, not by native speakers; the author also made two of the meas
 its rows kept apart). [Status and limits](#status) ·
 [Results for Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#the-short-version)
 
-Version 0.4.0. Results are comparable when they were asked the same way: equal request hashes in their stamps (see
-[Versions](#versions)). Rows of 0.2.0 to 0.4.0 may share a table and are scored with the detector of 0.4.0;
+Version 0.4.1. Results are comparable when they were asked the same way: equal request hashes in their stamps (see
+[Versions](#versions)). Rows of 0.2.0 to 0.4.1 may share a table and are scored with the detector of 0.4.0;
 rows of 0.1.0 may not. The board of 0.3.2, before the detector change of 0.4.0, is kept as it was:
 [archive/0.3.2](https://baguvics.github.io/langleak-bench/archive/0.3.2/). The Qwen4 page is the record of 0.1.0 and has
 one section with the 15 rows of its six-seed table asked again under 0.2.0.
@@ -175,9 +175,9 @@ and every answer behind every published number.
   answers; we score the answers again, but nothing shows that they came from the named model and settings. Fix rows
   say whether the fix was tuned on these prompts (yes / no / unknown, as declared) and carry marks when the answers
   changed in ways the leak columns do not see: see [Gaming the benchmark](#gaming-the-benchmark).
-- **Eleven models are on the [leaderboard](https://baguvics.github.io/langleak-bench/)**, each in one reference
+- **Fifteen models are on the [leaderboard](https://baguvics.github.io/langleak-bench/)**, each in one reference
   configuration. [Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md)
-  is measured in depth, with the public fixes for it. Two of the eleven are [development rows](#results-across-models):
+  is measured in depth, with the public fixes for it. Two of the fifteen are [development rows](#results-across-models):
   the rules of 0.2.0 were revised on their answers, so their numbers are not independent.
 - **The detector's rules were shaped by the failures of Qwen4-35B-A3B** (the counting rules of its issue thread). Other
   models may fail in ways the rules count poorly or not at all.
@@ -252,6 +252,11 @@ A cell with two counts is "flagged / confirmed": the row's thread-rule rate is u
 
 - **Qwen4-35B-A3B** is the model the benchmark grew out of. Its public fixes are compared, with the same three
   columns, [on its page](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#version-020-the-six-seed-table-asked-again).
+- **The wave of 2026-12-14** (release 0.4.1) added 40 rows of eight models (37 under a selection rule written before the
+  list was drawn, 3 added outside it): lower quants, builds by other people, one other engine. They are in two seeds, not six, and are
+  shown model by model in the `README.md` of each model folder, with paired tests and without ranks; the rule, the
+  list and the record of every row, including the rows that were not run, are in
+  [results/wave-2026-12-14](https://github.com/baguvics/langleak-bench/blob/main/results/wave-2026-12-14/README.md).
 - **Development rows** are not independent measurements. Qwen3-4B and Gemma 3 12B are the two models whose
   answers under 0.1.0 were read in full to revise the rules of the detector and to set the token limits
   (`eval/audit/VALIDATION.md`, `eval/audit/LIMITS.md`). The rows show what the rules give on the models they
@@ -265,12 +270,13 @@ A cell with two counts is "flagged / confirmed": the row's thread-rule rate is u
   thinking off. In the thinking pilot ([pilot/](https://github.com/baguvics/langleak-bench/tree/main/pilot)) no rise
   was found in the final answers of Qwen3.6 and Gemma 4 with thinking on, and Qwen4 leaked about as often in both.
   Nothing is concluded for Qwen3.8, which reached the reasoning budget too often to be compared. Gemma 4 ships with
-  thinking off.
+  thinking off. Inkling-2-Mini thinks by default and its chat template has no switch for it (only a reasoning effort
+  level, which does not stop the reasoning), so it could not be asked with thinking off and has no row.
 
 ## FAQ
 
 Numbers below are of the ranked tier (180 answers, 15 languages, thinking off, column "plus foreign words") under
-version 0.4.0, as of 2026-12-11; the [leaderboard's FAQ](https://baguvics.github.io/langleak-bench/#faq) is rebuilt with every row.
+version 0.4.1, as of 2026-12-14; the [leaderboard's FAQ](https://baguvics.github.io/langleak-bench/#faq) is rebuilt with every row.
 
 ### How do I measure language mixing in my own model?
 
@@ -299,7 +305,7 @@ the llama.cpp fields. Over six seeds (540 answers) it has 259 without a drafter,
 
 ### Do other models do it too?
 
-Less often in what has been measured so far: between 9 and 39 of 180 for the eight other ranked models; the two
+Less often in what has been measured so far: between 9 and 41 of 180 for the twelve other ranked models; the two
 development rows have 7 and 12 ([main board](https://baguvics.github.io/langleak-bench/#main)).
 
 ### How do I fix it for Qwen4?
@@ -408,6 +414,7 @@ settings, a second detector, side effects of the fixes, limits, and how each num
 | `eval/code_check.py` | the parse check for answers that were asked for code; part of the control score in the tables | Python |
 | `eval/run_any.py` | the runner for any OpenAI-compatible server | a running server |
 | `langleak_bench/`, `pyproject.toml`, `tests/test_cli.py` | the command `langleak-bench` (run, score, check, tiers, `summary.json`) around the runner and the detector, its package build and its test against the stand-in server; the wheel holds the files of the stamp unchanged and no results | a running server |
+| `results/wave-2026-12-14/`, `eval/test_wave_tables.py` | the record of the wave of 0.4.1: the rules, the saved listings, every row with its files and hashes, the pair list and its results; the test that the paired tests are what the code gives | Python |
 | `eval/mock_server.py`, `eval/test_runner.py`, `eval/test_columns.py` | a stand-in server and the test of the runner against it (retries, a model without tools, what a hosted API returns, cut answers); the test of the three columns and of the cut code control | Python |
 | `eval/run_eval.py`, `eval/variants.json` | the runner behind the Qwen4 results: starts one llama-server per variant from `local.json` | llama.cpp |
 | `eval/tables.py`, `eval/tables.json`, `eval/intervals.py`, `eval/by_topic.py` | tables from result files, with intervals by prompt and paired tests; the same answers by topic and by language | Python |
@@ -438,6 +445,13 @@ One thing changed inside 0.1.0: since 2026-12-08 the table step counts a control
 if its Python parses (`eval/code_check.py`). The prompts, the seeds and the detector are the same, so the stamp and
 every leak number are unchanged, and the published answers were counted again from their text. Control counts
 printed before that date are not comparable with those printed now.
+
+### Version 0.4.1
+
+- New rows (a batch of 40: 37 under a selection rule written before the list was drawn, 3 added outside it) and the tools that print them;
+  see the CHANGELOG and [results/wave-2026-12-14](https://github.com/baguvics/langleak-bench/blob/main/results/wave-2026-12-14/README.md).
+  The prompts, seeds, runner and detector are unchanged, so every row of 0.2.0 to 0.4.0 stays comparable and none of
+  its numbers moves; only `eval/tables.py`, which the package ships, gained table modes; the version is raised for that reason.
 
 ### Version 0.4.0
 

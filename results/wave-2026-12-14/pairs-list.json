@@ -1,0 +1,152 @@
+{
+ "written": "2026-12-14, before any p-value (rule edit 4)",
+ "board": "results/",
+ "base_rows": {
+  "qwen4-a": "BOARD:qwen4-35b-a3b/wave-2026-12-10/qwen4-35b-a3b-iq4xs-nomtp.jsonl",
+  "qwen4-b": "BOARD:qwen4-35b-a3b/wave-2026-12-10/qwen4-35b-a3b-iq3s.jsonl",
+  "qwen38-a": "BOARD:qwen3.8-27b/qwen3.8-27b-iq4xs.jsonl",
+  "qwen36-a": "BOARD:qwen3.6-35b-a3b/qwen3.6-35b-a3b-iq4xs.jsonl",
+  "gemma26-a": "BOARD:gemma4-26b-a4b/gemma4-26b-a4b-iq4xs.jsonl"
+ },
+ "rule_pairs": [
+  [
+   "qwen35-9b-a",
+   "qwen35-9b-b"
+  ],
+  [
+   "qwen35-9b-a",
+   "qwen35-9b-c"
+  ],
+  [
+   "qwen35-9b-a",
+   "qwen35-9b-d1"
+  ],
+  [
+   "qwen35-9b-b",
+   "qwen35-9b-d2"
+  ],
+  [
+   "ornith9b-a",
+   "ornith9b-b"
+  ],
+  [
+   "ornith9b-a",
+   "ornith9b-c"
+  ],
+  [
+   "ornith9b-a",
+   "ornith9b-d1"
+  ],
+  [
+   "ornith9b-a",
+   "ornith9b-d2"
+  ],
+  [
+   "gemma26-a",
+   "gemma26-b"
+  ],
+  [
+   "gemma26-a",
+   "gemma26-c"
+  ],
+  [
+   "gemma26-qat",
+   "gemma26-d1"
+  ],
+  [
+   "gemma26-a",
+   "gemma26-d2"
+  ],
+  [
+   "qwen38-a",
+   "qwen38-b"
+  ],
+  [
+   "qwen38-a",
+   "qwen38-c"
+  ],
+  [
+   "qwen38-a",
+   "qwen38-d2"
+  ],
+  [
+   "ornith35-a",
+   "ornith35-b"
+  ],
+  [
+   "ornith35-a",
+   "ornith35-c"
+  ],
+  [
+   "ornith35-a",
+   "ornith35-d1"
+  ],
+  [
+   "ornith35-a",
+   "ornith35-d2"
+  ],
+  [
+   "qwen36-a",
+   "qwen36-b"
+  ],
+  [
+   "qwen36-a",
+   "qwen36-c"
+  ],
+  [
+   "qwen36-a",
+   "qwen36-d1"
+  ],
+  [
+   "qwen36-a",
+   "qwen36-d2"
+  ],
+  [
+   "qwen4-a",
+   "qwen4-d1"
+  ],
+  [
+   "qwen4-b",
+   "qwen4-d2"
+  ],
+  [
+   "gemma-e2b-a",
+   "gemma-e2b-b"
+  ],
+  [
+   "gemma-e2b-a",
+   "gemma-e2b-c"
+  ],
+  [
+   "gemma-e2b-a",
+   "gemma-e2b-d1"
+  ],
+  [
+   "gemma-e2b-b",
+   "gemma-e2b-d2"
+  ]
+ ],
+ "descriptive_pairs_outside_rule": [
+  [
+   "qwen4-a",
+   "unbound14-a"
+  ],
+  [
+   "qwen4-e",
+   "unbound14-e"
+  ],
+  [
+   "qwen4-e",
+   "unbound13-e"
+  ]
+ ],
+ "not_tested": "Basalt rows (e) against llama.cpp rows: different engine and format, rule (e) forbids calling a difference an engine effect; counts only",
+ "notes": {
+  "qwen4-b": "board UD-IQ3_S row has the MTP drafter (draft 1); same requests by the board code",
+  "gemma26-qat": "Gemma 26B d1 (QAT-based) pairs with the plain QAT row",
+  "qwen35-9b-d2": "ternary Q2_0, no 4-bit file: pairs with b (edit 3)",
+  "gemma-e2b-d2": "Artemis IQ3_XXS, no 4-bit file: pairs with b (edit 3)",
+  "qwen4-d2": "ISTA GSQ-RCO IQ3_S: same level as the board UD-IQ3_S row"
+ },
+ "row_ids": "ids are the row ids of the wave runner; results/wave-2026-12-14/ROWS.md maps them to files"
+}

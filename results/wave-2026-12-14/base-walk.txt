@@ -1,0 +1,110 @@
+  1  28462711 image-text-to-text | unsloth/Qwen4-35B-A3B-GGUF | base=Qwen/Qwen4-35B-A3B | base2=None
+  2  11136937 text-to-speech | audio-cpp/audio.cpp-gguf | base=myned-ai/pocket-tts-greek | base2=kyutai/pocket-tts
+  3  10046735 image-text-to-text | AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF | base=Qwen/Qwen4-35B-A3B | base2=None
+  4   9404628 None | unsloth/Qwen3.8-27B-GGUF | base=Qwen/Qwen3.8-27B | base2=None
+  5   8224451 image-text-to-text | ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF | base=Qwen/Qwen3.8-Flash-Next | base2=None
+  6   8120507 image-text-to-text | unsloth/Inkling-2-Mini-GGUF | base=thinkingmachines/Inkling-2-Mini | base2=thinkingmachines/Inkling-2-Mini-Base
+  7   7749239 image-text-to-text | unsloth/Qwen3.8-Flash-Next-GGUF | base=Qwen/Qwen3.8-Flash-Next | base2=None
+  8   6723739 image-text-to-text | OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF | base=OpenUncensored/Qwen4-35B-A3B-Uncensored | base2=Qwen/Qwen4-35B-A3B
+  9   5944018 image-text-to-text | unsloth/gemma-4-26B-A4B-it-GGUF | base=google/gemma-4-26B-A4B-it | base2=google/gemma-4-26B-A4B
+ 10   5609525 image-text-to-text | SC117/Qwen4-35B-A3B-abliterated-UD-GGUF | base=unsloth/Qwen4-35B-A3B-GGUF | base2=Qwen/Qwen4-35B-A3B
+ 11   5107407 image-text-to-text | huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF | base=Qwen/Qwen3.8-27B | base2=None
+ 12   4912778 text-generation | ornith-ai/Ornith-1.5-9B-GGUF | base=None | base2=None
+ 13   4503840 image-text-to-text | AtomicChat/Inkling-2-Mini-Uncensored-GGUF | base=thinkingmachines/Inkling-2-Mini | base2=thinkingmachines/Inkling-2-Mini-Base
+ 14   4099129 image-text-to-text | ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF | base=Qwen/Qwen4-35B-A3B | base2=None
+ 15   3929357 text-generation | ornith-ai/Ornith-1.5-35B-A3B-GGUF | base=None | base2=None
+ 16   3865511 image-text-to-text | synthetic0x/Qwen4-35B-A3B-Heretic-GGUF | base=Qwen/Qwen4-35B-A3B | base2=None
+ 17   3848218 automatic-speech-recognition | handy-computer/Qwen3-ASR-1.7B-gguf | base=Qwen/Qwen3-ASR-1.7B | base2=None
+ 18   3772184 image-text-to-video | unsloth/MiniMax-H3-GGUF | base=MiniMaxAI/MiniMax-H3 | base2=None
+ 19   3601639 automatic-speech-recognition | handy-computer/parakeet-ultra-gguf | base=moondream/parakeet-ultra | base2=None
+ 20   3572570 image-text-to-text | SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF | base=ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF | base2=Qwen/Qwen3.8-Flash-Next
+ 21   3420771 image-text-to-text | agentionai/Qwen3.8-Flash-Next-Gyro-GGUF | base=Qwen/Qwen3.8-Flash-Next | base2=None
+ 22   3343689 image-text-to-text | unsloth/Qwen3.6-35B-A3B-MTP-GGUF | base=Qwen/Qwen3.6-35B-A3B | base2=None
+ 23   3056171 text-generation | 0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF | base=Qwen/Qwen3.8-27B | base2=None
+ 24   2968704 image-text-to-text | unsloth/Qwen3.5-9B-GGUF | base=Qwen/Qwen3.5-9B | base2=Qwen/Qwen3.5-9B-Base
+ 25   2775550 image-text-to-text | ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF | base=ukisai/Swift-Qwen3.8-Flash-Next | base2=Qwen/Qwen3.8-Flash-Next
+ 26   2696168 image-text-to-text | byteshape/Qwen3.8-27B-GGUF | base=Qwen/Qwen3.8-27B | base2=None
+ 27   2561927 image-text-to-text | turintech/gemma-4-E2B-it-Artemis-GGUF | base=google/gemma-4-E2B-it-qat-q4_0-unquantized | base2=google/gemma-4-E2B-it
+ 28   2550359 text-to-speech | pnnbao-ump/VieNeu-TTS-v3-Turbo | base=None | base2=None
+ 29   2549857 image-text-to-text | prism-ml/Ternary-Bonsai-2-9B-gguf | base=Qwen/Qwen3.5-9B | base2=Qwen/Qwen3.5-9B-Base
+ 30   2539631 text-to-image | unsloth/Qwen-Image-2.1-Turbo-GGUF | base=Qwen/Qwen-Image-2.1-Turbo | base2=Qwen/Qwen-Image-2.1
+ 31   2458550 text-generation | turintech/Nemotron-3.5-Bolt-E4B-Artemis-GGUF | base=nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 | base2=google/gemma-4-E4B-it
+ 32   2450220 image-text-to-text | prism-ml/Ternary-Bonsai-2-2B-gguf | base=Qwen/Qwen3.5-2B | base2=Qwen/Qwen3.5-2B-Base
+ 33   2388231 text-generation | peasantsmith/GLM-5.3-Flash-Maya-GGUF | base=zai-org/GLM-5.3-Flash | base2=None
+ 34   2311252 image-text-to-text | cdiamond/Qwen3.8-27B-iMatrix-NVFP4-MTP-GGUF | base=Qwen/Qwen3.8-27B | base2=None
+ 35   2276973 image-text-to-text | DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF | base=DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NM-DAU | base2=Qwen/Qwen3.8-27B
+ 36   2251671 None | mradermacher/Ornith-1.5-9B-uncensored-GGUF | base=junafinity/Ornith-1.5-9B-uncensored | base2=ornith-ai/Ornith-1.5-9B
+ 37   2242016 image-text-to-text | unsloth/Qwen3.6-35B-A3B-GGUF | base=Qwen/Qwen3.6-35B-A3B | base2=None
+ 38   2214813 image-text-to-text | peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP | base=ornith-ai/Ornith-1.5-35B-A3B | base2=None
+ 39   2187087 image-text-to-text | unsloth/gemma-4-12b-it-GGUF | base=google/gemma-4-12B-it | base2=google/gemma-4-12B
+ 40   2113542 automatic-speech-recognition | handy-computer/parakeet-unified-en-0.6b-gguf | base=nvidia/parakeet-unified-en-0.6b | base2=None
+ 41   2012628 any-to-any | bartowski/TheDrummer_Artemis-31B-v1.2-GGUF | base=TheDrummer/Artemis-31B-v1.2 | base2=google/gemma-4-31B-it
+ 42   1988900 image-text-to-text | turintech/gemma-4-E4B-it-Artemis-GGUF | base=google/gemma-4-E4B-it-qat-q4_0-unquantized | base2=google/gemma-4-E4B-it
+ 43   1944581 text-generation | ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF | base=ukisai/Swift-1.5-Qwen3.8-27b | base2=Qwen/Qwen3.8-27B
+ 44   1923861 text-generation | ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF | base=deepseek-ai/DeepSeek-V4.1-Flash-1017 | base2=None
+ 45   1913613 text-generation | JonathanColetti/Qwen3.8-27B-Uncensored-GGUF | base=Qwen/Qwen3.8-27B | base2=None
+ 46   1868115 image-text-to-text | DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF | base=DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP | base2=None
+ 47   1859203 image-text-to-text | migtissera/Tess-4.5-27B-GGUF | base=migtissera/Tess-4.5-27B | base2=Qwen/Qwen3.8-27B
+ 48   1844889 None | DeepBeepMeep/MiniMax-H3 | base=None | base2=None
+ 49   1799508 text-generation | ornith-ai/Ornith-1.0-9B-GGUF | base=None | base2=None
+ 50   1772063 text-generation | strata-engine/Qwen4-35B-A3B-Strata | base=Qwen/Qwen4-35B-A3B | base2=None
+ 51   1771870 text-to-speech | Serveurperso/Qwen3-TTS-GGUF | base=Qwen/Qwen3-TTS-Tokenizer-12Hz | base2=None
+ 52   1725411 image-text-to-text | unsloth/Qwen3.5-4B-GGUF | base=Qwen/Qwen3.5-4B | base2=Qwen/Qwen3.5-4B-Base
+ 53   1712788 image-text-to-text | peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF | base=Qwen/Qwen3.8-27B | base2=None
+ 54   1700479 image-text-to-text | turintech/Qwen3.5-4B-Artemis-GGUF | base=Qwen/Qwen3.5-4B | base2=Qwen/Qwen3.5-4B-Base
+ 55   1673778 image-text-to-text | turintech/Qwen3.5-9B-Artemis-GGUF | base=Qwen/Qwen3.5-9B | base2=Qwen/Qwen3.5-9B-Base
+ 56   1593743 text-generation | prism-ml/Ternary-Bonsai-2.5-27B-GGUF | base=Qwen/Qwen3.8-27B | base2=None
+ 57   1585129 image-text-to-text | HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive | base=Qwen/Qwen3.6-35B-A3B | base2=None
+ 58   1577833 image-text-to-text | ggml-org/Qwen4-35B-A3B-GGUF | base=Qwen/Qwen4-35B-A3B | base2=None
+ 59   1576078 text-generation | OsaurusAI/Diplodocus-preview-GGUF | base=IFM/K2-Horizon-7B | base2=None
+ 60   1543812 image-text-to-text | bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF | base=XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B | base2=Qwen/Qwen3.5-9B
+ 61   1502815 image-text-to-text | jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF | base=ukisai/Swift-1.5-Qwen3.8-27b | base2=Qwen/Qwen3.8-27B
+ 62   1498129 text-generation | AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF | base=LiquidAI/LFM2.5-24B-A2B | base2=LiquidAI/LFM2.5-24B-A2B-Base
+ 63   1455360 image-text-to-text | huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2-GGUF | base=Qwen/Qwen3.8-Flash-Next | base2=None
+ 64   1447830 image-text-to-text | dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF | base=Qwen/Qwen4-35B-A3B | base2=None
+ 65   1422047 None | lmstudio-community/Qwen4-35B-A3B-GGUF | base=Qwen/Qwen4-35B-A3B | base2=None
+ 66   1391069 None | tencent/Hy-MT2-7B-GGUF | base=tencent/Hy-MT2-7B | base2=None
+ 67   1379468 None | mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF | base=xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic | base2=Jackrong/DeepSeek-V4-Pro-Qwen3.5-9B
+ 68   1351394 text-to-image | chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized | base=Qwen/Qwen-Image-2.1 | base2=None
+ 69   1348252 None | mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF | base=khazarai/Qwen3.8-27B-Fable-5-Coding-Distilled | base2=Qwen/Qwen3.8-27B
+ 70   1313252 image-text-to-text | ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF | base=Qwen/Qwen3.8-27B | base2=None
+ 71   1310670 text-to-image | unsloth/Qwen-Image-2.1-GGUF | base=Qwen/Qwen-Image-2.1 | base2=None
+ 72   1299633 None | Serveurperso/YuE2-GGUF | base=m-a-p/YuE2-3B | base2=None
+ 73   1292751 image-text-to-text | HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF | base=Qwen/Qwen3.8-27B | base2=None
+ 74   1288196 None | mradermacher/Qwen3.5-9B-Kimi-k3-Distilled-GGUF | base=khazarai/Qwen3.5-9B-Kimi-k3-Distilled | base2=unsloth/Qwen3.5-9B
+ 75   1264228 text-generation | unsloth/Ornith-1.5-122B-GGUF | base=ornith-ai/Ornith-1.5-122B | base2=None
+ 76   1251355 automatic-speech-recognition | handy-computer/whisper-large-v3-gguf | base=openai/whisper-large-v3 | base2=None
+ 77   1241996 image-text-to-text | ggml-org/Inkling-2-Mini-GGUF | base=thinkingmachines/Inkling-2-Mini | base2=thinkingmachines/Inkling-2-Mini-Base
+ 78   1237227 text-to-image | Hearthscale/MiniMax-H3-Image-GGUF | base=MiniMaxAI/MiniMax-H3-Image | base2=MiniMaxAI/MiniMax-H3
+ 79   1236078 any-to-any | google/gemma-4-12B-it-qat-q4_0-gguf | base=google/gemma-4-12B-it-qat-q4_0-unquantized | base2=google/gemma-4-12B-it
+ 80   1235500 image-text-to-text | ggml-org/Qwen3.8-27B-GGUF | base=Qwen/Qwen3.8-27B | base2=None
+ 81   1186871 text-generation | DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF | base=LiquidAI/LFM2.5-24B-A2B | base2=LiquidAI/LFM2.5-24B-A2B-Base
+ 82   1185240 image-text-to-text | DavidAU/Qwen3.8-27B-Turbo-Brilliance-50X-Reasoning-Instruct-NEO-MAX-MTP-GGUF | base=Qwen/Qwen3.8-27B | base2=None
+ 83   1184437 automatic-speech-recognition | handy-computer/cohere-transcribe-2.0-gguf | base=CohereLabs/cohere-transcribe-2.0 | base2=None
+ 84   1164202 text-generation | prism-ml/Ternary-Bonsai-2-27B-gguf | base=Qwen/Qwen3.8-27B | base2=None
+ 85   1163895 image-text-to-text | peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP | base=huihui-ai/Huihui-Ornith-1.5-35B-A3B-abliterated | base2=ornith-ai/Ornith-1.5-35B-A3B
+ 86   1163690 image-text-to-text | ttindall/Qwen3.8-27B-Defiance-Uncensored-MTP-GGUF | base=HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF | base2=Qwen/Qwen3.8-27B
+ 87   1162011 image-text-to-text | turintech/Qwen3.5-2B-Artemis-GGUF | base=Qwen/Qwen3.5-2B | base2=Qwen/Qwen3.5-2B-Base
+ 88   1158632 text-generation | ornith-ai/Ornith-1.5-397B-GGUF | base=None | base2=None
+ 89   1123177 image-text-to-text | unsloth/gemma-4-E2B-it-GGUF | base=google/gemma-4-E2B-it | base2=google/gemma-4-E2B
+ 90   1117673 image-text-to-text | agentionai/Qwen3.8-Flash-Next-Gyro-abliterated-Huihui-GGUF | base=huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated | base2=Qwen/Qwen3.8-Flash-Next
+ 91   1105576 text-generation | peculiar-ragdoll/Sharp-Spark-X2.5-4B-GGUF | base=XHToken/Spark-X2.5-4B | base2=XHToken/Spark-X2.5-4B-Base
+ 92   1104206 image-text-to-text | bottlecapai/ThinkingCap-Qwen3.8-27B-GGUF | base=bottlecapai/ThinkingCap-Qwen3.8-27B | base2=Qwen/Qwen3.8-27B
+ 93   1095888 text-generation | ornith-ai/Ornith-1.0-35B-GGUF | base=None | base2=None
+ 94   1094445 None | mradermacher/Simplicio-27B-GGUF | base=wesleysimplicio/Simplicio-27B | base2=Qwen/Qwen3.8-27B
+ 95   1085847 image-text-to-text | turintech/Qwen3.5-0.8B-Artemis-GGUF | base=Qwen/Qwen3.5-0.8B | base2=Qwen/Qwen3.5-0.8B-Base
+ 96   1083895 image-text-to-text | nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2 | base=nerkyor/Qwen3.8-27B-EfficientThink-Uncensored-K3-Opus5-Grok4.6-GPT5.6Sol-SFT-SimPO-DFlash2 | base2=None
+ 97   1080749 image-text-to-text | ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF | base=Qwen/Qwen3.8-Flash-Next | base2=None
+ 98   1074927 image-text-to-text | Jackrong/Qwopus3.8-27B-Flash-V2-GGUF | base=Jackrong/Qwopus3.8-27B-Flash | base2=Qwen/Qwen3.8-27B
+ 99   1044758 image-text-to-text | agentionai/Qwen3.8-27B-AP-GGUF | base=Qwen/Qwen3.8-27B | base2=None
+100   1043143 image-text-to-text | bartowski/OpenUncensored_Qwen4-35B-A3B-Uncensored-GGUF | base=OpenUncensored/Qwen4-35B-A3B-Uncensored | base2=Qwen/Qwen4-35B-A3B
+101   1042962 text-generation | XHToken/Spark-X2.6-4B-GGUF | base=XHToken/Spark-X2.6-4B | base2=XHToken/Spark-X2.6-4B-Base
+102   1042437 image-text-to-text | nokeepai/Qwen4-35B-A3B-Unbound-GGUF | base=nokeepai/Qwen4-35B-A3B-Unbound | base2=Qwen/Qwen4-35B-A3B
+103   1035511 None | mradermacher/Cyber-Ornith-1.5-9B-OBLITERATED-i1-GGUF | base=DuoNeural/Cyber-Ornith-1.5-9B-OBLITERATED | base2=OBLITERATUS/Ornith-1.5-9B-OBLITERATED
+104    990859 text-generation | AtomicChat/Qwen3.8-Flash-Next-GGUF | base=Qwen/Qwen3.8-Flash-Next | base2=None
+105    981977 image-text-to-text | DavidAU/Qwen3.8-27B-Jumbo-Fusion-IQ-747-900-Turbo-Brilliance-50X-Reasoning-Instruct-NEO-MAX-MTP-GGUF | base=None | base2=None
+106    955943 None | huihui-ai/Huihui-DeepSeek-V4-Flash-abliterated-ds4-GGUF | base=deepseek-ai/DeepSeek-V4-Flash | base2=None
+107    947281 text-to-speech | drbaph/Higgs-Audio-v3-Studio | base=None | base2=None
+108    944727 automatic-speech-recognition | handy-computer/parakeet-tdt-0.6b-v3-gguf | base=nvidia/parakeet-tdt-0.6b-v3 | base2=None
+109    938496 text-generation | Maximilian228/Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata | base=Qwen/Qwen3.8-Flash-Next | base2=None
+110    938015 None | Serveurperso/ACE-Step-1.5-GGUF | base=ACE-Step/Ace-Step1.5 | base2=None

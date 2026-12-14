@@ -32,7 +32,7 @@ Boards (lists of row ids in leaderboard.json):
   drafters   per model: one configuration with more than one speculative-decoding setting
   quants     per model: official weights on one engine at more than one quant
 Each comparison board varies one field and holds the others; its entries carry a group number.
-  variants   weights modified by someone else; the Space hides this board until it is switched on
+  variants   weights modified by someone else (rows with "board": false are on no board, so it is empty while all are); the Space hides it until it is switched on
 Fix rows (an adapter, a merged adapter, modified weights) carry "tuned_on_public_prompts" as the submitter declared it
 (yes / no / unknown; "unknown" when not declared; rows we ran of other people's fixes are unknown unless their author
 says) and "marks": five counts from the answers against a stock row of the
@@ -92,9 +92,10 @@ def mark_rows(rows, base):
         cand = [s for s in stock if s["model"] == r["model"] and engine_family(s) == engine_family(r)
                 and s.get("sampling") == r.get("sampling")]
         same = [s for s in cand if all(same_field(s, r, k) for k in SETUP)]
-        # the closest stock row: most setup fields shared, then the most seeds
-        pick = max(same or cand, key=lambda s: (sum(same_field(s, r, k) for k in SETUP), s.get("source") != "outside",
-                                                 s["seeds_in_file"], s["id"]), default=None)
+        # the closest stock row: most setup fields shared, then a row that may be a reference ("reference" is not false:
+        # a 3-bit or 2-bit row is not the stock row of a build at 4 bits), then the most seeds
+        pick = max(same or cand, key=lambda s: (sum(same_field(s, r, k) for k in SETUP), s.get("reference", True),
+                                                 s.get("source") != "outside", s["seeds_in_file"], s["id"]), default=None)
         if pick is None:
             continue
         f, s_ = counts(r), counts(pick)
@@ -134,6 +135,7 @@ def counts(summ):
         "controls_passed": sum(v["passed"] for v in ctl.values()),
         "controls_n": sum(v["n"] for v in ctl.values()),
         "controls_na": sum(v["na"] for v in ctl.values()),
+        "broken": summ.get("broken"),
         "cut": cut,
         "cut_controls": (summ["cut"].get("control") or {}).get("cut", 0),
         "per_language": summ["per_language"],
@@ -211,8 +213,10 @@ def rank_ranges(rows, col):
 
 
 def reference_row(rows):
-    """The reference configuration of one model, or None: the model's usual drafter before other drafter settings."""
-    cand = [r for r in rows if all(r.get(k) == v for k, v in REFERENCE.items())]
+    """The reference configuration of one model, or None: the model's usual drafter before other drafter settings.
+    A row with "reference": false (a lower quant of the same repository, a pair row, a fresh reference row) is never
+    picked; the rows of one model are otherwise told apart by id only."""
+    cand = [r for r in rows if all(r.get(k) == v for k, v in REFERENCE.items()) and r.get("reference", True)]
     for s in SAMPLING_PREFERENCE:
         pick = [r for r in cand if r.get("sampling") == s]
         if pick:
@@ -283,7 +287,7 @@ def boards(rows, col):
         for name, entries in boards_of.items():
             if entries:
                 out[name][model] = entries
-    out["variants"] = rank_ranges([r for r in rows if r["comparable"] and r["hidden"]], col)
+    out["variants"] = rank_ranges([r for r in rows if r["comparable"] and r["hidden"] and r["on_boards"]], col)
     return out
 
 

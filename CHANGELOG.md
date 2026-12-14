@@ -3,6 +3,58 @@
 The version in `VERSION` is the version of the benchmark and of the package. The section "Versions" of the README
 says what a version change means for the comparability of results.
 
+## 0.4.1
+
+New rows and the tools to print them. The prompts, seeds, runner and detector are those of 0.4.0 (stamp 2, unchanged: no
+stamped file changed, and rows asked under 0.4.0 stay comparable), and no published row's numbers move. The package
+changes only in `eval/tables.py`, which it ships: additions for the tables of this batch, no number of `langleak-bench
+score` or `check` changes. The ranks of the main board widen because four models joined it (rank ranges, old to new:
+Llama 4 Scout 1-6 to 1-8, Qwen3.8-27B 1-7 to 1-9, Qwen3.6-35B-A3B 1-7 to 1-9, Gemma 4 26B-A4B 1-7 to 1-10, Mistral Small 4
+1-8 to 1-12, Gemma 4 31B 1-8 to 1-12, Mistral Small 3.2 2-8 to 2-12, Ministral 3 14B 5-8 to 6-12, Qwen4-35B-A3B 9 to 13).
+The record of the batch, with the rules, the saved listings, every row with its files and hashes, the pair list and its
+results, is [results/wave-2026-12-14/README.md](results/wave-2026-12-14/README.md).
+
+Added
+- 40 rows of eight models, 37 under a selection rule written before the list was drawn and 3 added outside it (`results/<model>/wave-2026-12-14/`, each with its `.meta.json` from `langleak-bench check`):
+  Qwen3.5-9B, Ornith-1.5-9B, Ornith-1.5-35B-A3B and Gemma 4 E2B (new models, five rows each, 3-bit and 2-bit files,
+  two modified third-party builds each), and further rows of Gemma 4 26B-A4B (6), Qwen3.8-27B (3), Qwen3.6-35B-A3B (4)
+  and Qwen4-35B-A3B (7, with the fresh reference row and the three rows outside the rule). The 37 were drawn by the rule. Ranked tier, one local
+  llama.cpp build (b13015) for every llama.cpp row, thinking off (checked on every row: 0 of 242 requests with reasoning).
+- The rule: the first rule (2026-12-13, five models, replaced the same day before any download), rule v3 (eight base
+  models, up to six rows each) with its edits 1 to 3 of 2026-12-13 and edit 4 of 2026-12-14 (the paired test, the
+  threshold p < 0.05 / k with k = 29, broken answers counted apart, old rows as baselines only where the requests are
+  the same), and the dated notes after the runs; both saved listings of the Hugging Face API that the draws used.
+- Per-model tables with the paired tests, in the `README.md` of each model folder (no ranks inside a table). Of 29 pairs
+  3 show a difference: Gemma 4 E2B UD-Q2_K_XL against IQ4_XS (46 against 14 of 178 flagged answers),
+  Ternary-Bonsai-2-9B Q2_0 against UD-IQ3_XXS of Qwen3.5-9B (42 against 16 of 171; different bit levels, a retrained
+  ternary model), and ISTA-DASLab's GSQ-RCO IQ3_S against unsloth's UD-IQ3_S of Qwen4-35B-A3B (97 against 69 of 179; the
+  two files ship different n-gram tables, so the cause is not separated). With two seeds only large differences can be
+  seen. The 2-bit finding is the broken count: Ornith-1.5-9B IQ2_M 48 of 180, Qwen3.5-9B UD-Q2_K_XL 15.
+- A fresh reference row of the unchanged Qwen4 at UD-IQ3_S (the board's row had the MTP head and another session), run
+  because the first test of the ISTA pair used the board's row; both tests are printed, k stays 29.
+- The maker's plain QAT Q4_0 row of Gemma 4 26B-A4B, as the pair of the build that is made on QAT weights.
+- Three rows added outside the selection rule on 2026-12-14: nokeepai's Unbound build of Qwen4-35B-A3B (v1.4 as a
+  llama.cpp file and as a Basalt pack, and the file of v1.3 as a Basalt pack). They sit under the AtomicChat row of the
+  Qwen4 table, labelled "(outside the rule)", are not ranked and are on no board; their descriptive tests are outside
+  the count of pairs.
+
+Not run (listed in the record)
+- Qwen3.8-Flash-Next: the smallest public GGUF files are 66.4 GB.
+- Inkling-2-Mini, six rows: the chat template has no switch for thinking and with its lowest effort level 20 of the first
+  21 answers still held reasoning. Two runs made with thinking on by mistake and a stopped run are listed, with no
+  numbers. Gemma 4 E2B took its place from the reserve list.
+- Qwen3.8-27B d1 (23.9 tokens/s, under the floor of 25) and e (the Basalt pack needs 16 GiB of weights on a 16 GB GPU).
+- The Gemma 4 26B-A4B Basalt row was run again with `--kv fp8` (the pack refuses int8).
+
+Tools
+- `eval/tables.py`: sets with `"wave": true` (rows in the order of the rule, broken answers apart, controls with the
+  ids of the failed ones, the paired tests of rule edit 4, descriptive pairs outside the count), `--wave-json`, and
+  names after `--readme` refill only those blocks. `eval/test_wave_tables.py` checks the pair results.
+- `eval/leaderboard.py`: the row field `reference` (false keeps a row from being a model's reference row), and a row
+  with `board` false is also kept off the variants board (which stays empty: the 15 modified third-party builds, the three
+  outside rows and the fresh reference row of this batch are on no board). The wave's rows are in `results/leaderboard_rows.json`.
+- README: Inkling-2-Mini thinks by default and has no switch to turn it off.
+
 ## 0.4.0
 
 Release note. The tag `v0.4.0` was first set on eef4d8b; its source distribution lacked `english_words.txt`, so the

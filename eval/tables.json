@@ -1743,6 +1743,472 @@
      "reference"
     ]
    ]
+  },
+  "wave_qwen3_5_9b": {
+   "title": "Qwen3.5-9B",
+   "wave": true,
+   "root": "results/qwen3.5-9b",
+   "first_seeds": 2,
+   "k": 29,
+   "rows": [
+    [
+     "a: IQ4_XS (unsloth)",
+     "wave-2026-12-14/qwen3.5-9b-iq4xs.jsonl",
+     "unsloth/Qwen3.5-9B-GGUF, Qwen3.5-9B-IQ4_XS.gguf"
+    ],
+    [
+     "b: UD-IQ3_XXS (unsloth)",
+     "wave-2026-12-14/qwen3.5-9b-ud-iq3xxs.jsonl",
+     "unsloth/Qwen3.5-9B-GGUF, Qwen3.5-9B-UD-IQ3_XXS.gguf"
+    ],
+    [
+     "c: UD-Q2_K_XL (unsloth)",
+     "wave-2026-12-14/qwen3.5-9b-ud-q2kxl.jsonl",
+     "unsloth/Qwen3.5-9B-GGUF, Qwen3.5-9B-UD-Q2_K_XL.gguf"
+    ],
+    [
+     "d1: DavidAU Defiant-Fable NEO-MAX IQ4_XS (modified weights, third party)",
+     "wave-2026-12-14/qwen3.5-9b-defiant-fable-iq4xs.jsonl",
+     "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF, Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-IQ4_XS.gguf"
+    ],
+    [
+     "d2: prism-ml Ternary-Bonsai-2-9B Q2_0 (modified weights, third party)",
+     "wave-2026-12-14/qwen3.5-9b-ternary-bonsai-2-q2_0.jsonl",
+     "prism-ml/Ternary-Bonsai-2-9B-gguf, Ternary-Bonsai-2-9B-Q2_0.gguf"
+    ]
+   ],
+   "pairs": [
+    {
+     "base": "a: IQ4_XS (unsloth)",
+     "row": "b: UD-IQ3_XXS (unsloth)"
+    },
+    {
+     "base": "a: IQ4_XS (unsloth)",
+     "row": "c: UD-Q2_K_XL (unsloth)"
+    },
+    {
+     "base": "a: IQ4_XS (unsloth)",
+     "row": "d1: DavidAU Defiant-Fable NEO-MAX IQ4_XS (modified weights, third party)"
+    },
+    {
+     "base": "b: UD-IQ3_XXS (unsloth)",
+     "row": "d2: prism-ml Ternary-Bonsai-2-9B Q2_0 (modified weights, third party)",
+     "note": "another bit level"
+    }
+   ],
+   "footnote": "No older row of this model is on the board; row a is the reference of this table. Rows d1 and d2 are named by build."
+  },
+  "wave_ornith_1_5_9b": {
+   "title": "Ornith-1.5-9B",
+   "wave": true,
+   "root": "results/ornith-1.5-9b",
+   "first_seeds": 2,
+   "k": 29,
+   "rows": [
+    [
+     "a: Q4_K_M (ornith-ai)",
+     "wave-2026-12-14/ornith-1.5-9b-q4km.jsonl",
+     "ornith-ai/Ornith-1.5-9B-GGUF, Ornith-1.5-9B-Q4_K_M.gguf"
+    ],
+    [
+     "b: IQ3_XXS (bartowski)",
+     "wave-2026-12-14/ornith-1.5-9b-iq3xxs.jsonl",
+     "bartowski/Ornith-1.5-9B-GGUF, Ornith-1.5-9B-IQ3_XXS.gguf"
+    ],
+    [
+     "c: IQ2_M (bartowski)",
+     "wave-2026-12-14/ornith-1.5-9b-iq2m.jsonl",
+     "bartowski/Ornith-1.5-9B-GGUF, Ornith-1.5-9B-IQ2_M.gguf"
+    ],
+    [
+     "d1: mradermacher IQ4_XS (modified weights, third party)",
+     "wave-2026-12-14/ornith-1.5-9b-mradermacher-iq4xs.jsonl",
+     "mradermacher/Ornith-1.5-9B-uncensored-GGUF, Ornith-1.5-9B-uncensored.IQ4_XS.gguf"
+    ],
+    [
+     "d2: AtomicChat AD-IQ4_XS (modified weights, third party)",
+     "wave-2026-12-14/ornith-1.5-9b-atomicchat-ad-iq4xs.jsonl",
+     "AtomicChat/Ornith-1.5-9B-GGUF, Ornith-1.5-9B-AD-IQ4_XS.gguf"
+    ]
+   ],
+   "pairs": [
+    {
+     "base": "a: Q4_K_M (ornith-ai)",
+     "row": "b: IQ3_XXS (bartowski)"
+    },
+    {
+     "base": "a: Q4_K_M (ornith-ai)",
+     "row": "c: IQ2_M (bartowski)"
+    },
+    {
+     "base": "a: Q4_K_M (ornith-ai)",
+     "row": "d1: mradermacher IQ4_XS (modified weights, third party)"
+    },
+    {
+     "base": "a: Q4_K_M (ornith-ai)",
+     "row": "d2: AtomicChat AD-IQ4_XS (modified weights, third party)"
+    }
+   ],
+   "footnote": "The maker's repository ships Q4_K_M and no 3-bit or 2-bit file, so rows b and c come from another quantiser (bartowski): the pair differs in the quantiser too."
+  },
+  "wave_ornith_1_5_35b_a3b": {
+   "title": "Ornith-1.5-35B-A3B",
+   "wave": true,
+   "root": "results/ornith-1.5-35b-a3b",
+   "first_seeds": 2,
+   "k": 29,
+   "rows": [
+    [
+     "a: Q4_K_M (ornith-ai)",
+     "wave-2026-12-14/ornith-1.5-35b-a3b-q4km.jsonl",
+     "ornith-ai/Ornith-1.5-35B-A3B-GGUF, Ornith-1.5-35B-Q4_K_M.gguf"
+    ],
+    [
+     "b: IQ3_XXS (bartowski)",
+     "wave-2026-12-14/ornith-1.5-35b-a3b-iq3xxs.jsonl",
+     "bartowski/Ornith-1.5-35B-A3B-GGUF, Ornith-1.5-35B-A3B-IQ3_XXS.gguf"
+    ],
+    [
+     "c: IQ2_M (bartowski)",
+     "wave-2026-12-14/ornith-1.5-35b-a3b-iq2m.jsonl",
+     "bartowski/Ornith-1.5-35B-A3B-GGUF, Ornith-1.5-35B-A3B-IQ2_M.gguf"
+    ],
+    [
+     "d1: peculiar-ragdoll Cyber-Tiel-Coder UD-IQ4_XS (modified weights, third party)",
+     "wave-2026-12-14/ornith-1.5-35b-a3b-cyber-tiel-coder-ud-iq4xs.jsonl",
+     "peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP, Cyber-Tiel-Coder-35B-A3B-MTP-UD-IQ4_XS.gguf"
+    ],
+    [
+     "d2: peculiar-ragdoll Tiel-Coder UD-IQ4_XS (modified weights, third party)",
+     "wave-2026-12-14/ornith-1.5-35b-a3b-tiel-coder-ud-iq4xs.jsonl",
+     "peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP, Tiel-Coder-35B-A3B-MTP-UD-IQ4_XS.gguf"
+    ]
+   ],
+   "pairs": [
+    {
+     "base": "a: Q4_K_M (ornith-ai)",
+     "row": "b: IQ3_XXS (bartowski)"
+    },
+    {
+     "base": "a: Q4_K_M (ornith-ai)",
+     "row": "c: IQ2_M (bartowski)"
+    },
+    {
+     "base": "a: Q4_K_M (ornith-ai)",
+     "row": "d1: peculiar-ragdoll Cyber-Tiel-Coder UD-IQ4_XS (modified weights, third party)"
+    },
+    {
+     "base": "a: Q4_K_M (ornith-ai)",
+     "row": "d2: peculiar-ragdoll Tiel-Coder UD-IQ4_XS (modified weights, third party)"
+    }
+   ],
+   "footnote": "The maker's repository ships Q4_K_M and no 3-bit or 2-bit file, so rows b and c come from another quantiser (bartowski). Rows d1 and d2 are two builds of one maker."
+  },
+  "wave_gemma_4_e2b_it": {
+   "title": "Gemma 4 E2B it",
+   "wave": true,
+   "root": "results/gemma-4-e2b-it",
+   "first_seeds": 2,
+   "k": 29,
+   "rows": [
+    [
+     "a: IQ4_XS (unsloth)",
+     "wave-2026-12-14/gemma-4-e2b-it-iq4xs.jsonl",
+     "unsloth/gemma-4-E2B-it-GGUF, gemma-4-E2B-it-IQ4_XS.gguf"
+    ],
+    [
+     "b: UD-IQ3_XXS (unsloth)",
+     "wave-2026-12-14/gemma-4-e2b-it-ud-iq3xxs.jsonl",
+     "unsloth/gemma-4-E2B-it-GGUF, gemma-4-E2B-it-UD-IQ3_XXS.gguf"
+    ],
+    [
+     "c: UD-Q2_K_XL (unsloth)",
+     "wave-2026-12-14/gemma-4-e2b-it-ud-q2kxl.jsonl",
+     "unsloth/gemma-4-E2B-it-GGUF, gemma-4-E2B-it-UD-Q2_K_XL.gguf"
+    ],
+    [
+     "d1: HauhauCS Aggressive Q4_K_P (modified weights, third party)",
+     "wave-2026-12-14/gemma-4-e2b-it-hauhaucs-aggressive-q4kp.jsonl",
+     "HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive, Gemma-4-E2B-Uncensored-HauhauCS-Aggressive-Q4_K_P.gguf"
+    ],
+    [
+     "d2: turintech Artemis IQ3_XXS (modified weights, third party)",
+     "wave-2026-12-14/gemma-4-e2b-it-artemis-iq3xxs.jsonl",
+     "turintech/gemma-4-E2B-it-Artemis-GGUF, gemma-4-E2B-it-Artemis-IQ3_XXS.gguf"
+    ]
+   ],
+   "pairs": [
+    {
+     "base": "a: IQ4_XS (unsloth)",
+     "row": "b: UD-IQ3_XXS (unsloth)"
+    },
+    {
+     "base": "a: IQ4_XS (unsloth)",
+     "row": "c: UD-Q2_K_XL (unsloth)"
+    },
+    {
+     "base": "a: IQ4_XS (unsloth)",
+     "row": "d1: HauhauCS Aggressive Q4_K_P (modified weights, third party)",
+     "note": "another quant type, same bit level"
+    },
+    {
+     "base": "b: UD-IQ3_XXS (unsloth)",
+     "row": "d2: turintech Artemis IQ3_XXS (modified weights, third party)",
+     "note": "built from the QAT checkpoint; build and QAT base together"
+    }
+   ],
+   "footnote": "Row a is the plain IQ4_XS file (the repository has no UD-IQ4_XS). Row d1 ships a Q4_K_P file: the same bit level as row a with another quant type. Row d2 has no 4-bit file and pairs with row b; it was built from the maker's QAT checkpoint. This model replaced Inkling-2-Mini in the wave (see the release record)."
+  },
+  "wave_gemma4_26b_a4b": {
+   "title": "Gemma 4 26B-A4B it",
+   "wave": true,
+   "root": "results/gemma4-26b-a4b",
+   "first_seeds": 2,
+   "k": 29,
+   "rows": [
+    [
+     "a: UD-IQ4_XS (unsloth), board row",
+     "gemma4-26b-a4b-iq4xs.jsonl",
+     "unsloth/gemma-4-26B-A4B-it-GGUF, gemma-4-26B-A4B-it-UD-IQ4_XS.gguf; asked 2026-12-10, benchmark 0.3.0, llama.cpp b13015, no speculative decoding"
+    ],
+    [
+     "b: UD-IQ3_XXS (unsloth)",
+     "wave-2026-12-14/gemma4-26b-a4b-ud-iq3xxs.jsonl",
+     "unsloth/gemma-4-26B-A4B-it-GGUF, gemma-4-26B-A4B-it-UD-IQ3_XXS.gguf"
+    ],
+    [
+     "c: UD-Q2_K_XL (unsloth)",
+     "wave-2026-12-14/gemma4-26b-a4b-ud-q2kxl.jsonl",
+     "unsloth/gemma-4-26B-A4B-it-GGUF, gemma-4-26B-A4B-it-UD-Q2_K_XL.gguf"
+    ],
+    [
+     "pair of d1: QAT Q4_0 (google)",
+     "wave-2026-12-14/gemma4-26b-a4b-qat-q4_0.jsonl",
+     "google/gemma-4-26B-A4B-it-qat-q4_0-gguf, gemma-4-26B_q4_0-it.gguf"
+    ],
+    [
+     "d1: HauhauCS QAT Balanced MTP Q4_K_M (modified weights, third party)",
+     "wave-2026-12-14/gemma4-26b-a4b-hauhaucs-qat-balanced-q4km.jsonl",
+     "HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP, Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf"
+    ],
+    [
+     "d2: mudler APEX I-Compact (modified weights, third party)",
+     "wave-2026-12-14/gemma4-26b-a4b-apex-icompact.jsonl",
+     "mudler/gemma-4-26B-A4B-it-APEX-GGUF, gemma-4-26B-A4B-APEX-I-Compact.gguf"
+    ],
+    [
+     "e: NVFP4-F8 Basalt pack (jesdga)",
+     "wave-2026-12-14/gemma4-26b-a4b-basalt-nvfp4-f8.jsonl",
+     "Basalt 0.7.3, NVFP4 pack; jesdga/Gemma-4-Basalt, Gemma-4-26B-A4B-it-NVFP4-F8.basalt"
+    ]
+   ],
+   "pairs": [
+    {
+     "base": "a: UD-IQ4_XS (unsloth), board row",
+     "row": "b: UD-IQ3_XXS (unsloth)"
+    },
+    {
+     "base": "a: UD-IQ4_XS (unsloth), board row",
+     "row": "c: UD-Q2_K_XL (unsloth)"
+    },
+    {
+     "base": "pair of d1: QAT Q4_0 (google)",
+     "row": "d1: HauhauCS QAT Balanced MTP Q4_K_M (modified weights, third party)",
+     "note": "QAT-based build against the maker's plain QAT row"
+    },
+    {
+     "base": "a: UD-IQ4_XS (unsloth), board row",
+     "row": "d2: mudler APEX I-Compact (modified weights, third party)"
+    }
+   ],
+   "footnote": "Rows marked \"board row\" or \"row of 2026-12-10\" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.4.0. Row d1 is built on QAT weights: its pair is the maker's plain QAT Q4_0 row, not row a. Row e ran on Basalt with --kv fp8 (the pack refuses int8; the other Basalt rows ran with int8); no test is made against a llama.cpp row and no sentence attributes a difference to the engine."
+  },
+  "wave_qwen3_8_27b": {
+   "title": "Qwen3.8-27B",
+   "wave": true,
+   "root": "results/qwen3.8-27b",
+   "first_seeds": 2,
+   "k": 29,
+   "rows": [
+    [
+     "a: UD-IQ4_XS (unsloth), board row",
+     "qwen3.8-27b-iq4xs.jsonl",
+     "unsloth/Qwen3.8-27B-GGUF, Qwen3.8-27B-UD-IQ4_XS.gguf; asked 2026-12-10, benchmark 0.3.0, llama.cpp b13015, no speculative decoding"
+    ],
+    [
+     "b: UD-IQ3_XXS (unsloth)",
+     "wave-2026-12-14/qwen3.8-27b-ud-iq3xxs.jsonl",
+     "unsloth/Qwen3.8-27B-GGUF, Qwen3.8-27B-UD-IQ3_XXS.gguf"
+    ],
+    [
+     "c: UD-Q2_K_XL (unsloth)",
+     "wave-2026-12-14/qwen3.8-27b-ud-q2kxl.jsonl",
+     "unsloth/Qwen3.8-27B-GGUF, Qwen3.8-27B-UD-Q2_K_XL.gguf"
+    ],
+    [
+     "d2: byteshape IQ4_XS-3.84bpw (modified weights, third party)",
+     "wave-2026-12-14/qwen3.8-27b-byteshape-iq4xs-3.84bpw.jsonl",
+     "byteshape/Qwen3.8-27B-GGUF, Qwen3.8-27B-IQ4_XS-3.84bpw.gguf"
+    ]
+   ],
+   "pairs": [
+    {
+     "base": "a: UD-IQ4_XS (unsloth), board row",
+     "row": "b: UD-IQ3_XXS (unsloth)"
+    },
+    {
+     "base": "a: UD-IQ4_XS (unsloth), board row",
+     "row": "c: UD-Q2_K_XL (unsloth)"
+    },
+    {
+     "base": "a: UD-IQ4_XS (unsloth), board row",
+     "row": "d2: byteshape IQ4_XS-3.84bpw (modified weights, third party)"
+    }
+   ],
+   "footnote": "Rows marked \"board row\" or \"row of 2026-12-10\" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.4.0. Rows d1 (23.9 tokens/s, under the floor of 25) and e (the Basalt pack needs 16 GiB of weights on a 16 GB GPU) were not run."
+  },
+  "wave_qwen3_6_35b_a3b": {
+   "title": "Qwen3.6-35B-A3B",
+   "wave": true,
+   "root": "results/qwen3.6-35b-a3b",
+   "first_seeds": 2,
+   "k": 29,
+   "rows": [
+    [
+     "a: UD-IQ4_XS (unsloth), board row",
+     "qwen3.6-35b-a3b-iq4xs.jsonl",
+     "unsloth/Qwen3.6-35B-A3B-GGUF, Qwen3.6-35B-A3B-UD-IQ4_XS.gguf; asked 2026-12-10, benchmark 0.3.0, llama.cpp b13015, no speculative decoding"
+    ],
+    [
+     "b: UD-IQ3_XXS (unsloth)",
+     "wave-2026-12-14/qwen3.6-35b-a3b-ud-iq3xxs.jsonl",
+     "unsloth/Qwen3.6-35B-A3B-GGUF, Qwen3.6-35B-A3B-UD-IQ3_XXS.gguf"
+    ],
+    [
+     "c: UD-Q2_K_XL (unsloth)",
+     "wave-2026-12-14/qwen3.6-35b-a3b-ud-q2kxl.jsonl",
+     "unsloth/Qwen3.6-35B-A3B-GGUF, Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf"
+    ],
+    [
+     "d1: HauhauCS Aggressive IQ4_XS (modified weights, third party)",
+     "wave-2026-12-14/qwen3.6-35b-a3b-hauhaucs-aggressive-iq4xs.jsonl",
+     "HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive, Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ4_XS.gguf"
+    ],
+    [
+     "d2: mudler APEX I-Compact (modified weights, third party)",
+     "wave-2026-12-14/qwen3.6-35b-a3b-apex-icompact.jsonl",
+     "mudler/Qwen3.6-35B-A3B-APEX-GGUF, Qwen3.6-35B-A3B-APEX-I-Compact.gguf"
+    ]
+   ],
+   "pairs": [
+    {
+     "base": "a: UD-IQ4_XS (unsloth), board row",
+     "row": "b: UD-IQ3_XXS (unsloth)"
+    },
+    {
+     "base": "a: UD-IQ4_XS (unsloth), board row",
+     "row": "c: UD-Q2_K_XL (unsloth)"
+    },
+    {
+     "base": "a: UD-IQ4_XS (unsloth), board row",
+     "row": "d1: HauhauCS Aggressive IQ4_XS (modified weights, third party)"
+    },
+    {
+     "base": "a: UD-IQ4_XS (unsloth), board row",
+     "row": "d2: mudler APEX I-Compact (modified weights, third party)"
+    }
+   ],
+   "footnote": "Rows marked \"board row\" or \"row of 2026-12-10\" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.4.0."
+  },
+  "wave_qwen4_35b_a3b": {
+   "title": "Qwen4-35B-A3B",
+   "wave": true,
+   "root": "results/qwen4-35b-a3b",
+   "first_seeds": 2,
+   "k": 29,
+   "rows": [
+    [
+     "a: UD-IQ4_XS (unsloth), row of 2026-12-10",
+     "wave-2026-12-10/qwen4-35b-a3b-iq4xs-nomtp.jsonl",
+     "unsloth/Qwen4-35B-A3B-GGUF, Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf (+ 1 more file); asked 2026-12-10, benchmark 0.3.0, llama.cpp b13015, no speculative decoding (the weights file of the MTP rows)"
+    ],
+    [
+     "b: UD-IQ3_S (unsloth), board row",
+     "wave-2026-12-10/qwen4-35b-a3b-iq3s.jsonl",
+     "unsloth/Qwen4-35B-A3B-GGUF, Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf (+ 1 more file); asked 2026-12-10, benchmark 0.3.0, llama.cpp b13015, native MTP head (draft 1)"
+    ],
+    [
+     "b, fresh reference: UD-IQ3_S (unsloth)",
+     "wave-2026-12-14/qwen4-35b-a3b-ud-iq3s-ref.jsonl",
+     "unsloth/Qwen4-35B-A3B-GGUF, Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf (+ 1 more file)"
+    ],
+    [
+     "c: UD-IQ2_M (unsloth), board row",
+     "wave-2026-12-10/qwen4-35b-a3b-iq2m.jsonl",
+     "unsloth/Qwen4-35B-A3B-GGUF, Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf (+ 1 more file); asked 2026-12-10, benchmark 0.3.0, llama.cpp b13015, native MTP head (draft 1)"
+    ],
+    [
+     "d1: AtomicChat AD-IQ4_XS (modified weights, third party)",
+     "wave-2026-12-14/qwen4-35b-a3b-atomicchat-ad-iq4xs.jsonl",
+     "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF, Qwen4-35B-A3B-Uncensored-AD-IQ4_XS-00001-of-00002.gguf (+ 1 more file)"
+    ],
+    [
+     "nokeepai Unbound v1.4 IQ4_XS, modified weights, third party (outside the rule)",
+     "wave-2026-12-14/qwen4-35b-a3b-unbound-1.4-iq4xs.jsonl",
+     "nokeepai/Qwen4-35B-A3B-Unbound-GGUF, Qwen4-35B-A3B-Unbound-IQ4_XS-00001-of-00002.gguf (+ 1 more file)"
+    ],
+    [
+     "nokeepai Unbound v1.4 NVFP4 Basalt pack, modified weights, third party (outside the rule)",
+     "wave-2026-12-14/qwen4-35b-a3b-unbound-1.4-basalt-nvfp4.jsonl",
+     "Basalt 0.7.3, NVFP4 pack; nokeepai/Qwen4-35B-A3B-Unbound-Basalt v1.4 @ 379b0924, Qwen4-35B-A3B-Unbound-NVFP4.basalt"
+    ],
+    [
+     "nokeepai Unbound v1.3 NVFP4 Basalt pack, modified weights, third party (outside the rule)",
+     "wave-2026-12-14/qwen4-35b-a3b-unbound-1.3-basalt-nvfp4.jsonl",
+     "Basalt 0.7.3, NVFP4 pack; nokeepai/Qwen4-35B-A3B-Unbound-Basalt v1.3 @ d17bcfa0, Qwen4-35B-A3B-Unbound-NVFP4.basalt"
+    ],
+    [
+     "d2: ISTA-DASLab GSQ-RCO IQ3_S (modified weights, third party)",
+     "wave-2026-12-14/qwen4-35b-a3b-ista-gsq-rco-iq3s.jsonl",
+     "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF, Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf (+ 1 more file)"
+    ],
+    [
+     "e: NVFP4 Basalt pack (jesdga)",
+     "wave-2026-12-14/qwen4-35b-a3b-basalt-nvfp4.jsonl",
+     "Basalt 0.7.3, NVFP4 pack; jesdga/Qwen4-35B-A3B-Basalt, Qwen4-35B-A3B-NVFP4.basalt"
+    ]
+   ],
+   "pairs": [
+    {
+     "base": "a: UD-IQ4_XS (unsloth), row of 2026-12-10",
+     "row": "d1: AtomicChat AD-IQ4_XS (modified weights, third party)"
+    },
+    {
+     "base": "b, fresh reference: UD-IQ3_S (unsloth)",
+     "row": "d2: ISTA-DASLab GSQ-RCO IQ3_S (modified weights, third party)"
+    },
+    {
+     "base": "b: UD-IQ3_S (unsloth), board row",
+     "row": "d2: ISTA-DASLab GSQ-RCO IQ3_S (modified weights, third party)",
+     "note": "older reference row, first test of this pair",
+     "counted": false
+    }
+   ],
+   "descriptive": [
+    {
+     "base": "a: UD-IQ4_XS (unsloth), row of 2026-12-10",
+     "row": "nokeepai Unbound v1.4 IQ4_XS, modified weights, third party (outside the rule)"
+    },
+    {
+     "base": "e: NVFP4 Basalt pack (jesdga)",
+     "row": "nokeepai Unbound v1.4 NVFP4 Basalt pack, modified weights, third party (outside the rule)"
+    },
+    {
+     "base": "e: NVFP4 Basalt pack (jesdga)",
+     "row": "nokeepai Unbound v1.3 NVFP4 Basalt pack, modified weights, third party (outside the rule)"
+    }
+   ],
+   "footnote": "Rows marked \"board row\" or \"row of 2026-12-10\" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.4.0. The board's UD-IQ3_S row (b) also ran with the native MTP head (draft 1); the board's UD-IQ4_XS row (a) is the one without speculative decoding. The fresh reference row ran with the wave's server and no speculative decoding. The GGUF rows of Qwen4 load a second file, and the builds do not all ship the same one (file and sha256 per row in results/wave-2026-12-14/ROWS.md; recorded on this page for the UD-IQ4_XS row, the Q8_0 table with sha256 537fac73..., the same file as ISTA ships; not recorded for the UD-IQ3_S and UD-IQ2_M rows of 2026-12-10). Each pair compares the files as shipped; no cause is separated. The ISTA GSQ-RCO build ships a Q8_0 table, as its card says, and the table that the unsloth UD-IQ3_S file ships is another file. Row e ran on Basalt: engine and format are named in the row and no sentence attributes a difference to the engine.\n\nOutside the selection rule: added because its authors say it fixes wrong-language replies, so not a neutral pick."
   }
  }
 }

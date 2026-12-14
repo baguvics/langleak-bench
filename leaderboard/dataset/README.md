@@ -68,10 +68,19 @@ fields are described at the top of `leaderboard_rows.json`; the row format of th
 - **Other models**, unchanged, thinking off: Qwen3.8-27B, Qwen3.6-35B-A3B, Gemma 4 26B-A4B, Gemma 4 31B (also asked
   four requests at a time, kept off the boards), Mistral Small 4 119B, Mistral Small 3.2 24B and Ministral 3 14B.
   Llama 4 Scout: the server could not parse its tool calls (HTTP 500 on the 12 tool requests); since 0.3.1 those controls are n/a.
+- **The wave of 2026-12-14** (0.4.1): 40 rows (37 under a selection rule written before the list was drawn, 3 added outside it), in
+  `results/<model>/wave-2026-12-14/`: Qwen3.5-9B, Ornith-1.5-9B, Ornith-1.5-35B-A3B and Gemma 4 E2B (the official
+  4-bit row, a 3-bit and a 2-bit file, and two modified third-party builds each), further 3-bit and 2-bit files and
+  third-party builds of Gemma 4 26B-A4B, Qwen3.8-27B, Qwen3.6-35B-A3B and Qwen4-35B-A3B, two Basalt packs under the rule (four with the two Unbound packs), and a
+  fresh Qwen4 UD-IQ3_S reference row. The main board holds the models themselves, run as their official card says. The 3-bit and
+  2-bit rows are on the quants boards. The 15 modified third-party builds, the fresh reference row and the three rows
+  added outside the rule are on no board: they are in `leaderboard.json` and the CSV and in the per-model tables, without ranks. The
+  rule, the saved listings and every row, including the ones that were not run, are in
+  `results/wave-2026-12-14/README.md`; the tables with the paired tests are in the `README.md` of each model folder.
 - **Qwen3-4B-Instruct-2507** and **Gemma 3 12B it QAT**: *development rows*. The detector's rules were tuned while
   reading these two models' answers, so they are shown without a rank and are not independent measurements.
 
-**Which files have a `.meta.json`.** The rows made with benchmark 0.3.0 (`v030/`, `wave-2026-12-10/`) and the two
+**Which files have a `.meta.json`.** The rows made with benchmark 0.3.0 (`v030/`, `wave-2026-12-10/`), those of 0.4.0 (`wave-2026-12-14/`) and the two
 development rows carry
 the description `check` wrote. The Qwen4 rows of 0.2.0 (`v020/`) were made before that description existed, and
 `check` of 0.3.0 refuses files with an older stamp; their model files, adapters and server arguments are in
