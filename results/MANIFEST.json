@@ -347,6 +347,15 @@
   "results/labels/ru/score_round2.py": {
    "sha256": "2fa1f1c26dc76b5972a718b4f3339506d01f8720db041d118d55df4e446d4ed7"
   },
+  "results/large-models/sha256.txt": {
+   "sha256": "e72ff55f8b130093cce9a902ce0f4fedfadbeaab957a348458354958f7b6e0ed"
+  },
+  "results/large-models/sweep-qwen38fn.ps1": {
+   "sha256": "c4d439288377ed822a87e800f7dda13d88ebab3eeeb631d7a7a8ab6c9fa53912"
+  },
+  "results/large-models/sweep-results.csv": {
+   "sha256": "d399c1df44d8f0a5cc9002fb6452c9ae4f65698b8ebd6fcf2befdd4792d250a2"
+  },
   "results/leaderboard_rows.json": {
    "sha256": "8e8f0a7bd19ebe8bb77f2bdd49454e374c91879c07cf39180ab99a73bc999e02"
   },

@@ -1,0 +1,5 @@
+Large-model track: sha256 recorded 2026-12-18 18:37 (UTC+1), before the first benchmark answer of a large model.
+
+a02d5c7ea7e53a07c8a5871249d8b470f46e464f11c91f88258e787af598361c  rule.md
+c4d439288377ed822a87e800f7dda13d88ebab3eeeb631d7a7a8ab6c9fa53912  sweep-qwen38fn.ps1
+d399c1df44d8f0a5cc9002fb6452c9ae4f65698b8ebd6fcf2befdd4792d250a2  sweep-results.csv
