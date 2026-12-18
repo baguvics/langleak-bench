@@ -77,10 +77,15 @@ fields are described at the top of `leaderboard_rows.json`; the row format of th
   added outside the rule are on no board: they are in `leaderboard.json` and the CSV and in the per-model tables, without ranks. The
   rule, the saved listings and every row, including the ones that were not run, are in
   `results/wave-2026-12-14/README.md`; the tables with the paired tests are in the `README.md` of each model folder.
+- **The n-gram experiment of 2026-12-16** (0.4.2): six Qwen4-35B-A3B rows in `results/qwen4-35b-a3b/ngram-2026-12-16/` that
+  change the weights (unsloth UD-IQ4_XS, UD-IQ3_S, UD-IQ2_M) and the second GGUF file, the per-layer n-gram table (IQ4_NL,
+  Q5_1, Q8_0, BF16), one at a time. They are on no board. The rule, the ten pairs and the result are in
+  `results/ngram-2026-12-16/README.md`: one pair passes (unsloth UD-IQ3_S against ISTA GSQ-RCO IQ3_S, both with the Q8_0
+  table); no step of the table does.
 - **Qwen3-4B-Instruct-2507** and **Gemma 3 12B it QAT**: *development rows*. The detector's rules were tuned while
   reading these two models' answers, so they are shown without a rank and are not independent measurements.
 
-**Which files have a `.meta.json`.** The rows made with benchmark 0.3.0 (`v030/`, `wave-2026-12-10/`), those of 0.4.0 (`wave-2026-12-14/`) and the two
+**Which files have a `.meta.json`.** The rows made with benchmark 0.3.0 (`v030/`, `wave-2026-12-10/`), those of 0.4.0 (`wave-2026-12-14/`, `ngram-2026-12-16/`) and the two
 development rows carry
 the description `check` wrote. The Qwen4 rows of 0.2.0 (`v020/`) were made before that description existed, and
 `check` of 0.3.0 refuses files with an older stamp; their model files, adapters and server arguments are in

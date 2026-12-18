@@ -9,7 +9,7 @@ Steps: build leaderboard.json and leaderboard.csv (eval/leaderboard.py), draw th
 
   dataset/  README.md (the card), results/leaderboard_rows.json, every answer file the rows name with its
             .meta.json and .labels.json, the WHAT.txt of its folder and the folders above, the README.md of its
-            model folder, the record folders results/wave-*/ of a batch of rows, and leaderboard/ (json, csv, charts)
+            model folder, the record folders results/wave-*/ and results/ngram-*/ of a batch of rows, and leaderboard/ (json, csv, charts)
   space/    the static page (sdk: static): index.html, README.md card with the main table, charts, leaderboard.json/.csv
   docs/     the same page for GitHub Pages, with llms.txt, sitemap.xml and .nojekyll (leaderboard/build_site.py)
 
@@ -68,10 +68,10 @@ def main(argv=None):
             if os.path.exists(what):
                 copy(what, os.path.join(ds, "results", rel, "WHAT.txt"))
             rel = os.path.dirname(rel)
-    # the record of a batch of rows (results/wave-*/: rules, listings, every row, the tests) is cited by the cards and the WHAT.txt files
+    # the record of a batch of rows (results/wave-*/, results/ngram-*/: rules, listings, every row, the tests) is cited by the cards and the WHAT.txt files
     for rec in sorted(os.listdir(os.path.join(ROOT, "results"))):
         rec_dir = os.path.join(ROOT, "results", rec)
-        if rec.startswith("wave-") and os.path.isdir(rec_dir):
+        if rec.startswith(("wave-", "ngram-")) and os.path.isdir(rec_dir):
             for name in sorted(os.listdir(rec_dir)):
                 copy(os.path.join(rec_dir, name), os.path.join(ds, "results", rec, name))
                 n += 1
