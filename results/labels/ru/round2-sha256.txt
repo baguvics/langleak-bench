@@ -1,0 +1,8 @@
+Russian labels, round 2: sha256 recorded 2026-12-18 16:40 (UTC+1), before the reader opened the page.
+The key is published with the labels; the page is the kit the reader labels.
+
+fe17c83f9cb5933fe9876ddc32baaec93fe055dbf4885b7f0596f093fda1bb71  key-ru-2.json (kit ru-20261218-07c7a75c)
+61e57d48d7755b13017deb807440aefc9aa5f061e08befdb321ee353c1a9a5c1  kit-ru-2.html
+c16c24475b2693fbfd1e0fd011d0f9e630678338b0dcf9adddd56efe423b9ef1  scoring-rule-ru-2.md
+2fa1f1c26dc76b5972a718b4f3339506d01f8720db041d118d55df4e446d4ed7  score_round2.py
+74186175e0ec38fd6f013573e17a492e42cf734f60423403cf9f67d0259d3392  ../../../eval/label_kit.py

@@ -341,6 +341,12 @@
   "results/labels/ru/labels-ru-20261211-fd50eb45.json": {
    "sha256": "95158a0590e83e85a7f3c13d3187092d31878e27b0b4cc533372673b7ef1ec0f"
   },
+  "results/labels/ru/round2-sha256.txt": {
+   "sha256": "1e62cd722197c02c83db8b05cf6504c89eaf9198a190909405e3f6688e0e32e0"
+  },
+  "results/labels/ru/score_round2.py": {
+   "sha256": "2fa1f1c26dc76b5972a718b4f3339506d01f8720db041d118d55df4e446d4ed7"
+  },
   "results/leaderboard_rows.json": {
    "sha256": "8e8f0a7bd19ebe8bb77f2bdd49454e374c91879c07cf39180ab99a73bc999e02"
   },

@@ -142,9 +142,15 @@ def glue_candidates(lang, text, ranks):
     return out
 
 
-def draw(lang, exclude, glue=0, freq=None, unflagged_from="reference"):
+def draw(lang, exclude, glue=0, freq=None, unflagged_from="reference", not_in=(), repeat=None):
     rng = random.Random(f"{SEED}-{lang}")
     pool = candidates(lang, exclude)
+    # answers that an earlier kit already holds stay out (--not-in), so the two kits are independent readings
+    seen_before = set()
+    for path in not_in:
+        for it in json.load(open(path, encoding="utf8"))["items"]:
+            seen_before.add(it["text_sha256"])
+    pool = [c for c in pool if hashlib.sha256(c["text"].encode("utf8")).hexdigest() not in seen_before]
     by_group = collections.defaultdict(list)
     for c in pool:
         if c["flagged"]:
@@ -160,23 +166,36 @@ def draw(lang, exclude, glue=0, freq=None, unflagged_from="reference"):
     # allows (so the length of an answer does not tell the reader its group)
     unf = collections.defaultdict(list)
     for c in pool:
-        if not c["flagged"] and (unflagged_from == "all" or (c["model"] == REFERENCE_MODEL and c["weights"] == "official")):
+        if not c["flagged"] and (unflagged_from in ("all", "random") or (c["model"] == REFERENCE_MODEL and c["weights"] == "official")):
             unf[c["id"]].append(c)
     for g in unf.values():
         rng.shuffle(g)
     want = collections.Counter(c["id"] for c in flagged)
     target = {pid: round(UNFLAGGED * n / max(1, len(flagged))) for pid, n in want.items()}
     unflagged = []
-    for pid in sorted(target):
-        while target[pid] > 0 and unf[pid] and len(unflagged) < UNFLAGGED:
-            unflagged.append(unf[pid].pop())
-            target[pid] -= 1
+    if unflagged_from != "random":
+        for pid in sorted(target):
+            while target[pid] > 0 and unf[pid] and len(unflagged) < UNFLAGGED:
+                unflagged.append(unf[pid].pop())
+                target[pid] -= 1
     rest = [c for g in unf.values() for c in g]
     rng.shuffle(rest)
     unflagged += rest[:UNFLAGGED - len(unflagged)]
     items = flagged + unflagged
     for it in items:
         it["glue"] = []
+        it["repeat_of"] = None
+    if repeat:
+        # a group of their own: answers of an earlier kit read again, blind, to see how far one reader agrees with
+        # himself; kept out of the precision of the flags and the misses
+        n, path = repeat
+        old = json.load(open(path, encoding="utf8"))
+        olds = sorted(old["items"], key=lambda x: x["item"])
+        rng.shuffle(olds)
+        for o in olds[:n]:
+            items.append(dict({k: o[k] for k in ("row", "model", "weights", "id", "seed", "flagged", "thread", "script",
+                                                 "items", "cols")}, prompt=next((c["prompt"] for c in candidates(lang, set())
+                               if c["id"] == o["id"]), ""), text=o["text"], glue=[], repeat_of=f'{old["kit"]}/{o["item"]}'))
     if glue and freq:
         # a separate group: answers with glue candidates, kept out of the precision of the flags and the misses
         ranks = glue_ranks(freq, lang)
@@ -350,7 +369,8 @@ progress();
 def build(a):
     exclude = set(a.exclude or [])
     SEEDS_USED[0] = a.seeds
-    items, pool = draw(a.lang, exclude, a.glue or 0, a.freq, a.unflagged_from)
+    items, pool = draw(a.lang, exclude, a.glue or 0, a.freq, a.unflagged_from, a.not_in or (),
+                       (int(a.repeat[0]), a.repeat[1]) if a.repeat else None)
     chars = sum(len(it["text"]) for it in items)
     per_hour = 35000 if a.lang in ("zh", "zh-Hant", "ja", "ko") else 80000   # Han text read slower (about 300-400 Han a minute)
     hours = max(1.0, round(chars / per_hour * 2) / 2)
@@ -369,18 +389,20 @@ def build(a):
     page_sha = hashlib.sha256(page.encode("utf8")).hexdigest()
     key = {"kit": kit, "lang": a.lang, "made": datetime.date.today().isoformat(), "seed": SEED,
            "page_sha256": page_sha, "seeds": a.seeds, "unflagged_from": a.unflagged_from, "chars": chars, "detector": benchver.detector(), "version": benchver.version(), "excluded_rows": sorted(exclude),
-           "pool": pool, "flagged": sum(it["flagged"] and not it["glue"] for it in items),
-           "unflagged": sum(not it["flagged"] and not it["glue"] for it in items),
+           "pool": pool, "flagged": sum(it["flagged"] and not it["glue"] and not it.get("repeat_of") for it in items),
+           "unflagged": sum(not it["flagged"] and not it["glue"] and not it.get("repeat_of") for it in items),
            "glue_group": sum(bool(it["glue"]) for it in items),
+           "not_in": [os.path.basename(p) for p in (a.not_in or [])],
+           "repeat_group": sum(bool(it.get("repeat_of")) for it in items),
            "items": [dict({k: it[k] for k in ("item", "row", "model", "weights", "id", "seed", "flagged", "thread",
-                                               "script", "items", "cols", "glue")},
+                                               "script", "items", "cols", "glue", "repeat_of")},
                           text_sha256=hashlib.sha256(it["text"].encode("utf8")).hexdigest(), text=it["text"])
                      for it in items]}
     with open(os.path.join(a.out, f"key-{a.lang}.json"), "w", encoding="utf8", newline="\n") as f:
         json.dump(key, f, ensure_ascii=False, indent=1)
     groups = collections.Counter(it["model"] + (" / fix" if it["weights"] != "official" else "") for it in items
-                                 if it["flagged"])
-    print(f"{a.lang}: {len(items)} items ({key['flagged']} flagged, {key['unflagged']} not, {key['glue_group']} glue) from {pool} answers; "
+                                 if it["flagged"] and not it.get("repeat_of"))
+    print(f"{a.lang}: {len(items)} items ({key['flagged']} flagged, {key['unflagged']} not, {key['glue_group']} glue, {key['repeat_group']} repeats) from {pool} answers; "
           f"flagged by group: {dict(groups)}")
 
 
@@ -402,12 +424,16 @@ def score(a):
         raise SystemExit(f"the labels are for kit {got.get('kit')}, the key is {key['kit']}")
     labels = got["labels"]
     flagged, unflagged, bother, third = collections.Counter(), collections.Counter(), collections.Counter(), collections.Counter()
-    whole, done, bad, glue_rows = 0, 0, [], []
+    whole, done, bad, glue_rows, repeat_rows = 0, 0, [], [], []
     for it in key["items"]:
         lab = labels.get(it["item"])
         if not lab or lab.get("bother") is None:
             continue
         done += 1
+        if it.get("repeat_of"):
+            repeat_rows.append((it["item"], it["repeat_of"], sorted(m["text"] + "/" + m["label"] for m in lab["marks"]),
+                                lab["bother"]))
+            continue
         if it.get("glue"):
             glue_rows.append((it["item"], it["glue"], [m["text"] + "/" + m["label"] for m in lab["marks"]]))
             continue
@@ -439,6 +465,10 @@ def score(a):
         print(f"  {v:3d}  {k}")
     print("third column (thread rule) against a leak marked:", dict(third))
     print("would the foreign text bother you:", dict(bother), "| whole answer in another language:", whole)
+    if repeat_rows:
+        print(f"read again (a group of their own, {len(repeat_rows)} answers): item, earlier item, marks, bother")
+        for r in repeat_rows:
+            print("  ", r)
     if glue_rows:
         print(f"glue candidates (a group of their own, {len(glue_rows)} answers): candidate words, then the reader's marks")
         for g in glue_rows:
@@ -453,12 +483,21 @@ if __name__ == "__main__":
     ap.add_argument("--out")
     ap.add_argument("--exclude", nargs="*", help="row ids whose answers stay out of the kit (a reader's own model)")
     ap.add_argument("--seeds", type=int, default=2, help="seeds per prompt to read (6: also the full tier of six-seed files)")
-    ap.add_argument("--unflagged-from", choices=("reference", "all"), default="reference",
-                    help="unflagged answers from the unchanged first model (default) or from every model, by request")
+    ap.add_argument("--unflagged-from", choices=("reference", "all", "random"), default="reference",
+                    help="unflagged answers from the unchanged first model (default), from every model matched by request, "
+                         "or a plain random draw from every model")
+    ap.add_argument("--flagged", type=int, default=FLAGGED, help="flagged answers in the kit (all of the pool if fewer)")
+    ap.add_argument("--unflagged", type=int, default=UNFLAGGED, help="unflagged answers in the kit")
+    ap.add_argument("--kit-seed", type=int, default=SEED, help="seed of the draw and the order")
+    ap.add_argument("--not-in", nargs="*", help="key files of earlier kits: their answers stay out of this one")
+    ap.add_argument("--repeat", nargs=2, metavar=("N", "KEY"), help="add N answers of an earlier kit, read again blind")
     ap.add_argument("--glue", type=int, help="add this many answers with glue candidates as a group of their own")
     ap.add_argument("--freq", help="folder with en_50k.txt and <lang>_50k.txt of FrequencyWords (for --glue)")
     ap.add_argument("--score", nargs=2, metavar=("KEY", "LABELS"))
     a = ap.parse_args()
+    FLAGGED, UNFLAGGED, SEED = a.flagged, a.unflagged, a.kit_seed
+    if a.repeat and a.repeat[1] not in (a.not_in or []):
+        ap.error("--repeat needs the same key in --not-in, or one answer could be in the kit twice")
     if a.score:
         a.key, a.labels = a.score
         score(a)
