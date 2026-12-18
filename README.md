@@ -13,7 +13,9 @@ published. Example from the first model measured (German answer, unchanged model
 **Where it is useful.** On three of the best-scoring local models on the board (Qwen3.6-35B-A3B, Qwen3.8-27B,
 Gemma 4 26B-A4B) leaks are rare: 22 in 504 answers to 14 kinds of request in Russian, German and Japanese with
 thinking off, and no rise with thinking on for the two models that could be compared
-([pilot/](https://github.com/baguvics/langleak-bench/tree/main/pilot); read by an AI). The benchmark says most where
+([pilot/](https://github.com/baguvics/langleak-bench/tree/main/pilot); read by an AI). Qwen4-35B-A3B leaked less at its default
+reasoning effort than with thinking off on the benchmark's own prompts, while in the thinking pilot it leaked about
+as often in both ([pilot/effort](https://github.com/baguvics/langleak-bench/tree/main/pilot/effort)). The benchmark says most where
 leaks are common: small models, low-bit quants, modified weights and the fixes of models that leak. For a model near
 the floor a low count is a pass, not a rank. It has not been run on API models.
 
@@ -159,8 +161,8 @@ by an AI assistant, not by native speakers; the author also made two of the meas
 its rows kept apart). [Status and limits](#status) ·
 [Results for Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#the-short-version)
 
-Version 0.4.1. Results are comparable when they were asked the same way: equal request hashes in their stamps (see
-[Versions](#versions)). Rows of 0.2.0 to 0.4.1 may share a table and are scored with the detector of 0.4.0;
+Version 0.4.2. Results are comparable when they were asked the same way: equal request hashes in their stamps (see
+[Versions](#versions)). Rows of 0.2.0 to 0.4.2 may share a table and are scored with the detector of 0.4.0;
 rows of 0.1.0 may not. The board of 0.3.2, before the detector change of 0.4.0, is kept as it was:
 [archive/0.3.2](https://baguvics.github.io/langleak-bench/archive/0.3.2/). The Qwen4 page is the record of 0.1.0 and has
 one section with the 15 rows of its six-seed table asked again under 0.2.0.
@@ -269,6 +271,9 @@ A cell with two counts is "flagged / confirmed": the row's thread-rule rate is u
   Qwen3.6, Qwen3.8 and Qwen4 think by default as shipped; their rows here and on the leaderboard are measured with
   thinking off. In the thinking pilot ([pilot/](https://github.com/baguvics/langleak-bench/tree/main/pilot)) no rise
   was found in the final answers of Qwen3.6 and Gemma 4 with thinking on, and Qwen4 leaked about as often in both.
+  In the effort run ([pilot/effort](https://github.com/baguvics/langleak-bench/tree/main/pilot/effort)), on the
+  benchmark's own 90 prompts, Qwen4 leaked less at its default effort `high` than with thinking off (197 against 263
+  of 539 pairs, p 0.008 by prompt); why the two results differ is not known.
   Nothing is concluded for Qwen3.8, which reached the reasoning budget too often to be compared. Gemma 4 ships with
   thinking off. Inkling-2-Mini thinks by default and its chat template has no switch for it (only a reasoning effort
   level, which does not stop the reasoning), so it could not be asked with thinking off and has no row.
@@ -445,6 +450,13 @@ One thing changed inside 0.1.0: since 2026-12-08 the table step counts a control
 if its Python parses (`eval/code_check.py`). The prompts, the seeds and the detector are the same, so the stamp and
 every leak number are unchanged, and the published answers were counted again from their text. Control counts
 printed before that date are not comparable with those printed now.
+
+### Version 0.4.2
+
+- Two Qwen4 experiments with their rules and all answers: the n-gram experiment
+  ([results/ngram-2026-12-16](https://github.com/baguvics/langleak-bench/blob/main/results/ngram-2026-12-16/README.md))
+  and the effort run ([pilot/effort](https://github.com/baguvics/langleak-bench/tree/main/pilot/effort)). The prompts,
+  seeds, runner and detector are unchanged, no published number moves and the package's code is unchanged.
 
 ### Version 0.4.1
 

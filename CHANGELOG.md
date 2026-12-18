@@ -3,6 +3,40 @@
 The version in `VERSION` is the version of the benchmark and of the package. The section "Versions" of the README
 says what a version change means for the comparability of results.
 
+## 0.4.2
+
+Two Qwen4 experiments and their records. The prompts, seeds, runner and detector are those of 0.4.0 (stamp 2, no stamped
+file changed), no published row's numbers move, no rank changes, and no row joins a board. The package's code is
+unchanged; the version is raised for the new records.
+
+Added
+- **The n-gram experiment** ([results/ngram-2026-12-16](results/ngram-2026-12-16/README.md)): six rows of
+  Qwen4-35B-A3B (`results/qwen4-35b-a3b/ngram-2026-12-16/`, each with its `.meta.json`) that change the weights and the
+  second GGUF file (the per-layer n-gram table) one at a time, plus two reused rows of 0.4.1; ten pairs fixed in a rule
+  written before the first answer (k = 10, line 0.005). One pair passes: unsloth UD-IQ3_S against ISTA GSQ-RCO IQ3_S,
+  both with the Q8_0 table, 67 against 96 of 178. No step of the table passes. The rule's hash was recorded locally on
+  2026-12-16, not in a public commit; the published copy has local paths removed, so its hash differs (said in the file).
+  The rows are on no board and are shown on the site's tab "Qwen4: what moves it" and in the Qwen4 table of the Models tab.
+- **The effort run** ([pilot/effort](pilot/effort/README.md)): Qwen4-35B-A3B on the benchmark's 90 leak prompts, full
+  tier, with reasoning effort `off`, `low`, `high` and `xhigh`; rule and runner hashed in 54ddd0b before the first
+  answer. At the default effort `high` it leaked less than with `off`: 197 against 263 of 539 pairs (McNemar p = 9.7 ×
+  10⁻⁷; by prompt, a test added after the result, p = 0.008). All answers of the four arms, the scoring, the token
+  counts and an AI check of the flagged words, blind to the arm (121 of 123 and 56 of 57 confirmed; it checks false
+  alarms only). The arms were asked another way (six seeds, effort per arm) and are compared only with each other.
+- README: one sentence each under "Where it is useful" and in the settings of the development rows, on the effort
+  result beside the thinking pilot's.
+- Site: the tab "Qwen4: what moves it" shows the n-gram rows with their table and a paragraph on the effort run;
+  `leaderboard/build_site.py` names the table of each n-gram row.
+
+Not run
+- Inkling-2-Mini in the effort run. The rule asks for the same test on it if the first result holds, but it needs an
+  `off` level with zero reasoning; at its lowest level Inkling-2-Mini reasoned in 20 of 21 answers.
+
+Note on 0.4.1
+- The ISTA GSQ-RCO pair of 0.4.1 (69 against 97 of 179) compared the two builds as shipped, with different n-gram
+  tables. The n-gram experiment has since tested the table step: of the 28 answers between the builds, −1 lie on the
+  table step and +29 on the weights step; the gap goes with the weights file.
+
 ## 0.4.1
 
 New rows and the tools to print them. The prompts, seeds, runner and detector are those of 0.4.0 (stamp 2, unchanged: no

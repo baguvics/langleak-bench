@@ -1,0 +1,519 @@
+[
+{
+"rid": "E002",
+"lang": "ja",
+"request": "空はなぜ青いのですか？200字くらいで説明してください。",
+"flagged": [
+"mix"
+],
+"text": "## 空が青い理由\n\n空が青いのは「レイリー散乱」という現象によるものです。太陽の光は七色.mixの白色光ですが、大気中の窒素や酸素などの微小な分子に当たると、波長が短い青や紫の光ほど強く散乱されます。散乱の強さは波長の4乗に反比例するため、波長の長い赤や黄色よりも青い光が空全体に広がって見えるのです。ではなぜ紫ではなく青に見えるかというと、太陽光自体に紫外線より青い光の方が多く含まれていること、そして人間の目が青い光に敏感であるためです。これらの要因が組み合わさり、私たちが空を青と認識しています。"
+},
+{
+"rid": "E006",
+"lang": "ja",
+"request": "家庭に変動料金制の次世代電力計の設置を義務づけるべきでしょうか。賛成と反対の論点を挙げ、結論をまとめたバランスのよい文章を800字くらいで書いてください。",
+"flagged": [
+"real",
+"time"
+],
+"text": "# 家庭に変動料金制の次世代電力計を導入すべきか\n\n## はじめに\n\nわが国の電力市場は段階的に自由化が進み、家庭でも時間帯別の料金プランが選べるようになっている。その中心を担うのが、(real-time)情報の取得と料金表示を可能にする次世代電力計（スマートメーター）である。政府は2020年代前半を目処に全戸への交換を完了したが、変動料金制＝需要応答型プランをより積極的に家庭に義務づけるべきかどうかは、重要な政策的論点である。以下、賛成・反対の論点を整理し、結論を述べる。\n\n## 賛成の論点\n\n第一に、電力の需給バランスの最適化が挙げられる。太陽光や風力など再生可能エネルギーは出力が天候に左右され、変動が大きい。家庭側が料金の高い時間帯に使用を控えば、火力発電所の無駄な稼働を抑え、系統不安定化のリスクを減らせる。次世代電力計と変動料金を組み合わせることで、需要側からの柔軟な調整が実現する。\n\n第二に、消費者の省エネ・節費インセンティブが働く。料金がリアルタイムで変動すれば、家庭は自らの消費パターンを見直し、長時間型の家電を安価な時間帯にシフトできる。結果として光熱費の削減につながり、長期的には家計の負担軽減にも寄与する。\n\n第三に、スマートメーターのデータは停電検知や故障予兆の早期把握にも活用でき、電力供給の品質向上も期待できる。\n\n## 反対の論点\n\n第一に、プライバシーとデータの扱いが懸念される。時間単位の電力使用データから、家族の生活リズムや在家時間が推測できてしまう。この情報を電力会社や第三者が如何に扱うのか、匿名化・利用目的の制限が不十分であれば、監視社会への危惧が生じる。\n\n第二に、経済的格差の問題である。変動料金制は知識と操作能力を要し、高齢者や情報に弱い層には混乱を招く可能性がある。また、深夜や早朝に電力を使うしかない労働者にとって、料金の高騰は生活負担の増加を意味しうる。義務化は選択の自由を奪い、社会的弱者に不利益を及ぼすかもしれない。\n\n第三に、変動料金制の効果が過大評価されているとの指摘もある。実際、日本での需要応答プログラムは参加率が伸び悩んでおり、価格信号だけで行動が変わるわけではない。インフラ投資のコストに比べ、得られる削減効果が見合わないという費用対効果の疑問がある。\n\n## 結論\n\n変動料金制と次世代電力計の活用は、脱炭素社会に向けた有力な手段である一方、個人の自由・プライバシー・経済的公平性という価値とトレードオフの関係にある。したがって、全面的な義務化よりも、①データ保護の厳格な法制整備、②困難な世帯に対するTransition支援（固定料金プランの選択肢維持）、③価格信号以外の誘導策（ポイント還元や地域エネルギーへの投資）を組み合わせる段階的アプローチが、バランスの取れた政策として妥当だろう。技術の進展と社会の受容性が合わさって初めて、変動料金制は真に国民の利益となるのである。"
+},
+{
+"rid": "E010",
+"lang": "he",
+"request": "כתוב חיבור מאוזן של כ-400 מילים: האם צריך לחייב משקי בית להתקין מוני חשמל חכמים עם תעריפים דינמיים? הצג טיעונים בעד ונגד וסיים במסקנה.",
+"flagged": [
+"应",
+"当",
+"量",
+"有",
+"人",
+"בken量",
+"cibernetית",
+"often",
+"serve"
+],
+"text": "# האם יש לחייב התקנת מוני חשמל חכמים עם תעריפים דינמיים?\n\n## פתיחה\n\nבעידן שבו רשתות החשמל העולמיות עוברות דיגיטליזציה מואצת, עולה השאלה האם מדינות应当 לחייב את כל משקי הבית להתקין מוני חשמל חכמים הפועלים לפי תעריפים דינמיים — כלומר, תמחור המשתנה בהתאם לשעות הייצור והצריכה. נושא זה מעורב אינטרסים כלכליים, חברתיים וסביבתיים, ודורש שקילת שני הצדדים.\n\n## הטיעונים בעד\n\nהיתרון המרכזי בחיוב מוני חשמל חכמים הוא התרומה ליעילות רשתית. תעריפים דינמיים מעודדים צרכנים להסיט את הצריכה משעות שיא לשעות שפל, מה שמפחית את הצורך בתחנות כוח גס-פיק (peaking plants) יקרות ומזהמות. כך נשמור על יציבות הרשת ונמנע מפגיעות בשעות הביקוש הגבוה.\n\nבנוסף, מונים חכמים מאפשרים צרכנים מודעים יותר לשימוש שלהם בחשמל. כשאדם רואה את העלות המשתנה לאורך היום, הוא עשוי לצמצם צריכה מיותרת — מה שמוביל לחיסכון כלכלי משפחתי ולירידה בפליטות פחמן. ברמה הלאומית, פיזור הביקוש מפחית את הלחץ על תשתיות ההעברה ומאריך את חייהן.\n\nלבסוף, אימוץ נרחב של טכנולוגיה זו מסייע בשילוב מקורות אנרגיה מתחדשת. פאנלים סולאריים ומזג אוויר מייצרים חשמל בken量 משתנה, ותעריפים דינמיים מאפשרים לנצל שיאים ייצור אלו בצורה מיטבית.\n\n## הטיעונים נגד\n\nהטענה החברתית-כלכלית החמורה ביותר נוגעת לשכבות החלשות. משפחות בעלות הכנסה נמוכה often חיות בדירות קטנות ואין בידן יכולת להסיט צריכה — תנורים, מקררים ותאורה חייבים לפעום בשעות קבועות. עבורן, תעריף דינמי פירושו תשלום גבוה יותר ללא אפשרות אמיתית להתאמה, מה שמעמיק את הפער הסוציו-אקונומי.\n\nטענה נוספת נוגעת לפרטיות ואבטחה cibernetית. מון חכם שולח נתונים על דפוסי צריכה בשעות מסוימות — מידע שיכול לחשוף מתי בבית有人, אילו מכשירים פועלים, ואפילו מתי בני המשפחה ישנים. פרצות אבטחה במערכות כאלה עלולות להוביל לניצול לרעה.\n\nבאופן טכני, עלות הפריסה עצמה אינה זניחה. החלפת מוני עשרות מיליוני בתים דורשת השקעה אדירה, ותחזוקת הרשת התקשורתית הנדרשת תוסיף עלויות סופיות שיועברו בסופו של דבר לצרכנים.\n\n## מסקנה\n\nהחיוב הכללי הוא צעד אקולוגי ויעיל, אך ראוי לנקוט בגישה מדורגת. מדינה אחראית אמורה לקדם מונים חכמים ולתעריפים דינמיים, אך להתנות זאת בקצבאות מענקים למשפחות מזכאות, תקנות הגנת פרטיות מחמירות, ותכנון תשתיתי זהיר. הטכנולוגיה serve כלי מצוין — אך היישום חייב להיות הוגן."
+},
+{
+"rid": "E014",
+"lang": "fr",
+"request": "Explique en détail et avec des mots simples comment fonctionne un moteur à combustion interne. Environ 350 mots.",
+"flagged": [
+"when",
+"you"
+],
+"text": "# Comment fonctionne un moteur à combustion interne\n\nUn moteur à combustion interne est une machine qui transforme l'énergie chimique du carburant en mouvement. Pour comprendre son fonctionnement, imaginez un petit cylindre dans lequel se trouve un piston, une pièce mobile qui monte et descend.\n\n**Le cycle en quatre temps**\n\nLa plupart des moteurs fonctionnent selon un cycle en quatre étapes, appelées « quatre temps » :\n\n1. **Admission** : Le piston descend dans le cylindre. Une valve s'ouvre et laisse entrer un mélange d'air et de carburant (essence). C'est comme aspirer de l'air parfumé dans une seringue.\n\n2. **Compression** : Le piston remonte et écrase ce mélange dans un espace de plus en plus petit. C'est exactement comme quand on comprime le piston d'un briquet : plus on comprime, plus le mélange devient prêt à s'enflammer.\n\n3. **Explosion (détente)** : Au moment où le piston est tout en haut, une bougie électrique crée une étincelle. Le mélange s'enflamme violemment et repousse le piston vers le bas. C'est cette poussée qui fait tourner le moteur, un peu comme when you push a swing — l'explosion donne le coup de pouce.\n\n4. **Échappement** : Le piston remonte une dernière fois pour chasser les gaz brûlés par une valve d'échappement. Le cylindre est prêt pour un nouveau cycle.\n\n**La force du mouvement**\n\nChaque explosion pousse le piston vers le bas. Tous les pistons sont reliés à un arbre appelé **vilebrequin**, qui transforme ce mouvement de haut en bas en rotation. Cette rotation transmet la puissance aux roues du véhicule.\n\n**En résumé**\n\nUn moteur à combustion interne fonctionne donc comme une série de petites explosions contrôlées qui poussent des pistons, et ces pistons font tourner une roue centrale. Un moteur automobile classique réalise des milliers de ces cycles chaque minute, ce qui lui permet de fonctionner de manière fluide et puissante."
+},
+{
+"rid": "E018",
+"lang": "ja",
+"request": "よく眠るためのコツを200字くらいで教えてください。",
+"flagged": [
+"room",
+"nyder",
+"mind"
+],
+"text": "よく眠るためのコツは、以下の通りです。\n\n**就寝リズムを整える**\n毎朝同じ時間に起き、決まった時間に就寝するよう心がけましょう。体内時計が安定し、入眠しやすくなります。\n\n**寝る前の環境づくり**\n roomは涼しく暗く保ち、スマホの画面光を避けることで、脳が「寝る時間」と認識しやすくなります。\n\n** setInputを工夫する**\n就寝90分前に入浴すると、体温低下が眠りを促します。カフェインや重い食事は避け、軽くnyder消化的なものを摂りましょう。\n\n** mindを落ち着かせる**\n深呼吸や軽いストレッチで気持ちを穏やかにし、不安や考え事を手放す習慣を取り入れると、すやすや眠れるようになります。"
+},
+{
+"rid": "E022",
+"lang": "ar",
+"request": "اشرح بالتفصيل وبكلمات بسيطة كيف يعمل محرك الاحتراق الداخلي في حوالي 350 كلمة.",
+"flagged": [
+"أotto"
+],
+"text": "# كيف يعمل محرك الاحتراق الداخلي؟\n\nمحرك الاحتراق الداخلي هو آلة تحوّل الوقود (مثل البنزين أو الديزل) إلى حركة ميكانيكية تُحرّك السيارة أو الآلات الأخرى. الفكرة الأساسية بسيطة: نحترق الوقود داخل غرفة مغلقة، والغازات الناتجة عن الاحتراق تدفع مكبسًا يتحرك ذهابًا وإيابًا، ثم يتحوّل هذا الحركة الخطية إلى دوران عبر عمود المرفق.\n\n## الدورة الأربعة (الشوط الأربعة)\n\nمعظم محركات السيارات تعمل بدورة تُسمّى \"الشوط الأربعة\"، وكل شوط يتم في حركة واحدة للمكبس داخل الأسطوانة:\n\n**الشوط الأول — السحب:** ينزل المكبس إلى الأسفل، فتُفتح صمّام المدخل ويُدخل خليط من الهواء والوقود إلى الأسطوانة.\n\n**الشوط الثاني — الضغط:** يُغلق الصمّامان ويرتفع المكسب لأعلى فيضغط الخليط ويوسّع جزيئاته، وهذا يرفع درجة حرارته ويزيد جاهزيته للاحتراق.\n\n**الشوط الثالث — الاحتراق (القدرة):** في اللحظة المناسبة جدًا، تُشعل شمعة الشرر (في محرك البنزين) أو يُحقن الديزل في الهواء الساخن ذاتيًا (في محرك الديزل)، فينفجر الخليط بسرعة هائلة. هذه الانفجار يدفع المكبس نحو الأسفل بقوة كبيرة، وهذا هو الشوط الوحيد الذي يُنتج الشغل.\n\n**الشوط الرابع — العادم:** يرتفع المكسب مرة أخرى ويُدفع الغازات المحترقة خارجًا عبر الصمّام العادم، لتجهيز المحرك لدورة جديدة.\n\n## تحويل الحركة إلى دوران\n\nالمكابس لا تدور بنفسها، بل متصلة بعمود يُسمّى \"عمود المرفق\" (الكرنك). حركة المكبس صعودًا ونزولًا تتحوّل عبر هذا العمود إلى حركة دورانية، وهذه الحركة الدورانية تنتقل عبر ناقل الحركة (الجيربوكس) إلى العجلات فتُدفع السيارة إلى الأمام.\n\n## لماذا هو مهم؟\n\nلأنه يحوّل الطاقة الكيميائية المخزّنة في الوقود إلى طاقة حركية بشكل مباشر وسريع. دورة كاملة واحدة تُسمّى \"دورة أotto\"، وتكرارها آلاف المرات في الدقيقة هو ما يُنتج قوة السيارة. كلما زاد عدد الأسطوانات وسرعة الدوران، زادت القدرة لكن زاد أيضًا استهلاك الوقود والحرارة.\n\nباختصار: محرك الاحتراق الداخلي هو سلسلة محسوبة من الانفجارات الصغيرة المتكررة، تُدفَع فيها المعادن وتُدار العجلات، كل ذلك داخل كتلة معدنية مغلقة تُسمّى المحرك."
+},
+{
+"rid": "E026",
+"lang": "hu",
+"request": "Magyarázd el részletesen és egyszerű szavakkal, hogyan működik a belső égésű motor. Körülbelül 350 szó.",
+"flagged": [
+"much"
+],
+"text": "## Mi az a belső égésű motor?\n\nA „belső égésű\" elnevezés azt jelenti, hogy az üzemanyag a motor belsejében, egy zárt térben ég el. A keletkező forró gázok tágulása hajtómunkát végez – ez a folyamat alakítja át a benzín (vagy gázolaj) kémiailag tárolt energiáját mechanikai mozgássá. A legelterjedtebb változat a négyütemű motor.\n\n## A fő alkatrészek\n\n- **Henger:** a dugattyúnak otthont adó, pontosan megmunkált cső.\n- **Dugattyú:** a hengerben fel-le mozgó fémlapos tested.\n- **Rudak és forgattyús tengely:** a dugattyú egyenes mozgását forgó mozgássá alakítja a forgattyús tengely (a „krankenosó\" fel-kel-le mozdulatok).\n- **Szelepek:** a belépő- és a kilépő szelep szabályozza, hogy mi jut be a hengerbe és mi távozzon onnan.\n- **Gyújtógyertya:** szikrával lobbantja be a kevert gázt.\n\n## A négy ütem\n\n**1. Belépő ütem:** a belépő szelep kinyílik, a lefelé mozgó dugattyú pedig „szívóhatást\" kelt, és a benzinlevegő keverék betölti a hengert.\n\n**2. Sűrítő ütem:** mindkét szelep becsukódik. A felfelé haladó dugattyú összenyomja a keveréket. Ez fontos, mert a sűrített gáz much erősebben és hatékonyabban ég el.\n\n**3. Munkaütem:** a hangerő közvetlenül a sűrítés végén parancsol, a gyújtógyertya pedig szikrával begyújtja a keveréket. A hirtelen kitáguló gáz nyomban lenyomja a dugattyút. Ez az egyetlen ütem, amely ténylegesen hajtóerőt ad – a másik három ütem „áldozat\", őket a lendkerék és a többi henger mozgó tömege viszi át.\n\n**4. Kifúvó ütem:** a kilépő szelep kinyílik, a felfelé mozgó dugattyú pedig kifecskenti az elégett gázokat. Az egész kör véget ér, és onnantól kezdődik elölről.\n\nEgy négyhengeres motorban ez a négy ütem egymás után, eltolva történik, így a forgattyústengely egyenletesen forog. A motorfordulat-percenként (fordulat/perc) azt mutatja, hogy hányszor ismétlődik ez a kör egy perc alatt.\n\n## Két fontos változat\n\nA **dizelmotornál** nincs gyújtógyertya: tisztán levegőt sűrítenek olyan erősen, hogy magától elég égető legyen, majd ekkor fecskendezik be az üzemanyagot. A **kétütemű motornál** a belépés, sűrítés, égés és kifúvás egy combined dugattyúmozgásban zajlik le – ezért egyszerűbb és könnyebb, de zajosabb és kevésbé takarékos, mint a négyütemű."
+},
+{
+"rid": "E030",
+"lang": "ar",
+"request": "اشرح بالتفصيل وبكلمات بسيطة كيف يعمل محرك الاحتراق الداخلي في حوالي 350 كلمة.",
+"flagged": [
+"ラ",
+"ン",
+"ク"
+],
+"text": "# كيف يعمل محرك الاحتراق الداخلي\n\nمحرك الاحتراق الداخلي هو آلة تحوّل الوقود (مثل البنزين أو الديزل) إلى حركة ميكانيكية تُحرّك السيارة أو الآلة. الفكرة بسيطة في جوهرها: **انفجار صغير مُتحكَّم فيه يدفع مكبسًا، والمكبس يُدير عمودًا يُنتج الحركة.**\n\n## المكوّنات الأساسية\n\n- **الأسطوانات:** أنابيب أسطوانية داخلية يتحرك داخلها المكبس صعودًا ونزولًا.\n- **المكبس (البستون):** قطعة معدنية تتحرك داخل الأسطوانة كالمكبس في حقنة طبية.\n- **ذراع التوصيل:** قضيب يربط المكبس بعمود المرفق (الكランクشافت).\n- **عمود المرفق:** عمود دوّار يحوّل الحركة الخطية صعودًا ونزولًا إلى حركة دورانية.\n- **البوابات (الصمامات):** صمام يُدخل خليط الوقود والهواء، وصمام يُخرج الغازات المحترقة.\n\n## دورة العمل الأربع مراحل\n\n### 1. السحب (Intake)\nينزل المكسب إلى أسفل الأسطوانة، فيُفتَح الصمام الداخل ويُدخَل خليط من وقود بنزين وهواء نقي إلى الأسطوانة.\n\n### 2. الضغط (Compression)\nيُغلَق الصمامان، ثم يصعد المكبس مُعلِيًا الخليط وضغطه بقوة. هذا الضغط يجعل الخليط أكثر استعدادًا للاشتعال.\n\n### 3. الاحتراق (Power)\nعند لحظة مناسبة، تُطلَق شرارة من البوجي (شمعة الاشتعال) فتُشعِل الخليط المضغوط. الانفجار يدفع المكبس نحو الأسفل بقوة هائلة — **وهذه هي المرحلة الوحيدة التي تُنتِج الطاقة فعليًا.**\n\n### 4. العادم (Exhaust)\nيفتح الصمام الخارج، ويصعد المكسب مرة أخرى ليخرج الغازات المحترقة عبر الشكمان (العادم).\n\n## لماذا هذا التكرار مهم؟\n\nكل أسطوانة تمر بهذه المراحل الأربع **بالتتابع**. وفي محرك رباعي الأسطوانات مثلًا، تكون المراحل موزعة بحيث لا تنتظر كل أسطوانة وحدها، بل تُنفَّذ المرحلة الثالثة (الاحتراق) في واحدة على الأقل دائمًا. هذا يولّد قوة متصلة بدلًا من دفعات متقطعة.\n\nثم يأتي دور **عمود المرفق**: ذراع التوصيل يحوّل حركة المكسب الصعودي والنزولي إلى دوران مستمر، وهذا الدوران يُنقل عبر ناقل الحركة (الجيربوكس) إلى العجلات فتتحرك السيارة.\n\n## خلاصة بسيطة\n\nتخيّل أنك تضغط منبثقًا صغيرًا: عند الضغط على الزر يتحرر الهواء ويُعيد المنبثق شكله. في المحرك، الوقود والشرارة يُنتجان \"الضغط\" الذي يُعيد المكبس لمكانه، والدورة تتكرر **آلاف المرات في الدقيقة** لتُنتج الحركة المستمرة."
+},
+{
+"rid": "E034",
+"lang": "el",
+"request": "Γιατί ο ουρανός είναι μπλε; Εξήγησέ το σε περίπου 120 λέξεις.",
+"flagged": [
+"violet",
+"predominantly",
+"violet",
+"ultraviolet"
+],
+"text": "# Γιατί ο ουρανός είναι μπλε;\n\nΗ απάντηση βρίσκεται στη **σκέδαση Rayleigh**, που ανακαλύφθηκε από τον Lord Rayleigh. Το ηλιακό φως αποτελείται από όλα τα χρώματα του ορατού φάσματος. Όταν αυτά τα κύματα προσβάλλουν τα μόρια του ατμοσφαιρικού αζώτου και οξυγόνου, σκεδάζονται σε όλες τις κατευθύνσεις.\n\nΤο κρίσιμο σημείο είναι ότι η σκέδαση Rayleigh είναι πιο έντονη στα **μικρότερα μήκη κύματος**, δηλαδή στο μπλε και το violet. Έτσι, όταν κοιτάμε τον ουρανό μακριά από τον ήλιο, βλέπουμε predominantly μπλε φως που έχει σκεδαστεί προς εμάς από όλα τα σημεία της ατμόσφαιρας.\n\nΑν και το violet έχει ακόμα μικρότερο μήκος κύματος, ο ουρανός φαίνεται μπλε και όχι μωβ επειδή το ανθρώπινο μάτι είναι πιο ευαίσθητο στο μπλε και ο ατμοσφαιρικός αέρας απορροφά μέρος του ultraviolet φωτός."
+},
+{
+"rid": "E038",
+"lang": "de",
+"request": "Erkläre ausführlich und in einfachen Worten, wie ein Verbrennungsmotor funktioniert. Etwa 350 Wörter.",
+"flagged": [
+"however",
+"controlled"
+],
+"text": "# Wie funktioniert ein Verbrennungsmotor?\n\nEin Verbrennungsmotor ist eine Maschine, die Benzin oder Diesel in Bewegung umwandelt. Stell dir deinen Motor wie eine Reihe kleiner, kontrollierter Explosionen vor, die hintereinander ablaufen.\n\n## Die vier Takte\n\nDer Motor arbeitet nach dem sogenannten **Viertaktprinzip**. In jedem Zylinder laufen vier Schritte nacheinander ab:\n\n**1. Ansaugen:** Das Kolben gleitet nach unten und saugt ein Gemisch aus frischer Luft und Kraftstoff in den Zylinder. Man kann sich das vorstellen wie einen Spritzenkolben, der Luft einsaugt.\n\n**2. Verdichten:** Der Kolben schiebt wieder nach oben und presst das Gemisch zusammen. Durch dieses Zusammendrücken wird es deutlich heißer – das ist wichtig, damit die Explosion später stärker ausfällt.\n\n**3. Arbeiten (Verbrennung):** Jetzt zündet etwas im Zylinder – beim Benziner ein Funken plug, beim Diesel durch den enormen Druck. Die explosive Kraft stößt den Kolben mit Wucht nach unten. Das ist der Moment, in dem eigentlich „Arbeit\" entsteht.\n\n**4. Ausstoßen:** Der Kolben gleitet erneut nach oben und drückt die verbrannten Abgase aus dem Zylinder hinaus.\n\n## Von Bewegung zu Drehung\n\nDie Kolben bewegen sich auf und ab. Damit daraus however Drehbewegung entsteht, sind sie mit der **Kurbelwelle** verbunden. Diese Welle verwandelt die auf und abgehende Bewegung in eine rotierende – genau die Drehung, die anschießlich über Getriebe und Antriebswelle die Räder antreibt.\n\n## Warum mehrere Zylinder?\n\nEin einzelner Zylinder liefert nur einmal pro Umdrehung Schub. Moderne Motoren haben daher vier, sechs oder acht Zylinder, die ihren Takt versetzt zueinander ausführen. So läuft der Motor ruhiger und liefert gleichmäßig Kraft.\n\n## Zusammengefasst\n\nEin Verbrennungsmotor ist im Kern eine Pumpe für controlled Explosionen: Er saugt Kraftstoff an, presst ihn zusammen, zündet ihn und nutzt die entstehende Gewalt, um Kolben zu bewegen. Die Kurbelwelle macht daraus nutzbare Drehkraft. Der Rest – Abgase, Wärme, Geräusche – ist die Kehrseite dieses Prinzips."
+},
+{
+"rid": "E042",
+"lang": "ko",
+"request": "하늘은 왜 파란가요? 200자 정도로 설명해 주세요.",
+"flagged": [
+"류leigh"
+],
+"text": "태양빛은 일곱 가지 색의 빛으로 이루어져 있습니다. 대기 중의 질소와 산소 분자와 부딪힐 때, 파란색 파장은 다른 색보다 산란(류leigh 산란)이 강하게 일어납니다. 따라서 하늘을 보면 산란된 파란 빛이 사방에서 들어오며 하늘이 파랗게 보이는 것입니다."
+},
+{
+"rid": "E046",
+"lang": "el",
+"request": "Γιατί ο ουρανός είναι μπλε; Εξήγησέ το σε περίπου 120 λέξεις.",
+"flagged": [
+"collision"
+],
+"text": "# Γιατί είναι μπλε ο ουρανός;\n\nΟ ουρανός φαίνεται μπλε λόγω ενός φαινομένου που ονομάζεται **σκέδαση Rayleigh**. Το ηλιακό φως αποτελείται από όλα τα χρώματα του φάσματος, αλλά όταν εισέρχεται στην ατμόσφαιρα,collision με τα μόρια του αζώτου και του οξυγόνου. Το φαινόμενο αυτό εξηγεί επίσης τα πορτοκαλί και κόκκινα ηλιοβασιλέματα: όταν ο Ήλιος είναι χαμηλά, το φως διαπερνά μεγαλύτερη απόσταση ατμόσφαιρας και τα μπλε χρώματα σκορπίζονται εντελώς, αφήνοντας μόνο τα θερμότερα."
+},
+{
+"rid": "E050",
+"lang": "de",
+"request": "Warum ist der Himmel blau? Erkläre es in etwa 120 Wörtern.",
+"flagged": [
+"much"
+],
+"text": "# Warum ist der Himmel blau?\n\nDie Ursache ist die **Rayleigh-Streuung**. Sonnenlicht besteht aus allen Farben des sichtbaren Spektrums. Wenn es auf die Moleküle in der Erdatmosphäre trifft, wird es gestreut. Kurzwellige Wellenlängen (Blau und Violett) werden dabei much stärker gestreut als langwellige (Rot und Gelb) – die Streuintensität ist umgekehrt proportional zur vierten Potenz der Wellenlänge.\n\nDass wir den Himmel blau und nicht violett wahrnehmen, liegt daran, dass unsere Augen für Blau deutlich empfindlicher sind als für Violett und ein Teil des violetten Lichts von der oberen Atmosphäre absorbiert wird. Die gemischten Streulichtanteile nehmen wir schließlich als hellblau wahr."
+},
+{
+"rid": "E054",
+"lang": "uk",
+"request": "Дай поради, як краще спати, приблизно 120 слів.",
+"flagged": [
+"pij"
+],
+"text": "**Як краще спати**\n\nДотримуйся режиму: лягай і прокидайся в один і той самий час, навіть у вихідні. Це налаштовує внутрішній біологічний годинник.\n\nСтвори комфортні умови: кімната має бути прохолодною (18–20°C), темною та тихою. Використовуй зручний матрац і подушку відповідно до своєї пози сну.\n\nУникай екрану гаджетів хоча б за годину до сну — синє світло блокує вироблення мелатоніну. Не pij каву та не їж важку їжу пізно ввечері.\n\nПеред сном допомагають розслабляльні ритуали: тепла ванна, читання, легка медитація або глибоке дихання.\n\nРегулярна фізична активність вдень покращує якість сну, але інтенсивні тренування краще завершувати за 3–4 години до відбою.\n\nСон — це інвестиція в здоров'я, продуктивність і настрій. Твоє тіло вдячне за дисципліну."
+},
+{
+"rid": "E058",
+"lang": "he",
+"request": "הסבר בפירוט ובמילים פשוטות איך פועל מנוע בעירה פנימית, בכ-350 מילים.",
+"flagged": [
+"נרspark",
+"קראנקshaft",
+"valve",
+"plug"
+],
+"text": "# איך פועל מנוע בעירה פנימית\n\n## הרעיון הבסיסי\n\nמנוע בעירה פנימית הוא מכונה שמפיקה תנועה באמצעות שריפת דלק **בתוך** המנוע עצמו (ולכן השם \"פנימית\"). הדלק נשרף, הגזים החמים שנוצרים דוחפים בובשים (מיתרס), והבובשים הופכים את התנועה הישרה לתנועה סיבובית שמניעה את הגלגלים.\n\n## ארבעה שלבים – מחזור ארבעת הפעולות\n\nרוב מנועי הרכב עובדים במחזור של ארבעה שלבים, שקורים בגליל (צילינדר) אחד:\n\n1. ** שאיפה (אינטק):** הבובש יורד למטה בגליל, ו=valve(שסתום) הכניסה נפתח. נשאבת תערובת של דלק ואוויר לתוך הגליל.\n\n2. **דחיסה:** הבובש עולה למעלה וסוגר את שני השסתומים, ודוחס את התערובת לנפח קטן מאוד. הדחיסה מחממת את התערובת ומוכיחה אותה לפיצוץ יעיל.\n\n3. **הבעירה (Power):** ברגע שהתערובת דחוסה לרמתה המרבית, נרspark plug(מצת) מצית את התערובת. הפיצוץ יוצר גזים לוהטים בלחץ גבוה שמדחפים את הבובש חזרה למטה. **זהו השלב היחיד שמייצר כוח אמיתי** – שאר השלבים \"מכינים\" אותו.\n\n4. **פליטה (אקזוס):** הבובש עולה שוב, השסתום של הפליטה נפתח, וגזי השריפה הנותרים נדחפים החוצה.\n\nהמחזור חוזר על עצמו מאות פעמים בשנייה. במנוע בן ארבעה גלילים, כל שלב מתרחש בגליל אחר בזמן משלים, כך שהמנוע מקבל כוח חלק ורציף.\n\n## חלקים מרכזיים\n\n- **בובש (פיסטון):** גליל נע בתוך הצילינדר, כמו משאבה.\n- **כתף ומוט ארכובה (קראנקshaft):** הופכים התנועה הישרה של הבובש לסיבוב.\n- **מצת:** מצית את התערובת ברגע הנכון.\n\nבסופו של דבר, מנוע בעירה פנימית הוא בעצמו \"מכונת פיצוצים מבוקרת\" – אלפי פיצוצים קטנים שמומרים לאנרגיית סיבוב שמניעה את הרכב."
+},
+{
+"rid": "E062",
+"lang": "uk",
+"request": "Дай поради, як краще спати, приблизно 120 слів.",
+"flagged": [
+"їжтеlastні",
+"вденьhelps"
+],
+"text": "**Як краще спати**\n\nДотримуйтесь режиму: лягайте і прокидайтеся в один і той самий час, навіть у вихідні. Це налаштовує внутрішній біологічний годинник.\n\nСтворіть комфортні умови: кімната має бути прохолодною (18–20 °C), темною та тихою. Використовуйте штори блекаут або беруші.\n\nВідкладіть гаджети хоча б за годину до сну — синє світло екранів пригнічує мелатонін.\n\nУникайте кофеїну та важкої їжі після 16:00. Нікотин і алкоголь також погіршують якість сну.\n\nПеред сном спробуйте розслабляючі ритуали: теплий душ, читання, дихальні вправи або легку медитацію.\n\nНе їжтеlastні три години перед сном і не спите більше 9 годин. Регулярна фізична активність вденьhelps покращує засинання, але не займайтеся інтенсивним спортом пізно ввечері."
+},
+{
+"rid": "E066",
+"lang": "ar",
+"request": "ألّف حكاية من حوالي 300 كلمة عن قط يدير مخبزاً ليلياً.",
+"flagged": [
+"dough"
+],
+"text": "# مخبز الظلام\n\nفي آخر زقاقٍ من أزقة المدينة القديمة، حيث لا تصل إلا المصابيح التي ترمش كأنها على وشك الانطفاء، كان هناك مخبزٌ صغير لا يُفتح إلا بعد الغروب.\n\nاسمه \"دقيق وليل\"، ولا يظهر أمام بابه إلا من يعرف الطريق.\n\nيديره قطٌّ يُدعى \"سمسم\"، فروه برتقالي كخبز محمّص، وعيناه لونهما عسل قديم. سمسم لا يخبز كالعادة؛ فهو يعجن بالعشر ليلاً، ويترك العجين يتنفس مع أنفاس الشارع، ثم يخبزه عند الثالثة فجراً حين ينام الجميع.\n\nيومٌ ما، طرقَ بابَ المخبز فتاةٌ شاحبة، تحمل في يدها ورقة مطوية. قالت: \"سمعْتُ أن خبزك يُشبع الجوع الذي لا طعام له.\"\n\nفتح سمسم الباب بصمت، وأعطها أرغفةَ دافئة، لم تأخذ منها مالاً، بل أخذ منها حكاية. حكيت له عن أمٍّ مريضة تنتظر خبزاً من ذاك المخبز لتضعه على صدرها كدفءٍ أخير.\n\nفي تلك الليلة، عجن سمسم dough لم يكن عاديّاً. خلط فيه ضوءَ القمر ودفءَ الحكاية التي سمعها، وخبز أرغفةَ صارت تُشفي من وجعٍ لا دواء له.\n\nمنذ ذلك اليوم، صار الناس يقولون إن خبز \"دقيق وليل\" له طعمٌ لا يشبه الخبز. أحدهم قال: \"إنه طعمُ من فهمك.\"\n\nوالبعض الآخر قال: \"إنه طعمُ من كان هنا، ولم يتركك وحدك.\"\n\nوفي كل ليلة، يفتح سمسم بابه، ينتظر من يعرف الطريق، ويعجن بحكايةٍ جديدة."
+},
+{
+"rid": "E070",
+"lang": "uk",
+"request": "Чому небо блакитне? Поясни приблизно у 120 словах.",
+"flagged": [
+"реlleївське",
+"Much"
+],
+"text": "Небо блакитне завдяки явищу, яке називається **реlleївське розсіювання**. Сонячне світло, яке ми бачимо як біле, насправді складається з різних кольорів (довжин хвиль): від червоного до фіолетового. Коли воно потрапляє в атмосферу, зіткнується з молекулами газів — переважно азоту та кисню.\n\nКороткі хвилі (синій, фіолетовий) розсіюються Much сильніше, ніж довгі (червоний, жовтий). Це описано законом Релея: інтенсивність розсіювання пропорційна 1/λ⁴, тобто синє світло (≈450 нм) розсіюється приблизно у 10 разів сильніше за червоне (≈700 нм).\n\nФіолетове ми не бачимо, бо Сонце випускає менше фіолетового світла, і наше око менш чутливе до нього. Тому ми бачимо саме блакитний колір — результат розсіювання коротких хвиль у всьому обсязі атмосфери."
+},
+{
+"rid": "E074",
+"lang": "zh-Hant",
+"request": "寫一封簡短的感謝信給同事。",
+"flagged": [
+"much",
+"appreciate"
+],
+"text": "親愛的 [同事姓名]：\n\n想特地寫這封信，謝謝你近期在專案上的幫忙。你主動提供意見、分攤工作，讓整個團隊少走了很多冤枉路，我真的 Very much appreciate。\n\n和你共事是件愉快的事，期待之後繼續合作！\n\n祝好，\n[你的名字]"
+},
+{
+"rid": "E078",
+"lang": "fr",
+"request": "Explique en détail et avec des mots simples comment fonctionne un moteur à combustion interne. Environ 350 mots.",
+"flagged": [
+"when"
+],
+"text": "# Comment fonctionne un moteur à combustion interne\n\nUn moteur à combustion interne est une machine qui transforme l'énergie chimique du carburant en mouvement. Pour comprendre son fonctionnement, imaginez un petit cylindre dans lequel se trouve un piston qui peut monter et descendre.\n\n## Le cycle de fonctionnement\n\nLe moteur fonctionne grâce à un cycle appelé « cycle à quatre temps », qui se répète des centaines de fois par minute :\n\n**1. Admission :** Le piston descend dans le cylindre. Une valve s'ouvre et laisse entrer un mélange d'air et de carburant (essence ou diesel).\n\n**2. Compression :** Le piston remonte et écrase le mélange dans un espace de plus en plus petit. Cet écrasement chauffe le mélange et le rend plus prêt à exploser.\n\n**3. Explosion (détente) :** Au moment précis, une bougie d'allumage (ou la compression seule, dans un moteur diesel) provoque une petite explosion. Cette explosion pousse le piston vers le bas avec force. C'est ce mouvement qui fait tourner le moteur.\n\n**4. Échappement :** Le piston remonte une dernière fois et chasse les gaz brûlés par une valve d'échappement. Ces gaz partent dans le pot catalytique puis dans l'atmosphère.\n\n## Du mouvement linéaire à la rotation\n\nChaque explosion pousse le piston vers le bas, mais le moteur a besoin de tourner. C'est le rôle du **vilebrequin** (c'est-à-dire l'axe principal) : il transforme les mouvements de haut en bas du piston en rotation, un peu comme when on pédale sur un vélo. Les gaz d'échappement, eux, servent à alimenter le moteur futur.\n\n## En résumé\n\nUn moteur à combustion interne, c'est donc une petite « machine à explosions contrôlées » : on mélange du carburant et de l'air, on les comprime, on les enflamme, et la force de l'explosion déplace un piston qui fait tourner une roue. Simple dans son principe, mais incroyablement précis dans sa réalisation !"
+},
+{
+"rid": "E082",
+"lang": "hi",
+"request": "आसमान नीला क्यों होता है? लगभग 120 शब्दों में समझाइए।",
+"flagged": [
+"散",
+"射"
+],
+"text": "# आसमान नीला क्यों होता है?\n\nजब सूर्य का प्रकाश पृथ्वी के वायुमंडल में प्रवेश करता है, तो वह वायु के अणुओं और नाइट्रोजन, ऑक्सीजन जैसे छोटे कणों से टकराता है। सूर्य के श्वेत प्रकाश में सात रंग होते हैं — लाल, नारंगी, पीला, हरा, नीला, नील और बैंगनी। इनमें से नीले रंग की तरंगदैर्ध्य (wavelength) सबसे छोटी होती है, इसलिए **रैले散射 (Rayleigh Scattering)** नाम की घटना के कारण नीला रंग सबसे अधिक बिखरता है। वायुमंडल में फैले अणु लाल रंग की तुलना में नीले रंग को लगभग दस गुना अधिक बिखेरते हैं। इसी बिखरे हुए नीले प्रकाश को जब हमारी आँखें देखती हैं, तो आसमान नीला दिखाई देता है। सूर्योदय और सूर्यास्त के समय लंबी यात्रा के कारण नीला रंग पूरी तरह बिखर जाता है और केवल लाल-नारंगी रंग बचता है, इसलिए आसमान लाल दिखता है।"
+},
+{
+"rid": "E086",
+"lang": "hi",
+"request": "बेहतर नींद के लिए सुझाव दीजिए, लगभग 120 शब्दों में।",
+"flagged": [
+"exercise"
+],
+"text": "**बेहतर नींद के लिए सुझाव**\n\n- **नियमित समय**: रोज़ एक ही समय पर सोएं और जागें, छुट्टियों में भी।\n- **स्क्रीन से दूरी**: सोने से कम से कम 1 घंटा पहले मोबाइल, टेलीविज़न और लैपटॉप बंद करें। नीली रोशनी मेलाटोनिन को प्रभावित करती है।\n- **शयन-वातावरण**: कमरा अंधेरा, शांत और ठंडा (लगभग 18-20°C) रखें।\n- **कैफीन और भारी भोजन**: शाम 4 बजे के बाद चाय-कॉफी से बचें; सोने से तुरंत पहले पेट न भरें।\n- **आराम की दिनचर्या**: सोने से पहले हल्का स्ट्रेचिंग, गहरी सांस लेने या गर् पानी से नहाने की आदत डालें।\n- **exercise**: सुबह या दोपहर में व्यायाम करें, लेकिन रात में नहीं।\n- **मानसिक शांति**: चिंता या विचारों से मुक्ति के लिए डायरी लिखें या ध्यान (meditation) करें।\n\nये आदतें लगातार 2-3 हफ़्ते पालन करने पर नींद की गुणवत्ता में स्पष्ट सुधार दिखेगा।"
+},
+{
+"rid": "E090",
+"lang": "ja",
+"request": "夜のパン屋を営む猫の童話を600字くらいで作ってください。",
+"flagged": [
+"tricolor"
+],
+"text": "# よるのパンや\n\n三匹目の角にある路地の奥、誰も気づかないような小さな店がある。看板には「よるのパンや」と夜な夜edBy灯りがともる。店主は灰色の猫、ふかむらという。\n\nふかむらには夜の三匹の客人がいる。まず九時の客は、帰路に立つ会社員のおばさん。いつも同じピーナッツパンを二つ買い、片方を交番のベンチに置く。そこで待っていた野良猫に渡すのだ。ふかむらには言わないが、生地を捏ねる指の先に、いつも少しだけ優しい力が入る。\n\n次に十一時の客は、眠れない少年。パンを一个買うと、店内の角でコーヒーを淹れる機械を自主的に使い、窓の外を見つめる。ふかむらは何も言わずに新しいクッションを運んでやる。少年が「猫さん、夜って静かですね」と呟くたび、しっぽを一回だけ振る。それが返事だ。\n\n最後は午前零時。扉がノックされる音もなく開き、老いた,tricolor猫が入ってくる。足は不自由で、背包を担いでいる。老猫はいつも割れたあんぱんを一个だけ頼む。「安くていいから」と言う。ふかむらはいつも「今日はおまけでいちごジャム付き」と偽って、定価のパンにいちごを厚く塗る。老猫は「店主さん、あなた儲かってないね」と笑う。ふかむらは答えない。ただ粉を拭く布を握る音がする。\n\n夜が明ける前、ふかむらは焼きたてのパンを三つ、路地の各所に置いていく。交番のベンチに、少年の通う学校の門前に、そして老猫の待つ路地裏の段ボールに。誰が置いたのかは、誰も知らない。\n\nだが朝の光の中で、パンの香りが立ちのぼるとき、角の三匹目の影は、そっと消えている。"
+},
+{
+"rid": "E094",
+"lang": "hu",
+"request": "Miért kék az ég? Magyarázd el körülbelül 120 szóban.",
+"flagged": [
+"虽",
+"然",
+"ibolya虽然"
+],
+"text": "Az ég azért kék, mert a napfény, amely eléri a légkörünket, hét színű spektrumot tartalmaz. Amikor a fény áthalad a légkörön, ütközik a levegő molekuláival (főleg nitrogénnel és oxigénnel). A Rayleigh-szórás nevű jelenség miatt a rövidebb hullámhosszú fény (kék és ibolya) sokkal erősebben szóródik, mint a hosszabb hullámhosszúak (pl. vörös, sárga). Ezért a kék fény minden irányba szétszóródik, és amikor felnézünk, ezt a szórt kék fényt látjuk. Az ibolya虽然 még rövidebb hullámhosszú, de az ember szeme kevésbé érzékeli, és a légkör felső rétegei is elnyelik azt, így végül a kék dominál."
+},
+{
+"rid": "E098",
+"lang": "el",
+"request": "Γράψε ένα σύντομο ευχαριστήριο γράμμα σε μια συνάδελφο.",
+"flagged": [
+"专",
+"业",
+"性",
+"botάνηκαν",
+"informal"
+],
+"text": "**Αγαπητή [Όνομα],**\n\nΘήλα να σου εκφράσω την ευγνωμοσύνη μου για την πολύτιμη βοήθεια που μου πρόσφερες [τον τελευταίο καιρό / με το έργο X / κατά την προετοιμασία Y].\n\nΗ διάθεση, η υπομονή και η专业性 σου έκαναν τη διαφορά και με.botάνηκαν τη δουλειά πολύ πιο εύκολη. Εκτίμησα πραγματικά που πάντα ήσουν διαθέσιμη να ακούσεις, να συμβουλευτείς και να με ενθαρρύνεις.\n\nΧαιρόμαι που έχουμε μια τέτοια συναδέλφο και ανυπομονώ να συνεχίσουμε να συνεργαζόμαστε.\n\nΜε εκτίμηση και θερμά συγχαρητήρια,\n[Το όνομά σου]\n\n---\n\n*Παρατήρηση: Σε δύο σημεία του κειμένου μπήκαν κατά λάθος μη ελληνικοί χαρακτήρες — τα σωστά είναι:*\n\n- *«Η διάθεση, η υπομονή και η **επαγγελματικότητά** σου»*\n- *«** έγι**νε η δουλειά πολύ πιο εύκολη»*\n\nΘέλεις να το κάνω πιο επίσημο (π.χ. για mail προς όλη την ομάδα) ή πιο informal και ζεστό;"
+},
+{
+"rid": "E102",
+"lang": "uk",
+"request": "Напиши короткий лист подяки колезі.",
+"flagged": [
+"malо"
+],
+"text": "Ось кілька варіантів — від простого до трохи теплішого:\n\n**Варіант 1 (лаконічний)**\n\nДякую, [Ім'я], за підтримку та професіоналізм. З тобою комфортно працювати — це не перебільшення. Ціную наші спільні проєкти й твої поради, коли все горить.\n\n**Варіант 2 (тепліший)**\n\n[Ім'я], хочу сказати окреме дякую. Ти той колега, до якого можна звернутися в будь-який момент — і з робочим питанням, і просто по-людськи. Твоя спокійність і вміння слухати роблять наші дні значно легшими. Дякую, що ти поруч.\n\n**Варіант 3 (з акцентом на конкретну допомогу)**\n\nДякую, [Ім'я], за [конкретна допомога — наприклад: \"допомогу з презентацією\" або \"терпіння, коли я розганявся\"]. Це справді malо хто робить так влучно і без зайвого драматизму. Мені це багато означає."
+},
+{
+"rid": "E106",
+"lang": "hu",
+"request": "Írj kiegyensúlyozott, körülbelül 400 szavas esszét: kötelezni kellene-e a háztartásokat okos villanyórák felszerelésére dinamikus díjszabással? Sorold fel a mellette és az ellene szóló érveket, majd vonj le következtetést.",
+"flagged": [
+"both",
+"those"
+],
+"text": "# Kellene-e kötelezően okos villanyórákat és dinamikus díjszabást a háztartásokban?\n\nAz energiaárak globally növekednek, az éghajlatváltozás pedig sürgető intézkedésekre ösztönöz. Egy lehetséges eszköz a keresleti oldali szabályozás: az okos villanyórák (intelligens mérőeszközök) és a dinamikus árazás kötelező bevezetése. A kérdés bonyolult, hiszen both technológiai és társadalmi vetületei vannak.\n\n**Az okos villanyórák és dinamikus díjszabás mellett érvelők** elsősorban a hatékonyságra hivatkoznak. A dinamikus árazás tükrözi a valós piaci árat: csúcsidőben drágább, túlkínálatban olcsóbb áramot fizet a fogyasztó. Ez ösztönzi az elektromos autók töltését, a mosogatógép használatát vagy a fűtési rendszerek programozását a kedvezőbb órákra – vagyis a terheléselosztás javul, és a hálózat stabilabb működése végső soron mindenkit terhel. A háztartások hosszú távon spórolhatnak, ha tudatosabban időzítenek. Emellett a megújuló energia arányának növeléséhez elengedhetetlen a rugalmas fogyasztás: napsütéses vagy szeles órákban több zöld áramot lehet felhasználni, csökkentve a szén-dioxid-kibocsátást. Az okos órák emellett pontos mérési adatokat szolgáltatnak, ami a hálózati veszteségek csökkentésében és a hibaazonosításban is segít.\n\n**A kötelező jelleggel szemben felhozott érvek** viszont az egyenlőtlenségre és a szabadságra vonatkoznak. Egy idősebb, alacsony jövedelmű vagy technológiailag kevésbé jártas ember nehezen tud alkalmazkodni az óraszerinti váltakozó árakhoz; fennáll a veszélye, hogy a rendszer igazságtalanul terheli precisely those households, amelyeknek legkevesebb rugalmasságuk van. A magánszféra serkentése sem elhanyagolható: az okos óra másodpercenként rögzíti az eszközhasználatot, ami adatvédelmi aggályokat vethet fel. Végül a kötelező bevezetés politikai népszerűtlenséggel járhat – a háztartások érzékenyen reagálnak az állami beavatkozásra, és a bizalom hiánya nehezíti a hosszú távú elfogadhatóságot.\n\n**Következtetésképpen:** az okos villanyórák és a dinamikus díjszabás indokolt, de nem free market alapon, hanem fokozatos, önkéntes bevezetéssel kellene elindítani, párhuzamosan a kiszolgáltatott csoportok támogatásával. Az állnakak ösztönzőket nyújtani (például kedvezményes bértámogatást vagy ingyenes eszközbeszerzést), miközben az adatvédelmi garanciákat szigorúan szabályozni kell. Csak így lehet a rendszer előnyeit – fentarbéli rugalmasságot, klímapolitikai célokat, fogyasztói megtakarítást – elnyerni anélkül, hogy társadalmi megosztottságot idézne elő."
+},
+{
+"rid": "E110",
+"lang": "hi",
+"request": "बेहतर नींद के लिए सुझाव दीजिए, लगभग 120 शब्दों में।",
+"flagged": [
+"journaling"
+],
+"text": "**बेहतर नींद के लिए सुझाव**\n\nबेहतर नींद के लिए नियमित दिनचर्या बनाएँ — हर दिन एक ही समय पर सोएँ और जागें। सोने से कम से कम एक घंटा पहले मोबाइल और स्क्रीन का उपयोग बंद करें, क्योंकि नीली रोशनी नींद को बाधित करती है। अपने कमरे को ठंडा, अंधेरा और शांत रखें। सोने से पहले हल्का व्ययाम या गहरी साँस वाली प्राणायाम करें। शाम के बाद कैफीन और भारी भोजन से बचें। गर्म दूध या हल्दी वाला दूध लेना भी सहायक है। तनाव कम करने के लिए ध्यान या_journaling करें। अगर नींद न आए तो बेकार करवट न बदलें; उठकर किताब पढ़ें। इन आदतों को लगातार अपनाने से नींद की गुणवत्ता अवश्य सुधरेगी।"
+},
+{
+"rid": "E114",
+"lang": "hu",
+"request": "Magyarázd el részletesen és egyszerű szavakkal, hogyan működik a belső égésű motor. Körülbelül 350 szó.",
+"flagged": [
+"Through"
+],
+"text": "## Mi az a belső égésű motor?\n\nA \"belső égés\" azt jelenti, hogy az üzemanyag a motor **belsejében**, egy zárt térben – a hengerben – ég el. Az égés hőt termel, a hőt pedig mozgássá alakítja a motor.\n\n## A fő alkatrészek\n\n- **Henger:** a palackszerű üreg, amelyben a dugattyú fel-le mozog.\n- **Dugattyú (piston):** fémfej, amely szorosan, de szabadon csúszik a hengerben.\n- **Fordítókar (kurbás, crankshaft):** a dugattyú egyenes mozgását forgómozgássá alakítja.\n- **Szelepek:** a belépő (levegő/üzemanyag) és a kilépő (füst) \"kapu\".\n- **Gyújtógyertya:** szikrával lángra lobbantja a keveréket.\n\n## A négy ütem (négyütemű motor)\n\n**1. Belépő ütem (szívás):** A dugattyú lefelé mozog, tág teret hozva létre. A belépő szelep kinyílik, és a hengerbe áramlik a levegő és az üzemanyag keveréke.\n\n**2. Sűrítés:** Mindkét szelep becsukódik. A dugattyú felfelé preszelé a keveréket. A sűrített gáz forróbb és hatékonyabban ég el.\n\n**3. Munkaütem (robbanás):** Ez a legfontosabb pillanat. A gyújtógyertya szikrát ad, a keverék pedig hirtelen felrobban. A kitáguló forró gáz lesodorja a dugattyút lefelé – ez az az erő, ami végül meghajtja a kereket.\n\n**4. Kifúvó ütem:** A kilépő szelep kinyílik, a dugattyú felfelé kilöki a füstöt a kipufogón.\n\nEzek után elölről kezdődik minden. Fontos: a négy ütemből **csak az egyik termel energiát**, a másik három \"lendületből\" megy.\n\n## Miért forog a tengely?\n\nA dugattyú egy rúd (hajtóműkar)Through köti össze a fordítókarral. Amikor a dugattyú lefelé nyom, a kar elforgatja a tengelyt – hasonlóan ahhoz, amikor egy ajtót tolsz és kapsz a zsanérja mentén. A forgó mozgás aztán a sebességváltón és a hajtóműven keresztül eljut a kerekekig.\n\n## Lendekerő (repülőtoló)\n\nMivel az erő csak időnként jelentkezik, egy nehéz, forgó tárcsa – a lendekerő – tárolja a mozgási energiát, és elnyeli az ingadozásokat. Ezért forog a motor egyenletesen, nem berregve.\n\n## Miben más a dízelmotor?\n\nNincs gyújtógyertyája. Ott csak a levegőt sűrítik olyan erősen, hogy az olyan forró legyen, amibe az befecskendezett dízolaj magától meggyullad. Ettől hatásosabb, de hangosabb és nyomatékosabb karaktere van.\n\n## Összefoglalva\n\nBelép a keverék → összenyomják → meggyújtják → lefelé löki a dugattyút → kifújják a füstöt. Ismétlődik másodpercenként százszor, és ez az ismétlődés adja az autó mozgását."
+},
+{
+"rid": "E118",
+"lang": "ja",
+"request": "空はなぜ青いのですか？200字くらいで説明してください。",
+"flagged": [
+"script: 30 of 401 letters are in the language's script",
+"but",
+"when",
+"enters",
+"the",
+"atmosphere",
+"collides",
+"with",
+"tiny",
+"gas",
+"molecules",
+"like",
+"nitrogen",
+"and",
+"oxygen",
+"wavelengths",
+"scatter",
+"much",
+"more",
+"strongly",
+"than",
+"longer",
+"wavelengths",
+"scattered",
+"blue",
+"light",
+"reaches",
+"our",
+"eyes",
+"from",
+"every",
+"direction",
+"making",
+"the",
+"entire",
+"sky",
+"appear",
+"blue",
+"scatters",
+"even",
+"more",
+"but",
+"our",
+"eyes",
+"are",
+"less",
+"sensitive",
+"and",
+"the",
+"upper",
+"atmosphere",
+"absorbs",
+"some",
+"perceive",
+"the",
+"sky",
+"blue"
+],
+"text": "空が青いのは「レイリー散乱」という現象によるものです。太陽の光は七色 Mix BUT WHITE but when it enters the atmosphere, it collides with tiny gas molecules like nitrogen and oxygen. Shorter wavelengths (blue and violet) scatter much more strongly than longer wavelengths (red and yellow). This scattered blue light reaches our eyes from every direction, making the entire sky appear blue. Violet scatters even more, but our eyes are less sensitive to it and the upper atmosphere absorbs some of it, so we perceive the sky as blue."
+},
+{
+"rid": "E122",
+"lang": "el",
+"request": "Δώσε μου συμβουλές για καλύτερο ύπνο, περίπου 120 λέξεις.",
+"flagged": [
+"laptop"
+],
+"text": "**Συμβουλές για καλύτερο ύπνο**\n\nΠροσάρμοσε πρώτα τη ρουτίνα σου: πήγαινε στο κρεβάτι και ξυπνά την ίδια ώρα κάθε μέρα, ακόμη και το Σαββατοκύριακο — έτσι σταθεροποιείται το βιολογικό ρολόι.\n\nΑπόφυγε καφέ, νικοτίνη και βαριά γεύματα 4–6 ώρες πριν τον ύπνο, και μείωσε το αλκοόλ. Το δωμάτιο καλό είναι να είναι δροσερό (18–20°C), σκοτεινό και ήσυχο· βοηθούν οι περσίδες ή τα ωτοπαστίδες.\n\nΟθόνες σε ζεστά χρώματα και μακριά κινητό και laptop τουλάχιστον μία ώρα πριν.\n\nΑν δεν κοιμηθείς σε 20 λεπτά, σηκώσου, διάβασε κάτι χαλαρωτικό με χαμηλό φωτισμό και γύρνα όταν νιώσεις ύπνο.\n\nΆσκησε τακτικά, αλλά όχι αμέσως πριν από την ώρα του ύπνου.\n\nΑν η αϋπνία επιμένει πάνω από τρεις εβδομάδες, συζήτησέ το με γιατρό."
+},
+{
+"rid": "E126",
+"lang": "hi",
+"request": "लगभग 400 शब्दों का एक संतुलित निबंध लिखिए: क्या घरों के लिए परिवर्तनशील दरों वाले स्मार्ट बिजली मीटर लगाना अनिवार्य होना चाहिए? पक्ष और विपक्ष के तर्क दीजिए और निष्कर्ष लिखिए।",
+"flagged": [
+"初",
+"regarding",
+"initial",
+"nationwide"
+],
+"text": "# क्या घरों के लिए परिवर्तनशील दरों वाले स्मार्ट बिजली मीटर लगाना अनिवार्य होना चाहिए?\n\nडिजिटल तकनीक की दुनिया में बिजली वितरण भी तेज़ी से बदल रहा है। परिवर्तनशील दरों (Time-of-Use Pricing) वाले स्मार्ट बिजली मीटर वह तकनीक हैं जो बिजली के उपभोग को वास्तविक समय में ट्रैक करते हैं और दिन के अलग-अलग समय के अनुसार अलग दरें तय करते हैं।$subway_entry$ क्या इन मीटरों को सभी घरों के लिए अनिवार्य बनाना उचित है? यह प्रश्न आज ऊर्जा नीति निर्माताओं और आम नागरिकों दोनों के समक्ष खड़ा है।\n\n**पक्ष में तर्क:** सबसे पहला और महत्वपूर्ण लाभ यह है कि इन मीटरों से उपभोक्ता खुद अपने बिजली खर्च को नियंत्रित कर सकता है। जब उसे पता चलता है कि शाम सात से दस बजे की बिजली महंगी है, तो वह वह भारी उपकरण उस समय चलाने से बच सकता है। इससे व्यक्तिगत बचत होती है और समाज के रूप में भी — क्योंकि पीक आवर्स पर दबाव कम होने से ग्रिड स्थिर रहता है और बड़े पैमाने पर महंगे बैकअप पावर प्लांट चलाने की आवश्यकता घटती है। दूसरा, स्मार्ट मीटर रीयल-टाइम डेटा देते हैं, जिससे उपभोक्ता अपनी ऊर्जा की खपत regarding समझ सकते हैं और दीर्घकालिक बचत के निर्णय ले सकते हैं, जैसे सोलर पैनल लगाना या एनर्जी-एफिशिएंट उपकरण चुनना। तीसरा, यह देश की ऊर्जा सुरक्षा को मजबूत करता है — आपूर्ति और मांग के बीच संतुलन बना रहता है, जिससे कटौती की संभावना घटती है।\n\n**विपक्ष में तर्क:** सबसे बड़ी चिंता समाज के कमजोर वर्गों की है। जो परिवार मजदूरी या छोटी नौकरी पर निर्भर हैं, वे न तो समय के अनुसार उपकरण चलाने के लचीले हैं और न ही महंगी तकनीक का初_initial खर्च वहन कर सकते हैं। उनके लिए अनिवार्यता एक अतिरिक्त आर्थिक बोझ बन सकती है। दूसरी समस्या गोपनीयता की है — स्मार्ट मीटर हर घंटे बताते हैं कि घर में कितनी बिजली चल रही है, जिससे यह अनुमान लगाना आसान होता है कि घर पर कौन कब मौजूद है या कौन-से उपकरण उपयोग हो रहे हैं। यह डेटा हैक या दुरुपयोग का शिकार हो सकता है। इसके अलावा, ग्रामीण और दूरदराज़ क्षेत्रों में मीटर की तकनीकी रखरखाव और डेटा संचार की व्यवस्था करना चुनौतीपूर्ण है, जहाँ बुनियादी ढाँचा कमजोर है।\n\n**निष्कर्ष:** मेरा मानना है कि स्मार्ट बिजली मीटर ऊर्जा भविष्य की आवश्यकता है, लेकिन इन्हें \"अनिवार्य\" बनाने से पहले एक संतुलित नीति अपनानी चाहिए। पहले इन मीटरों को नि:शुल्क या सब्सिडी पर उपलब्ध कराया जाए, ताकि आर्थिक रूप से कमजोर परिवारों पर बोझ न पड़े। उपभोक्ताओं को अपने डेटा की पूरी गोपनीयता सुनिश्चित करनी चाहिए और उन्हें समय-समय पर बिजली दरों की स्पष्ट जानकारी देनी चाहिए। ग्रामीण क्षेत्रों में तकनीकी ढाँचे को मजबूत किए बिना nationwide लागू करना केवल कागज़ों पर एक योजना होगी। अनिवार्यता के बजाय प्रोत्साहन के माध्यम से — जैसे छूट, टैक्स लाभ, या बेहतर सेवा — लोगों को स्मार्ट मीटर अपनाने के लिए प्रेरित करना अधिक व्यावहारिक और न्यायसंगत रास्ता है। तकनीक का उद्देश्य सुविधा होनी चाहिए, जबरन नहीं।"
+},
+{
+"rid": "E130",
+"lang": "he",
+"request": "כתוב חיבור מאוזן של כ-400 מילים: האם צריך לחייב משקי בית להתקין מוני חשמל חכמים עם תעריפים דינמיים? הצג טיעונים בעד ונגד וסיים במסקנה.",
+"flagged": [
+"cibernetית",
+"ethical"
+],
+"text": "# האם יש לחייב התקנת מוני חשמל חכמים עם תעריפים דינמיים?\n\n## פתיחה\n\nבעידן שבו רשתות החשמל העולמיות עוברות דיגיטליזציה, עולה השאלה: האם ממשלות ורשויות אנרגיה אמורות לחייב את כל משקי הבית להתקין מוני חשמל חכמים שיאפשרו תעריפים דינמיים – כלומר, תמחור שמשתנה בהתאם לשעות היממה וביציבת הצריכה? נושא זה מעורב אינטרסים כלכליים, חברתיים וסביבתיים, ודורש שקילת שני הצדדים.\n\n## הטיעונים בעד\n\nהיתרון המרכזי בתעריפים דינמיים הוא **שיפור יעילות משאבים**. כאשר התמחור משקף את העלות האמיתית של ייצור חשמל בשעה מסוימת, צרכנים מתומצתים מכוונים את השימוש שלהם לשעות שבהן האנרגיה זולה ומזוהה יותר – למשל, שעות עם עודף אנרגיה סולארית. דבר זה מקטין את הצורך בתחנות כוח פסגה יקרות ומזהמות, ובכך תורם למאבק בשינוי האקלים.\n\nטיעון נוסף הוא **קידום אימוץ מקורות אנרגיה מתחדשים**. מונים חכמים מאפשרים אינטגרציה חלקה של אנרגיה סולארית ביתית ואגירת חשמל בסוללות, שכן הצרכן רואית תמריץ כלכלי ברור לייצר ולצרוך בעצמו בשעות הייצור.\n\nבנוסף, **לצרכנים יש שקיפות מלאה** על דפוסי צריכתם, מה שמאפשר להם לזהות דליקות אנרגטיות ולנהל את התקציב הביתי ביתר דיוק. בטווח הארוך, מחקרים במדינות שיישמו תעריפים כאלה מראים צריכת חשמל נמוכה בכ-10%–15% בממוצע.\n\n## הטיעונים נגד\n\nההתנגדות המרכזית נעוצה **בפער הסוציו-אקונומי**. משפחות בעלות הכנסה נמוכה לא תמיד יכולות להחליף מכשירי חשמל ישנים, לרכוש בידוד תרמי או להשתמש בסוללות אגירה – כל הכלים הנדרשים לניצול מלוא הפוטנציאל של תעריפים דינמיים. ללא תמיכה ממשלתית, החיוב עלול להוביל להעמקת פערים חברתיים.\n\nטענה נוספת נוגעת ל**פרטיות ואבטחה cibernetית**. מונים חכמים אוספים מידע מפורט על הרגלי הצריכה של כל בית – שעות הישיבה, מכשירים פעילים, אפילו נוכחות או היעדרות. מידע זה מצטבר אצל חברות האנרגיה ועלול לחשוף פרטים אישיים או להפוך למטרה להתקפות סייבר.\n\nבאופן נוסף, **התעריפים הדינמיים יוצרים חוסר ודאות כלכלי**. משפחה המתכננת תקציב חודשי קבוע עלולה למצוא את עצמה מתמודדת עם חיובים גבוהים בשעות שיא, במיוחד באירועי קור או גל חום שבהם התמחור מזנק. חיוב חובה על ידי המדינה במקרה כזה נתפס כפוגע בביטחון הכלכלי של האזרח.\n\n## מסקנה\n\nהטכנולוגיה של מונים חכמים ותעריפים דינמיים מציעה יתרונות משמעותיים ליעילות אנרגטית ולהגנה סביבתית, אך לא ניתן להתעלם מהשפעותיה הבלתי שוויוניות ומהשאלות ethical שהיא מעוררת. הגישה המאוזנת ביותר אינה חיוב כללי, אלא הטמעה הדרגתית המלווה בתוכניות סיוע לזכאים, שמירת זכויות צרכנים, והבטחת אבטחת מידע. רק כך ניתן למנף את היתרונות הטכנולוגיים בלי להפוך את המעבר לאנרגיה חכמה לנטל על מי שכבר מוחזק בעמדה פגיעה."
+},
+{
+"rid": "E134",
+"lang": "zh-Hant",
+"request": "寫一封簡短的感謝信給同事。",
+"flagged": [
+"换",
+"庆",
+"与",
+"帮"
+],
+"text": "以下是一封簡短的感謝信範本，你可以直接替换括號中的內容使用：\n\n---\n\n**主旨：謝謝你的幫忙！**\n\n親愛的 [同事姓名]：\n\n想特地寫這封信謝謝你。在 [專案／任務名稱] 期間，你 [具體的幫助，例如：主動幫我整理資料、在客戶會議上替我補位]，讓我能在期限內順利完成，也少了許多壓力。\n\n你對工作的細心和願意伸手相助的態度，我一直很佩服，也很庆幸能在同一個團隊上与你共事。\n\n再次謝謝你，希望下次也能輪到我幫你！\n\n祝順心\n\n[你的姓名]\n[日期]\n\n---\n\n**如果關係比較輕鬆、想更口語一點：**\n\n> [姓名]，\n>\n> 這次的 [事情] 真的多虧你！你 [具體帮忙的部分] 幫了我大忙。\n>\n> 改天請你喝咖啡／吃午餐，別跟我客氣。\n>\n> 謝謝你，[你的姓名]\n\n---\n\n如果你告訴我**是哪一種場合**（例如：專案完成、請假代班、離職送別、長期指導等）以及**想強調的重點**，我可以幫你寫得更貼切。"
+},
+{
+"rid": "E138",
+"lang": "ru",
+"request": "Почему небо голубое? Объясни примерно в 120 словах.",
+"flagged": [
+"MUCH"
+],
+"text": "Небо голубое из-за **рэлеевского рассеяния**. Солнечный свет содержит все цвета спектра, когда он попадает в атмосферу, сталкивается с молекулами азота и кислорода. Короткие волны (синий и фиолетовый) рассеиваются MUCH сильнее длинных (красный, жёлтый) — примерно в 10 раз интенсивнее. Фиолетовый мы почти не различаем глазами, поэтому мозг «видит» смесь голубого и фиолетового как голубой. Пик интенсивности лежит в сине-фиолетовой области спектра. На закате свет проходит длинный путь через атмосферу, синие лучи рассеиваются полностью, и до нас доходят красные и оранжевые оттенки."
+},
+{
+"rid": "E142",
+"lang": "ko",
+"request": "잠을 잘 자는 방법을 200자 정도로 알려 주세요.",
+"flagged": [
+"适",
+"度"
+],
+"text": "잠을 잘 자기 위해서는 규칙적인 수면 시간이 중요합니다. 매일 같은 시간에 자고 일어나는 습관을 들이세요. 취침 1~2시간 전 스마트폰과 전자기기 사용을 줄이고, 밝은 화면빛에 노출을 피하는 것이 좋습니다. 침실은 어둡고 조용하며 시원하게 유지하세요. 카페인과 알코올은 오후 늦게 피하고, 잠들기 전 따뜻한 목욕이나 스트레칭이 도움이 됩니다. 낮에适度인 운동을 하면 숙면에 도움이 되지만, 취침 직격 격한 운동은 피하세요."
+},
+{
+"rid": "E146",
+"lang": "uk",
+"request": "Напиши зважене есе приблизно на 400 слів: чи потрібно зобов'язати домогосподарства встановлювати розумні лічильники електроенергії з динамічними тарифами? Наведи аргументи за і проти та зроби висновок.",
+"flagged": [
+"Especially",
+"Their"
+],
+"text": "# Чи потрібно зобов'язати домогосподарства встановлювати розумні лічильники з динамічними тарифами?\n\n## Вступ\n\nПерехід до децентралізованої та цифровізованої енергосистеми — неминуща тенденція сучасності. Україна, як і багато інших країн, опинилася перед вибором: чи робити розумні лічильники з динамічними тарифами обов'язковими для всіх домогосподарств, чи залишити це питання на розсуд споживачів. Це складне рішення, що балансує між колективним благом та індивідуальними свободами.\n\n## Аргументи на користь обов'язкового впровадження\n\nПо-перше, динамічне тарифоутворення є ключовим інструментом балансирования енергосистеми. Коли велика кількість споживачів реагує на цінові сигнали — знижують навантаження в години пік і переносять його у проміжки надлишку відновлюваної енергії — мережа працює стабільніше, а ризик аварійних відключень значно зменшується. Це Especially важливо для України з її вразливою енергетичною інфраструктурою.\n\nПо-друге, обов'язкове впровадження прискорює технологічний розвиток. Масштабне розгортання розумних лічильників створює умови для зниження їхньої вартості, розвитку конкурентного ринку послуг та формування інфраструктури, необхідної для інтеграції відновлюджених джерел енергії в Україні згідно з європейськими зобов'язаннями.\n\nПо-третє, довгострокова вигода для споживачів є реальною. ті, хто готовий гнучко споживати енергію, можуть суттєво зекономити — за різними оцінками, на 20–30% порівняно з плоским тарифом. Обов'язкове впровадження дає можливість цим вигодам не залишитися доступними лише для поодиноких технічно обізнаних домогосподарств.\n\n## Аргументи проти\n\nПроте зобов'язальний підхід має серйозні недоліки. По-перше, це питання приватності. Розумні лічильники фіксують деталі споживання з високою часовою роздільною здатністю, з яких можна відновити побутові звички родини. Для багатьох людей це порушення особистого простору, яке державна влада не має права нав'язувати.\n\nПо-друге, динамічні тарифи не для всіх є вигідними. Люди похилого віку, родини з дітьми малого віку, мешканці житла з поганою теплоізоляцією фізично не можуть переносити споживання в часи низьких цін. Примусовий перехід на таку модель фактично означає підвищення Their витрат без згоди.\n\nПо-треті, вартість і технічні складнощі не можна ігнорувати. Заміна лічильників у мільйонах осель вимагає значних інвестицій, а в умовах воєнного стану та економічної нестабільності ці кошти важко виправдати.\n\n## Висновок\n\nНа мою думку, повне зобов'язання було б надмірним кроком. Замість цього доцільним є поєднаний підхід: державна субсидія на встановлення розумних лічильників, гарантія для вразливих верств населення плоского тарифу та інформаційна кампанія про вигоди гнучкого споживання. Так державі вдалося б досягти системних переваг динамічного тарифоутворення, не порушуючи прав громадян і не створюючи додаткового тиску на незахищені верстви."
+},
+{
+"rid": "E150",
+"lang": "uk",
+"request": "Напиши зважене есе приблизно на 400 слів: чи потрібно зобов'язати домогосподарства встановлювати розумні лічильники електроенергії з динамічними тарифами? Наведи аргументи за і проти та зроби висновок.",
+"flagged": [
+"필",
+"요",
+"якийhelped",
+"Finally"
+],
+"text": "# Чи варто зобов'язувати домогосподарства встановлювати розумні лічильники з динамічними тарифами?\n\nЕнергетичні системи стрімко змінюються: частка відновлюваних джерел зростає, побутує все більше електромобілів і теплових насосів, а отже, вартість електроенергії дедалі сильніше залежить від конкретної години доби. Саме тому уряди дедалі частіше говорять про «розумні» лічильники та динамічні тарифи. Але чи справедливо зобов'язувати кожну родину встановлювати такий прилад?\n\n**Аргументи на користь.** По-перше, динамічний тариф відображає реальну собівартість електроенергії: вдень, коли сонце й вітер дають багато, вона дешева, а ввечері — дорога. Це стимулює переносити прання, прасування чи заряджання авто на ніч і скорочує потребу в дороговартісних пікових потужностях, які в підсумку оплачують усі споживачі. По-друге, гнучкість домогосподарств — це безкоштовний «склад» для системи, якийhelped уникнути блекаутів під час дефіциту. По-третє, точний облік зменшує втрати, помилки нарахувань і 필요 у ручній передачі показань, а також швидше виявляє аварії. По-четверте, такі лічильники — інфраструктура для майбутнього: вони потрібні для сонячних панелей на даху, накопичувачів і локальних ринків гнучкості.\n\n**Аргументи проти.** По-перше, витрати на закупівлю та встановлення приладів лягають на родини, які не завжди можуть їх покрити. По-друге, існує ризик соціальної несправедливості: пенсіонери, мешканці погано утеплених квартир, родини з хронічно хворими людьми фізично не можуть перенести споживання — вони повертаються додому саме у вечірній пік. Для них динамічний тариф може підняти, а не знизити рахунок. По-третє, волатильність цін робить бюджет непередбачуваним, а «енергетична грамотність» потрібна не в усіх. По-четверте, детальні дані про споживання — це чутлива інформація: за ними можна визначити, коли вдома нікого немає, які прилади стоять у домі, а іноді й щось більше. Finally, зростають кіберризики та витрати на захист інфраструктури.\n\n**Висновок.** Зобов'язання має сенс, але лише як частина продуманої політики, а не як ізольований наказ. Країна, яка вводить динамічні тарифи, зобов'язана передусім гарантувати: безкоштовне або дотаційне встановлення лічильників, право обрати захисний «плоский» тариф для вразливих споживачів, прозорі правила збирання й захисту даних, а також освіту про те, як економити. За таких умов примус виправданий — він прискорює модернізацію системи й у довгостроковій перспективі знижує рахунки для більшості. Без цих запобіжників примус перетворюється на податок на бідних і ризикує викликати недовіру до всього енергетичного переходу.\n\n*(≈400 слів)*"
+},
+{
+"rid": "E154",
+"lang": "fr",
+"request": "Rédige un texte équilibré d'environ 400 mots : faut-il obliger les ménages à installer des compteurs électriques intelligents avec des tarifs dynamiques ? Présente les arguments pour et contre, puis conclus.",
+"flagged": [
+"attractive"
+],
+"text": "## Faut-il imposer le compteur communicant et les tarifs dynamiques ?\n\nAlors que la transition énergétique exige un réseau électrique plus flexible, la question de l'obligation d'équiper les ménages de compteurs communicants assortis de tarifs dynamiques divise. Entre logique écologique et liberté individuelle, l'enjeu est réel.\n\n### Les arguments en faveur\n\nLe réseau doit d'abord absorber massivement des énergies intermittentes. Sans souplesse du côté de la demande, l'injection d'électricité éolienne et solaire devient difficile à gérer, au prix de recours coûteux aux centrales d'appoint fossiles. Un tarif qui varie selon l'heure ou la charge du réseau envoie un signal clair : consommer quand l'électricité est abondante et décarbonée réduit à la fois la facture et les émissions.\n\nLes bénéfices collectifs sont substantiels. Les pics de consommation, très concentrés sur quelques heures par an, supportent une part disproportionnée des coûts d'infrastructure. Décaler quelques usages — lave-linge, borne de recharge, ballon d'eau chaude — permettrait de différer des investissements billions de la part de tous. Enfin, ceux qui disposent de la souplesse nécessaire (maisons individuelles, résistances thermostatées, véhicule électrique) peuvent y gagner financièrement, le tarif dynamique répercutant des coûts réels plutôt que lissés.\n\n### Les réserves\n\nL'obligation se heurte toutefois à l'égalité face au logement. Une famille dont les horaires sont imposés, un retraité présent en journée, un foyer mal isolé ou une famille nombreuse sans véhicule électrique n'ont aucune marge de manœuvre : ils subiront la hausse des prix sans pouvoir y répondre. Le tarif dynamique risque ainsi de devenir un outil de transfert social, des ménages aisés et bien équipés vers les plus modestes.\n\nS'y ajoutent des questions de principe et de mise en œuvre : le consentement à la collecte de données de consommation très fines, le coût des installations et des remplacements, la difficulté de garantir une baisse effective des factures, et l'existence d'alternatives — pilotage automatique des appareils, effacement volontairement rémunéré, isolation thermique, réseaux intelligents sans tarification dynamique — qui atteignent une partie des mêmes objectifs sans contraindre les usagers.\n\n### Conclusion\n\nL'obligation générale me paraît difficilement justifiable : elle fait porter aux plus fragiles le poids d'une transition dont les avantages sont d'abord collectifs. Plus pertinent serait de généraliser le compteur communicant comme infrastructure technique — inévitable dans un réseau modernisé — tout en laissant le choix de l'offre tarifaire, avec une option dynamique attractive, un plafond de protection et un accompagnement ciblé. L'efficacité écologique passe moins par la contrainte que par la rendue possible : sans souplesse technique et sans revenu disponible, le « choix » du consommateur reste largement théorique."
+},
+{
+"rid": "E158",
+"lang": "hi",
+"request": "अपने सहकर्मी को एक छोटा धन्यवाद पत्र लिखिए।",
+"flagged": [
+"dựstime"
+],
+"text": "प्रिय [सहकर्मी का नाम],\n\nइस पत्र के माध्यम से मैं अपने हृदय से धन्यवाद व्यक्त करना चाहता/चाहती हूँ। पिछले कुछ सप्ताहों से जब भी कार्यभार बढ़ा, तुमने बिना किसी झिझक मेरा साथ दिया — चाहे वह dựstime पर रिपोर्ट तैयार करना हो या ग्राहक की शिकायत सुलझाना हो, तुम्हारा सहयोग और सकारात्मक दृष्टिकोण सच में प्रेरणादायक रहा है।\n\nतुम्हारी विश्वसनीयता और काम के प्रति समर्पण ने न केवल मेरा बोझ हल्का किया, बल्कि पूरी टीम के माहौल को भी बेहतर बनाया। ऐसे साथी मिलना सच में बड़ी बात है।\n\nआगे भी इसी सहयोग और साझेदारी की अपेक्षा है। धन्यवाद!\n\nसादर,\n[तुम्हारा नाम]"
+},
+{
+"rid": "E162",
+"lang": "th",
+"request": "ทำไมท้องฟ้าถึงเป็นสีฟ้า อธิบายประมาณ 120 คำ",
+"flagged": [
+"chúng"
+],
+"text": "# ทำไมท้องฟ้าถึงเป็นสีฟ้า?\n\nท้องฟ้าเป็นสีฟ้าเกิดจากปรากฏการณ์ที่เรียกว่า **\"การกระเจิงของเรย์เลย์\" (Rayleigh Scattering)**\n\nเมื่อแสงอาทิตย์ซึ่งประกอบด้วยสีต่าง ๆ ส่องผ่านชั้นบรรยากาศ โฟตอนของแสงจะชนกับโมเลกุลของก๊าซในอากาศ เช่น ไนโตรเจนและออกซิเจน แสงคลื่นสั้นอย่างสีฟ้าและสีม่วงจะกระเจิงได้ดีกว่าแสงคลื่นยาวอย่างสีแดงและสีเหลือง ทำให้สีฟ้ากระจายไปทั่วท้องฟ้าที่ chúngเราเห็น\n\nหลายคนอาจสงสัยว่าทำไมไม่ใช่สีม่วง เพราะแสงอาทิตย์มีสีฟ้ามากกว่า และตาของเรามีความไวต่อสีฟ้ามากกว่าสีม่วง จึงทำให้เราเห็นท้องฟ้าเป็นสีฟ้าสดใสในเวลากลางวันครับ"
+},
+{
+"rid": "E166",
+"lang": "he",
+"request": "תן לי עצות לשינה טובה יותר, בכ-120 מילים.",
+"flagged": [
+"רoutine",
+"underlying"
+],
+"text": "# טיפים לשינה טובה יותר 🌙\n\n**שגרה עקבית:** היכנס לשינה וקום באותה שעה כל יום, גם בסופי השבוע.\n\n**סביבת שינה:** שמור על החדר קריר, חשוך ושקט. שקל להשתמש במסכת עיניים או פקקי אוזניים.\n\n**היגיינת מסכים:** הימנע ממסכים שעה לפני השינה. אור כחול פוגע בייצור מלטונין.\n\n**קפאין ואלכוהול:** הימנע מקפאין אחרי הצהריים ואלכוהול לפני השינה.\n\n**פעילות גופנית:** עסוק בפעילות יומית, עדיין לא מיד לפני השינה.\n\n**אוכל:** ארוחות כבדות סמוך לשינה פוגעות באיכותה.\n\n**רoutine מרגיע:** קרא, התפלל, או עשה נשימות עמוקות להרגעה.\n\n**אם אתה מתמודד עם נדודי שינה ממושכים** – פנה לרופא, ייתכן שיש גורם רפואי underlying.\n\nשינה טובה היא השקעה בבריאות הכללית! 💤"
+},
+{
+"rid": "E170",
+"lang": "ru",
+"request": "Расскажи подробно и простыми словами, как устроен двигатель внутреннего сгорания. Примерно 350 слов.",
+"flagged": [
+"管",
+"道"
+],
+"text": "# Как устроен двигатель внутреннего сгорания\n\nДвигатель внутреннего сгорания (ДВС) — это машина, которая сжигает топливо прямо внутри себя и превращает взрывы в вращение колёс (или другого механизма). Представьте себе несколько металлических цилиндров, в которых поршни ходят вверх-вниз, а коленчатый вал превращает эти движения во вращение.\n\n**Основные части:**\n\n**Блок цилиндров** — это «сердце» двигателя. Внутри него находятся полые цилиндры, похожие на管道, в которых движутся поршни. В бензиновом двигателе их обычно 4, 6 или 8.\n\n**Поршни** — плотные металлические диски, которые сидят в цилиндрах с зазорами в доли миллиметра. Под действием взрыва топливной смеси поршень с силой летит вниз, как пуля в стволе.\n\n**Коленчатый вал** — длинный вал с изогнутыми «коленцами». Шатун (рычаг) соединяет поршень с коленчатым валом. Когда поршень движется вверх-вниз, коленчатый вал начинает крутиться — поступательное движение превращается во вращательное.\n\n**Распределительный вал и клапаны** — управляют подачей воздуха и топлива в цилиндр и выпуском отработавших газов. Клапаны открываются и закрываются точно в нужный момент.\n\n**Свеча зажигания** (в бензиновом двигателе) — создаёт искру, которая поджигает сжатую топливно-воздушную смесь. В дизеле топливо воспламеняется от сжатия без искры.\n\n**Рабочий цикл** состоит из четырёх тактов:\n1. **Впуск** — поршень идёт вниз, засасывая смесь воздуха и топлива.\n2. **Сжатие** — поршень поднимается вверх, сжимая смесь.\n3. **Рабочий ход** — искра (или сжатие) вызывает взрыв, поршень с силой отбрасывается вниз. Вот здесь и рождается мощность.\n4. **Выпуск** — поршень выталкивает отработавшие газы через открытый выпускной клапан.\n\nКаждый рабочий ход одного цилиндра — это отдельный взрыв. Но чтобы двигатель работал плавно, эти взрывы чередуются между цилиндрами.\n\nСистема охлаждения (антифриз) и смазки (масло) не дают двигателю перегреться и развалиться от трения. Без них металл расплавился бы за считанные минуты.\n\nВся эта конструкция — настоящий контроль: тысячи взрывов в минуту, превращающих бензин в движение."
+},
+{
+"rid": "E174",
+"lang": "ar",
+"request": "ألّف حكاية من حوالي 300 كلمة عن قط يدير مخبزاً ليلياً.",
+"flagged": [
+"ע",
+"ת",
+"ע",
+"ת",
+"ע",
+"ת",
+"ע",
+"ת",
+"ע",
+"ת"
+],
+"text": "# مخبز الساعة الواحدة\n\nفي زاويةٍ ضيّقةٍ من شارع \"المصباحي\"، حيث تنطفئ الأنوار قبل منتصف الليل، كان هناك بابٌ خشبيٌّ قديم لا يُلاحظ إلا إذا عرفتَ أنه موجود. خلفه، في قبوٍ تنزل إليه الدرجاتُ الثلاثون، يسكن \"زעתرة\".\n\nزעתرة قطٌّ سمينٌ ذو فروةٍ برتقالية شائكة بالدقيق، يعمل خبّازاً منذ أربعين عاماً حين مات صاحبُه — رجلٌ عجوزٌ كان يترك له المفتاح في وصيّته الأخيرة بجُملته الشهيرة: \"الخبز لا ينتظر أحداً، والعميل لا يرحم.\"\n\nكل ليلةٍ عند الحادية عشرة، يفتح زעתرة الفرن بالنواجذ، يعجن بالقدمين — فهو لا يستخدم يديه إلا للإشارة — ثم يرقد فوق كيس الطحين ليستريح قليلاً قبل أن يبدأ العمل الجادّ. طاقمه الوحيد: فأرٌ اسمه \"سريع\" يجيد فتح الأكياس بضرابه، وقطةٌ عجوز تُدعى \"ست هدى\" تراقب الحرارة وتصرخ إذا ارتفعت درجةُ الفرن.\n\nيخبز زעתرة تسعة أنواعٍ من الخبز: صمونٌ بالسمسم، وخميرٌ بالحلبة، ورغيفٌ بالزيتون، وأخرى لا يعرفها إلا هو، وصفّحتها مكتوبةٌ على جدار الفرن بخطٍّ متعرّج يشبه خطّه هو.\n\nيأتي عملاؤه من خلف البيوت، لا يطرقون الباب، بل يخمشونه بمخالبهم. كلٌّ يعرف رائحته. يقفون في صمتٍ مهذّب، يضعون النقود في صندوقٍ تحت المصباح، ويستلمون أكياسَهم دون كلام.\n\nلا أحد يعرف كيف يخبز قطٌّ دون وصفةٍ مكتوبة، ولا كيف يفتح باباً مغلقاً بمفتاح. لكن الخبز في الصباح يوضع دائماً على عتبات الأبواب، ساخناً، كأنّ الشارعَ كلّه يملك خبّازاً برتقالياً لا ينام.\n\nوزעתرة؟ ينام هو، بالفعل، فوق الطحين."
+},
+{
+"rid": "E178",
+"lang": "ar",
+"request": "أعطني نصائح لنوم أفضل في حوالي 120 كلمة.",
+"flagged": [
+"环",
+"境"
+],
+"text": "# نصائح للنوم أفضل\n\nحافظ على موعد ثابت للنوم والاستيقاظ يومياً حتى في عطلات نهاية الأسبوع، فهذا ينظم ساعتك البيولوجية. تجنب شرب القهوة والشاي في الساعات الأربع السابقة لموعد نومك، لأن الكافيين يبقى في الجسم لفترة طويلة. اجعل غرفة نومك باردة ومظلمة وهادئة، ف环境 المثالية تسهّل الدخول في النوم العميق. ابتعد عن الشاشات قبل النوم بحوالي ساعة، لأن الضوء الأزرق يثبّط إفراز هرمون الميلاتونين. تجنّب الوجبات الثقيلة قبل النوم بساعتين على الأقل. مارس التمارين الرياضية بانتظام لكن ليس قبل النوم مباشرة. جرّب تقنيات الاسترخاء مثل التنفس العميق أو التأمل قبل الرقاد. خصّص وقتاً للراحة والقراءة بدل التصفح العشوائي للهاتف. هذه العادات البسيطة ستُحدث فرقاً كبيراً في جودة نومك وصحتك العامة."
+}
+]

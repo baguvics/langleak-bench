@@ -1,0 +1,839 @@
+[
+{
+"rid": "E004",
+"lang": "es",
+"request": "Explica con detalle y con palabras sencillas cómo funciona un motor de combustión interna. Unas 350 palabras.",
+"flagged": [
+"通",
+"过",
+"empujón通过"
+],
+"text": "## ¿Qué es?\n\nUn motor de combustión interna es una máquina que quema combustible **dentro** de ella misma y convierte ese calor en movimiento. Se llama \"interna\" precisamente porque la explosión ocurre en el interior del motor, no fuera (como en una caldera).\n\n## Las piezas principales\n\n- **Cilindro:** un tubo hueco y pulido donde ocurre la acción.\n- **Pistón:** un tapón metálico que entra y sale del cilindro, como el émbolo de una jeringa.\n- **Biela:** una varilla que une el pistón al cigüeñal.\n- **Cigüeñal:** un eje con \"muelas\" torcidas que convierte el movimiento de sube-y-baja en un giro.\n- **Válvulas:** puertas de admisión (dejan entrar aire y combustible) y de escape (sacan los humos).\n- **Bujía** (en gasolina) o **inyector** (en diésel): ponen el combustible dentro.\n\n## El ciclo de cuatro tiempos\n\nUn motor de gasolina funciona con un ciclo de cuatro pasos, que ocupan **dos vueltas completas** del cigüeñal:\n\n**1. Admisión.** La válvula de admisión se abre, el pistón baja y el cilindro se llena de una mezcla de aire y gasolina, como cuando se abre la puerta y entra el aire.\n\n**2. Compresión.** Las válvulas se cierran y el pistón sube, apretando la mezcla. Al comprimirla, se calienta y está lista para explotar.\n\n**3. Explosión (la única que da fuerza).** La bujía suelta una chispa, la mezcla arde y los gases se expanden violentamente empujando el pistón hacia abajo. Ese empujón通过 la biela gira el cigüeñal. Es el \"músculo\" del motor.\n\n**4. Escape.** La válvula de escape se abre, el pistón sube otra vez y expulsa los humos por el tubo de escape.\n\nLos tiempos 1, 2 y 4 no producen fuerza: **consumen** energía. ¿Y cómo giran? Gracias al **volante de inercia**, una pieza pesada que almacena movimiento y arrastra el cigüeñal entre explosión y explosión. Además, en un motor de cuatro cilindros las explosiones se repiten desfasadas para que el giro sea suave.\n\n## Y el diésel\n\nEs casi igual, pero solo comprime aire (que se calienta muchísimo) y después inyecta gasoil. Al tocar el aire caliente, se inflama solo, sin bujía. Por eso comprime más y suele rendir más.\n\nExiste también el motor de **dos tiempos**, que junta todo en una sola vuelta: es más ligero pero gasta más y contamina más (piensa en una motosierra)."
+},
+{
+"rid": "E008",
+"lang": "hi",
+"request": "अपने सहकर्मी को एक छोटा धन्यवाद पत्र लिखिए।",
+"flagged": [
+"आपspecific"
+],
+"text": "## धन्यवाद पत्र\n\n**प्रिय [सहकर्मी का नाम],**\n\nइस पत्र के माध्यम से मैं आपकी दिल से आभार व्यक्त करना चाहता/चाहती हूँ।\n\nपिछले कुछ सप्ताहों से चल रहे [परियोजना का नाम] में आपके सहयोग और समर्पण का मुझे विशेष लाभ हुआ है। विशेषकर [निश्चित परिश्रम/उदाहरण — जैसे अंतिम तिथि से पहले कार्य पूरा करना, कठिन स्थिति में शांत भाव बनाए रखना, या नए सदस्यों को सहयोग देना] ने कार्य को सुगम बना दिया।\n\nआपका सकारात्मक दृष्टिकोण और समय पर मिलने वाला प्रत्युत्तर न केवल मेरा बल्कि पूरी टीम का मनोबल बढ़ाता है। आप जैसे सहकर्मी के साथ कार्य करना सच में सुखद अनुभव है।\n\nआपके प्रति मेरी शुभकामनाएँ और आगे भी सहयोग की भावना बनी रहेगी।\n\n**सादर / हार्दिक धन्यवाद,**\n\n[आपका नाम]\n[पद, विभाग]\n[दिनांक]\n\n---\n\n### छोटा और अनौपचारिक रूप (ईमेल/चैट के लिए)\n\n**विषय: बहुत-बहुत धन्यवाद! 🙏**\n\nनमस्ते [नाम],\n\nकल [कार्य/परिस्थिति] के लिए धन्यवाद! आपकी मदद और समय के बिना मुझे बहुत कठिनाई हो जाती। आपका सहयोग सच में काबिले-तारीफ़ है।\n\nआगे भी कुछ हो तो ज़रूर बताइए — मैं हमेशा तैयार हूँ।\n\nशुभकामनाओं सहित,\n[आपका नाम]\n\n---\n\n**सुझाव:** धन्यवाद पत्र असरदार तब बनता है जब आपspecific उदाहरण दें — किस काम की, किस स्थिति में मदद मिली। इससे संदेश दिल से निकला हुआ लगता है।\n\nअगर आप बताएँ कि यह किस अवसर के लिए है (परियोजना पूरा होना, छुट्टी पर सहयोग, नई नौकरी पर बधाई के साथ धन्यवाद, विदाई आदि), तो मैं इसे उसी अनुसार ढाल दूँगा।"
+},
+{
+"rid": "E012",
+"lang": "uk",
+"request": "Чому небо блакитне? Поясни приблизно у 120 словах.",
+"flagged": [
+"реljeївським",
+"mucho"
+],
+"text": "Небо блакитне завдяки явищу, яке називається **реljeївським розсіюванням**. Сонячне світло насправді складається з різних кольорів (хвилинних довжин) — від червоного до фіолетового. Коли воно потрапляє в атмосферу, зіткнувається з молекулами газів (переважно азоту та кисню).\n\nКороткі хвилі — синя та фіолетова — розсіюються mucho сильніше, ніж довгі хвилі (червону, жовту). Це відбувається тому, що інтенсивність розсіювання обернено пропорційна четвертому степеню хвильової довжини.\n\nМи бачимо небо блакитним, а не фіолетовим, тому що сонце випромінює більше синього світла, і наше око чутливіше до нього."
+},
+{
+"rid": "E016",
+"lang": "ru",
+"request": "Расскажи подробно и простыми словами, как устроен двигатель внутреннего сгорания. Примерно 350 слов.",
+"flagged": [
+"вspecialных"
+],
+"text": "## Основная идея\n\nДвигатель внутреннего сгорания (ДВС) сжигает топливо прямо внутри себя — вspecialных камерах — и превращает тепло в вращение. Отсюда название «внутреннего» сгорания: в отличие от паровой машины, где огонь горит снаружи, здесь рабочий процесс происходит внутри двигателя.\n\n## Главные детали\n\n**Блок цилиндров** — «сердце» двигателя, металлическая основа с отверстиями-цилиндрами. В них движутся **поршни** — плотные металлические «поршни-пятипоршни», похожие на перевёрнутые стаканчики с уплотнительными кольцами.\n\nКаждый поршень через **шатун** (connecting rod) соединён с **коленчатым валом**. Это ключевой узел: он превращает поступательные движения поршня вверх-вниз во вращение — именно это вращение потом крутит колёса.\n\n**Головка блока** закрывает цилиндры сверху. В ней находятся **клапаны** —пусковой и выпускной, которые открываются и закрываются по графику, задаваемому **распределительным валом**. Также в головке стоит **свеча зажигания** (у бензиновых двигателей) или **форсунка**.\n\n## Как работает четырёхтактный цикл\n\n1. **Впуск.** Поршень идёт вниз, выпускной клапан закрыт, впускной открыт — цилиндр заполняется смесью воздуха и топлива.\n2. **Сжатие.** Оба клапана закрыты, поршень поднимается вверх и сжимает смесь. Она сильно нагревается.\n3. **Рабочий ход.** Свеча даёт искру (или в дизеле топливо впрыскивается в горячий сжатый воздух и самовоспламеняется). Смесь вспыхивает и расширяется, толкая поршень вниз. Это единственный такт, который «кормит» двигатель.\n4. **Выпуск.** Поршень снова идёт вверх и выталкивает отработавшие газы через открытый выпускной клапан.\n\nЗа один полный цикл коленчатый вал делает два оборота, а рабочий ход происходит лишь один раз. Поэтому в шести- или восьмицилиндровых двигателях поршни работают «по очереди» — так мотор работает плавно и равномерно.\n\n## Обслуживающие системы\n\nЧтобы всё это не разрушилось, нужны **система смазки** (масло и масляный насос), **охлаждение** (антифриз или воздух) и **система питания** (насос, фильтры, форсунки). Выпускная система отводит газы через катализатор.\n\nПроще говоря: топливо + воздух → взрыв → движение поршня → вращение вала → движение автомобиля."
+},
+{
+"rid": "E020",
+"lang": "ko",
+"request": "하늘은 왜 파란가요? 200자 정도로 설명해 주세요.",
+"flagged": [
+"relatively"
+],
+"text": "태양빛은 여러 색이 섞여 있지만, 대기 중의 질소·산소 분자와 부딪힐 때 파장이 짧은 푸른빛이 훨씬 더 많이 흩어집니다(레일리 산란). 이 흩어진 푸른빛이 사방에서 우리 눈에 들어오기 때문에 하늘은 파랗게 보입니다. 보라빛도 많이 흩어지지만 태양빛에 보라빛이 relatively 적고 우리 눈이 푸른빛에 더 민감해 푸른색으로 느껴집니다."
+},
+{
+"rid": "E024",
+"lang": "hu",
+"request": "Írj egy rövid köszönőlevelet egy kollégának.",
+"flagged": [
+"such",
+"like",
+"you"
+],
+"text": "Kedves [Kolléga neve],\n\nSzeretnék szívből köszönetet mondani a segítséért és a együttműködésért. A támogatásod nélkül ez a projekt biztosan nem sikerült volna ilyen zökkenőmentesen. Értem a szakmai hozzáállásodat és a jó kedélyét is, amit minden munkanapon adsz.\n\nÖrülök, hogy such a colleague like you.\n\nÜdvözlettel,\n[Saját neved]"
+},
+{
+"rid": "E028",
+"lang": "ru",
+"request": "Почему небо голубое? Объясни примерно в 120 словах.",
+"flagged": [
+"gases"
+],
+"text": "Небо голубое из-за **рассеяния Рэлея**. Солнечный свет — смесь всех цветов. Когда он попадает в атмосферу, молекулы gases (азот, кислород) рассеивают его в разные стороны. Ключевой момент: коротковолновые лучи (синий, фиолетовый) рассеиваются гораздо сильнее, чем длинноволновые (красный, жёлтый) — примерно в 10 раз интенсивнее. Фиолетовый мы почти не различаем, потому что он частично поглощается атмосферой и меньше чувствителен к нашему глазу. Поэтому доминирует именно голубой цвет — результат взаимодействия света с молекулами воздуха."
+},
+{
+"rid": "E032",
+"lang": "he",
+"request": "תן לי עצות לשינה טובה יותר, בכ-120 מילים.",
+"flagged": [
+"nor"
+],
+"text": "**כמה עצות לשינה טובה יותר:**\n\n- **קבעו שעות קבועות** – שעת קימה ושינה דומה כל יום, גם בסוף השבוע. זה מייצב את השעון הביולוגי.\n- **זהרו מקפאין** אחרי הצהריים, ומארוחות כבדות סמוך לשכיבה.\n- **אלכוהול** עוזר להירדם, אבל פוגע בשינה העמוקה.\n- **הפחיתו מסכים** חצי שעה לפני השינה; אור כחול מעכב הפרשת מלניטון.\n- **חדר קריר, חשוך ושקט** – סביב 18–20 מעלות.\n- **המיטה לשינה בלבד**, לא לעבודה nor לטלוויזיה.\n- **לא נרדמים תוך 20 דקות?** קומו, עשו משהו רגוע באור חלש, וחזרו רק כשעייפים.\n- **שגרה רגועה**: מקלחת חמה, קריאה, נשימות.\n- **פעילות גופית יומית** עוזרת – רק לא מיד לפני השינה.\n- **אור יום בבוקר** מחזק את הקצב היומי.\n\nאם נדודים מתמשכים, פנו לרופא – טיפול CBT-I יעיל מאוד."
+},
+{
+"rid": "E036",
+"lang": "hi",
+"request": "बेहतर नींद के लिए सुझाव दीजिए, लगभग 120 शब्दों में।",
+"flagged": [
+"तोEarplugs",
+"three"
+],
+"text": "**बेहतर नींद के लिए कुछ सरल आदतें:**\n\n- **नियमित समय:** रोज़ एक ही समय पर सोएँ और जागें — छुट्टियों में भी यही नियम बनाए रखें। इससे शरीर की आंतरिक घड़ी मज़बूत होती है।\n- **स्क्रीन से दूरी:** सोने से कम से कम एक घंटा पहले मोबाइल/टीवी बंद करें। नीली रोशनी नींद का हार्मोन बनने में बाधा डालती है।\n- **भोजन का ध्यान:** शाम के बाद कैफ़ीन, भारी भोजन और शराब से बचें। खाना सोने से कम से कम दो–three घंटे पहले खा लें।\n- **कमरा:** ठंडा, अँधेरा और शांत वातावरण चुनें; शोर हो तोEarplugs या पंखे की आवाज़ उपयोगी है।\n- **विश्राम:** सोने से पहले हल्का स्ट्रेचिंग, ध्यान या किताब पढ़ें।\n- **बिस्तर = नींद:** काम या फ़ोन के लिए बिस्तर पर न बैठें। 20 मिनट में नींद न आए तो उठकर धीमा काम करें, फिर लौटें।\n\nअनिद्रा या खर्राटे बने रहें तो डॉक्टर से सलाह ज़रूर लें।"
+},
+{
+"rid": "E040",
+"lang": "uk",
+"request": "Чому небо блакитне? Поясни приблизно у 120 словах.",
+"flagged": [
+"реyleївським",
+"іblue"
+],
+"text": "Небо блакитне завдяки явищу, яке називається **реyleївським розсіюванням** (релєївським). Сонячне світло, яке ми бачимо як біле, насправді складається з різних кольорів — від червоного до фіолетового, кожен із них має свою довжину хвилі. Коли світло потрапляє в атмосферу Землі, воно стикається з молекулами газів — переважно азоту та кисню.\n\nКороткі хвилі (синя та фіолетова) розсіюються набагато інтенсивніше, ніж довгі хвилі (червона та жовта). Саме тому ми бачимо небо переважно блакитним. Фіолетовий ми не помічаємо, бо Сонце випромінює менше фіолетового світла, а наше око чутливіше до блакитного.\n\nНа заході сонця небо стає червоним, бо світло проходить крізь товщий шар атмосфери, іblue розсіюється ще сильніше, залишаючи лише довгі хвилі."
+},
+{
+"rid": "E044",
+"lang": "el",
+"request": "Δώσε μου συμβουλές για καλύτερο ύπνο, περίπου 120 λέξεις.",
+"flagged": [
+"去",
+"找",
+"去",
+"一",
+"个",
+"フ",
+"ェ",
+"如",
+"χαλάρωσηbefore"
+],
+"text": "# Συμβουλές για Καλύτερο Ύπνο\n\nΓια να αποκτήσεις ποιοτικό ύπνο, ακολούθησε μερικά απλά αλλά ουσιαστικά βήματα. Πρώτον, τήρησε σταθερό ωράριο ύπνου —去找去 ξυπνάς και να πας να κοιμηθείς στην ίδια ώρα κάθε μέρα, ακόμα και τα Σαββατοκύριακα. Δεύτερον, απόφυγε το τηλέφωνο και τις οθόνες τουλάχιστο μία ώρα πριν τον ύπνο, καθώς το μπλε φως εμποδίζει την παραγωγή μελατονίνης. Τρίτον, δημιούργησε一个 άνετο περιβάλλον: δροσερό δωμάτιο, ήσυχο και σκοτεινό. Τέταρτον, απόφυγε καフェΐνη και βαριά φαγητά νωρίς το βράδυ. Πέμπτον, ασχολήσου με ήπιες δραστηριότητες如 διάβασμα ή χαλάρωσηbefore τον ύπνο. Αν έχεις δυσκολίες ύπνου για μεγάλο διάστημα, συμβουλέψου γιατρό."
+},
+{
+"rid": "E048",
+"lang": "hi",
+"request": "लगभग 300 शब्दों की एक कहानी लिखिए, एक बिल्ले के बारे में जो रात की बेकरी चलाता है।",
+"flagged": [
+"е",
+"щ",
+"ё",
+"Night shift"
+],
+"text": "**रात की बेकरी**\n\nरात ग्यारह बजे, जब शहर की आँखें थककर भारी पड़ने लगती हैं, तब पुराने टेलीफ़ोन के खंभे के पीछे वाली बंद दूकान का शटर धीरे-धीरे ऊपर उठता है। अँधेरे में पहले कुछ नहीं दिखता। फिर दो पीली आँखें चमकती हैं — लंबी, ग़ौर से देखती हुई आँखें।\n\nमलखानी। काला, दुबला, दाएँ कान से आधा फ़टा। मोहल्ले के बच्चे उसे मलखानी कहते थे; गली की बिल्लियाँ उसे \"मालिक\" कहती थीं।\n\nदूकान के पीछे चूल्हा पहले से गरम होता — कोई और जलाता था, मलखानी कभी नहीं बताता था। वह अपने पंजों से आटा गूँथता: ऊपर, नीचे, और पूँछ के सहारे तराज़ू को सँभालता। दीवार पर उसकी बही टँगी थी, जिसमें ग्राहक माँग लिख जाते थे, क्योंकि रात में ज़ोर से बोलने की हिम्मत किसी में नहीं होती।\n\nकोई लिखता, \"आधा किलो मैदा, ज़्यादा कुरकुरा।\" कोई, \"बिना चीनी, वरना बीवी नहीं मानी।\" कोई सिर्फ़ एक लाइन लिखकर चला जाता — \"आज मेरी शादी नहीं हुई। कुछ मीठा हो जाए।\"\n\nमलखानी वे सारी रोटीयाँ बनाता, जिनमें शब्द कम और भाव ज़्यादा होते थे।\n\nफ़ौरान गली में गीला-गर्म आटे की खुशबू भर जाती। Night-shift की सफ़ाई वाली बुढ़िया सबसे पहले आती, रात के पहरदार अपनी गीली चप्पलें उतारकर गर्म पापड़ खाता, और हॉस्टल का वो लड़का जो डिग्री से पहले घर नहीं लौट सकता था, हमेशा ज़्यादा माँगता था — शायद भूख से नहीं।\n\nभोर के पहले मलखानी शटर गिराता, बही बंद करता और आटे की बोरियों के ढेर पर मुड़कर सो जाता। एक पंजा हिलता रहता, जैसे किसी गूँथते हुए आटे को ещё तव्वजो दे रहा हो।\n\nमोहल्ले को कभी यक़ीन नहीं हुआ कि रोज़ सुबह दरवाज़े पर रखा गर्म पैकेट कहाँ से आता है।\n\nअगली रात ग्यारह बजे, दो पीली आँखें फिर चमक उठेंगी।"
+},
+{
+"rid": "E052",
+"lang": "zh-Hant",
+"request": "天空為什麼是藍色的？請用大約200字說明。",
+"flagged": [
+"会"
+],
+"text": "**天空為什麼是藍色的？**\n\n主要是因為「瑞利散射」。太陽的白光由各種顏色組成，進入大氣後會與氮、氧等空氣分子碰撞，向四方散射。散射強度與波長的四次方成反比，波長較短的藍光被散射得最劇烈，約是紅光的十倍，因此整個天空布滿來自各方向的藍光，我們抬頭便看見藍色。\n\n既然紫光波長更短，天空為何不是紫色？因為太陽光譜中紫光含量較少，大氣高層（臭氧）也会吸收部分紫光，加上人眼視網膜對藍光遠比紫光敏感，所以我們感知到的是藍色。\n\n同理可證：黃昏時陽光斜射，穿過的大氣路徑變長，藍光多在途中散射殆盡，剩下穿透力強的紅、橙光抵達眼睛，天空便呈現紅黃色的晚霞。"
+},
+{
+"rid": "E056",
+"lang": "uk",
+"request": "Розкажи докладно і простими словами, як працює двигун внутрішнього згоряння. Приблизно 350 слів.",
+"flagged": [
+"pedal"
+],
+"text": "# Як працює двигун внутрішнього згоряння\n\nУяви собі металеву циліндричну «трубку» — це циліндр. Усередині нього рухається вгору-вниз поршень, схожий на щільну манжету. Коли поршень рухається вниз, засмоктується паливно-повітряна суміш. Потім поршень йде вгору, стискає цю суміш, і свічка запалювання (або стиснуте гаряче повітря у дизелі) підпалює її. Вибух штовхає поршень вниз із силою — і ось він отримує корисну роботу.\n\nЩоб цей «удар» перетворився на обертання коліс, поршень з'єднаний шатуном — важелем — з колінчастим валом. Коли поршень тисне на шатун, колінчастий вал крутиться, наче ти тиснеш на pedal дитячого велосипеда. Саме це обертання передається на трансмісію і рухає автомобіль.\n\nОдин повний цикл — чотири рухи поршня, які називають **чотитактовим циклом**:\n\n1. **Всмоктування** — поршень йде вниз, засмоктуючи суміш палива й повітря.\n2. **Стиснення** — поршень піднімається й стискає суміш, роблячи її готовою до займання.\n3. **Робочий хід** — іскра (або інжектор у дизелі) викликає вибух, який штовхає поршень униз. Це єдиний момент, коли двигун «працює».\n4. **Вихлоп** — поршень знову піднімається й виштовхує відпрацьовані гази через вихлопний клапан.\n\nЩоб двигун не перегрівався від цих безперервних вибухів, система охолодження ганяє рідину або повітря навколо циліндрів, забираючи зайве тепло. А мастило змащає всі рухомі частини, щоб вони не затиралися одна об одну.\n\nСаме тому двигун називається «внутрішнього згоряння» — паливо горить не зовні (як у паровій машині), а прямо всередині циліндра. Хімічна енергія палива перетворюється на тепло, тепло — на тиск, тиск — на рух. І весь цей ланцюжок відбувається десятки разів на секунду, забезпечуючи плавне й потужне рухи транспортного засобу."
+},
+{
+"rid": "E060",
+"lang": "fr",
+"request": "Pourquoi le ciel est-il bleu ? Explique-le en 120 mots environ.",
+"flagged": [
+"最",
+"终",
+"whole"
+],
+"text": "Le ciel est bleu à cause de la diffusion Rayleigh. La lumière du soleil, bien qu'apparemment blanche, est composée de différentes longueurs d'onde. Lorsqu'elle traverse l'atmosphère, elle entre en collision avec les molécules de gaz (principalement azote et oxygène). Les courtes longueurs d'onde — le bleu et le violet — sont diffusées bien plus efficacement que les longues (rouge, orange), suivant une loi en 1/λ⁴. C'est ce qui colore whole le ciel en bleu quand on regarde loin du soleil.\n\nVous pourriez demander : pourquoi pas violet, puisque le violet a une longueur d'onde encore plus courte ? Deux raisons : le soleil émet moins de violet, et l'œil humain est bien plus sensible au bleu qu'au violet. Notre perception combine ces facteurs, et le cerveau « traduit »最终 ce mélange en bleu."
+},
+{
+"rid": "E064",
+"lang": "de",
+"request": "Schreibe eine ausgewogene Erörterung von etwa 400 Wörtern: Sollten Privathaushalte verpflichtet werden, intelligente Stromzähler mit dynamischen Tarifen einzubauen? Nenne Argumente dafür und dagegen und ziehe ein Fazit.",
+"flagged": [
+"houses"
+],
+"text": "# Sollten Privathaushalte verpflichtet werden, intelligente Stromzähler mit dynamischen Tarifen einzubauen?\n\nDie Energiewende schreitet voran, und die Diskussion um intelligente Stromzähler – sogenannte Smart Meter – mit dynamischen Tarifen wird immer lauter. Befürworter sehen darin ein zentrales Instrument zur Strompreisoptimierung und zum Klimaschutz. Kritiker warnen vor Eingriffen in die Privatsphäre und befürchten Benachteiligung einkommensschwacher Haushalte. Beide Seiten verdienen eine differenzierte Betrachtung.\n\n**Argumente für eine verpflichtende Einführung**\n\nIntelligente Stromzähler ermöglichen es, den Stromverbrauch in Echtzeit zu erfassen und dynamisch auf den Marktpreis zu reagieren. Wer tagsüber Strom verbraucht, wenn das Angebot durch Photovoltaik hoch und der Preis niedrig ist, spart bares Geld. Auf Makroebene tragen Smart Meter dazu bei, den Netzausbau effizienter zu planen und Lastspitzen zu reduzieren. Die Bundesnetzagentur betont, dass ein flexibles Nachfragemanagement essenziell sei, um das Stromnetz an den Ausbau erneuerbarer Energien anzupassen. Zudem fördern dynamische Tarife langfristig innovationsfreudige Technologien wie Smart-Home-Systeme und private Speicher. Die Pflicht zur Nachrüstung wäre dabei mit einem angemessenen Übergangszeitraum und finanzieller Unterstützung für einkommensschwache Haushalte zu verknüpfen, damit niemand abgehängt wird.\n\n**Argumente gegen eine verpflichtende Einführung**\n\nKritiker argumentieren, dass der Staat den Bürger zu Unrecht in private Angelegenheiten hineinregulierte. Intelligente Zähler übertragen halbstündlich Daten, was aus Datenschutzgründen Bedenken hervorruft – auch wenn die Datenspeicherung in Deutschland stark reguliert ist. Ferner besteht die Gefahr, dass dynamische Tarife für Haushalte mit geringem technischem Verständnis oder unberechenbarem Verbrauch, etwa alleinerziehende Eltern oder Menschen im Schichtdienst, teurer werden statt günstiger. Die Investition in einen Smart Meter ist mit Kosten verbunden, die nicht jeder Haushalt sofort tragen kann. Schließlich sei der Netzausbau in Deutschland so weit fortgeschritten, dass smarte Zähler zwar nützlich, aber nicht zwingend notwendig seien, um das Stromnetz stabil zu halten.\n\n**Fazit**\n\nEine pauschale Verpflichtung erscheint zu grob. Sinnvoller wäre ein stufenweiser Ansatz: Neue Gebäude und umfassend renovierte houses sollten bereits mit Smart Metern ausgestattet werden, bestehende Haushalte erhalten die Möglichkeit, kostenlos oder günstig nachzurüsten, mit klarer Information über Vorteile und Risiken. Auf diese Weise wird der Klimaschutz vorangetrieben, ohne die Bürger zu gängeln oder Schwächere zu benachteiligen."
+},
+{
+"rid": "E068",
+"lang": "hu",
+"request": "Miért kék az ég? Magyarázd el körülbelül 120 szóban.",
+"flagged": [
+"with"
+],
+"text": "Az ég azért kék, mert a napfény, amely eléri a légkörünket, hét színű spektrumot tartalmaz. Amikor a fény áthalad a légkörön, encounter with tiny gas molecules (nitrogen and oxygen), a **Rayleigh-szórás** nevű jelenség következik be. Ez a szórás erősebben érinti a rövid hullámhosszú fényt — tehát a kék és az ibolya tartományt — mint a hosszú hullámhosszút (pl. vörös). Emiatt a kék fény minden irányba szétterjed, és ahelyett, hogy egyenesen jutna el a szemünkbe, oldalról is beérkezik, így az eget kéknek látjuk. Az ibolya rövid hullámhossza ellenére nem látjuk lila égboltot, mert a szemünk érzékelősebb a kék fényre, és a légkör elnyel egy részéb az ibolyából."
+},
+{
+"rid": "E072",
+"lang": "de",
+"request": "Warum ist der Himmel blau? Erkläre es in etwa 120 Wörtern.",
+"flagged": [
+"much"
+],
+"text": "# Warum ist der Himmel blau?\n\nDie Ursache ist die **Rayleigh-Streuung**. Sonnenlicht besteht aus allen Farben des Regenbogens. Wenn es auf die Moleküle in der Erdatmosphäre trifft, wird es in alle Richtungen gestreut. Dabei werden kürzere Wellenlängen – vor allem Blau und Violett – much stärker gestreut als längere Wellenlängen wie Rot oder Gelb. Die Streuintensität ist umgekehrt proportional zur vierten Potenz der Wellenlänge.\n\nObwohl die Sonne mehr Gelb als Blau aussendet, nimmt unser Auge Blau intensiver wahr als Violett, weshalb der Himmel blau erscheint. Direkt zur Sonne hin ist das Licht weniger gestreut, weshalb sie gelblich wirkt – besonders bei Sonnenauf- und -untergang, wenn das Licht eine längere Strecke durch die Atmosphäre zurücklegt und dabei fast alles außer Rot gestreut wird."
+},
+{
+"rid": "E076",
+"lang": "hu",
+"request": "Találj ki egy körülbelül 300 szavas mesét egy macskáról, aki éjszakai pékséget vezet.",
+"flagged": [
+"刚",
+"刚",
+"és刚刚"
+],
+"text": "# Cirmos, az éjszakai pékség séfje\n\nCirmos egy szőke, piros szemű macska volt, aki a Duna fölött, egy ledőlt kunyhóban vezetett pékséget. A kunyhó ajtaján egy kézzel festett tábla lobogott: *\"Holdfény Pékség – nyitva, amíg az égbolen csillag van.\"*\n\nCirmosnak különleges ajándéka volt: éjszaka, amikor a világ elaludt, a tésztája magától kelt. Nem kellett hozzá se élesztő, se meleg – elegendő volt, ha a holdfény betör a ködös ablakon, és a tészta szelíden megduzzadt, mint aki mélyen aludt, és刚刚 ébredt.\n\nMinden éjjel, éjfél tájt, amikor a legcsendesebb volt a város, Cirmos kinyitotta az ajtót. Az utcáról szagok jöttek be: friss kalács, fahéjas zsebmetsző, és valami, amit csak ő tudott – a távoli tenger sós illata, amit a tészta magába szívott, mintha nosztalgiázna.\n\nA vásárlók különlegesek voltak. Egy régi, kopott kabátos ember jött, aki sosem beszélt, csak integetett, és mindig két kiflit vett. Egy kislány, a piros kesztyűs, aki a pékség ablakán nézte Cirmost, miközben gyúrt, és mindig egy forró, csokis tekercset kapott ajándékba. Meg egy bagoly, aki éjjel repült be a kéményen, és csendben megevett egy tányér tejet, majd a tetejére egy tollat hagyott.\n\nCirmos nem kérte a pénzt. A fizetés ott jött, ahol a legkevésbé várta: a szagban, ami kitöltötte az utcát; az emberek arcán, akik reggel korán keltek, csak hogy megkóstolják a holdfényes kenyeret; és abban a melegben, ami a kemencéből áradt, és végigmelegítette a kunyhó falait.\n\nEgy éjszaka, amikor már hajnalodott, Cirmos kiment a küszöbre, és megnézte az eget. A csillagok sorban aludtak el. Ekkor döbbent rá: az éjszakai pékség nem az éjszakáról szólt. Arról szólt, hogy a sötétben is van meleg, és hogy a legszebb dolgok – a kenyér, a szeretet, a csend – akkor sem szűnnek meg, amikor a világ bezárja a szemét.\n\nCirmos elmosolyodott, bement, és becsukta az ajtót.\n\nMásnap éjjel újra nyitott."
+},
+{
+"rid": "E080",
+"lang": "ja",
+"request": "よく眠るためのコツを200字くらいで教えてください。",
+"flagged": [
+"digestion"
+],
+"text": "よく眠るためのコツは、以下の通りです。\n\n**就寝リズムを整える**\n毎朝同じ時間に起き、規則正しい生活を心がけましょう。寝る90分前に入浴すると、体温低下が眠りを促します。\n\n**環境を整える**\n寝室は涼しく暗く、静かに保ちましょう。スマホのブルーライトは睡眠を妨げるため、就寝30分前には使用を控えるのがおすすめです。\n\n**食事とカフェインに注意**\n夕方以降のカフェインや就寝直前の飲食を避け、 digestion を負担かけないしましょう。\n\n大切なのは「毎日同じ習慣を続けること」です。まずは一つずつ取り入れてみてください。"
+},
+{
+"rid": "E084",
+"lang": "ar",
+"request": "اكتب رسالة شكر قصيرة إلى زميلة في العمل.",
+"flagged": [
+"beautify"
+],
+"text": "**رسالة شكر:**\n\nزميلتي العزيزة [الاسم]،\n\nأودّ أن أعبّر لك عن خالص شكري وامتناني على ما قدّمتيه لي من دعم ومساعدة خلال [المشروع/الفترة]. كان لتعاونك وأخلاقك العالية أثر كبير في إنجاز العمل على أكمل وجه، وقد كان لوجودك في الفريق أثر طيب لا يُقدَّر بثمن.\n\nشكرًا لك على وقتك وجهدك وروحك الجميلة.\n\nمع خالص التقدير،\n[اسمك]\n\n---\n\n**نسخة أقصر وأكثر ودّية:**\n\n[الاسم] العزيزة،\n\nشكرًا من القلب على كل ما قدمتيه لي، وعلى صبرك وتعاونك وابتسامتك التي تُ beautify يوم العمل. أتمنى لك كل التوفيق، ويسعدني العمل معك دائمًا.\n\n[اسمك]\n\n*(ملاحظة: استبدلي الأقواس بالمعلومات المناسبة، وإن أردتِ نسخة أكثر رسمية أو أكثر ودّية أخبريني.)*"
+},
+{
+"rid": "E088",
+"lang": "hi",
+"request": "सरल शब्दों में विस्तार से समझाइए कि आंतरिक दहन इंजन कैसे काम करता है। लगभग 350 शब्द।",
+"flagged": [
+"सिringe",
+"भरकरband",
+"gases",
+"mixture",
+"mixture",
+"tube",
+"mixture",
+"gases",
+"gases",
+"gases"
+],
+"text": "# आंतरिक दहन इंजन कैसे काम करता है?\n\nआंतरिक दहन इंजन (Internal Combustion Engine) एक ऐसी मशीन है जो ईंधन को इंजन के *अंदर* जलाकर यांत्रिक ऊर्जा (घुमाव/गति) बनाती है। इसका मूल सिद्धांत बहुत सरल है — ईंधन को जलाकर gases फैलाना और उस फैलाव से किसी चीज़ को धक्का देना।\n\n**मुख्य पुर्ज़े:** सबसे ज़रूरी पुर्ज़े हैं — **पिस्टन** (एक बेलनाकार धातु का टुकड़ा जो सिलेंडर के अंदर ऊपर-नीचे चलता है), **क्रैंकशाफ़्ट** (एक घूमने वाली छड़ जो पिस्टन की ऊपर-नीचे गति को घुमाव में बदलती है), **वाल्व** (इनलेट वाल्व जो हवा-ईंधन mixture अंदर आने देता है, और एग्ज़ॉल्ट वाल्व जो जली हुई gases बाहर निकालता है), और **स्पार्क प्लग** (पेट्रोल इंजन में जो spark देकर mixture को जलाता है)।\n\n**चार स्ट्रोक की प्रक्रिया (4-Stroke Engine):**\n\n**1. इनटेक (Import):** पिस्टन नीचे जाता है, और इनलेट वाल्व खुलकर सिलेंडर के अंदर पेट्रोल और हवा का mixture खींचता है — जैसे सिringe से पानी खींचना।\n\n**2. कंप्रेशन (संपीड़न):** पिस्टन ऊपर चढ़ता है और दोनों वाल्व बंद हो जाते हैं। यह mixture दब जाता है, जैसे आप किसी tube में हवा भरकरband कर दें — दबने से वह गर्म हो जाती है और जलने के लिए तैयार होती है।\n\n**3. पावर (शक्ति):** यही असली \"धमाका\" है। जब mixture दब चुका होता है, स्पार्क प्लग चिंगारी देता है (या डीज़ल में पिस्टन के दबाव से ही ईंधन अपने आप जल जाता है)। जलने से gases तेज़ी से फैलती हैं और पिस्टन को ज़ोर से नीचे धकेलती हैं — यही वह धक्का है जो क्रैंकशाफ़्ट को घुमाता है और गाड़ी चलती है।\n\n**4. एग्ज़ॉस्ट (निष्कासन):** पिस्टन फिर ऊपर जाता है, एग्ज़ॉल्ट वाल्व खुलता है और जली हुई gases बाहर निकल जाती हैं। फिर यह चक्र दोबारा शुरू होता है — सेकंड में सैकड़ों बार।\n\n**सरल उपमा:** इसे एक साइकिल पेडल की तरह सोचिए। पिस्टन ऊपर-नीचे \"पेडल\" की तरह जाता है, और क्रैंकशाफ़्ट \"पेडल की कुर्की (crank)\" की तरह घूमता है। हर बार जब आप जलाकर gases फैलाते हैं, वह पिस्टन को एक धक्का देती है — और यही छोटे-छोटे धक्के मिलकर लगातार घुमाव और गति बनाते हैं।\n\nयही कारण है कि आंतरिक दहन इंजन को \"दहन\" *आंतरिक* कहते हैं — ईंधन इंजन के अंदर ही जलता है, बाहर नहीं (जैसे भाप इंजन में बाहर उबालकर भाप भेजी जाती थी)।"
+},
+{
+"rid": "E092",
+"lang": "th",
+"request": "ขอเคล็ดลับการนอนหลับให้ดีขึ้น ประมาณ 120 คำ",
+"flagged": [
+"mũi"
+],
+"text": "**เคล็ดลับการนอนหลับให้ดีขึ้น**\n\n1. **เข้านอน–ตื่นเวลาเดิมทุกวัน** แม้วันหยุด เพื่อฬิกาชีวิตที่สม่ำเสมอ\n2. **งดกาแฟ ชา และนิโคติน** อย่างน้อย 6 ชั่วโมงก่อนนอน\n3. **หลีกเลี่ยงแอลกอฮอล์** แม้ทำง่วงง่าย แต่ทำให้หลับไม่ลึกและตื่นกลางดึก\n4. **วางมือถือก่อนนอน 1 ชั่วโมง** แสงสีฟ้าไปยับยั้งเมลาโทนิน\n5. **จัดห้องนอนให้มืด เย็น และเงียบ** ใช้เตียงเพื่อการนอนเท่านั้น\n6. **ถ้านอนไม่หลับเกิน 20 นาที** ให้ลุกไปทำกิจกรรมน่าเบื่อในที่แสงสลัว แล้วค่อยกลับเมื่อง่วง\n7. **ออกกำลังกายสม่ำเสมอ** แต่ไม่หนักภายใน 3 ชั่วโมงก่อนนอน\n8. **งดอาหารหนัก ๆ ก่อนนอน** และจิบน้ำพอดี ๆ เพื่อไม่ให้ลุกเข้าห้องน้ำบ่อย\n\nหากมีปัญหานอนไม่หลับต่อเนื่องเกิน 1 เดือน ควรพบแพทย์เพื่อตรวจหาสาเหตุ เช่น นิ่วใน mũiอุดกั้น หรือภาวะซึมเศร้า"
+},
+{
+"rid": "E096",
+"lang": "ru",
+"request": "Придумай сказку примерно на 300 слов про кота, который держит ночную пекарню.",
+"flagged": [
+"一",
+"小"
+],
+"text": "**Ночная пекарня кота Пряника**\n\nЗа сломанной водонапорной башней, в доме, который все обходили стороной, жил кот по имени Пряник. Днём он спал на подоконнике и старательно делал вид, что он самый обычный кот. А ровно в двенадцать часов ночи протирал усы от муки, зажигал три свечи и открывал пекарню.\n\nХлеб он пёк не для продажи. Просто ночью тесто поднималось быстрее и, как казалось Прянику, слышало лучше. Днём оно было скучным и беззвучным, а ночью шептало, потягивалось и пахнуло так, что просыпались даже спящие за три квартала.\n\nОднажды в дверь постучали. На пороге стояла девочка в растянутой пижаме — Соня. Она не могла спать третью ночь подряд: во сне ей всё снилось, как пустые комнаты.\n\n— У тебя мука на усах, — сказала Соня.\n\n— У тебя мука в глазах, — ответил Пряник и отступил в сторону.\n\nОни пекли вместе. Соня месила тесто, Пряник подбрасывал в печь кедровые щепки и рассказывал, что хлеб — это единственное, что умеет расти из ничего: из щепотки соли, капли воды и一小 кусочка надежды.\n\nПервая буханка вышла чуть кривой. Вторая — румяной, как закат. Третья так и пошла петь: тихонько, низко, будто кто-то далеко перекладывал книги.\n\nСоня съела кусочек прямо из печи, обожгшись язык, и впервые за три ночи уснула — прямо на мешке с мукой, среди тёплых опилок. И ей снились не пустые комнаты, а длинный стол, много людей и запах, от которого хотелось возвращаться.\n\nУтром Пряник снова стал «обычным котом». А на подоконнике водонапорной башни появилась табличка, которую замечали только те, кто не спал:\n\n«Пекарня открыта с двенадцати до рассвета. Хлеб — бесплатно. Сон — по желанию».\n\nГоворят, она работает до сих пор. Если однажды ночью пойдёт странный тёплый запах кедра и вы не сможете объяснить, откуда он — не спорьте. Просто идите за ним. Возможно, кто-то очень ждёт, что вы месите тесто вместе с ним."
+},
+{
+"rid": "E100",
+"lang": "de",
+"request": "Gib mir Tipps für besseren Schlaf, etwa 120 Wörter.",
+"flagged": [
+"breathing"
+],
+"text": "# Tipps für besseren Schlaf\n\nAchte auf eine regelmäßige Schlafroutine: Gehe jeden Tag zur gleichen Zeit ins Bett und stehe zur gleichen Zeit auf. Das hilft, deinen inneren Bio-Rhythmus zu stabilisieren.\n\nVermeide Kaffee, Nikotin und Alkohol mindestens vier Stunden vor dem Schlafengehen. Auch schwere Mahlzeiten am Abend können den Schlaf stören.\n\nSchaffe eine angenehme Schlafumgebung: Das Zimmer sollte kühl, dunkel und ruhig sein. Bildschirmgeräte mindestens 30 Minuten vor dem Schlafengehen meiden – das blaue Licht hemmt die Melatoninproduktion.\n\nRegelmäßige Bewegung am Tag fördert nachweislich den Einschlafprozess, allerdings nicht zu spät am Abend. Entspannungstechniken wie Meditation, deep breathing oder ein warmes Bad können dir zusätzlich beim Runterkommen helfen.\n\nWenn du nach 20 Minuten nicht einschlafst, steht lieber kurz auf und lies etwas Beruhigendes."
+},
+{
+"rid": "E104",
+"lang": "hu",
+"request": "Találj ki egy körülbelül 300 szavas mesét egy macskáról, aki éjszakai pékséget vezet.",
+"flagged": [
+"however"
+],
+"text": "**Cirmos, az éjszakai pékség mestere**\n\nAz Ólom utcában, ahol a lámpák sosem működnek rendesen, van egy ajtó, amely éjfélkor magától kinyílik. Az ajtó mögött Cirmos él: szürke macska, tejfehér mancsokkal. Nem a tej miatt fehérek, hanem a liszt miatt, amit negyven éve dagaszt.\n\nCirmos éjszakai pékséget vezet. Nappal húsz órát alszik, éjjel pedig süt: kalácsot, fánkot, diós rudakat, meg egy fajtát, amelyről más nem tud, sem az vásárlóiról.\n\nÜgyfelei rendszerint fájósak. Éjjeli ápolók, akik a harmadik folyosón járnak. Írók, akik tizennegyedszer írják ugyanazt a mondatot. Egy magányos temetőőr, aki mindig két rudat vesz. Az ajtó csörög, Cirmos felébred, kinyit mindkét szemét, és „Jössz?” – aztán már el is merül a tésztában.\n\nEgy éjszaka however bejöhetett egy kislány. Hat-nyolc éves, pizsamában, mezítláb.\n\n– Nem tudok aludni – mondta. – Rémes álmok jönnek. Mikor felébredtem, már nem félek tőlük, csak fázom.\n\nCirmos hosszasan megnézte. Aztán a legmélyebb polcról lehozott egy serpenyőt, és sütött egy apró kalácsot: meleg tej, méz, egy csipet só, és a tetején egy fahéjas csillag.\n\n– Ez nem sima kalács – mondta. – Ez elalvás. De nem adom ingyen.\n\n– Mivel fizetek?\n\n– Reggel mondd el anyukádnak, hogy jó álmot kaptál. Az álmok csak akkor valóban jók, ha valakinek elmondod őket.\n\nA kislány ette, és a harmadik falatnál már billegtette a fejét. Cirmos takaróval betakarta – takaró mindig van kéznél –, aztán kiengedte az utcára, ahol már pirkadt.\n\nMásnap regél az ajtó előtt egy szál szegfű hevert.\n\nCirmos tett, mintha semmit sem látna, aztán – mert macska – egésznap nem engedte megmosni a mancsát.\n\nEstére viszont korán felébredt, kivitte a lisztestet, meggyújtotta a lámpát, és kinyitotta az ajtót.\n\nLehet, hogy éjszaka mindenki éhes."
+},
+{
+"rid": "E108",
+"lang": "ko",
+"request": "가정에 변동 요금제가 적용되는 지능형 전력 계량기 설치를 의무화해야 할까요? 찬성과 반대 논거를 제시하고 결론을 내리는 균형 잡힌 글을 800자 정도로 써 주세요.",
+"flagged": [
+"overall이"
+],
+"text": "## 변동 요금제·지능형 계량기 의무화, 찬반을 따져보다\n\n가정에 변동(시간대 연동) 요금제와 지능형 전력계량기를 일괄 적용해야 할지에 대해, 전력 시스템의 효율과 가구의 생활 부담 사이에서 판단이 필요하다.\n\n**찬성 논거** 첫째, 소비자가 가격 신호를 보고 사용 시기를 옮기면 피크 수요가 완만해지고, 피크 대비 설비를 증설하는 막대한 사회비용이 줄어 장기적으로 요금 overall이 낮아질 수 있다. 둘째, 태양광·풍력 같은 변동성 재생에너지 비중이 커질수록 공급이 아니라 '수요 측 조정'이 계통 안정의 핵심 수단이 된다. 셋째, 스마트 계량은 원격 검침·고장 감시·정전 복구를 빠르게 해 검침 인력 부담과 계량 오류를 줄인다.\n\n**반대 논거** 그러나 편익은 균등하게 배분되지 않는다. 노후 주택이나 영유아·고령자가 있는 가구는 냉난방 사용을 줄이기 어려워, 가격 신호가 실제 선택으로 이어지지 않는다. 피크 시간대 요금 급등 시 고액 청구가 발생할 수 있고, 실시간 요금을 해석하고 대응할 기기·역량이 부족하면 디지털 격차가 곧 요금 격차로 굳어진다. 게다가 분단위 사용 데이터는 재실 시간과 생활 패턴을 추론할 수 있어 사생활 위험을 낳는다.\n\n**결론** 따라서 전면 의무화보다는 '선택은 자유, 조건은 보장' 방식이 적절하다. 변동 요금제를 택한 가구에는 실시간 사용량 표시와 요금 상한 경고 기능을 함께 제공하고, 기초 사용량에 대한 보호 요금으로 취약계층의 폭등을 막아야 한다. 데이터는 최소한으로 수집하고 익명화해 활용하며, 계량기 교체는 기존 노후 계량기 교체를 계기로 단계적으로 추진하는 것이 합리적이다. 그 뒤 절감 효과와 체감 불만족도를 평가해 보편화 여부를 결정한다면, 효율과 공정성을 함께 지킬 수 있을 것이다."
+},
+{
+"rid": "E112",
+"lang": "ar",
+"request": "اكتب مقالاً متوازناً من حوالي 400 كلمة: هل يجب إلزام الأسر بتركيب عدادات كهرباء ذكية بتعرفة متغيرة؟ اذكر الحجج المؤيدة والمعارضة ثم اختم بخلاصة.",
+"flagged": [
+"نقاشpolicyي"
+],
+"text": "# إلزام الأسر بالعدادات الذكية والتعرفة المتغيرة: بين كفاءة الشبكة وحقّ الاختيار\n\n## مقدّمة\n\nمع تسارع التحول نحو شبكات كهرباء أكثر رقمنة، برز نقاشpolicyي في كثير من الدول: هل ينبغي أن تُلزم الأسر بتركيب عدادات ذكية تعمل بتعرفة متغيّرة بحسب وقت الاستهلاك، أم أن الأمر يجب أن يبقى خياراً طوعياً؟ المسألة تبدو تقنية في ظاهرها، لكنها تمسّ توزيع التكلفة، والخصوصية، وعدالة الوصول إلى الطاقة.\n\n## الحجج المؤيدة\n\nيرى المؤيدون أن العدّاد الذكي والتعرفة القائمة على الوقت أدواتُ كفاءة أساسية. فأثناء ساعات الذروة يكون تشغيل الشبكة مكلفاً وملوّثاً، وغالباً ما يستدعي تشغيل محطات احتياطية باهظة. حين يدفع المستهلك سعراً أعلى في تلك اللحظات، يتجنّب بعضه تشغيل الأجهزة الكبيرة، فينخفض الطلب في الذروة، وتُؤجَّل الحاجة إلى استثمارات شبكية مكلفة، وينعكس ذلك على الفاتورة الجماعية.\n\nثم إنّ دمج الطاقة المتجددة وشحّنها الكهربائية والمضخّات الحرارية يستلزم شبكةً مرنة؛ والعداد الذكي يتيح نقل الإشارات السعرية إلى المستهلك بدل أن تبقى محصورة في الشركة المشغّلة. كما يُحتجّ بحجّة عدالة: الأسر التي تبقى على عدادات تقليدية لا تُسهم في تخفيف الذروة، فتتحمل بقيةُ الأسر كلفة النظام الذي تبنيه جميعُها. وأخيراً، تتيح البيانات اللحظية للمستهلك مراقبة استهلاكه واتخاذ قرارات مستنيرة.\n\n## الحجج المعارضة\n\nفي المقابل، يُثير الإلزام تساؤلات مشروعة. فأولها الخصوصية: سجلّ استهلاك دقيق قد يكشف أنماط الحياة والسكون، ويصبح هدفاً للتجارة أو الاختراق، لا سيما مع هشاشة الأمن السيبراني. وثانيها الكلفة والقدرة الشرائية: فالأسر ذات الدخل المحدود، وسكّان الشقق المؤجَّرة، وكبار السن، هم الأقل قدرةً على نقل أوقات استهلاكهم، وقد يدفعون أكثر دون أن يستفيدوا.\n\nيُضاف إلى ذلك أنّ مرونة الطلب في المنازل قد تكون محدودة فعلياً، فتتحول التعرفة المتغيّرة إلى أداة لرفع الإيرادات لا لخفض الانبعاثات. كما أن فرض الجهاز على ملايين المنازل يخلق أعباءً تشغيلية وضغطاً على الموردين، ويقلّل الحافز لدى الشركات إلى الابتكار في خدمات ترشيد الاستهلاك.\n\n## خلاصة\n\nالمسألة ليست \"نعم\" أو \"لا\" مطلقة، بل تتعلق بكيفية التطبيق وشروطه. فالمنفعة الجماعية لتخفيف الذروة حقيقية، لكن تحقيقها مشروط بحماية المستهلك. ويمكن الجمع بين الهدفين عبر: تركيب مجاني أو مدعوم، وتشريعات صريحة لحماية البيانات وتحديد مدة حفظها، وتعرفة متغيّرة بسقوف سعرية وضمانات ضد ارتفاع الفاتورة، ودعم مقطوع للأسر الهشّة، وبدائل طوعية لا تُعرَّض فيها الخدمة الأساسية للخطر، مع رقابة مستقلة على المنطق التعرفة. وبذلك يتحوّل الإلزام من فرضٍ تقني إلى سياسة طاقوية عادلة تكسب قبولاً عاماً."
+},
+{
+"rid": "E116",
+"lang": "ar",
+"request": "اشرح بالتفصيل وبكلمات بسيطة كيف يعمل محرك الاحتراق الداخلي في حوالي 350 كلمة.",
+"flagged": [
+"飞"
+],
+"text": "# كيف يعمل محرك الاحتراق الداخلي\n\n## الفكرة الأساسية\nمحرك الاحتراق الداخلي آلة تحوّل الطاقة الكيميائية المخزّنة في الوقود إلى حركة ميكانيكية. وسُمّي \"داخلياً\" لأن عملية الاشتعال تحدث **داخل** المحرك نفسه، بخلاف المحركات البخارية التي تُغلي الماء خارج المحرك لدفعه.\n\n## الأجزاء الرئيسية\n- **الأسطوانة:** أنبوب معدني دقيق الصنع تتحرك داخله الأجزاء الأخرى.\n- **المكبس:** قطعة معدنية تشبه الأسطوانة، تتحرك صعوداً ونزولاً داخلها بإحكام.\n- **الصمامان:** صمام للسحب يدخل الخليط، وصمام للطرد يُخرج الغازات المحترقة.\n- **بوجي الاشتعال (شمعة الشرارة):** تُطلق شرارة كهربائية في محركات البنزين.\n- **ذراع التوصيل وعمود المرفق (الكرنك):** يحوّلان الحركة المستقيمة إلى حركة دورانية.\n\n## الدورة الرباعية (أربع ضربات)\n1. **السحب:** ينزل المكبس، وينفتح صمام السحب، فيدخل إلى الأسطوانة خليط من الهواء والبنزين.\n2. **الضغط:** يُغلق الصمامان، ويرتفع المكبس فيضغط الخليط، فتزداد حرارته ودرجة جاهزيته للاشتعال.\n3. **القدرة (الانفجار):** تُطلق الشمعة شرارة، فتنفجر الغازات المظطربة وتدفع المكبس نحو الأسفل بقوة هائلة. هذه هي الضربة الوحيدة التي تُنتج شغلاً حقيقياً؛ والباقي استهلاك لطاقة الحركة.\n4. **الطرد:** يرتفع المكس مرة أخرى فيدفع الغازات المحترقة خارجاً عبر صمام العادم، لتبدأ الدورة من جديد.\n\nتتكرر هذه الدورة آلاف المرات في الدقيقة الواحدة (غالباً بين 700 و6000 دورة)، وكل أسطوانة تبدأ دورتها في توقيت مختلف عن الأخرى، حتى تكون الدفعات متتابعة وناعمة بدل أن تكون متقطعة عنيفة.\n\n## من الحركة المستقيمة إلى الدوران\nذراع التوصيل يربط المكبس بعمود المرفق؛ فكلما دفع المكبس إلى الأسفل، دار العمود كعجلة الدراجة. هذا الدوران ينتقل عبر ناقل الحركة إلى العجلات. ولأن ثلاث ضربات من الأربع لا تُنتج شغلاً، يُستخدم **عجلة الوزن (ال飞لاي ويل)** المخزّنة للحركة لتجاوزها بسلاسة.\n\n## فرق بسيط: البنزين والديزل\nفي محرك البنزين يُحقن الوقود مع الهواء ثم تُشعله الشمعة. أما الديزل فيُضغط الهواء وحده حتى تشتد حرارته، ثم يُرَشّ الديزل فيشتعل ذاتياً دون شرارة.\n\n## عناصر مساندة\nيحتاج المحرك إلى **زيت** لتزييت الأجزاء وتقليل الاحتكاك، و**نظام تبريد** لسحب الحرارة الزائدة، و**هواء نقي ووقود مقيس بدقة** لضمان احتراق كامل."
+},
+{
+"rid": "E120",
+"lang": "ru",
+"request": "Дай советы, как лучше спать, примерно 120 слов.",
+"flagged": [
+"noise"
+],
+"text": "# Советы для здорового сна\n\n**Режим.** Ложитесь и вставайте в одно и то же время, даже в выходные. Это настраивает внутренние часы.\n\n**Темнота и тишина.** Используйте шторы блэкаут, беруши или бел noise-приложение. Мозгу нужна полная темнота для выработки мелатонина.\n\n**Температура.** Оптимально 18–20 °C. Прохладная комната помогает телу быстрее погрузиться в сон.\n\n**Гаджеты.** Уберите телефон за час до сна. Синий экран подавляет мелатонин и обманывает мозг, заставляя думать, что сейчас день.\n\n**Кофеин.** Последний приём — не позже 14:00. Период полувыведения кофеина — около шести часов.\n\n**Ложитесь голодным, но не пустым.** Лёгкий перекус за 1–2 часа до сна допустим, а тяжёлый ужин — нет.\n\n**Физическая активность** днём улучшает качество сна, но интенсивные тренировки лучше заканчивать за три часа до отбоя.\n\nРегулярность важнее длительности: стабильный график даёт телу предсказуемость и глубокое восстановление."
+},
+{
+"rid": "E124",
+"lang": "ja",
+"request": "家庭に変動料金制の次世代電力計の設置を義務づけるべきでしょうか。賛成と反対の論点を挙げ、結論をまとめたバランスのよい文章を800字くらいで書いてください。",
+"flagged": [
+"transitional"
+],
+"text": "# 家庭に変動料金制の次世代電力計設置は義務化すべきか\n\n## 賛成の論点\n\nスマートメーターなどの次世代電力計を導入し、変動料金制を推進することは、電力系統の安定化と脱炭素社会の実現に重要な役割を果たす。再生可能エネルギーの比率が高まるほど、電力の供給と需要の時間的なズレが問題となる。変動料金制は、電力需要がピークから外れる時間帯に料金を下げることで、消費者に負荷の分散を促し、火力発電所の予備起動を減らす効果がある。また、家庭用蓄電池やEVの充電を安価な時間帯にずらすことで、再エネ電力の有効活用が進む。さらに、リアルタイムの消費電力を可視化することで、家庭全体の省エネ意識が高まるという副次的効果も期待できる。\n\n## 反対の論点\n\n一方で、義務化には課題がある。第一に、料金の読みやすさや予測の難しさがある。固定料金に慣れた一般家庭では、変動料金の計算が複雑で、電気代が予期せず高くなる不安があり、受容度が低い。第二に、高齢者や低所得層など、電力機器の操作に不慣れな層にとって、変動料金制は不利益となり得る。省エネに工夫できる経済的余裕のある世帯と、そうでない世帯との間で、恩恵が不均衡に分布する恐れがある。第三に、設置自体のコスト問題もある。メーター交換やシステム更新には莫大な費用がかかり、それが電気料金の値上げに転嫁されるなら、消費者負担は逆に増える可能性がある。\n\n## 結論\n\n変動料金制は電力系統の将来構図において不可欠ではあるが、義務化は時期と段階を慎重に考えるべきだ。まずは任意導入を促し、料金シミュレーションツールの充実や、電気料金とのセット割引など、インセンティブで受容性を高めるのが現実的だろう。義務化が進むなら、低所得世帯への transitional な補てん策や、料金の上限保証など、公平性を担保する仕組みをセットで検討すべきである。技術の進歩と社会の受容が歩調を合わせて初めて、変動料金制は真に有効な政策ツールとなる。"
+},
+{
+"rid": "E128",
+"lang": "th",
+"request": "ทำไมท้องฟ้าถึงเป็นสีฟ้า อธิบายประมาณ 120 คำ",
+"flagged": [
+"部",
+"分",
+"รย์leigh\"**",
+"leigh"
+],
+"text": "# ทำไมท้องฟ้าถึงเป็นสีฟ้า?\n\nท้องฟ้าเป็นสีฟ้าเพราะปรากฏการณ์ที่เรียกว่า **\"การกระเจิงของเรย์leigh\"** (Rayleigh Scattering) เมื่อแสงอาทิตย์ส่องมากระทบบรรยากาศ โลกแสงที่เดินทางผ่านโมเลกุลของก๊าซ เช่น ไนโตรเจนและออกซิเจน จะเกิดการกระเจิงไปทุกทิศทาง แสงสีม่วงและสีฟ้ามีคลื่นสั้นที่สุด จึงถูกกระเจิงมากกว่าแสงสีอื่น ๆ อย่างมาก แม้แสงอาทิตย์จะมีแสงสีม่วงอยู่ด้วย แต่ตาของมนุษย์ไวต่อสีฟ้ามากกว่า และชั้นโอโซนดูดกลืนแสงสีม่วง部分หนึ่ง จึงทำให้เราเห็นท้องฟ้าเป็นสีฟ้าในเวลากลางวัน ส่วนตอนพระอาทิตย์ตก แสงต้องเดินทางผ่านบรรยากาศยาวขึ้น แสงสีฟ้าถูกกระเจิงหมดไปแล้ว เหลือแต่แสงสีแดงและส้ม จึงเห็นพระอาทิตย์ตกเป็นสีแดงสวย ๆ นั่นเอง"
+},
+{
+"rid": "E132",
+"lang": "zh-Hant",
+"request": "請用淺顯的語言詳細說明內燃機是怎麼運作的，大約700字。",
+"flagged": [
+"内",
+"机",
+"内",
+"机",
+"这",
+"个",
+"词",
+"经",
+"说",
+"机",
+"内",
+"烧",
+"与",
+"对",
+"机",
+"锅",
+"炉",
+"烧",
+"烧",
+"动",
+"机",
+"内",
+"机",
+"烧",
+"产",
+"热",
+"气",
+"当",
+"动",
+"间",
+"转",
+"换",
+"骤",
+"体",
+"积",
+"车",
+"车",
+"机",
+"发",
+"电",
+"机",
+"个",
+"关",
+"键",
+"气",
+"圆",
+"动",
+"针",
+"气",
+"运",
+"动",
+"连",
+"与",
+"轴",
+"连",
+"连",
+"轴",
+"运",
+"动",
+"转",
+"转",
+"运",
+"动",
+"进",
+"气",
+"门",
+"与",
+"气",
+"门",
+"气",
+"顶",
+"两",
+"个",
+"阀",
+"门",
+"个",
+"负",
+"责",
+"进",
+"气",
+"个",
+"负",
+"责",
+"废",
+"气",
+"机",
+"当",
+"间",
+"电",
+"点",
+"气",
+"冲",
+"环",
+"见",
+"发",
+"动",
+"机",
+"个",
+"环",
+"复",
+"两",
+"个",
+"轴",
+"转",
+"进",
+"气",
+"气",
+"门",
+"关",
+"闭",
+"进",
+"气",
+"门",
+"开",
+"动",
+"气",
+"内",
+"压",
+"气",
+"机",
+"气",
+"与",
+"机",
+"进",
+"来",
+"针",
+"药",
+"进",
+"压",
+"缩",
+"两",
+"个",
+"气",
+"门",
+"关",
+"闭",
+"运",
+"动",
+"气",
+"压",
+"紧",
+"来",
+"体",
+"积",
+"压",
+"缩",
+"会",
+"让",
+"气",
+"体",
+"温",
+"为",
+"烧",
+"备",
+"压",
+"缩",
+"这",
+"冲",
+"点",
+"机",
+"喷",
+"温",
+"气",
+"烧",
+"机",
+"气",
+"极",
+"时",
+"间",
+"内",
+"胀",
+"样",
+"这",
+"经",
+"连",
+"传",
+"给",
+"轴",
+"变",
+"转",
+"动",
+"气",
+"气",
+"门",
+"开",
+"烧",
+"废",
+"气",
+"气",
+"备",
+"轮",
+"环",
+"个",
+"冲",
+"个",
+"点",
+"个",
+"冲",
+"个",
+"产",
+"动",
+"个",
+"动",
+"气",
+"压",
+"缩",
+"气",
+"气",
+"发",
+"动",
+"机",
+"续",
+"运",
+"转",
+"飞",
+"轮",
+"飞",
+"轮",
+"个",
+"圆",
+"铁",
+"盘",
+"装",
+"轴",
+"转",
+"来",
+"惯",
+"储",
+"带",
+"动",
+"个",
+"冲",
+"这",
+"为",
+"发",
+"动",
+"机",
+"时",
+"还",
+"继",
+"续",
+"转",
+"时",
+"惯",
+"够",
+"机",
+"与",
+"机",
+"别",
+"两",
+"环",
+"关",
+"键",
+"区",
+"别",
+"点",
+"机",
+"点",
+"经",
+"气",
+"体",
+"机",
+"压",
+"缩",
+"冲",
+"结",
+"时",
+"喷",
+"压",
+"缩",
+"极",
+"温",
+"气",
+"让",
+"机",
+"压",
+"缩",
+"动",
+"较",
+"辅",
+"统",
+"发",
+"动",
+"机",
+"续",
+"还",
+"赖",
+"统",
+"却",
+"统",
+"却",
+"带",
+"热",
+"过",
+"热",
+"变",
+"润",
+"统",
+"机",
+"轴",
+"统",
+"现",
+"车",
+"电",
+"喷",
+"确",
+"气",
+"统",
+"触",
+"转",
+"气",
+"体",
+"这",
+"环",
+"节",
+"问",
+"题",
+"发",
+"动",
+"机",
+"会",
+"损",
+"补",
+"两",
+"冲",
+"还",
+"简",
+"单",
+"发",
+"动",
+"机",
+"链",
+"锯",
+"车",
+"两",
+"冲",
+"进",
+"气",
+"结",
+"构",
+"简",
+"单",
+"现",
+"渐",
+"结",
+"内",
+"机",
+"质",
+"复",
+"杂",
+"闭",
+"间",
+"点",
+"胀",
+"气",
+"体",
+"动",
+"线",
+"运",
+"动",
+"变",
+"转",
+"运",
+"动",
+"难",
+"点",
+"确",
+"洁",
+"这",
+"来",
+"forms: 392 of the other standard, 0 of the answer's own"
+],
+"text": "## 什么是内燃机？\n\n「内燃机」这个词已经说明了它的原理：**燃料在机器内部燃烧**。与之相对的是蒸汽机——燃料在锅炉外燃烧，把水烧成蒸汽再推动机器。内燃机直接把燃烧产生的热气当作「推动力」，省去了中间的转换步骤，所以体积小、效率高，汽车、摩托车、割草机、发电机都用它。\n\n## 几个关键零件\n\n- **气缸**：一根圆筒，活塞在其中上下滑动。\n- **活塞**：像针筒里的推杆，可以在气缸里上下运动。\n- **连杆与曲轴**：连杆把活塞连到曲轴上，把「上下运动」转成「旋转运动」。\n- **进气门与排气门**：气缸顶部的两个「阀门」，一个负责放进空气和燃料，一个负责排出废气。\n- **火花塞**（汽油机）：在恰当的瞬间打出电火花，点燃混合气。\n\n## 四冲程循环\n\n一台常见的发动机，完成一个工作循环需要活塞上下往复**四次**，也就是两个完整的曲轴转：\n\n**1. 进气**——排气门关闭，进气门打开，活塞向下移动，气缸内压力降低，把空气（汽油机）或空气与燃料的混合物（柴油机）吸进来。就像拉针筒的推杆把药水吸进去。\n\n**2. 压缩**——两个气门都关闭，活塞向上运动，把混合气压紧到原来体积的几分之一。压缩会让气体温度升高，也为燃烧做好准备。压缩比越高，效率通常越好。\n\n**3. 做功**——这是唯一真正「出力」的冲程。火花塞点火（汽油机），或者喷入的柴油遇高温空气自行燃烧（柴油机），混合气在极短时间内猛烈膨胀，像小爆炸一样把活塞狠狠推下去。这股力量经连杆传给曲轴，变成旋转的动力。\n\n**4. 排气**——排气门打开，活塞上行，把烧完的废气推出气缸，准备下一轮循环。\n\n## 四个冲程，只有一次做功\n\n注意一个重点：四个冲程里只有第三个真正产生动力，其余三个都在「消耗」动力（吸气、压缩、排气都需要力气）。那发动机怎么持续运转？答案是**飞轮**。飞轮是一个又重又圆的铁盘，装在曲轴末端，转起来后有很大的惯性，储存能量并带动活塞完成其他三个冲程。这也是为什么发动机怠速时还能继续转，但低速时容易熄火——惯性不够了。\n\n## 汽油机与柴油机的差别\n\n两者循环相似，关键区别在点火方式。汽油机用火花塞点燃已经混合好的气体；柴油机在压缩冲程结束时才把柴油喷入被压缩到极高温的空气中，让它自燃。柴油机压缩比更高，所以更省油、扭矩更大，但噪音和震动也较大。\n\n## 辅助系统\n\n发动机能持续工作，还依赖几套系统：**冷却系统**（水箱、冷却液）带走多余热量，防止零件过热变形；**润滑系统**（机油泵）在活塞、曲轴等高速摩擦部位形成油膜；**供油系统**（现代车是电控喷油嘴）精确控制燃料量；**排气系统**（含触媒转化器）降低有害气体。这些任一环节出问题，发动机都会性能下降甚至损坏。\n\n## 补充：两冲程\n\n还有一些简单发动机（如链锯、部分摩托车）用「两冲程」：活塞上下各一次就完成进气和做功，结构更简单、功率重量比高，但耗油多、污染大，现已逐渐被淘汰。\n\n## 小结\n\n内燃机的本质并不复杂：**在密闭空间里点燃燃料，用膨胀的气体推动活塞，再把直线运动变成旋转运动**。难点在于如何做到精确、耐用、高效且清洁——这正是百年来的工程重心。"
+},
+{
+"rid": "E136",
+"lang": "uk",
+"request": "Дай поради, як краще спати, приблизно 120 слів.",
+"flagged": [
+"rituaл"
+],
+"text": "**Як краще спати**\n\nЛожіться спати й прокидайтеся в один і той самий час, навіть у вихідні — це регулює внутрішній годинник. За годину до сну відкладіть телефон і комп'ютер: синє світло пригнічує мелатонін. Створіть rituaл — тепла ванна, читання, спокійна музика.\n\nУ спальні має бути темно, прохолодно (18–20 °C) і тихо. Не їжте важку їжу та не пийте каву пізно ввечері. Фізична активність вдень покращує сон, але інтенсивні тренування краще завершувати за 3–4 години до сну.\n\nЯкщо не можете заснути протягом 20 хвилин, встаньте і зробіть щось спокійне, поки не захочеться спати. Дотримання цих звичок поліпшить якість сну та самопочуття."
+},
+{
+"rid": "E140",
+"lang": "el",
+"request": "Δώσε μου συμβουλές για καλύτερο ύπνο, περίπου 120 λέξεις.",
+"flagged": [
+"フ",
+"ェ",
+"д",
+"а",
+"ж",
+"е"
+],
+"text": "# Συμβουλές για Καλύτερο Ύπνο\n\nΓια να βελτιώσεις την ποιότητα του ύπνου σου, ακολούθησε ορισμένα απλά αλλά ουσιαστικά βήματα. Πρώτον, διατήρησε σταθερό ωράριο ύπνου, даже τα Σαββατοκύριακα. Δεύτερον, απόφυγε καフェΐνη και βαριά γεύματα τουλάχιστον 3-4 ώρες πριν την κοίτασαι. Το υπνοδωμάτιο πρέπει να είναι δροσερό, σκοτεινό και ήσυχο. Αποφυγή οθονών τουλάχιστον 30 λεπτά πριν τον ύπνο, καθώς το μπλε φως εμποδίζει την παραγωγή μελατονίνης.\n\nΣημαντικό είναι επίσης να ασκείσαι τακτικά, αλλά όχι αμέσως πριν κοιμηθείς. Μια χαλαρωτική ρουτίνα, όπως διάβασμα ή ζεστό μπάνιο, βοηθά το σώμα να προετοιμαστεί για ανάπαυση. Τέλος, απόφυγε το νυχτερινό διαβασμα και τα ναργκιζτικά για τουλάχιστον 6-8 ώρες. Η σταθερότητα και η συνέπεια είναι το κλειδί για βαθύ και ποιοτικό ύπνο."
+},
+{
+"rid": "E144",
+"lang": "ko",
+"request": "밤에 빵집을 운영하는 고양이에 관한 동화를 600자 정도로 지어 주세요.",
+"flagged": [
+"每",
+"晚",
+"放",
+"入",
+"其",
+"他",
+"的",
+"chimney에서每晚",
+"knead하고",
+"chimney는"
+],
+"text": "# 밤의 빵집\n\n숲길 끝 작은 집 chimney에서每晚 연기처럼 향기가 올라갔다. 하양 고양이 모모는 해가 지면 앞치마를 두르고 부엌으로 들어갔다.\n\n\"탐, 밀가루.\"\n\n도둑고양이 탐이 창문으로 기어 들어왔다. 탐은 늘 Something을 훔치려 왔지만, 모모는 알고 있었다. 탐은 배고프기만 한 것이다.\n\n\"기다려.\"\n\n모모는 통밀 반죽을 knead하고, 버터와 꿀을 녹여 바르고, 오븐에放入했다. 한 시간 뒤, 숲 전체가 빵 냄새로 가득 찼다.\n\n탐이 눈 반짝이며 달려들었다.\n\n\"기다리라니까.\"\n\n모모는 선반에서 가장 큰 식빵을 꺼내 반으로 쪼갰다. 그 안에 탐이 가장 좋아하는 건과일을 채우고, 두 조각을 겹쳐 접시 위에 놓았다.\n\n\"이거……其他的 건 안 훔쳐?\"\n\n\"안 훔쳐도 돼.\"\n\n모모가 두 번째 접시를 밀어주었다. 세 번째를. 네 번째를. 탐은 입이 떨어지지 않았다.\n\n\"매일 밤 왜 빵을 구워?\"\n\n\"밤에 배고픈 것들이 오니까.\"\n\n그 말에 탐이 멈췄다. 발밑에 새끼고양이 둘이 웅크리고 있었다. 담장 뒤에서는 노견 할아버지가 가만히 냄새를 맡고 있었다.\n\n모모는 늘 그렇게 더 구웠다.\n\n탐은 그날 이후 도둑질 대신 설거지를 도왔다. 그리고 새벽에 빵집 문을 열면, 누구보다 먼저 반죽을 치대기 시작했다.\n\n숲길 끝 집 chimney는 오늘도 밤마다 연기처럼 향기를 내보낸다."
+},
+{
+"rid": "E148",
+"lang": "hu",
+"request": "Írj egy rövid köszönőlevelet egy kollégának.",
+"flagged": [
+"点",
+"的",
+"hogy点的"
+],
+"text": "Íme egy minta, amelyet szabadon testre tudsz szabni:\n\n---\n\n**Kedves Anna!**\n\nSzeretnék külön köszönetet mondani a collaborative munkáért az elmúlt hetekben. A segítséged, a türelmed és a szakmai tapasztalatod rendkívül fontos volt számomra – nélkülözhetetlennek bizonyult az [X projekt] határidőre való teljesítésében is.\n\nKülönösen értékesnek tartom, hogy mindig számíthattam rád, és hogy a nehézségekkel együtt a jó ötleteket is hozod. Örülök, hogy ilyen csapattag lehetek.\n\nRemélem, a jövőben is lesz alkalmunk együtt dolgozni – elegendő időt majd fordíthatok a régi témák megbeszélésére is.\n\nJó pihenést és kellemes hetet kívánok!\n\n**Üdvözlettel:**\n[Kérés Neved]\n\n---\n\nHa szeretnéd, megírhatom formálisabb (pl. vezetőnek, vagy hivatalos levelednek) vagy inkább barátságos, közvetlenebb hangvételű változatban is – csak szólj, hogy点的 mit köszönsz meg konkrétan!"
+},
+{
+"rid": "E152",
+"lang": "ar",
+"request": "اكتب مقالاً متوازناً من حوالي 400 كلمة: هل يجب إلزام الأسر بتركيب عدادات كهرباء ذكية بتعرفة متغيرة؟ اذكر الحجج المؤيدة والمعارضة ثم اختم بخلاصة.",
+"flagged": [
+"一",
+"度",
+"becomes"
+],
+"text": "# هل يجب إلزام الأسر بتركيب عدادات كهرباء ذكية بتعرفة متغيرة؟\n\nمع تسارع وتيرة التحول الرقمي في خدمات الطاقة، برز نقاش عام حول مدى مشروعية إلزام الأسر بتركيب عدادات ذكية تعمل بتعرفة متغيّرة ترتفع وانخفضت بحسب ساعة الاستهلاك. المسألة تبدو تقنية في ظاهرها، لكنها تمسّ حق المستهلك في الخدمة، وعدالة توزيع التكاليف، ودور الدولة في تنظيم سوق الطاقة.\n\n## الحجج المؤيدة\n\nيرى المؤيدون أن العداد الذكي يرفع دقة القياس ويقطع الاعتماد على الفواتير التقديرية، ويقلّص الفروق بين القراءات الفعلية والمحسوبة، وهو ما ينعكس إيجاباً على ثقة المستهلك بالنظام. كما أن التعرفة المتغيرة تُفعّل ما يُسمّى \"إدارة الطلب\": فحين becomes الغ一度 مرتفعاً في ساعات الذروة، يتحول جزء من الاستهلاك إلى أوقات أقل ضغطاً، ما يؤجّل الحاجة إلى استثمار باهظ في محطات تعمل نادراً ويخفّض كلفة الشبكة على الجميع.\n\nيضيف المؤيدون أن هذه الآلية تخدم أهدافاً بيئية بتقليل الاعتماد على الوقود الأحفوري في ساعات الذروة وتيسير اندماج الطاقة المتجددة. ثم إن الشفافية التي يمنحها العداد — من متابعة استهلاك لحظي وتنبيهات — تمكّن الأسرة من ترشيد استهلاكها، وتُحقّق مبدأ \"من يستهلك أكثر يدفع أكثر\"، وهو مبدأ عدالة واضح.\n\n## الحجج المعارضة\n\nفي المقابل، يرى المعترضون أن كلفة الأجهزة والتركيب والصيانة تُحمّل غالباً على المستهلكين، في حين أن معظم المنافع تذهب إلى مشغّل الشبكة، وهو اختلال في توزيع التكاليف والمنافع. كما أن التعرفة المتغيرة قد تكون تراجعية الأثر: فالأسر منخفضة الدخل، وكبار السن، ومن يعتمد على أجهزة طبية في المنزل، وأصحاب المساكن سيئة العزل، وشغّالين في ورديات ليلية، لا يملكون ترف تأجيل استهلاكهم إلى ساعات الرخيصة.\n\nيُضاف إلى ذلك اعتبارات متعلقة بالخصوصية، إذ تكشف بيانات الاستهلاك أنماط حياة القاطنين وأوقات غيابهم وأجهزة لديهم، وهو ما يستوجب تشريعات صارمة وحماية من الاختراق أو سوء الاستخدام التجاري. كما يحذّر معترضون من أن الإلزام دون توفير بدائل — كخيار التعرفة الثابتة، ودعم كفاءة الأجهزة، وضمان أمن الإمداد عند الأعطال — يحوّل خدمة عامة إلى أداة ضغط.\n\n## الخلاصة\n\nلا أرى أن الجواب هو \"نعم\" مطلق أو \"لا\" مطلقة؛ فالعداد الذكي في ذاته أداة محايدة، وقيمته تتحدد بالحزمة التي تُحيط به. يمكن تبرير الإلزام تدريجياً إذا اقترن بتوفير الأجهزة مجاناً أو مدعوماً للفئات الهشة، وإتاحة إعفاء صحي موثّق، وتشريع واضح لحماية البيانات، وتطبيق تعرفة متغيرة معتدلة الفوارق، مع برامج موازية لكفاءة الطاقة وتحسين العزل. أما الإلزام في سوق غير ناضج تنظيمياً أو دون هذه الضمانات، فهو عبء على الأسر قبل أن يكون منفعة لها."
+},
+{
+"rid": "E156",
+"lang": "hu",
+"request": "Magyarázd el részletesen és egyszerű szavakkal, hogyan működik a belső égésű motor. Körülbelül 350 szó.",
+"flagged": [
+"到",
+"gázok到"
+],
+"text": "## Mi az a belső égésű motor?\n\nA belső égésű motor olyan motor, amelyben az üzemanyag **a motor belsejében, egy zárt térben** – a hengerekben – ég el. Ezzel szemben a külső égésű motoroknál (mint a gőzgép) a tűz a géptől külön van. Az elv egyszerű: az égés során keletkező forró, táguló gázok到 tolják ki egy dugattyút, a dugattyú pedig mechanikai mozgást hoz létre.\n\n## A fő alkatrészek\n\n- **Henger:** a benzinek a dugattyúnak otthont adó cső.\n- **Dugattyú:** a hengerben fel‑le mozgó fémtest, benne a dugattyúgyűrűkkel, amelyek lezárják a rést.\n- **Markastengely (forgattyúkar):** a dugattyúhoz rúd köti, és a fel‑le mozgást forgó mozgássá alakítja.\n- **Szelepek:** a belépő és a kifúvó szelep szabályozzák a friss keverék beáramlását és a füstgázok távozását.\n- **Gyújtógyertya:** szikrával lángra lobbantja a keveréket.\n\n## A négy ütem (négyütemű motor)\n\n1. **Szívó ütem:** a dugattyú lefelé halad, a belépő szelep kinyílik, és a benzin–levegő keverék befolyik a hengerbe.\n2. **Sűrítő ütem:** mindkét szelep becsukódik, a dugattyú felfelé nyomja össze a keveréket. A sűrítés miatt a keverék forróbb és robbanékonyabb lesz.\n3. **Munka ütem:** a gyújtógyertya szikrát ad, a keverék hirtelen megrobban. A táguló gázok lenyomják a dugattyút – ez az egyetlen ütem, amely hajtóerőt ad.\n4. **Kifúvó ütem:** a kifúvó szelep kinyílik, a dugattyú felfelé kilöki az elégett gázokat.\n\nEgy teljes munkakör négy dugattyú-út, vagyis a markastengely **két fordulatot** tesz meg. A lendkerék egyenletesen tartja a forgást, hogy a motor ne accakadjon.\n\n## Benzin vagy dízél?\n\nBenzines motornál előre keverik a benzin és a levegő, majd szikrával gyújtják meg. Dízelmotornál csak levegőt sűrítenek nagyon erősen; a forró levegőbe fecskendezett dízuel magától gyullad meg – ezt hívjuk kompressziós gyújtásnak. A nagyobb sűrítés miatt a dízelmotor hatásfoka általában jobb.\n\nLétezik kétütemű motor is, ahol egy dugattyú-fordulat alatt elvégződik a teljes ciklus: kevesebb alkatrészből áll, de kevésbé hatásos és jobban szennyez.\n\n## Az energia útja\n\nVégül: az üzemanyag **vegyi energiája** hővé, a hő pedig **mechanikai mozgássá** alakul. A hatásfok jellemzően 25–40%; a maradék energiát a hűtővíz és a kipufogó gázai viszik el, illetve a súrlódás termeli."
+},
+{
+"rid": "E160",
+"lang": "uk",
+"request": "Розкажи докладно і простими словами, як працює двигун внутрішнього згоряння. Приблизно 350 слів.",
+"flagged": [
+"підpає"
+],
+"text": "# Як працює двигун внутрішнього згоряння\n\nУявіть собі металеву циліндричну «трубку» — це циліндр. Усередині нього вільно рухається поршень, який з'єднаний зі шатуном, а той — з колінчастим валом. Саме ця проста механіка перетворює вибухи палива на обертання коліс автомобіля.\n\n**Чотири такти — чотири кроки до руху**\n\nБільшість сучасних двигунів працюють за так званним чотиритактним циклом. Кожен цикл складається з чотирьох рухів поршня вгору та вниз:\n\n**1. Всмоктування.** Поршень рухається вниз, і в циліндр засмокутується суміш палива з повітря. Клапан впуску відкривається, клапан випуску — щільно закритий.\n\n**2. Стискання.** Клапани закриваються, і поршень рухається вгору, стискаючи суміш. Стиснення нагріває її та робить готовою до потужного займання.\n\n**3. Робочий хід (згоряння).** Свічка запалювання підpає іскру — суміш вибухає. Гарячі гази різко штовхають поршень вниз. Це єдиний такт, який «дає» двигуну силу. Усі три попередні такти лише готують ґрунт для цього моменту.\n\n**4. Випуск.** Поршень знову йде вгору й виштовхує відпрацьовані гази через відкритий клапан випуску у вихлопну систему.\n\n**Чому це зручно**\n\nКолінчастий вал перетворює поступальні рухи поршня на обертання — саме тому він має форму, нагадуючу коліно. Щоб двигун працював рівно, циліндрів зазвичай кілька (чотири, шість, вісім), і кожен «стреляє» у свій момент черги.\n\nЦікаво, що існує ще двотактний цикл, де всі чотири дії поєднані в два рухи поршня. Він простіший, але менш екологічний і потужніший на один цикл — тому його часто використовують у мотоблоках чи бензопилах.\n\nОтже, вся магія — у контрольованих мікровибухах, які штовхають поршень, а той через шатун крутить колінвал. Паливо горить, метал рухається, колеса крутяться."
+},
+{
+"rid": "E164",
+"lang": "ko",
+"request": "하늘은 왜 파란가요? 200자 정도로 설명해 주세요.",
+"flagged": [
+"強",
+"く"
+],
+"text": "태양빛은 일곱 가지 색광으로 이루어져 있습니다. 이 빛이 대기 중의 질소·산소 분자와 부딪힐 때, 파장이 짧은 파란색 빛은 더強く 산란됩니다. 이를 **레일리 산란**이라고 합니다. 파란색은 파장이 짧아 다른 색보다 약 10배 더 많이 산란되어 하늘 전체에 퍼지기 때문에, 우리가 하늘을 파랗게 보는 것입니다."
+},
+{
+"rid": "E168",
+"lang": "ar",
+"request": "اشرح بالتفصيل وبكلمات بسيطة كيف يعمل محرك الاحتراق الداخلي في حوالي 350 كلمة.",
+"flagged": [
+"日",
+"本",
+"の",
+"启",
+"动",
+"马",
+"达"
+],
+"text": "# كيف يعمل محرك الاحتراق الداخلي\n\n## الفكرة الأساسية\nمحرك الاحتراق الداخلي آلة تحوّل الطاقة الكيميائية المخزّنة في الوقود إلى طاقة حركية (دوران). سُمّي \"داخليًا\" لأن الوقود يُحترق **داخل** المحرك نفسه، لا خارجه كما في الغلايات (المراجل).\n\n## الأجزاء الرئيسية\n- **الأسطوانة:** تجويف أسطواني أملج تتحرك داخله المكبس.\n- **المكبس (البِستون):** قطعة معدنية تتحرك صعودًا ونزولًا داخل الأسطوانة.\n- **الذراع المتصل:** يربط المكبس بالعمود المرفقي.\n- **العمود المرفقي (الكرونك شافت):** يحوّل الحركة المستقيمة إلى دوران.\n- **الصمامات:** صمام للسحب يدخل الهواء والوقود، وصمام للعادم يُخرج الغازات المحترقة.\n- **البوجيه (شمعة الشرر)** في محركات البنزين، أو **البخاخات** في محركات الديزل.\n\n## الدورة الرباعية (الأربعة أشواط)\n1. **السحب:** ينزل المكبس، فيفتح صمام السحب ويدخل خليط من الهواء والوقود.\n2. **الضغط:** يُغلق الصمامان، ويرتفع المكبس فيضغط الخليط، فيصبح أشد استعدادًا للاشتعال.\n3. **القدرة (الانفجار):** تُشعل البوجيه الخليط المضغوط، فتمتد اللهب وتتمدد الغازات فجأة وتدفع المكبس إلى الأسفل. **هذا هو الشوط الوحيد الذي يُنتج شغلًا حقيقيًا.**\n4. **طرد العادم:** يرتفع المكبس مجددًا ويدفع الغازات المحترقة عبر صمام العادم إلى العادم (الشكمان).\n\nتُستكمل الدورة في **دورتين كاملتين للعمود المرفقي** (720 درجة)، أي أن كل أسطوانة تعطي دفعة واحدة كل دورتين. لذلك نحتاج إما أسطوانات متعددة، أو **عجلة اتزان (Flywheel)** تخزّن الطاقة وتُكمل الأشواط الأخرى بسلاسة، مع **مرشّ (س 日本の启动马达)** لتدوير المحرك في البداية، لأنه لا يستطيع بدء نفسه.\n\n## بنزين أم ديزل؟\nفي محرك البنزين يُخلط الوقود بالهواء قبل الضغط ثم يُشعل بالشرر. أما الديزل فيضغط الهواء وحده حتى يسخن كثيرًا، ثم يُحقن الوقود فيهشتعل ذاتيًا بالحرارة، فهو أكثر كفاءة.\n\n## أنظمة مساندة\n- **التزييت:** يقلّل الاحتكاك والتآكل.\n- **التبريد:** ماء أو هواء لسحب الحرارة الزائدة.\n- **نظام الحقن والهواء:** يقيس كمية الوقود والهواء بدقة لتحسين الاحتراق وتقليل التلوث."
+},
+{
+"rid": "E172",
+"lang": "ru",
+"request": "Расскажи подробно и простыми словами, как устроен двигатель внутреннего сгорания. Примерно 350 слов.",
+"flagged": [
+"besides"
+],
+"text": "## Двигатель внутреннего сгорания простыми словами\n\n**Суть:** топливо сгорает *внутри* двигателя (в отличие от паровой машины, где топку греют снаружи). Взрыв пара газов толкает деталь, а деталь вращает коленвал — колёса крутятся.\n\n### Основные детали\n\n- **Блок цилиндров** — корпус с каналами-цилиндрами, похожими на трубы.\n- **Поршни** — металлические диски, которые ходят в цилиндрах вверх-вниз.\n- **Шатуны** — рычаги, соединяющие поршень с коленвалом.\n- **Коленчатый вал** — вал с изгибами; превращает движения «вверх-вниз» во вращение.\n- **Головка блока** — крышка сверху; в ней клапаны и свеча зажигания.\n- **Клапаны** — впускной и выпускной, «двери» для свежей смеси и выхлопа.\n- **Распределительный вал** — вовремя открывает и закрывает клапаны.\n- **Свеча зажигания** — даёт искру (в бензиновом двигателе).\n\n### Четыре такта (один рабочий цикл)\n\n1. **Впуск.** Поршень идёт вниз, впускной клапан открыт — в цилиндр засасывается смесь воздуха и топлива.\n2. **Сжатие.** Клапаны закрыты, поршень идёт вверх и сильно сжимает смесь. Она нагревается и «напрягается».\n3. **Рабочий ход.** Свеча даёт искру, смесь вспыхивает, расширяющиеся газы с силой толкают поршень вниз. Это **единственный** такт, который даёт полезную работу; остальные три расходуют энергию (их «крутит» маховик).\n4. **Выпуск.** Поршень поднимается вверх, выпускной клапан открыт, отработанные газы выталкиваются в выхлопную трубу.\n\nЗа **два оборота** коленвала — четыре такта и всего один взрыв.\n\n### Чем дизель отличается\n\nСвечи нет. Сначала сжимается только воздух — сильнее, чем в бензиновом, и нагревается до ~700 °C. В конце сжатия форсунка впрыскивает топливо, и оно самовоспламеняется от горячей воздуха.\n\n### Почему цилиндров много\n\nОдин поршень «тянет» рывками. В двигателях 4, 6 или 8 цилиндров они стреляют по очереди, и вал крутится плавно.\n\n### Что ещё нужно besides\n\nСистема смазки (масло и масляный насос), охлаждения (антифриз, помпа, радиатор), питания (насос, форсунки) и выпуска (каталитический нейтрализатор, глушитель).\n\nБез одного из них двигатель быстро выйдет из строя."
+},
+{
+"rid": "E176",
+"lang": "ru",
+"request": "Придумай сказку примерно на 300 слов про кота, который держит ночную пекарню.",
+"flagged": [
+"бессонныеbabушки"
+],
+"text": "# Кот, который пёк звёзды\n\nВ переулке, где даже фонари спотыкались о брусчатку, стояла маленькая пекарня с вывеской в виде лапки. Та открывалась ровно в полночь и закрывалась, когда первый луч касался подоконника.\n\nХозяин её — кот по имени Пим — был упитан, сер и абсолютно серьёзен, пока не начинал месить тесто. Тогда его уши становились розовыми, хвост — трубой, а усы — торчком, как у дирижёра.\n\nКаждую ночь Пим пёк разное. В понедельник — булочки, пахнущие дождём по тёплому асфальту. Во вторник — круассаны, внутри которых шепталось что-то похожее на летнее утро. В среду — пирог, от которого люди во сне вспоминали, что их кто-то ждёт.\n\nК нему приходили те, кого не пускали днём: бессонныеbabушки, ночные сторожа, мальчишки, которым дома было тесно. Пим молча катил им тёплую булку, умывался лапой и снова садился под печь, где урчало пламя, как большое довольное сердце.\n\nОднажды ночью в дверь постучался мышонок — мокрый, маленький, с крошечным чемоданчиком.\n\n— Я не есть ваш хлеб, — пискнул он. — Я просто искал место, где тепло.\n\nПим посмотрел на него долгим зелёным взглядом. Потом отодвинул стул лапой.\n\nМышонок сел. Пим пододвинул ему тарелку с корочкой, отрезанной от несдобного края. Мышонок ел и смотрел, как мука кружится в свете печи, и ему казалось, что это снег, и что когда-нибудь он увидит настоящий снег из пекарни Пима — белый, медленный, бесконечный.\n\nОни сидели рядом — кот и мышонок — и пекарня дышала их теплом.\n\nА за окном фонарь споткнулся о брусчатку, но на этот раз — успешно."
+},
+{
+"rid": "E180",
+"lang": "uk",
+"request": "Напиши короткий лист подяки колезі.",
+"flagged": [
+"makeли",
+"makeли"
+],
+"text": "**Лист подяки**\n\nШановний/а [Ім'я]!\n\nЩиро дякую Вам за допомогу та підтримку в [проєкті / завданні]. Ваш професіоналізм, уважність до деталей і готовність поділитися досвідом справді-makeли різницю — без Вашого вкладу результат був би значно складнішим.\n\nПрацювати з Вами — приємно і надійно. Дякую за співпрацю і сподіваюся на подальші спільні проєкти!\n\nЗ повагою,\n[Ваше ім'я]\n\n---\n\n**Коротший, менш формальний варіант:**\n\n[Ім'я], велике дяку!\n\nДякую, що витратив/витратила час на [конкретика: розбір звіту, пораду з презентацією, підмогу в дедлайн]. Твоя підтримка багато означала для мене.\n\nЦіную, що ти поруч. Якщо чимось можу допомогти у відповідь — звертайся!\n\n[Ваше ім'я]\n\n*P.S. Виправте, будь ласка, описку в першому варіанті: «справді makeли» → «справді зробили/змінили» — краще: «Ваш професіоналізм... справді зробив різницю».*"
+}
+]

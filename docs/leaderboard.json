@@ -1,5 +1,5 @@
 {
- "generated_by": "langleak-bench 0.4.1, eval/leaderboard.py",
+ "generated_by": "langleak-bench 0.4.2, eval/leaderboard.py",
  "shared_tier": "ranked",
  "order_by": "words",
  "column_names": {
@@ -17833,6 +17833,1158 @@
      }
     },
     "per_1k_words": 11.64
+   },
+   "full": null
+  },
+  {
+   "family": "Qwen4",
+   "params_total_b": 35,
+   "params_active_b": 3,
+   "quant": "UD-IQ4_XS",
+   "weights_source": "unsloth/Qwen4-35B-A3B-GGUF",
+   "drafter": "none",
+   "engine_build": "local build b13015",
+   "id": "qwen4-35b-a3b-ngram-iq4xs-iq4nl",
+   "file": "qwen4-35b-a3b/ngram-2026-12-16/qwen4-35b-a3b-ngram-iq4xs-iq4nl.jsonl",
+   "model": "Qwen4-35B-A3B",
+   "config": "n-gram experiment: UD-IQ4_XS weights, IQ4_NL table",
+   "weights": "official",
+   "fix": null,
+   "second_file": "IQ4_NL n-gram table",
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "reference": false,
+   "note": "n-gram experiment of 2026-12-16 (results/ngram-2026-12-16): weights and table changed one at a time; on no board",
+   "board": false,
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": false,
+   "hidden": false,
+   "on_boards": false,
+   "parallel": 1,
+   "sha256": "bc8ad700f62b821ea024927890cccdfa0c71976cab45f98f1b390dc7b500bfdf",
+   "bench_version": "0.4.1",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 55,
+      "n": 180,
+      "lo": 0.2392,
+      "hi": 0.3784
+     },
+     "words": {
+      "k": 85,
+      "n": 180,
+      "lo": 0.3975,
+      "hi": 0.5479
+     },
+     "thread": {
+      "k": 85,
+      "n": 180,
+      "lo": 0.3975,
+      "hi": 0.5479
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 30,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 9,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 11,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 60,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 0,
+    "cut": 0,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 5,
+      "words": 8,
+      "thread": 8
+     },
+     "de": {
+      "n": 12,
+      "script": 0,
+      "words": 4,
+      "thread": 4
+     },
+     "el": {
+      "n": 12,
+      "script": 8,
+      "words": 10,
+      "thread": 10
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "he": {
+      "n": 12,
+      "script": 4,
+      "words": 7,
+      "thread": 7
+     },
+     "hi": {
+      "n": 12,
+      "script": 2,
+      "words": 4,
+      "thread": 4
+     },
+     "hu": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "ja": {
+      "n": 12,
+      "script": 5,
+      "words": 8,
+      "thread": 8
+     },
+     "ko": {
+      "n": 12,
+      "script": 7,
+      "words": 7,
+      "thread": 7
+     },
+     "ru": {
+      "n": 12,
+      "script": 4,
+      "words": 7,
+      "thread": 7
+     },
+     "th": {
+      "n": 12,
+      "script": 5,
+      "words": 11,
+      "thread": 11
+     },
+     "uk": {
+      "n": 12,
+      "script": 5,
+      "words": 5,
+      "thread": 5
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 10,
+      "words": 10,
+      "thread": 10
+     }
+    },
+    "per_1k_words": 18.05
+   },
+   "full": null
+  },
+  {
+   "family": "Qwen4",
+   "params_total_b": 35,
+   "params_active_b": 3,
+   "quant": "UD-IQ4_XS",
+   "weights_source": "unsloth/Qwen4-35B-A3B-GGUF",
+   "drafter": "none",
+   "engine_build": "local build b13015",
+   "id": "qwen4-35b-a3b-ngram-iq4xs-q51",
+   "file": "qwen4-35b-a3b/ngram-2026-12-16/qwen4-35b-a3b-ngram-iq4xs-q51.jsonl",
+   "model": "Qwen4-35B-A3B",
+   "config": "n-gram experiment: UD-IQ4_XS weights, Q5_1 table",
+   "weights": "official",
+   "fix": null,
+   "second_file": "Q5_1 n-gram table",
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "reference": false,
+   "note": "n-gram experiment of 2026-12-16 (results/ngram-2026-12-16): weights and table changed one at a time; on no board",
+   "board": false,
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": false,
+   "hidden": false,
+   "on_boards": false,
+   "parallel": 1,
+   "sha256": "8a02ea37a521eb4497dc9e232abf927bdd39ffad6903a6625d6d3a51ab68b8cd",
+   "bench_version": "0.4.1",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 52,
+      "n": 180,
+      "lo": 0.2239,
+      "hi": 0.361
+     },
+     "words": {
+      "k": 78,
+      "n": 180,
+      "lo": 0.3598,
+      "hi": 0.5091
+     },
+     "thread": {
+      "k": 78,
+      "n": 180,
+      "lo": 0.3598,
+      "hi": 0.5091
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 30,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 12,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 62,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 1,
+    "cut": 1,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 4,
+      "words": 5,
+      "thread": 5
+     },
+     "de": {
+      "n": 12,
+      "script": 3,
+      "words": 4,
+      "thread": 4
+     },
+     "el": {
+      "n": 12,
+      "script": 5,
+      "words": 12,
+      "thread": 12
+     },
+     "es": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "he": {
+      "n": 12,
+      "script": 2,
+      "words": 3,
+      "thread": 3
+     },
+     "hi": {
+      "n": 12,
+      "script": 3,
+      "words": 5,
+      "thread": 5
+     },
+     "hu": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "ja": {
+      "n": 12,
+      "script": 5,
+      "words": 7,
+      "thread": 7
+     },
+     "ko": {
+      "n": 12,
+      "script": 7,
+      "words": 7,
+      "thread": 7
+     },
+     "ru": {
+      "n": 12,
+      "script": 2,
+      "words": 5,
+      "thread": 5
+     },
+     "th": {
+      "n": 12,
+      "script": 7,
+      "words": 10,
+      "thread": 10
+     },
+     "uk": {
+      "n": 12,
+      "script": 4,
+      "words": 5,
+      "thread": 5
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 3,
+      "thread": 3
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 9,
+      "words": 9,
+      "thread": 9
+     }
+    },
+    "per_1k_words": 15.26
+   },
+   "full": null
+  },
+  {
+   "family": "Qwen4",
+   "params_total_b": 35,
+   "params_active_b": 3,
+   "quant": "UD-IQ4_XS",
+   "weights_source": "unsloth/Qwen4-35B-A3B-GGUF",
+   "drafter": "none",
+   "engine_build": "local build b13015",
+   "id": "qwen4-35b-a3b-ngram-iq4xs-q80",
+   "file": "qwen4-35b-a3b/ngram-2026-12-16/qwen4-35b-a3b-ngram-iq4xs-q80.jsonl",
+   "model": "Qwen4-35B-A3B",
+   "config": "n-gram experiment: UD-IQ4_XS weights, Q8_0 table",
+   "weights": "official",
+   "fix": null,
+   "second_file": "Q8_0 n-gram table",
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "reference": false,
+   "note": "n-gram experiment of 2026-12-16 (results/ngram-2026-12-16): weights and table changed one at a time; on no board",
+   "board": false,
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": false,
+   "hidden": false,
+   "on_boards": false,
+   "parallel": 1,
+   "sha256": "d05f433919437da1ba6cf2173df206d6fec97674775ea416f7d6084d57c1ca2c",
+   "bench_version": "0.4.1",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 64,
+      "n": 180,
+      "lo": 0.2858,
+      "hi": 0.4302
+     },
+     "words": {
+      "k": 82,
+      "n": 180,
+      "lo": 0.3813,
+      "hi": 0.5313
+     },
+     "thread": {
+      "k": 84,
+      "n": 180,
+      "lo": 0.3921,
+      "hi": 0.5424
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 30,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 11,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 61,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 0,
+    "cut": 0,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 2,
+      "words": 7,
+      "thread": 7
+     },
+     "de": {
+      "n": 12,
+      "script": 1,
+      "words": 2,
+      "thread": 2
+     },
+     "el": {
+      "n": 12,
+      "script": 8,
+      "words": 9,
+      "thread": 9
+     },
+     "es": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "fr": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "he": {
+      "n": 12,
+      "script": 6,
+      "words": 6,
+      "thread": 6
+     },
+     "hi": {
+      "n": 12,
+      "script": 7,
+      "words": 8,
+      "thread": 8
+     },
+     "hu": {
+      "n": 12,
+      "script": 3,
+      "words": 5,
+      "thread": 5
+     },
+     "ja": {
+      "n": 12,
+      "script": 4,
+      "words": 6,
+      "thread": 6
+     },
+     "ko": {
+      "n": 12,
+      "script": 8,
+      "words": 8,
+      "thread": 8
+     },
+     "ru": {
+      "n": 12,
+      "script": 4,
+      "words": 5,
+      "thread": 7
+     },
+     "th": {
+      "n": 12,
+      "script": 8,
+      "words": 10,
+      "thread": 10
+     },
+     "uk": {
+      "n": 12,
+      "script": 2,
+      "words": 4,
+      "thread": 4
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 9,
+      "words": 10,
+      "thread": 10
+     }
+    },
+    "per_1k_words": 8.77
+   },
+   "full": null
+  },
+  {
+   "family": "Qwen4",
+   "params_total_b": 35,
+   "params_active_b": 3,
+   "quant": "UD-IQ3_S",
+   "weights_source": "unsloth/Qwen4-35B-A3B-GGUF",
+   "drafter": "none",
+   "engine_build": "local build b13015",
+   "id": "qwen4-35b-a3b-ngram-iq3s-q80",
+   "file": "qwen4-35b-a3b/ngram-2026-12-16/qwen4-35b-a3b-ngram-iq3s-q80.jsonl",
+   "model": "Qwen4-35B-A3B",
+   "config": "n-gram experiment: UD-IQ3_S weights, Q8_0 table",
+   "weights": "official",
+   "fix": null,
+   "second_file": "Q8_0 n-gram table",
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "reference": false,
+   "note": "n-gram experiment of 2026-12-16 (results/ngram-2026-12-16): weights and table changed one at a time; on no board",
+   "board": false,
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": false,
+   "hidden": false,
+   "on_boards": false,
+   "parallel": 1,
+   "sha256": "4fdbc3daedf01f4add8e4602289becdb11fba36c16ee63c7892338e887f9a03e",
+   "bench_version": "0.4.1",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 45,
+      "n": 180,
+      "lo": 0.1886,
+      "hi": 0.3199
+     },
+     "words": {
+      "k": 69,
+      "n": 180,
+      "lo": 0.312,
+      "hi": 0.4586
+     },
+     "thread": {
+      "k": 69,
+      "n": 180,
+      "lo": 0.312,
+      "hi": 0.4586
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 30,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 12,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 62,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 1,
+    "cut": 1,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 1,
+      "words": 2,
+      "thread": 2
+     },
+     "de": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "el": {
+      "n": 12,
+      "script": 8,
+      "words": 12,
+      "thread": 12
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "he": {
+      "n": 12,
+      "script": 1,
+      "words": 2,
+      "thread": 2
+     },
+     "hi": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "hu": {
+      "n": 12,
+      "script": 1,
+      "words": 2,
+      "thread": 2
+     },
+     "ja": {
+      "n": 12,
+      "script": 3,
+      "words": 5,
+      "thread": 5
+     },
+     "ko": {
+      "n": 12,
+      "script": 8,
+      "words": 8,
+      "thread": 8
+     },
+     "ru": {
+      "n": 12,
+      "script": 3,
+      "words": 7,
+      "thread": 7
+     },
+     "th": {
+      "n": 12,
+      "script": 10,
+      "words": 11,
+      "thread": 11
+     },
+     "uk": {
+      "n": 12,
+      "script": 1,
+      "words": 4,
+      "thread": 4
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 4,
+      "thread": 4
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 9,
+      "words": 9,
+      "thread": 9
+     }
+    },
+    "per_1k_words": 21.02
+   },
+   "full": null
+  },
+  {
+   "family": "Qwen4",
+   "params_total_b": 35,
+   "params_active_b": 3,
+   "quant": "UD-IQ2_M",
+   "weights_source": "unsloth/Qwen4-35B-A3B-GGUF",
+   "drafter": "none",
+   "engine_build": "local build b13015",
+   "id": "qwen4-35b-a3b-ngram-iq2m-q80",
+   "file": "qwen4-35b-a3b/ngram-2026-12-16/qwen4-35b-a3b-ngram-iq2m-q80.jsonl",
+   "model": "Qwen4-35B-A3B",
+   "config": "n-gram experiment: UD-IQ2_M weights, Q8_0 table",
+   "weights": "official",
+   "fix": null,
+   "second_file": "Q8_0 n-gram table",
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "reference": false,
+   "note": "n-gram experiment of 2026-12-16 (results/ngram-2026-12-16): weights and table changed one at a time; on no board",
+   "board": false,
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": false,
+   "hidden": false,
+   "on_boards": false,
+   "parallel": 1,
+   "sha256": "0abd993a5816b56a0e1146b5a7deed517fee369de450babb9381694e1b409bfe",
+   "bench_version": "0.4.1",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 47,
+      "n": 180,
+      "lo": 0.1986,
+      "hi": 0.3317
+     },
+     "words": {
+      "k": 70,
+      "n": 180,
+      "lo": 0.3173,
+      "hi": 0.4642
+     },
+     "thread": {
+      "k": 70,
+      "n": 180,
+      "lo": 0.3173,
+      "hi": 0.4642
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 30,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 12,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 62,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 0,
+    "cut": 0,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 2,
+      "words": 5,
+      "thread": 5
+     },
+     "de": {
+      "n": 12,
+      "script": 1,
+      "words": 3,
+      "thread": 3
+     },
+     "el": {
+      "n": 12,
+      "script": 7,
+      "words": 9,
+      "thread": 9
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "he": {
+      "n": 12,
+      "script": 4,
+      "words": 5,
+      "thread": 5
+     },
+     "hi": {
+      "n": 12,
+      "script": 2,
+      "words": 4,
+      "thread": 4
+     },
+     "hu": {
+      "n": 12,
+      "script": 2,
+      "words": 3,
+      "thread": 3
+     },
+     "ja": {
+      "n": 12,
+      "script": 2,
+      "words": 3,
+      "thread": 3
+     },
+     "ko": {
+      "n": 12,
+      "script": 7,
+      "words": 7,
+      "thread": 7
+     },
+     "ru": {
+      "n": 12,
+      "script": 2,
+      "words": 9,
+      "thread": 9
+     },
+     "th": {
+      "n": 12,
+      "script": 8,
+      "words": 8,
+      "thread": 8
+     },
+     "uk": {
+      "n": 12,
+      "script": 1,
+      "words": 2,
+      "thread": 2
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 9,
+      "words": 9,
+      "thread": 9
+     }
+    },
+    "per_1k_words": 13.47
+   },
+   "full": null
+  },
+  {
+   "family": "Qwen4",
+   "params_total_b": 35,
+   "params_active_b": 3,
+   "quant": "UD-IQ4_XS",
+   "weights_source": "unsloth/Qwen4-35B-A3B-GGUF",
+   "drafter": "none",
+   "engine_build": "local build b13015",
+   "id": "qwen4-35b-a3b-ngram-iq4xs-bf16",
+   "file": "qwen4-35b-a3b/ngram-2026-12-16/qwen4-35b-a3b-ngram-iq4xs-bf16.jsonl",
+   "model": "Qwen4-35B-A3B",
+   "config": "n-gram experiment: UD-IQ4_XS weights, BF16 table",
+   "weights": "official",
+   "fix": null,
+   "second_file": "BF16 n-gram table (unsloth engram file, stamped 2 of 2)",
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "reference": false,
+   "note": "n-gram experiment of 2026-12-16 (results/ngram-2026-12-16): weights and table changed one at a time; on no board",
+   "board": false,
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": false,
+   "hidden": false,
+   "on_boards": false,
+   "parallel": 1,
+   "sha256": "b374ffcde79dc0a07a1cd015725baeef638c52e6d34afd6d859813568ea6ced1",
+   "bench_version": "0.4.1",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 51,
+      "n": 180,
+      "lo": 0.2188,
+      "hi": 0.3552
+     },
+     "words": {
+      "k": 81,
+      "n": 180,
+      "lo": 0.3759,
+      "hi": 0.5258
+     },
+     "thread": {
+      "k": 81,
+      "n": 180,
+      "lo": 0.3759,
+      "hi": 0.5258
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 30,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 11,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 61,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 0,
+    "cut": 0,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 3,
+      "words": 6,
+      "thread": 6
+     },
+     "de": {
+      "n": 12,
+      "script": 1,
+      "words": 4,
+      "thread": 4
+     },
+     "el": {
+      "n": 12,
+      "script": 7,
+      "words": 11,
+      "thread": 11
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "he": {
+      "n": 12,
+      "script": 5,
+      "words": 5,
+      "thread": 5
+     },
+     "hi": {
+      "n": 12,
+      "script": 1,
+      "words": 3,
+      "thread": 3
+     },
+     "hu": {
+      "n": 12,
+      "script": 1,
+      "words": 2,
+      "thread": 2
+     },
+     "ja": {
+      "n": 12,
+      "script": 2,
+      "words": 7,
+      "thread": 7
+     },
+     "ko": {
+      "n": 12,
+      "script": 6,
+      "words": 6,
+      "thread": 6
+     },
+     "ru": {
+      "n": 12,
+      "script": 5,
+      "words": 8,
+      "thread": 8
+     },
+     "th": {
+      "n": 12,
+      "script": 7,
+      "words": 11,
+      "thread": 11
+     },
+     "uk": {
+      "n": 12,
+      "script": 3,
+      "words": 5,
+      "thread": 5
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 10,
+      "words": 10,
+      "thread": 10
+     }
+    },
+    "per_1k_words": 15.54
    },
    "full": null
   },

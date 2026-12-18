@@ -1,0 +1,154 @@
+[
+ {
+  "id": "x-iq4xs-iq4nl",
+  "model": "Qwen4-35B-A3B",
+  "row": "experiment: iq4xs weights + iq4nl n-gram table",
+  "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+  "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+  "engine": "llama",
+  "board": false,
+  "experiment": "ngram-quant draft 1",
+  "files": [
+   {
+    "name": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "size": 20516282464,
+    "sha256": "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832"
+   },
+   {
+    "name": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+    "size": 11520258240,
+    "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+    "save_as": "Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
+   }
+  ],
+  "table_type": "IQ4_NL",
+  "speed_floor": 5.0
+ },
+ {
+  "id": "x-iq4xs-q51",
+  "model": "Qwen4-35B-A3B",
+  "row": "experiment: iq4xs weights + q51 n-gram table",
+  "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+  "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+  "engine": "llama",
+  "board": false,
+  "experiment": "ngram-quant draft 1",
+  "files": [
+   {
+    "name": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "size": 20516282464,
+    "sha256": "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832"
+   },
+   {
+    "name": "UD-Q5_K_S/Qwen4-35B-A3B-UD-Q5_K_S-00002-of-00002.gguf",
+    "size": 15360344256,
+    "sha256": "936673997e4764f046df6db5b59875c26b2b7cd0dfeb4e369458b02bb9c2f25e",
+    "save_as": "Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
+   }
+  ],
+  "table_type": "Q5_1",
+  "speed_floor": 5.0
+ },
+ {
+  "id": "x-iq4xs-q80",
+  "model": "Qwen4-35B-A3B",
+  "row": "experiment: iq4xs weights + q80 n-gram table",
+  "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+  "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+  "engine": "llama",
+  "board": false,
+  "experiment": "ngram-quant draft 1",
+  "files": [
+   {
+    "name": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "size": 20516282464,
+    "sha256": "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832"
+   },
+   {
+    "name": "UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00002-of-00002.gguf",
+    "size": 21760487616,
+    "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+    "save_as": "Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
+   }
+  ],
+  "table_type": "Q8_0",
+  "speed_floor": 5.0
+ },
+ {
+  "id": "x-iq3s-q80",
+  "model": "Qwen4-35B-A3B",
+  "row": "experiment: iq3s weights + q80 n-gram table",
+  "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+  "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+  "engine": "llama",
+  "board": false,
+  "experiment": "ngram-quant draft 1",
+  "files": [
+   {
+    "name": "UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf",
+    "size": 18288935008,
+    "sha256": "f90fbe8b2910dab37fb5302320f68282c760370834011f3b914f07641f02380b"
+   },
+   {
+    "name": "UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00002-of-00002.gguf",
+    "size": 21760487616,
+    "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+    "save_as": "Qwen4-35B-A3B-UD-IQ3_S-00002-of-00002.gguf"
+   }
+  ],
+  "table_type": "Q8_0",
+  "speed_floor": 5.0
+ },
+ {
+  "id": "x-iq2m-q80",
+  "model": "Qwen4-35B-A3B",
+  "row": "experiment: iq2m weights + q80 n-gram table",
+  "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+  "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+  "engine": "llama",
+  "board": false,
+  "experiment": "ngram-quant draft 1",
+  "files": [
+   {
+    "name": "UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf",
+    "size": 15092736096,
+    "sha256": "8d1e8959bfc6d8311ddb67caf71b3334fccff0d74550abccf89b92babd1327cd"
+   },
+   {
+    "name": "UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00002-of-00002.gguf",
+    "size": 21760487616,
+    "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+    "save_as": "Qwen4-35B-A3B-UD-IQ2_M-00002-of-00002.gguf"
+   }
+  ],
+  "table_type": "Q8_0",
+  "speed_floor": 5.0
+ },
+ {
+  "id": "x-iq4xs-bf16",
+  "model": "Qwen4-35B-A3B",
+  "row": "experiment: iq4xs weights + bf16 n-gram table",
+  "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+  "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+  "engine": "llama",
+  "board": false,
+  "experiment": "ngram-quant draft 1",
+  "files": [
+   {
+    "name": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "size": 20516282464,
+    "sha256": "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832"
+   },
+   {
+    "name": "engram/Qwen4-35B-A3B-engram-BF16.gguf_file",
+    "size": 40960917696,
+    "sha256": "a58ad32bc6398722fb79ea3a67f3cce6ac43888cec3842aefd0e10d52016a68f",
+    "save_as": "Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+    "note": "stamped as file 2 of 2 with unsloth engram/set_split.py before the run; stamped sha256 recorded in prep log",
+    "staged_sha256": "2cf77ce1e61964fd7f6ed9e2e8a478f2ee01ecb8a1ec0a589946b824c73cefc0"
+   }
+  ],
+  "table_type": "BF16",
+  "speed_floor": 5.0
+ }
+]

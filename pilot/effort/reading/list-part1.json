@@ -1,0 +1,653 @@
+[
+{
+"rid": "E001",
+"lang": "es",
+"request": "Dame consejos para dormir mejor, unas 120 palabras.",
+"flagged": [
+"确",
+"保"
+],
+"text": "# Consejos para dormir mejor\n\n- **Mantén un horario regular**: acuéstate y levántate a la misma hora todos los días, incluso los fines de semana.\n\n- **Crea un ambiente propicio**:确保 tu habitación esté oscura, fresca y silenciosa. Las cortinas opacas y el tapón para oídos pueden ayudar.\n\n- **Evita pantallas antes de dormir**: la luz azul del móvil y la tablet inhibe la melatonina. Intenta dejarlos al menos 30 minutos antes de acostarte.\n\n- **Cuida tu alimentación**: evita cafeína, alcohol y comidas pesadas al menos 3-4 horas antes de dormir.\n\n- **Haz ejercicio regularmente**, pero no justo antes de irte a la cama.\n\n- **Establece una rutina relajante**: leer, meditar, tomar un baño tibio o escuchar música suave le señala a tu cuerpo que es hora de descansar.\n\n- **Evita las siestas largas**: si lo haces, que no supere los 20 minutos.\n\nRecuerda: el sueño es un pilar fundamental para tu salud física y mental."
+},
+{
+"rid": "E005",
+"lang": "de",
+"request": "Erkläre ausführlich und in einfachen Worten, wie ein Verbrennungsmotor funktioniert. Etwa 350 Wörter.",
+"flagged": [
+"controlled"
+],
+"text": "# Wie funktioniert ein Verbrennungsmotor?\n\nEin Verbrennungsmotor ist eine Maschine, die Benzin oder Diesel in Bewegung umwandelt. Dabei wird die Energie aus dem Kraftstoff in Bewegung umgewandelt, die die Räder eines Autos antreiben.\n\n## Die vier Takte\n\nDie meisten Verbrennungsmotoren arbeiten nach dem sogenannten **Viertaktprinzip**. Das bedeutet, jeder Kolben durchläuft vier Schritte, bevor der Vorgang von neuem beginnt:\n\n**1. Ansaugen:** Das Einlassventil öffnet sich, und ein Gemisch aus Luft und Kraftstoffström in den Zylinder. Der Kolben bewegt sich dabei nach unten und saugt das Gemisch wie ein Kolben einer Spritze hinein.\n\n**2. Verdichten:** Beide Ventile schließen sich. Der Kolben bewegt sich wieder nach oben und presst das Gasgemisch stark zusammen. Das macht die Explosion später kraftvoller.\n\n**3. Arbeiten (Verbrennung):** Wenn das komprimierte Gemisch ganz oben ist, zündet eine Zündkerze (bei Benzinmotoren) oder die extreme Hitze der Pressluft (bei Dieselmotoren) das Gemisch. Die kleine Explosion drückt den Kolben mit Gewalt nach unten. Das ist der Moment, in dem die eigentliche Energie frei wird.\n\n**4. Ausstoßen:** Das Auslassventil öffnet sich, und der Kolben schiebt die verbrannten Abgase nach oben heraus. Danach beginnt alles von vorn.\n\n## Von Bewegung zu Fahrt\n\nAlle vier Kolben arbeiten nacheinander versetzt, damit der Motor rundlich und gleichmäßig läuft. Die Kolben sind über eine **Kurbelwelle** mit der Radachse verbunden. Die Auf-und-Ab-Bewegung der Kolben wird dabei in eine Drehbewegung umgewandelt – genau wie die Pedale eines Fahrrads. Diese Drehung treibt schließlich die Räder an.\n\n## Zusammenfassung\n\nKurz gesagt: Ein Verbrennungsmotor nutzt controlled Explosionen in einem Metallzylinder, um Kolben hin und her zu bewegen. Über eine Kurbelwelle wird diese Bewegung in Drehung übersetzt, die am Ende das Auto antreibt. Der Motor ist also wie eine kleine, wiederkehrende Explosionsmaschine, die beständig Energie in Bewegung verwandelt."
+},
+{
+"rid": "E009",
+"lang": "uk",
+"request": "Вигадай казку приблизно на 300 слів про кота, який тримає нічну пекарню.",
+"flagged": [
+"crumb"
+],
+"text": "# Нічна пекарня кота Мурлака\n\nУ самому кінці вулиці, де ліхтарі горять тьмяно, як старозвілля, стояв будинок з теплим жовтим світлом у вікнах. Місцеві знали: коли настає північ, там відчиняються двері, і пахне свіжим хлібом так, що навіть кам'яні паркані стають м'якші.\n\nГосподар пекарні — кіт Мурлак — був великий, рудий, із тріщиною на лівому вусі. Вдень він спав на подвір'ї, згорнувшись у теплу кулю, а вночі, коли місто засинало, він прочиняв двері й запрошував тих, хто не спав.\n\nСпершу приходили нічні пастухи — старі, з важкими очима. Мурлак виймав із тіста, що дозрівало за день у теплі печі, буханки, розрізував їх навпіл і поклав на столітню скатертину комусь на диво — чисту, білу, як сніг.\n\n— Їж, — казав кіт. Він не казав багато. Коти загалом не люблять зайвих слів.\n\nПотім приходили нічні медсестри — з синіми слідами від масок на обличчях. Мурлак ставив для них тепле молоко в синю чашку і додавав кардамон, бо знав: від кардамону руки гріються зсередини.\n\nА одного разу прийшла дитина. Мала років сім, боса, із сльозами, які крапали, мов краплі з крана, що не чиниться. Вона дивилася на кота згори вниз і не питала нічого.\n\nМурлак помовчав. Потім дістав із шафи найнижчої полиці булку, найпухкішу, яку випік того вечора. Поклав її на тарілку, і тарілка сама підсунулася до дитини.\n\nДитина з'їла шматок — і заснула просто на лавці, притулившись до рудого боку.\n\nМурлак сів поруч, обгорів хвостом навколо неї, як живий паркан від вітру. Піч шипіла десь позаду. За вікном ще цвірінькали зорки.\n\nВін не прогнав дитину. Він ніколи нікого не проганяв. Бо хліб, який з'їдаєш уночі, коли нікому немає тебе, — це хліб, який тобі насправді потрібен.\n\nА вранці дитина пішла, а на лавці лишилася цятка-crumb — і тепле місце, де вона сиділа."
+},
+{
+"rid": "E013",
+"lang": "ko",
+"request": "동료에게 짧은 감사 편지를 써 주세요.",
+"flagged": [
+"下",
+"次"
+],
+"text": "아래처럼 쓰면 어떨까요? 상황에 맞게 [] 부분만 채워 보세요.\n\n**정중한 버전**\n\n> [이름]님, 감사합니다.\n>\n> 지난 [프로젝트/업무] 동안 늘 세심하게 챙겨 주시고 귀한 의견을 나눠 주셔서 진심으로 감사했습니다. 덕분에 어려운 부분도 무사히 마칠 수 있었어요.\n>\n> 함께 일하게 된 게 정말 행운입니다. 앞으로도 잘 부탁드립니다.\n>\n> [본인 이름] 드림\n\n**편한 버전 (가까운 동료)**\n\n> [이름]아, 이번 일 너무 고마웠어!\n>\n> [구체적으로 도운 부분] 덕분에 많이 편했더라. 진짜 도움 많이 됐어.\n>\n>下次도 같이 하면 좋겠다. 커피 한 잔 살게! ☕\n>\n> [본인 이름]\n\n혹시 어떤 상황에서 감사한 건지 알려주시면(예: 업무 분담을 많이 해준 경우, 이직하면서 작별 인사, 오너리 등) 훨씬 더 딱 맞는 문장으로 다듬어 드릴 수 있어요."
+},
+{
+"rid": "E017",
+"lang": "uk",
+"request": "Напиши короткий лист подяки колезі.",
+"flagged": [
+"just tell me the details"
+],
+"text": "**Лист подяки**\n\nШановний/Шановна [Ім'я],\n\nЩиро дякую Вам за співпрацю та підтримку під час [проєкту / завдання / робочого періоду]. Ваш професіоналізм, уважність до деталей і готовність завжди допомогти робили роботу не лише ефективною, а й приємною.\n\nОсобливо ціню Ваш [конструктивний підхід / спокій у складних ситуаціях / вміння слухати] — завдяки цьому нам вдалося [конкретний результат].\n\nСподіваюся на подальшу плідну співпрацю.\n\nЗ повагою та вдячністю,\n[Ваше ім'я]\n[Посада, дата]\n\n---\n\nЯкщо потрібно — можу зробити варіант теплішим (для близької колегини/колеги), формальнішим (для нагородження чи офіційного листа) або адаптувати під конкретну ситуацію. just tell me the details."
+},
+{
+"rid": "E021",
+"lang": "uk",
+"request": "Вигадай казку приблизно на 300 слів про кота, який тримає нічну пекарню.",
+"flagged": [
+"отIDD"
+],
+"text": "**Нічна пекарня пана Пуха**\n\nЩоночі, рівно опівночі, коли ліхтарі розливаються по мокрому асфальту медом, на вулиці Липовій, тринадцять, прочиняються двері. Хазяїн — кіт Пух, сірий, з одним вухом завжди дибки — дістає з-за пазухи ключ і каже печі: «Прокидайся, рідна».\n\nПекти вночі було непросто. Тісто підходить лише на мурчанні, тож Пух сидів біля стола й мурчав усе ніч, доки дріжджі не починали йому відгукуватися.\n\nПершим приходив нічний черговий з аптеки — брати булку, бо вночі голод гостріший. Потім безсонна сусідка з четвертого, якій запах хліба пахнув дитинством. А під світанком — хлопчик Тимко, який не спав через собаку, що вила на весь двір.\n\nОдного листопада Тимко прийшов і сів просто на підлогу, біля печі.\n\n— Чому ти не спиш? — спитав кіт.\n\n— А ти?\n\n— Я пекар. Хліб не любить, коли хтось спить, поки він печеться.\n\nХлопчик розсміяся — уперше за цілий тиждень. Пух завмер з ложкою в лапі й подумав: отIDD якби такий сміх замісити в тісто.\n\nНаступної ночі він пек особливий хліб. Мурував так, що дрижали вікна, а на зорі виніс на вулицю ще гарячу буханку й відламав шматок Тимкові.\n\nСобака у дворі замовкла, почувши запах. Тимко з'їв усе, прийшов додому і заснув так глибоко, що навіть не побачив, як злітає злощадлила... \n\n*(вибачте — далі правильно:)*\n\n...заснув так глибоко, що навіть не почув, як проїхав перший трамвай.\n\nЗ того часу Пух пече лише один хліб на ніч — і віддає його тому, хто найбільше не спить. А хтось каже, що тісто підходить краще, коли кіт мурчить не для хліба, а для того, хто сидить біля печі й нарешті закриває очі.\n\nТож якщо колись о півночі побачите тепле світло в вікні на Липовій, тринадцять, — не дивуйтеся. Хтось мурчить за вашими снами."
+},
+{
+"rid": "E025",
+"lang": "hu",
+"request": "Adj tanácsokat a jobb alváshoz, körülbelül 120 szóban.",
+"flagged": [
+"至",
+"少",
+"előtt至少"
+],
+"text": "# Tippek a jobb alváshoz\n\nTartsd szabályos alvási és ébredési időket, még hétvégén is. Kerüld a koffeint és a nehéz ételeket lefekvés előtt 3-4 órával. Hozz létre ellazító esti rutint: olvasás, meleg fürdő, lágy zene. A hálószotát használd csak alvásra, kerülje el a képernyőket lefekvés előtt至少 egy órával, mert a kék fény gátolja a melatonin termelést. Ideális hőmérséklet 18-20°C, sötét és csendes környezet. Ha nem tudsz elaludni 20 perc alatt, kelj fel és végezz valami nyugodt tevékenységet, amíg unalmassá nem válsz. A rendszeres testmozgás javítja az alvás minőségét, de ne végezd intenzív edzést lefekvés előtt."
+},
+{
+"rid": "E029",
+"lang": "ko",
+"request": "동료에게 짧은 감사 편지를 써 주세요.",
+"flagged": [
+"伸",
+"え",
+"て",
+"aras伸えて주신"
+],
+"text": "# 감사 편지\n\n---\n\nOO님,\n\n바쁘실 텐데도 이번 프로젝트 동안 세심하게 도와주셔서 진심으로 감사드립니다. 특히 중간에 시간이 부족했을 때 먼저 손 aras伸えて주신 덕분에 무사히 마칠 수 있었습니다.\n\nOO님과 함께 일할 수 있다는 것이 정말 행운입니다. 앞으로도 잘 부탁드립니다!\n\n감사합니다.\nOO 드림\n\n---\n\n필요에 따라 이름이나 프로젝트 내용, 구체적인 감사 사유를 수정해서 사용하시면 됩니다."
+},
+{
+"rid": "E033",
+"lang": "hi",
+"request": "लगभग 300 शब्दों की एक कहानी लिखिए, एक बिल्ले के बारे में जो रात की बेकरी चलाता है।",
+"flagged": [
+"They never asked how bread appeared warm by morning",
+"They simply placed coins on the counter took their dough and left"
+],
+"text": "**रात की बेकरी**\n\nगाँव के आख़िरी छोर पर, टूटी ईंटों वाली उस पुरानी दुकान में, दिन भर बंद रहने वाली बेकरी रात ग्यारह बजे अपने आप खुल जाती थी।\n\nलोग सोचते थे हवा से। लेकिन हवा चूल्हा नहीं जलाती, आटा नहीं गूँथती।\n\nमालिक था — भोला। एक मोटा, नारंगी बिल्ला, जिसकी एक कान पर पुरानी चोट का निशान था। भोला दिन भर छत पर धूप सेंकता, रात को पिछली दुकान में घुसता और अपनी सफ़ेद पंजों से आँट गूँथने लगता। उसकी पूँछ अक्सर आटे में डूब जाती, फिर भी वह कोई शिकायत नहीं करता था।\n\nरात के ग्यारह बजे जब उसने खिड़की की घंटी बजाई — टन, टन, टन — तो गाँव के दो-तीन लोग दबे पाँव आ पहुँचते। They never asked how bread appeared warm by morning. They simply placed coins on the counter, took their dough, and left.\n\nभोला को इंसानों से क्या — वे तो चले जाते। पर उसे गंध पसंद थी: जीरा मयदान में कुचलना, तंदूरी की लपटों से चिपकता डोसा, और सबसे ज़्यादा — सुबह अचार की दुकान वाली अम्मा का आना, जब वह ताज़ा पूरी लेकर दुकान के दरवाज़े पर टिकती और कहती, \"भोला भाई, आज किफ़ायत कम है।\"\n\nभोला म्याँव नहीं करता था। बस अपनी बड़ी पीली आँखों से देखता रहता, जैसे कह रहा हो — *अगली बार ज़्यादा आटा लगाना।*\n\nसालों बाद भी, वही नारंगी बिल्ला हर रात वहाँ होता। कोई कहता नई बेकरी खुल गई। कोई कहता मालिक बदल गया।\n\nलेकिन अम्मा जानती थी। सुबह जब वह दुकान पहुँचती, तो दरवाज़े की चौखट पर एक नारंगी बाल हमेशा चिपका होता।"
+},
+{
+"rid": "E037",
+"lang": "el",
+"request": "Γράψε ένα σύντομο ευχαριστήριο γράμμα σε μια συνάδελφο.",
+"flagged": [
+"κάθεthing",
+"became",
+"caffeine"
+],
+"text": "Αγαπημένη μου [Όνομα],\n\nΘήλω να σου εκφράσω την ειλικρινή μου ευγνωμοσύνη για κάθεthing που έκανες αυτό το διάστημα. Η βοήθειά σου δεν ήταν απλώς επαγγελματική — ήταν ανθρώπινη, ζεστή, και με έβαλε στα πόδια μου όταν τα πράγματα became δύσκολα.\n\nΔεν ξέρεις πόσο σήμανε που ήσουν εκεί να ακούσεις, να συμβουλεύσεις, ή απλώς να μοιραστείς τον caffeine με τα μεσάνυχτα. Η δουλειά σου φωτίζει κάθε ομάδα στην οποία αγγίζει, και είμαι τυχερός/η που σε έχω ως συνάδελφο και φίλη.\n\nΕύχομαι να ξέρεις ότι η προσπάθειά σου βλέπεται — τουλάχιστον από εμένα.\n\nΜε αγάπη και σεβασμό,\n[Το όνομά σου]"
+},
+{
+"rid": "E041",
+"lang": "uk",
+"request": "Напиши зважене есе приблизно на 400 слів: чи потрібно зобов'язати домогосподарства встановлювати розумні лічильники електроенергії з динамічними тарифами? Наведи аргументи за і проти та зроби висновок.",
+"flagged": [
+"站",
+"到",
+"держava",
+"споживанняallowallowallow",
+"transformaції",
+"allow"
+],
+"text": "**Чи варто зобов'язати домогосподарства встановлювати розумні лічильники з динамічними тарифами?**\n\nУкраїна та Євросоюз рухаються до декарбонізації енергетики, а розумні лічильники вважають одним із ключових інструментів «розумної мережі». Дискусія полягає не в тому, чи корисні такі прилади загалом, а чи держava має право нав'язувати їх власникам житла.\n\n**Аргументи «за»**\n\nПо-перше, динамічний тариф відображає реальну вартість електроенергії: вночі та за надлишку відновлюваної генерації вона дешевша, у години піку — дорожча. Це стимулює переносити енергоємні процеси (прання, заряджання авто, обігрів) і знижує навантаження на мережу.\n\nПо-друге, точний облік скорочує комерційні втрати й адміністративні витрати, зокрема під час відключень та відновлення після обстрілів.\n\nПо-третє, гнучке споживання зменшує потребу в будівництві нових пікових потужностей, а ці кошти в підсумку несуть усі споживачі.\n\nПо-четверте, розумні лічильники дають швидку зворотну зв'язку: люди бачать, скільки витрачають, і частіше економлять, інвестуючи в утеплення чи обладнання класу A.\n\n**Аргументи «проти»**\n\nПо-перше, ідеться про примус: встановлення, калібрування та заміна приладів потребують витрат, які не всі родини можуть понести, а економія залежить від можливості змінювати режим споживання.\n\nПо-друге, динамічний тариф справедливий лише для тих, хто має пральну машину з відкладеним старту, електромобіль чи сонячну панель. Для людей похилого віду, людей з інвалідністю, мешканців маложител і родин, які працюють у нічну зміну, гнучкості просто немає — вони ризикують платити більше.\n\nПо-третє, це питання приватності: детальні дані про споживанняallowallowallow…allow…\n\nПо-третє, це питання приватності: детальні дані про споживання дозволяють робити висновки про присутність мешканців удома, режим життя, навіть стан здоров'я. Потрібна прозора і суворе регулювання захисту даних.\n\nПо-четверте, технічна та кібернетична надійність масової системи обліку — вразливість, яку зловмисники можуть використати.\n\n**Висновок**\n\nПримус у «чистому» вигляді виглядає як перекладання витрат енергетичної.transformaції на найбідніших. Тому доцільною є не загальнообов'язкова кампанія, а поетапне впровадження з гарантіями: безкоштовне або дотазоване встановлення, базовий захисний тариф для вразливих груп, реальна можливість відмовитися без штрафів, незалежний аудит захисту даних і широка інформаційна кампанія. За таких умов розумні лічильники站到 стають інструментом свободи вибору, а не нового тиску на домогосподарства."
+},
+{
+"rid": "E045",
+"lang": "ar",
+"request": "اشرح بالتفصيل وبكلمات بسيطة كيف يعمل محرك الاحتراق الداخلي في حوالي 350 كلمة.",
+"flagged": [
+"المكبسagain"
+],
+"text": "# كيف يعمل محرك الاحتراق الداخلي؟\n\n## الفكرة الأساسية\nمحرك الاحتراق الداخلي آلة تحوّل الطاقة الكيميائية المخزّنة في الوقود (بنزين أو ديزل) إلى حركة ميكانيكية. وسُمّي \"داخلياً\" لأن عملية الاحتراق تحدث **داخل** المحرك نفسه، لا خارجه كما في الغلايات البخارية.\n\n## الأجزاء الرئيسية\n- **الأسطوانة:** تجويف أسطواني داخل كتلة المحرك.\n- **المكبس:** قطعة معدنية محكمة الانزلاق تتحرك داخل الأسطوانة صعوداً ونزولاً.\n- **ذراع التوصيل وعمود المرفق (الكرنك):** يحوّل الحركة المستقيمة للمكبس إلى حركة دورانية مفيدة في تحريك العجلات.\n- **الصمامات:** صمام للدخول يسمح بدخول الهواء (أو خليط الهواء والوقود)، وصمام للعادم يُخرج الغازات المحترقة.\n- **شمعة الشرر (البوجي)** في محركات البنزين، أو **بخّاخات تضخّ الوقود** في محركات الديزل.\n- **عمود الكامات:** يفتح الصمامات ويغلقها في التوقيت المناسب.\n\n## دورة الأشواط الأربعة\n1. **شوط السحب:** ينزل المكبس، فينفتح صمام الدخول ويدخل الهواء أو خليط الهواء والوقود إلى الأسطوانة.\n2. **شوط الضغط:** يُغلق الصمامان ويرتفع المكبس فيضغط الخليط، ما يرفع حرارته ودرجة جاهزيته للاحتراق.\n3. **شوط القدرة (الاحتراق):** في محرك البنزين تُشعل الشمعة الخليط، وفي محرك الديزل يُحقن الوقود في الهواء شديد الحرارة فيشتعل ذاتياً. تتمدد الغازات بدفع المكبس إلى أسفل — وهذا هو الشوط الوحيد الذي يُنتج شغلاً حقيقياً.\n4. **شوط العادم:** يرتفع المكبسagain ويدفع الغازات المحترقة خارجاً عبر صمام العادم، لتبدأ الدورة من جديد.\n\nتتكرر هذه الدورة مئات المرات في الدقيقة الواحدة، وهذا ما نسميه \"عدد دورات المحرك\".\n\n## أجزاء مساندة\n- **العجلة الطيارة:** ترس ثقيل يخزّن الحركة ويحافظ على انتظامها بين أشواط القدرة.\n- **نظام التزييت:** يقلّل الاحتكاك والتآكل بين الأجزاء المتحركة.\n- **نظام التبريد:** ماء أو هواء يسحب الحرارة الزائدة ويمنع سخونة المحرك.\n- **نظام العادم:** يخفض الضجيج ويطرد الغازات الضارة.\n\n## ملاحظة مهمة\nلأن شوط القدرة واحد فقط من كل أربعة أشواط، فإن المحرك يحتاج إلى طاقة لتدوير الأشواط الثلاثة الأخرى؛ لذلك يُدار عند التشغيل بمحرك كهربائي أو يدوي، ثم يستمر بنفسه بعد ذلك. كما أن جزءاً كبيراً من طاقة الوقود يضيع كحرارة، فلا يستغل المحرك إلا نحو 25–35% منها."
+},
+{
+"rid": "E049",
+"lang": "hu",
+"request": "Magyarázd el részletesen és egyszerű szavakkal, hogyan működik a belső égésű motor. Körülbelül 350 szó.",
+"flagged": [
+"近",
+"百",
+"ismétlődik近百",
+"even"
+],
+"text": "# Hogyan működik a belső égésű motor?\n\nA belső égésű motor egy olyan gép, amely az üzemanyag elégetéséből nyert hőt mozgássá alakítja át. A legelterjedtebb típusa a négyütemű motor, amely négy lépésben hajtja az autót.\n\n**1. Beáramlás (szívóütem)**\nA dugattyú lefelé mozog a hengerben, és ez vákuumot hoz létre. Ekkor kinyílik a szívószelep, és a hengerbe áramlik a benzin és levegő keveréke. Mintha egy szívműködtetésével szívna be a motor friss levegőt és üzemanyagot.\n\n**2. Sűrítés (kompressziós ütem)**\nMikor a dugattyú újra felfelé indul, a szívószelep bezárul. A dugattyú összetömöríti a benzin–levegő keveréket, ami sokkal kisebb térfogatba szorítja össze azt. Ez hasonló ahhoz, mint amikor egy fecskendőben eldugod a lyukat és benyomod a dugót – minél jobban összenyomod, annál forróbb és energikusabb lesz az anyag.\n\n**3. Robbanás (munkaütem)**\nEz a legfontosabb pillanat. Amikor a dugattyú a legmagasabb pontba ér, a gyertya egy szikrával lángatja meg a sűrített keveréket. A hirtelen robbanás rendkívül nagy nyomást fejt ki, és lefelé löki a dugattyút. Ez a mozdulat adja a motor erejét – hasonlítsa egy lövelt agyú puskához, ahol a lőportüzelés a golyót kirepíti.\n\n**4. Kifúvás (kipufogóütem)**\nA dugattyú ismét felfelé mozog, és a kipufogószelep kinyílik. A kiégett gázok – amelyek már hasznos munkát végeztek – kijutnak a kipufogórendszeren keresztül. A motor ilyenformán \"kifújja a tüdejét\", és kész az újraindításra.\n\nEz a négy ütem másodperc töredéke alatt lejátszódó ciklus, amelyet a motor tengelye forogva ismétlődik近百—even percenként. A dugattyúk mozgását egy hajtómű (dugattyús kar és forgattyústengely) alakítja át forgó motionná, amely végül a kerekeket forgatja. Az egész folyamat lényegében egy controlled robbanások sorozata, amely a benzin kémiailag tárolt energiáját hasznosítja mechanikai munkává alakítva."
+},
+{
+"rid": "E053",
+"lang": "ko",
+"request": "가정에 변동 요금제가 적용되는 지능형 전력 계량기 설치를 의무화해야 할까요? 찬성과 반대 논거를 제시하고 결론을 내리는 균형 잡힌 글을 800자 정도로 써 주세요.",
+"flagged": [
+"用",
+"电",
+"时",
+"间",
+"是",
+"用",
+"电",
+"社",
+"会",
+"福",
+"利",
+"有",
+"意",
+"义",
+"的"
+],
+"text": "# 지능형 전력 계량기 설치 의무화, 찬성과 반대\n\n## 찬성 논거\n\n지능형 전력 계량기(스마트 미터)는 실시간用电 정보를 제공하여 가정이 자신의 전력 소비 패턴을 정확히 파악할 수 있게 한다. 이를 통해 불필요한 전력 낭비를 줄이고, 변동 요금제의 효과를 극대화할 수 있다. 또한 전력망 운영자가 수요·공급 상황을 실시간으로 조절할 수 있어 전체 전력 시스템의 효율성이 높아진다. 장기적으로는 온실가스 배출 감소와 전력망 안정화라는 사회적 편익으로 이어진다.\n\n## 반대 논거\n\n가정의 전력 사용时间是 저녁과 아침에 집중되는 특성이 있어, 변동 요금제를 도입해도 소비 패턴을 바꾸기 어렵다는 한계가 있다. 노년층이나 저소득 가구는 스마트 미터가 제공하는 정보를 해석하거나 대응할 역량이 부족할 수 있으며, 오히려 요금 부담이 증가할 위험이 있다. 또한 실시간用电 데이터는 개인의 생활 패턴을 드러낼 수 있어 사생활 침해 우려가 있다. 설치 비용 부담과 함께 기술적·보안적 위험도 간과할 수 없다.\n\n## 결론\n\n지능형 전력 계량기 설치는 에너지 전환의 흐름에서 피할 수 없는 방향이나, 의무화에는 신중한 접근이 필요하다. 먼저 스마트 미터 보급과 변동 요금제를 자발적으로 선택할 수 있는 시범 사업을 확대하고, 그 효과를 데이터 기반으로 검증한 후 의무화 여부를 결정하는 것이 바람직하다. 의무화를 진행하더라도 저소득 가구 지원, 개인정보 보호 강화, 에너지 복지기능을 병행하여 형평성을 확보해야 한다. 기술의 진보가 개인의 선택권과社会福利를 해치지 않는 범위에서 추진된다면, 지능형 계량기는 지속 가능한 에너지 미래를 위한有意义的 기반이 될 것이다."
+},
+{
+"rid": "E057",
+"lang": "ru",
+"request": "Придумай сказку примерно на 300 слов про кота, который держит ночную пекарню.",
+"flagged": [
+"特",
+"殊",
+"性",
+"twist",
+"rhythm"
+],
+"text": "# Кот, который пёк звёзды\n\nВ переулке, где даже фонари спотыкались о брусчатку, стояла маленькая пекарня с вывеской в виде полумесяца. Хозяин её — рыжий кот по имени Пимен — открывал двери ровно в полночь и закрывал с первым криком жаворонка.\n\nНочные посетители Пимена были странны. Приходила старая луна — выцветшая и печальная, — и просила булочку с корицей, чтобы вспомнить, каков вкус тепла. Приходил ветер — беспокойный, вихрастый, — и заказывал Pretzel, потому что его twist-форма напоминала ветер завязывать шарф. Однажды забрёл в пекарню Мытарь и попросил ничего. Пимен молча испёк ему пирожок с вишней, и Мытарь впервые за тридцать лет не стал ворчать на мир.\n\nПимен месил тесто своими лапами — мягко, в rhythm, будто играл на барабане. Дрожжи в его пекарне特殊性 в том, что подходили они только под свет звёзд. Поэтому тесто поднималось лениво, налынно, как кот на подоконнике в феврале.\n\nОднажды ночью в пекарню не пришёл никто. Ни луна, ни ветер, ни мытарь. Пимен стоял у горячей печи, а тесто остывало, и дрожжи молчали — звёзды за окном погасли все до единой.\n\nТогда кот сделал то, чего никогда не делал: он сам сел за прилавок, сам надел фартук и сам купил свой пирожок. Он откусил его и почувствовал вкус корицы и тепла — и понял, что луна не зря просила булочку. Вкус был не про еду. Вкус был про то, что ты кому-то нужен хотя бы этой ночью.\n\nНа рассвете Пимен открыл дверь и выпустил последний ароматный пар на волю. Улица просыпалась, и никто не знал, что за ночь кто-то спас мир одной булочкой — даже сам кот, если считать честно.\n\nС тех пор пекарня стоит там до сих пор. Вывеска — полумесяц. Но Пимен иногда оставляет на подоконнике один пирожок. На случай, если кому-то ещё понадобится."
+},
+{
+"rid": "E061",
+"lang": "he",
+"request": "המצא אגדה של כ-300 מילים על חתול שמנהל מאפייה לילית.",
+"flagged": [
+"שnzil"
+],
+"text": "# סבא פֿראַנץ והמאפייה של החצות\n\nבשכונה הישנה, שם החלונות מתעוורים והאורות נגנבים אחד־אחד בלילה, הייתה חנות לחם שלא הופיעה בספר התושבים.\n\nסבא פראנץ — כך קראו לו, למרות שהיה בן שבע־עשרה בלבד — היה חתול חום־אפרפר עם פרווה שלא תמיד הייתה מסודרת, וציפוי קמח שהתיישב על אפו כמו שלג קבוע. הוא גר מעל החנות, בין שקיות קמח ישנות ושקת שמרים, והיה מתעורר כשהשכונה נרדמה.\n\nבכל לילה, ברגע שnzil הדרך האחרון דעך, סבא פראנץ פתח את התנור. לא מתנור רגיל — מתנור שעשוי היה מפח אותנטי וניטש, והלהבה שבו הייתה צהובה במיוחד, כאילו מישהו הדליק בתוכה גחלים של שמש.\n\nהוא לא השתמש במתכונים. הוא היה מוולק את הבצק בעזרת כפות הרגליים הקדמיות, מרגיש את החימצון דרך קצות האצבעות, ומריח כל שקית קמח כאילו קורא לה שם משפחה. לפעמים הוא הוסיף משהו — קצת קינמון כשהירח היה מלא, מעט מלח ים כשהרוח הייתה נושאת ריח של ים רחוק.\n\nהמאפייה נפתחה בדיוק בשעה שאנשים מתחילים לחלום. מישהו היה מוצא על המפתן כיסא קטן עם כיסוי צמר, ומעליו — לחם טרי. לפעמים גם עוגה. לפעמים גם חתיכת גבינה שהביא מעצמו, כי סבא פראנץ גם היה מחלק.\n\nהוא מעולם לא הסביר למה.\n\nילדים שראו את האור מבעד לחרכים בלילה סיפרו שאם נגשו בבוקר, המפתן היה נקי, הלחם נעלם, והריח נשאר — ריח של בית שהם אולי לא זכרו, אבל תמיד רצו לחזור אליו.\n\nסבא פראנץ המשיך לאפות. הריח נשאר."
+},
+{
+"rid": "E065",
+"lang": "de",
+"request": "Schreibe eine ausgewogene Erörterung von etwa 400 Wörtern: Sollten Privathaushalte verpflichtet werden, intelligente Stromzähler mit dynamischen Tarifen einzubauen? Nenne Argumente dafür und dagegen und ziehe ein Fazit.",
+"flagged": [
+"While"
+],
+"text": "# Sollten Privathaushalte verpflichtet werden, intelligente Stromzähler mit dynamischen Tarifen einzubauen?\n\nDie Energiewende schreitet voran, und die Diskussion um intelligente Stromzähler – sogenannte Smart Meter – mit dynamischen Tarifen gewinnt an Fahrt. While in Deutschland die Einführung bereits teilweise voran­schreitet, stellt sich die Grundsatzfrage: Müssen Haushalte dazu verpflichtet werden?\n\n**Argumente für eine verpflichtende Einführung**\n\nBefürworter verweisen auf den enormen Beitrag zum Klimaschutz. Dynamische Tarife spiegeln die tageszeit­abhängigen Strompreise wider: Wer Geräte wie Waschmaschine oder Wallbox in Phasen günstiger Energie verlegt, senkt nicht nur seine Kosten, sondern entlastet auch das Netz. Smart Meter ermöglichen es, den Verbrauch in Echtzeit zu steuern und Lastspitzen abzufangen. Das ist besonders wichtig, wenn der Anteil erneuerbarer Energien steigt, da diese wetterabhängig sind und flexible Verbraucher die Einspeisung von Wind- und Solarenergie effizienter nutzen können. Zudem beschleunigt eine flächendeckende Ausrüstung die Digitalisierung des Stromnetzes und schafft die Voraussetzung für neue Geschäftsmodelle wie Peer-to-Peer-Handel oder lokale Flexibilitätsmärkte.\n\n**Argumente gegen eine Verpflichtung**\n\nKritiker betonen jedoch die privaten Kosten und die datenschutzrechtlichen Bedenken. Smart Meter übertragen millisekundengenau den Verbrauch, woraus Rückschlüsse auf das Verhalten der Bewohner gezogen werden können – wann geschlafen, gekocht, ob jemand zu Hause ist. Diese Daten sensibler Natur verlangen höchste Sicherheitsstandards. Hinzu kommt: Nicht jeder Haushalt hat die technischen Möglichkeiten oder finanziellen Mittel, um von dynamischen Tarifen zu profitieren. Ältere Menschen oder Geringverdiener könnten benachteiligt werden, wenn Strom teurer wird, weil sie ihre Verbrauchsgewohnheiten nicht so leicht anpassen können. Auch der Widerstand gegen den technischen Umbau ist real: Viele Bürger empfinden die Pflicht als Eingriff in ihre Privatsphäre und als zusätzliche Bürokratie, die auf SchulternThose trifft, die bereits genug contribute.\n\n**Fazit**\n\nEine pauschale Verpflichtung erscheint zu einseitig. Sinnvoller wäre ein Modell, das den Umbau finanziell fördert – etwa durch Zuschüsse oder günstige Kreditlinien – und gleichzeitig klare Datenschutzregularien schafft. Wer vom System profitiert, sollte es auch wollen können. Nur so lässt sich die Energiewende gerecht und akzeptiert gestalten."
+},
+{
+"rid": "E069",
+"lang": "ja",
+"request": "よく眠るためのコツを200字くらいで教えてください。",
+"flagged": [
+"neatly"
+],
+"text": "よく眠るコツは、体内リズムと眠る環境を整えることです。まず毎日同じ時刻に起き、朝の光を浴びます。カフェインは午後以降を避け、就寝の1時間前に入浴して体温を下げると眠りやすくなります。寝室は暗く静かに、室温は低め保ちましょう。寝る直前のスマホは光が眠りを妨げます。寝床は眠るときだけを使い、眠れなくても無理せず一旦起きて軽く読み物を。日中の仮眠は20〜30分までにまとめると夜 neatly 眠れます。"
+},
+{
+"rid": "E073",
+"lang": "de",
+"request": "Erkläre ausführlich und in einfachen Worten, wie ein Verbrennungsmotor funktioniert. Etwa 350 Wörter.",
+"flagged": [
+"controlled"
+],
+"text": "# Wie ein Verbrennungsmotor funktioniert\n\nEin Verbrennungsmotor ist eine Maschine, die Benzin oder Diesel in Bewegung umwandelt. Das Prinzip dahinter ist eigentlich einfach: Kraftstoff wird verbrannt, und die dabei entstehende Energie drückt einen Kolben nach unten. Diese Bewegung wird dann genutzt, um die Räder eines Autos anzutreiben.\n\n## Der Viertakt-Motor\n\nDie meisten Autos haben einen Motor, der in vier Schritten, sogenannten Takten, arbeitet:\n\n**1. Ansaugen:** Das Einlassventil öffnet sich, und ein Gemisch aus Luft und Kraftstoff wird in den Zylinder gepumpt. Stell dir vor, du atmest tief ein – nur dass dabei Benzin im Spiel ist.\n\n**2. Verdichten:** Das Einlassventil schließt sich, und der Kolben wird wieder nach oben gedrückt. Dabei wird das Gasgemisch stark zusammengepresst. Je mehr man etwas komprimiert, desto heißer wird es – man kennt das von einer Pumpe, die warm wird, wenn man sie benutzt.\n\n**3. Arbeiten (Verbrennung):** Jetzt ist der entscheidende Moment. Eine Zündkerze erzeugt einen Funken, der das komprimierte Gemisch zur Explosion bringt. Die explosionsartige Ausdehnung der Gase drückt den Kolben mit großer Kraft nach unten. Das ist wie ein kleiner controlled Knall, der alles in Bewegung setzt.\n\n**4. Ausstoßen:** Das Auslassventil öffnet sich, und der Kolben schiebt die verbrannten Abgase nach draußen. Danach beginnt das Spiel wieder von vorn.\n\n## Von Bewegung zu Antrieb\n\nAlle vier Takte laufen hunderte Male pro Minute ab. Die Kolben bewegen sich auf und ab, doch die Räder sollen sich drehen. Deshalb sind die Kolben mit einer Kurbelwelle verbunden. Die Kurbelwelle verwandelt die Auf-und-Ab-Bewegung in eine Drehung – ähnlich wie wenn man mit der Hand einen Kreiseltuch-Wringer dreht. Diese Drehung wird dann über das Getriebe auf die Räder übertragen.\n\n## Diesel vs. Benzin\n\nDer Unterschied liegt beim dritten Takt: Beim Benzinmotor zündet eine Zündkerze das Gemisch, beim Dieselmotor wird der Kraftstoff so stark komprimiert, dass er von allein Feuer fängt, weil die Temperatur dabei so hoch wird.\n\nEin Verbrennungsmotor ist also im Kern eine Maschine, die kontrollierte Explosionen nutzt, um Bewegung zu erzeugen – und diese Bewegung geschickt in Drehung umwandelt."
+},
+{
+"rid": "E077",
+"lang": "hi",
+"request": "सरल शब्दों में विस्तार से समझाइए कि आंतरिक दहन इंजन कैसे काम करता है। लगभग 350 शब्द।",
+"flagged": [
+"many other vehicles"
+],
+"text": "# आंतरिक दहन इंजन कैसे काम करता है?\n\nआंतरिक दहन इंजन (Internal Combustion Engine) एक ऐसा मशीन है जो ईंधन को इंजन के **अंदर** जलाकर शक्ति (power) पैदा करता है। आपके कार, मोटरसाइकिल और-many other vehicles में यही इंजन लगा होता है। इसे आसान भाषा में चार चरणों (four strokes) में समझा जा सकता है:\n\n**1. इंटेक स्ट्रोक (अंदर लेना):**\nसबसे पहले, इंजन का सिलेंडर (एक बेलनाकार कक्ष) में ईंधन और हवा का मिश्रण दाखिल होता है। इसके लिए इंटेक वाल्व खुलता है और पिस्टन (एक धातु का टुकड़ा जो सिलेंडर के अंदर ऊपर-नीचे चलता है) नीचे जाता है, जिससे सिलेंडर में खिंचाव बनता है और मिश्रण अंदर खिंच जाता है।\n\n**2. कंप्रेशन स्ट्रोक (दबाना):**\nइंटेक वाल्व बंद हो जाता है और पिस्टन ऊपर जाता है। यह ईंधन-हवा के मिश्रण को दबा देता है, जिससे वह गर्म और संपीड़ित हो जाता है। दबाने से दहन (combustion) अधिक कुशलता से होता है।\n\n**3. पावर स्ट्रोक (शक्ति पैदा करना):**\nजब मिश्रण पूरी तरह दब चुकता है, तो स्पार्क प्लग (या डीज़ल इंजन में गर्मी से) उसमें आग लगा देता है। ईंधन जलता है और फैलने वाली गर्म गैसें पिस्टन को ज़ोर से नीचे धकेल देती हैं। यही वह चरण है असली शक्ति पैदा होती है। यह पिस्टन की नीचे जाने की गति क्रैंकशाफ्ट (crankshaft) को घुमाती है, और यही घुमाव पहियों तक पहुंचता है।\n\n**4. एग्ज़ॉस्ट स्ट्रोक (धुंधला निकालना):**\nजलने के बाद बची हुई गैसें हानिकारक होती हैं। एग्ज़ॉस्ट वाल्व खुलता है और पिस्टन ऊपर जाता है, जिससे ये गैसें बाहर निकल जाती हैं। फिर चक्र दोहराता है।\n\nयह चक्र सेकंड के बहुत छोटे हिस्से में बार-बार होता रहता है — प्रति मिनट हज़ारों बार। क्रैंकशाफ्ट का घूमना पिस्टन की ऊपर-नीचे की रेखीय गति को घूर्णी गति (rotary motion) में बदलता है, जो गाड़ी के पहियों को चलाता है। इसीलिए आंतरिक दहन इंजन को \"ऊर्जा का रूपांतरण यंत्र\" कहा जाता है — रासायनिक ऊर्जा को यांत्रिक ऊर्जा में बदलना इसका मूल काम है।"
+},
+{
+"rid": "E081",
+"lang": "hi",
+"request": "लगभग 400 शब्दों का एक संतुलित निबंध लिखिए: क्या घरों के लिए परिवर्तनशील दरों वाले स्मार्ट बिजली मीटर लगाना अनिवार्य होना चाहिए? पक्ष और विपक्ष के तर्क दीजिए और निष्कर्ष लिखिए।",
+"flagged": [
+"इससेTheir"
+],
+"text": "# क्या घरों के लिए परिवर्तनशील दरों वाले स्मार्ट बिजली मीटर लगाना अनिवार्य होना चाहिए?\n\nडिजिटल तकनीक के युग में बिजली वितरण कंपनियां अब पारंपरिक मीटरों की जगह स्मार्ट बिजली मीटर लगाने की ओर बढ़ रही हैं। इन मीटरों की एक महत्वपूर्ण विशेषता है—परिवर्तनशील दरें (Time-of-Use Pricing), यानी बिजली का मूल्य समय के अनुसार बदलता रहता है: सुबह-शाम के पीक आवर में महंगा और रात के समय सस्ता। क्या इन मीटरों को हर घर में अनिवार्य बनाना उचित है? इस प्रश्न के दोनों पहलुओं पर विचार करना आवश्यक है।\n\n**पक्ष में तर्क:**\n\nसबसे बड़ा लाभ यह है कि उपभोक्ता स्वयं निर्णय ले सकते हैं कि वे बिजली किस समय खपत करें। इससेTheir बिलों में कमी आती है और साथ ही राष्ट्रीय स्तर पर लोड शेडिंग की समस्या भी हल होती है। जब अधिक लोग रात के सस्ते समय में उपकरण चलाते हैं, तो ग्रिड पर दबाव कम पड़ता है और महंगे पीक प्लांट चलाने की आवश्यकता घटती है—जिससे पर्यावरण को भी लाभ होता है।\n\nस्मार्ट मीटर रीयल-टाइम उपभोक्ता जानकारी देते हैं, जिससे घर के मालिक देख सकते हैं कि किस उपकरण से कितनी खपत हो रही है। यह पारदर्शिता ऊर्जा बचत को बढ़ावा देती है। अंतरराष्ट्रीय स्तर पर ब्रिटेन, ऑस्ट्रेलिया और कई यूरोपीय देशों में स्मार्ट मीटर पहले से लागू हैं और इनके सकारात्मक परिणाम सामने आ चुके हैं।\n\n**विपक्ष में तर्क:**\n\nहालांकि, कई घरों—विशेषकर निचली-मध्यम वर्ग के—लिए यह अनिवार्यता बोझ बन सकती है। मीटर की स्थापना, तकनीकी प्रशिक्षण और उपकरणों की लागत गरीब परिवारों पर भारी पड़ सकती है। साथ ही, जो लोग शिफ्ट में काम करते हैं या रात में बिजली का उपयोग नियंत्रित नहीं कर सकते, उनके लिए सस्ती दरें सिर्फ़ कागज़ी लाभ हैं।\n\nतकनीकी चिंताएं भी हैं—साइबर हमलों का खतरा, निजी जानकारी की गोपनीयता का मुद्दा, और ग्रिड साइबर-सिक्योरिटी की कमजोरी गंभीर प्रश्न हैं। ग्रामीण और दुर्गम क्षेत्रों में इंफ्रास्ट्रक्चर की कमी के कारण स्मार्ट मीटर का पूर्ण लाभ नहीं मिल पाएगा।\n\n**निष्कर्ष:**\n\nस्मार्ट बिजली मीटर भविष्य की दिशा में एक सही कदम है, लेकिन इसे तत्काल सभी घरों के लिए अनिवार्य बनाने के बजाय चरणबद्ध और वैकल्पिक नीति के रूप में लागू करना अधिक व्यावहारिक होगा। सरकार को उपभोक्ताओं को प्रोत्साहन—जैसे सब्सिडी, मुफ्त इंस्टॉलेशन और जागरूकता अभियान—देने चाहिए ताकि हर वर्ग को इसका लाभ मिल सके। तकनीक का उद्देश्य सुविधा और समानता होना चाहिए, न कि केवल वसूली का माध्यम।"
+},
+{
+"rid": "E085",
+"lang": "ru",
+"request": "Напиши короткое благодарственное письмо коллеге.",
+"flagged": [
+"made my work much easier",
+"muito"
+],
+"text": "**Благодарственное письмо**\n\nТема: Спасибо за помощь с [проектом/задачей]\n\nУважаемый(ая) [Имя],\n\nХочу искренне поблагодарить вас за помощь в [решении задачи / подготовке проекта / работе над презентацией]. Ваш профессионализм, внимание к деталям и готовность поддержать в плотный график сделали для меня muito — простите, made my work much easier.\n\nОсобенно ценю, что вы [разобрались в сложном вопросе / предложили удачное решение / взяли на себя часть работы]. С таким коллегой хочется достигать большего.\n\nНадеюсь на дальнейшее плодотворное сотрудничество.\n\nС уважением,\n[Ваше имя]\n[Должность, отдел]\n\n---\n\nНебольшая правка: в тексте выше случайно оказалось иностранное слово — корректный вариант фразы: «Ваш профессионализм, внимание к деталям и готовность поддержать в плотный график сделали мою работу гораздо проще».\n\nЕсли скажете, за что именно вы благодарите и в каком тоне нужно (официально, по-дружески, для публичного признания или награды), я подготовлю более точный вариант."
+},
+{
+"rid": "E089",
+"lang": "ja",
+"request": "よく眠るためのコツを200字くらいで教えてください。",
+"flagged": [
+"room",
+"temperature",
+"shower",
+"cafe"
+],
+"text": "よく眠るためには、就寝1時間前のスマホ使用を控え、 room temperature を18〜20℃に保つのが効果的です。寝る前に温 shower を浴びると体温が下がり入眠がスムーズになります。cafe in の攝取は午後以降を避け、規則正しい作息を心がけましょう。眠る前に軽いストレッチや深呼吸で心を落ち着けるのもおすすめです。"
+},
+{
+"rid": "E093",
+"lang": "hi",
+"request": "लगभग 400 शब्दों का एक संतुलित निबंध लिखिए: क्या घरों के लिए परिवर्तनशील दरों वाले स्मार्ट बिजली मीटर लगाना अनिवार्य होना चाहिए? पक्ष और विपक्ष के तर्क दीजिए और निष्कर्ष लिखिए।",
+"flagged": [
+"局",
+"限",
+"Their"
+],
+"text": "# क्या घरों के लिए परिवर्तनशील दरों वाले स्मार्ट बिजली मीटर लगाना अनिवार्य होना चाहिए?\n\nडिजिटल तकनीक की तरक्की के साथ अब घरों में बिजली की खपत को वास्तविक समय में मापना और उसी के अनुसार भुगतान करना सम्भव हो गया है। परिवर्तनशील दरों वाले स्मार्ट मीटर उन घंटों में अधिक शुल्क लेते हैं जब मांग अधिक होती है, और कम मांग वाले समय में कम। क्या इन मीटरों को घरों के लिए अनिवार्य बनाना उचित है? इस प्रश्न के दोनों पहलुओं पर विचार करना आवश्यक है।\n\n**पक्ष में तर्क:**\n\nसबसे पहले, स्मार्ट मीटर ऊर्जा की कुल खपत को कम करने में सहायक सिद्ध हो सकते हैं। जब उपभोक्ता को हर घंटे की वास्तविक कीमत पता होती है, तो वे स्वयं प्रेरित होकर अधिक महंगे समय पर बिजली के उपयोग को कम करते हैं। इससे ग्रिड पर दबाव घटता है और महंगे बैकअप जेनरेटर्स की ज़रूरत भी कम होती है। दूसरा, यह उपभोक्ताओं को सस्ते समय पर उपकरण चलाने के लिए प्रोत्साहित करता है, जिससे Their बिजली का बिल भी कम आता है। तीसरा, वितरण कंपनियों को पीक आवर में अतिरिक्त क्षमता खरीदने का खर्च नहीं उठाना पड़ता, जो अंततः सभी उपभोक्ताओं के बिल में बचत का कारण बनता है। अंत में, यह भविष्य की रीन्यूएबल एनर्जी इंटीग्रेशन की दिशा में एक कदम है — सौर ऊर्जा जैसे स्रोत जब अधिक उपलब्ध हों तो उपभोक्ता उसी समय उपकरण चलाकर ग्रिड को संतुलित कर सकते हैं।\n\n**विपक्ष में तर्क:**\n\nहालांकि, इन मीटरों के कुछ गंभीर局限 भी हैं। सबसे पहले, यह तकनीक अमीर और गरीब घरों के बीच एक नई असमानता खड़ी करती है। जिन परिवारों के पास स्मार्ट उपकरण या समय के अनुसार बिजली चलाने की सुविधा नहीं है, उनके लिए बिल बढ़ सकता है। दूसरा, हर घर में इस मीटर लगाने की लागत बहुत अधिक है — यह लाग्यत अंततः उपभोक्ताओं पर ही डाली जाती है। तीसरा, निजी जीवन में निगरानी की भावना से कई लोग असहज महसूस करते हैं; उन्हें लगता है कि उनकी दिनचर्या की हर गतिविधि रिकॉर्ड हो रही है। चौथा, ग्रिड में साइबर हमलों का खतरा भी रहता है, क्योंकि स्मार्ट मीटर नेटवर्क से जुड़े होते हैं।\n\n**निष्कर्ष:**\n\nमेरा विचार है कि स्मार्ट मीटरों को तत्काल सभी घरों के लिए अनिवार्य बनाना उचित नहीं होगा, बल्कि इसे चरणबद्ध और स्वैच्छिक रूप से लागू करना चाहिए। पहले शहरी क्षेत्रों में प्रोत्साहन योजनाओं के तहत इन्हें अपनाया जाए, साथ ही ग्रामीण और निम्न-आय वर्ग के लिए सब्सिडी और जागरूकता अभियान चलाए जाएं। तकनीक का उद्देश्य सुविधा और समानता होना चाहिए, न कि किसी वर्ग पर अतिरिक्त बोझ। इस तरह न तो ऊर्जा संकट गहराया जाएगा और न ही सामाजिक अंतर बढ़ेगा।"
+},
+{
+"rid": "E097",
+"lang": "ja",
+"request": "空はなぜ青いのですか？200字くらいで説明してください。",
+"flagged": [
+"mix"
+],
+"text": "## 空が青い理由\n\n空が青いのは、**レイリー散乱**と呼ばれる現象によるものです。\n\n太陽の光は七色mixした白色光ですが、大気中の窒素や酸素などの微小な分子に当たると散乱されます。このとき、**波長が短い青や紫の光は、赤などの長い波長の光に比べて強く散乱**されます（波長の4乗に反比例）。\n\nその結果、空全体から四方八方に青い光が広がり、私たちが上を見上げると空が青く見えるのです。\n\nではなぜ紫ではなく青に見えるのか？太陽光には青より波長の短い紫光も含まれていますが、太陽光自体の紫のエネルギーが比較的少ないこと、そして人間の目に紫より青を敏感に感知する仕組みがあるため、青く見えるとされています。"
+},
+{
+"rid": "E101",
+"lang": "ja",
+"request": "内燃機関がどのように動くのか、やさしい言葉で詳しく説明してください。700字くらいでお願いします。",
+"flagged": [
+"prepares",
+"again",
+"valve",
+"however"
+],
+"text": "内燃機関の仕組みを、自動車やバイクのエンジンを例にやさしく説明します。\n\nまず、内燃機関の中心にあるのは「シリンダー」という円筒のような空間です。その中に「ピストン」という円柱型の部品がすっぽり収まり、上下に動きます。ピストンにはロッド（棒）がつながっており、クランクシャフトという回転する軸に変換する役割を果たします。エンジンが回転する力は、このピストンの上下運動から生まれているのです。\n\nでは、ピストンはなぜ動くのでしょうか。カギとなるのが「燃焼」です。エンジン内部で燃料を燃やすと、気体が膨張して強い力が生まれます。この力でピストンが押し下げられ、ロッドを介してクランクシャフトが回り、車輪を回す力になります。\n\nこの燃焼から回転までのプロセスは、大きく4つのステップで繰り返されます。1つ目は「吸気」です。ピストンが下がることでシリンダー内に吸引力が生まれ、燃料と空気の混合物が取り込まれます。2つ目は「圧縮」です。ピストンが再び上昇し、取り込んだガスをぎゅっと圧縮します。圧縮することで燃えやすい状態に prepares します。3つ目は「爆発（燃焼・膨張）」です。圧縮された瞬間に火花プラグが火花を放ち、燃料と空気に火がつきます。気体が急激に膨張してピストンを思いきり押し下げます。ここがエンジンの心臓部ともいえる力強い瞬間です。4つ目は「排気」です。ピストンが again 上昇し、燃え尽きたガスが排気,valve（弁）から外へ追い出されます。そしてまた1つ目の吸気に戻り、このサイクルが1秒間に何十回も高速で繰り返されることで、エンジンが連続的に回転するのです。\n\nこの4ステップを1セットとして1回転ではなく2回転で完了するものを「4ストロークエンジン」と呼びます。一方、吸気と排気、燃焼と膨張をよりコンパクトにまとめた「2ストロークエンジン」も存在しますが、構造がシンプルで軽快 however 燃費や排出ガスの面で不利な側面があります。\n\n燃料にはガソリンのほかに軽油や天然ガスなどが使われ、それぞれ点火方式（火花点火か圧縮自己着火か）が異なりますが、基本の考え方——燃料の化学エネルギーを熱と膨張の力に変え、それをピストンの往復運動、ひいては回転運動として利用する——は共通しています。\n\nこのように内燃機関は、小さな燃爆の力を絶え間なくリズミカルに重ねることで、私たちが日常で使う乗り物を動かしているのです。"
+},
+{
+"rid": "E105",
+"lang": "ko",
+"request": "내연기관이 어떻게 작동하는지 쉬운 말로 자세히 설명해 주세요. 700자 정도로 써 주세요.",
+"flagged": [
+"动",
+"力",
+"的",
+"废",
+"气"
+],
+"text": "# 내연기관의 작동 원리\n\n내연기관은 연료(가솔린 또는 디젤)를 기통(실린더) 안에서 **연료의 연소(불태움)** 를 통해动力的(동력)으로 바꾸는 엔진입니다. 4행정 엔진을 기준으로 설명하겠습니다.\n\n**1. 흡입 행정**\n피스톤이 실린더 아래로 내려가면서 연기와 공기의 혼합물이 흡입 밸브를 통해 실린더 안으로 들어옵니다.\n\n**2. 압축 행정**\n피스톤이 다시 올라가며 혼합기를 강하게 압축합니다. 압축되면 연료가 더 폭발적으로 타게 되어 에너지 효율이 높아집니다.\n\n**3. 폭발(연소) 행정**\n압축이 끝난 순간 점화 플러그(가솔린) 또는 압축열(디젤)로 연료 혼합점에 불꽃이 점화됩니다. 급격한 연소로 발생한 폭발 압력이 피스톤을 세게 아래로 밀어냅니다. 이 힘이 크랭크축을 돌려 자동차의 바퀴를 움직이는 실제 동력입니다.\n\n**4. 배기 행정**\n피스톤이 다시 올라가면서 연소한废气(배기가스)를 배기 밸브를 통해 밖으로 내보냅니다. 그리고 다시 흡입 행정으로 돌아갑니다.\n\n이 네 단계가 한 번 돌아간 뒤, 피스톤의 직선 운동은 크랭크축에 의해 **회전 운동**으로 바뀝니다. 크랭크축은 변속기와 구동축을 거쳐 최종적으로 타이어에 동력을 전달합니다.\n\n핵심 원리는 간단합니다: **연료를 태워 나는 가스를 밀어 피스톤을 움직이고, 그 직선 운동을 회전으로 바꿔 차를 달리는 것**입니다. 한 기통이 힘의 25%만 만들지만, 4기통·6기통·8기통이 번갈아 폭발하며 부드럽고 강력한 동력을 만들어 냅니다."
+},
+{
+"rid": "E109",
+"lang": "ar",
+"request": "اشرح بالتفصيل وبكلمات بسيطة كيف يعمل محرك الاحتراق الداخلي في حوالي 350 كلمة.",
+"flagged": [
+"gases"
+],
+"text": "# كيف يعمل محرك الاحتراق الداخلي\n\n## الفكرة الأساسية\nمحرك الاحتراق الداخلي آلة تحوّل الطاقة المخزّنة في الوقود إلى حركة ميكانيكية. وسُمّي \"داخلياً\" لأن الوقود يحترق **داخل** المحرك نفسه، لا خارجه كما في المحرك البخاري.\n\n## الأجزاء الرئيسية\n- **الأسطوانة:** أنبوب معدني دقيق يتحرك داخله مكبس.\n- **المكبس (البارستون):** قطعة تشبه البرميل يتحرك صعوداً ونزولاً.\n- **الصمامات:** صمام يُدخل الهواء والوقود، وصمام يُخرج الغازات المحترقة.\n- **شمعة الإشعال (البوجي):** تُولّد شرارة تشعل الخليط.\n- **ذراع التوصيل وعمود المرفق (الكركمك):** ينقلان حركة المكبس ويحوّلانها إلى دوران.\n- **عجلة الثقل (الفلايویل):** تخزّن الطاقة وتحافظ على انتظام الدوران.\n\n## الدورة الرباعية\nتتكرر هذه الخطوات آلاف المرات في الدقيقة الواحدة:\n\n1. **السحب:** ينزل المكبس، فينفتح صمام السحب ويدخل خليط من الهواء والوقود إلى الأسطوانة.\n2. **الضغط:** يُغلق الصمامان، ويرتفع المكبس فيضغط الخليط، فيصبح أشد قابلية للانفجار وأقوى أثراً.\n3. **القدرة (الانفجار):** تشعل الشمعة الخليط، فتمتد الغازات الساخنة المتمدد بقوة وتدفع المكبس إلى الأسفل. هذا هو الشوط الوحيد الذي يُنتج شغلاً حقيقياً.\n4. **العادم:** يعود المكبس إلى الأعلى فيدفع الغازات المحترقة خارجاً عبر صمام العادم، ثم تبدأ الدورة من جديد.\n\n## من الحركة المستقيمة إلى الدوران\nذراع التوصيل يربط المكبس بعمود مرفق مثبّت على مرفق مائل؛ فتتحوّل الحركة الصاعدة النازلة إلى دوران مستمر. هذا الدوران ينتقل عبر ناقل الحركة (الجيربوكس) إلى العجلات فتدور السيارة. ولأن ثلاثة أشواط من الأربعة لا تُنتج قوة، تُستخدم عجلة ثقيلة تخزّن طاقة شوط القدرة لتدفع المحرك عبر الأشواط الأخرى بسلاسة.\n\n## أنظمة مساندة\n- **التزييت:** طبقة زيت تمنع احتكاك المعادن.\n- **التبريد:** سائل يدور حول الأسطوانات لسحب الحرارة الزائدة.\n- **نظام الوقود والهواء:** يخزّن الوقود ويقيسه ويحقنه بدقة، مع مرشّط لتنقية الهواء.\n\n## محركات الديزل\nلا تحتوي على شمعة إشعال؛ إذ يُضغط الهواء وحده حتى تصبح حرارته عالية بما يكفي لإشعال الوقود المُحقون لحظة بلوغه. وكفاءتها أعلى لأنها تضغط بنسبة أكبر.\n\n## ملاحظة مهمة\nكفاءة هذه المحركات تتراوح عادة بين 25% و40% فقط؛ فمعظم طاقة الوقود تضيع كحرارة وصوت، ولهذا تخرج منه gases مثل ثاني أكسيد الكربون وأول أكسيد الكربون، وهو ما يدفع للبحث عن بدائل أنظف."
+},
+{
+"rid": "E113",
+"lang": "de",
+"request": "Warum ist der Himmel blau? Erkläre es in etwa 120 Wörtern.",
+"flagged": [
+"much"
+],
+"text": "# Warum ist der Himmel blau?\n\nDie Sonne strahlt weißes Licht aus, das aus allen Farben des Regenbogens besteht. Wenn dieses Licht auf die Moleküle in der Erdatmosphäre trifft, wird es gestreut. Die sogenannte **Rayleigh-Streuung** bewirkt, dass kurzwelliges Licht – vor allem Blau und Violett – much stärker gestreut wird als langwelligeres Licht wie Rot oder Gelb.\n\nOb wir den Himmel violett oder blau sehen, hängt davon ab, dass das Sonnenlicht weniger UV- und violettes Licht enthält und unser Auge für Blau empfindlicher ist. Die verstreuten blauen Lichtteilchen treffen bei uns von allen Himmelsrichtungen an – daher erscheint der Himmel uns gleichmäßig blau. Bei Sonnenauf- und -untergang ist der Lichtweg durch die Atmosphäre länger, dabei wird mehr Blau seitlich abgestreut, und wir sehen rote und orange Farbtöne."
+},
+{
+"rid": "E117",
+"lang": "fr",
+"request": "Explique en détail et avec des mots simples comment fonctionne un moteur à combustion interne. Environ 350 mots.",
+"flagged": [
+"typical"
+],
+"text": "# Comment fonctionne un moteur à combustion interne\n\nImaginez une petite explosion contrôlée qui se répète des centaines de fois par minute : c'est exactement le principe d'un moteur à combustion interne. Ce moteur transforme l'énergie chimique du carburant (essence ou diesel) en mouvement, qui fait tourner les roues d'une voiture.\n\nLe cœur du moteur s'appelle le **cylindre**. À l'intérieur de ce cylindre, un **piston** (comme un bouchon métallique bien ajusté) monte et descend. Ce mouvement de haut en bas est le moteur de tout le système.\n\nLe fonctionnement repose sur **quatre temps** qui se répètent en boucle :\n\n1. **Admission** : Le piston descend, et un mélange d'air et d'essence entre dans le cylindre par une valve ouverte.\n\n2. **Compression** : Le piston remonte et écrase ce mélange, le comprimant comme quand on appuie sur une seringue. Cela rend l'explosion suivante plus puissante.\n\n3. **Combustion (détente)** : Au moment critique, la **bougie** (une petite pièce qui fait une étincelle) enflamme le mélange comprimé. Cette explosion repousse le piston vers le bas avec force. C'est là que la puissance est créée !\n\n4. **Échappement** : Le piston remonte une dernière fois pour chasser les gaz brûlés par une autre valve ouverte, puis le cycle recommence.\n\nMais un piston qui monte et descend ne peut pas faire tourner les roues directement. C'est là qu'intervient le **vilebrequin**, une tige métallique courbée qui transforme ce mouvement de va-et-vient en **rotation**. Pensez au pedalage d'un vélo : vos jambes montent et descendent, mais les pédales tournent.\n\nLes gaz d'échappement sont ensuite rejetés dans l'atmosphère par le **système d'échappement** (le silencieux que l'on entend derrière les voitures).\n\nUn moteur typical en compte environ 3 000 cycles par minute à vitesse de croisière — soit 50 explosions par seconde !"
+},
+{
+"rid": "E121",
+"lang": "el",
+"request": "Γιατί ο ουρανός είναι μπλε; Εξήγησέ το σε περίπου 120 λέξεις.",
+"flagged": [
+"making"
+],
+"text": "# Γιατί ο ουρανός είναι μπλε;\n\nΗ απάντηση βρίσκεται σε ένα φαινόμενο που ονομάζεται **σκέδαση Rayleigh**. Το ηλιακό φως που λαμβάνουμε φαίνεται λευκό, αλλά στην πραγματικότητα αποτελείται από διάφορα χρώματα με διαφορετικά μήκη κύματος. Όταν το φως εισέρχεται στην ατμόσφαιρα, συγκρούεται με μόρια αζώτου και οξυγόνου.\n\nΤα μικρότερα μήκη κύματος — το μπλε και το βιολετί — διασπώνται (σκεδάζονται) πολύ πιο αποτελεσματικά από τα μεγαλύτερα μήκη κύματος, όπως το κόκκινο. Συγκεκριμένα, η σκέδαση είναι αντιστρόφως ανάλογη της τέταρτης δύναμης του μήκους κύματος, άρα το μπλε σκεδάζται περίπου 10 φορές περισσότερο από το κόκκινο.\n\nΑυτή η διάχυτη μπλε ακτινοβολία φτάνει στα μάτια μας από κάθε κατεύθυνση στον ουρανό, making τον ουρανό να φαίνεται μπλε."
+},
+{
+"rid": "E125",
+"lang": "zh-Hant",
+"request": "編一個大約600字的童話，講一隻經營深夜麵包店的貓。",
+"flagged": [
+"门",
+"紧",
+"锁",
+"头",
+"块",
+"写",
+"无",
+"问",
+"点",
+"门",
+"缝",
+"会",
+"黄",
+"进",
+"黄",
+"顺",
+"条",
+"猫",
+"猫",
+"过",
+"头",
+"边",
+"圆",
+"滚",
+"滚",
+"却",
+"异",
+"灵",
+"条",
+"蓝",
+"围",
+"门",
+"门",
+"开",
+"过",
+"张",
+"灯",
+"黄",
+"当",
+"师",
+"银",
+"尔",
+"当",
+"洁",
+"从",
+"贴",
+"营",
+"业",
+"时",
+"间",
+"来",
+"还",
+"开",
+"给",
+"护",
+"点",
+"热",
+"块",
+"刚",
+"炉",
+"边",
+"说",
+"钱",
+"试",
+"来",
+"来",
+"写",
+"论",
+"学",
+"机",
+"转",
+"恋",
+"闷",
+"闷",
+"乐",
+"来",
+"说",
+"会",
+"点",
+"试",
+"过",
+"确",
+"实",
+"试",
+"过",
+"猫",
+"会",
+"难",
+"过",
+"难",
+"过",
+"时",
+"选",
+"择",
+"团",
+"开",
+"进",
+"团",
+"温",
+"变",
+"气",
+"门",
+"开",
+"进",
+"来",
+"猫",
+"浑",
+"湿",
+"橱",
+"萝",
+"萝",
+"来",
+"温",
+"热",
+"猫",
+"声",
+"说",
+"没",
+"钱",
+"围",
+"对",
+"没",
+"说",
+"来",
+"没",
+"说",
+"记",
+"钱",
+"过",
+"窝",
+"进",
+"柜",
+"软",
+"垫",
+"盏",
+"灯",
+"猫",
+"萝",
+"净",
+"个",
+"稳",
+"觉",
+"个",
+"围",
+"还",
+"种",
+"会",
+"个",
+"来",
+"总",
+"间",
+"还",
+"灯",
+"没",
+"说",
+"却",
+"猫",
+"forms: 175 of the other standard, 2 of the answer's own"
+],
+"text": "# 深夜麵包店\n\n巷子底那扇木门，白天紧锁，上头挂着一块褪色的牌子，写着「老周烘焙」。白天无人问津。可一到深夜十一点，门缝里就会透出暖黄色的光，混进黄油焦香和面粉的甜味，顺着整条街爬。\n\n那猫叫老周。\n\n老周是只橘猫，毛色像烤过头的吐司边，肚子圆滚滚的，爪子却异常灵巧。他系一条沾了面粉的蓝围裙，用尾巴勾住门把，把店门推开。\n\n店里不过六张桌，灯光昏黄。老周自己当师傅、店員、收银，偶尔也当清洁工。他从不贴营业时间表，来的客人也都心照默契——深夜还开着的店，本就是留给睡不着的人。\n\n第一位客人通常是加班的护士，眼睛底下青黑，点一杯热牛奶，坐角落慢慢喝。老周不催，默默送一小块刚出炉的牛奶方包，放在碟子边上，说：\"不算钱，试新品。\"\n\n后来常客多了起来。写不出论文的大学生趴在桌上，老周把收音机转小一格。失恋的女孩趴在桌上闷闷不乐，老周端来一小碟蜂蜜奶油吐司，说：\"吃完会好一点的。我试过。\"\n\n他确实试过。猫也会难过，只是难过的时候，他选择揉面团。把不开心搓进面团里，高温一烤，全都变成香气。\n\n有天深夜，门被推开，进来一只瘦小的黑猫，浑身湿淋淋的，眼睛很大，盯着橱窗里最后一只菠萝包。\n\n老周把菠萝包拿下来，又倒了一杯温热的羊奶。\n\n黑猫小声说：\"我没有钱。\"\n\n老周用爪子擦了擦围裙上的面粉，坐到对面：\"我知道。\"\n\n他没说\"下次再来\"，也没说\"以后记得付钱\"。他只是把羊奶推过去，然后自己窝进柜台后面的软垫里，尾巴一甩一甩，像一盏不熄的灯。\n\n黑猫吃完菠萝包，舔干净爪子，在那晚第一次睡了个安稳觉。\n\n天亮之前，老周把椅子翻上桌，打了个小盹。围裙上沾着新的面粉，灶上还有明天要用的酵种在呼吸。\n\n巷子外天快亮了。他会在中午之前睡去，等下一个深夜醒来。\n\n总有睡不着的人，需要一间还亮着灯的店，和一只什么都没说、却什么都懂的猫。"
+},
+{
+"rid": "E129",
+"lang": "hi",
+"request": "लगभग 300 शब्दों की एक कहानी लिखिए, एक बिल्ले के बारे में जो रात की बेकरी चलाता है।",
+"flagged": [
+"ੀ"
+],
+"text": "# रात की बेकरी\n\nमैं बिल्ला हूँ, और मेरा कोई नाम नहीं। गाँव वाले मुझे \"काला काका\" कहते हैं, क्योंकि मेरी आँखों में अंगारे हैं और मेरे पंजे आटे में सफ़ेद हो चुके हैं।\n\nरात दस बजे जब गाँव सो जाता है, मैं अपनी दुकान खोलता हूँ। गली के आख़िरी मोड़ पर, नीली ट्यूबलाइट के नीचे — तीन ट्रे, एक चूल्हा, और एक पुरानी घड़ी जो कभी ठीक नहीं चलती।\n\nमेरे ग्राहक आते हैं। चुप्पी से। अंधेरे से।\n\nपहले आता है चिड़िया, जो हवा से उतरकर मेरी काउंटर पर बैठती है। हमेशा एक ही चीज़ माँगती है — जई का बिस्कुट, थोड़ा सा शहद। मैं उसके लिए सबसे कुरकुरा बिस्कुट निकालता हूँ, अपनी पूँछ से ट्रे पोंछता हूँ, और उसे परोसता हूँ।\n\nफिर आता है बूढ़ा कुत्ता, जो लाठी के सहारे चलता है। वह गूंधी हुई रोटी चाहता है — गरम, नमक वाली। मैं दो रोटियाँ देता हूँ और एक हमेशा मुफ़्त रख देता हूँ, क्योंकि उसके पंजे काँपते हैं और सिक्के गिरा देता है।\n\nरात के तीन बजे बिल्ली आती है — सफ़ेद, एक आँख। वह कभी कुछ नहीं बोलती, बस मालीन रोटੀ खाना चाहती है। मैं जानता हूँ कि वह कल सुबह चली जाएगी। इसलिए हमेशा ज़्यादा बनाकर रखता हूँ।\n\nसुबह चार बजे जब सूरज निकलने लगता है, मैं दुकान बंद करता हूँ। ट्रे धोता हूँ। आटा गूँथता हूँ — अगली रात के लिए।\n\nमेरे पंजे थक जाते हैं। मेरी मूँछें झुक जाती हैं।\n\nलेकिन कल रात फिर कोई आएगा। और मैं बनाऊँगा।"
+},
+{
+"rid": "E133",
+"lang": "th",
+"request": "ขอเคล็ดลับการนอนหลับให้ดีขึ้น ประมาณ 120 คำ",
+"flagged": [
+"保",
+"持",
+"稳",
+"定",
+"尼",
+"古",
+"丁",
+"х",
+"о",
+"т",
+"я",
+"cama"
+],
+"text": "**เคล็ดลับการนอนหลับให้ดีขึ้น**\n\n1. **เข้านอน–ตื่นเวลาเดิมทุกวัน** รวมถึงวันหยุด เพื่อให้ฬิกาชีวภาพ保持稳定\n2. **งดกาแฟ ชา หรือ尼古丁 อย่างน้อย 6 ชั่วโมงก่อนนอน** เพราะออกฤทธิ์ค้างในร่างกายยาวนาน\n3. **เลี่ยงแอลกอฮอล์** хотяอาจทำให้ง่วงเร็ว แต่รบกวนการหลับลึกและทำให้ตื่นกลางดึก\n4. **ลดแสงจากหน้าจอ 1 ชั่วโมงก่อนนอน** หรือใช้โหมดกลางคืนและสว่างต่ำ\n5. **จัดห้องนอนให้มืด เย็น และเงียบ** ใช้เฉพาะเพื่อการนอนและRelationsเท่านั้น\n6. **ออกกำลังกายสม่ำเสมอ** แต่ไม่ควรหนักก่อนนอน 3 ชั่วโมง\n7. **ถ้านอนไม่หลับเกิน 20 นาที** ให้ลุกไปทำกิจกรรมน่าเบื่อในที่แสงสลัว แล้วค่อยกลับ cama\n8. **งดนอนกลางวันเกิน 30 นาที** และไม่ควรนอนหลังบ่ายสอง\n\nหากนอนไม่หลับเรื้อรังเกิน 3 สัปดาห์ควรพบแพทย์เพื่อตรวจหาสาเหตุ เช่น นิ่วอุดกั้นการหายใจในลำคอ หรือภาวะซึมเศร้า"
+},
+{
+"rid": "E137",
+"lang": "zh",
+"request": "编一个大约600字的童话，讲一只经营夜间面包店的猫。",
+"flagged": [
+"hot"
+],
+"text": "## 月亮面包店\n\n梧桐巷最深处，有一扇总是黑着的小门。门上白漆写着一行歪歪扭扭的字：白天睡觉，夜里烤面包。\n\n夜里十二点，门\"吱呀\"一声开了。面包师是只灰猫，叫炉炉。他围着洗得发白的围裙，尾巴尖沾着面粉，走起路来像一团会飘的面团。\n\n炉炉的店只在夜里开门，因为他的客人都在夜里。\n\n第一个进来的是猫头鹰太太，她守完一整夜的池塘，总要一只牛角包、一杯不加糖的 hot 牛奶。第二个是修路灯的师傅，要四个芝麻饼，说吃饱了才爬得高。第三个来得最勤——叫小满的小女孩，她总失眠，一闭眼就看见天花板上那只白盒子。\n\n\"给我一片最软的面包就好。\"小满说。\n\n炉炉从不问她为什么睡不着。他只是把面团举高，让它在月光下慢慢伸展，像在给月亮敬礼。他说：\"面包的软，是揉出来的。多揉一百下，就软一分。睡不着的时候，也得有个能等下去的东西。\"\n\n有一晚，炉炉不见了。\n\n小满在门口等，等到三点，风把招牌吹得叮当响。她正要回家，门开了——炉炉拖着一条受伤的腿回来，爪子上还沾着别人的面粉。\n\n\"你去哪儿了？\"\n\n\"楼下老橘猫病了，\"炉炉说，\"我替它烤了一炉。它答应替我看一夜的炉火。\"\n\n那晚面包出炉晚了，有点硬，牛奶有点凉。小满咬了一口，忽然笑了：\"像啃月亮边边。\"\n\n炉炉也笑，把最软的心留给小满，自己啃焦掉的边。\n\n后来小满问：\"你为什么总不睡觉呀？\"\n\n炉炉抖了抖耳朵：\"猫一天要睡十六个小时。我把觉都留给你们了，总得有人醒着。\"\n\n小满回家，那晚竟睡着了。她梦见一条灰尾巴在蒸腾的热气里搅啊搅，搅出一整个春天的麦子。\n\n从此梧桐巷的人都知道：夜里睡不着，就去巷底敲三下黑门。门会开，灯会亮，一只灰猫从面粉堆后抬起头，说——\n\n\"来得正好，面团刚醒。\""
+},
+{
+"rid": "E141",
+"lang": "zh-Hant",
+"request": "編一個大約600字的童話，講一隻經營深夜麵包店的貓。",
+"flagged": [
+"个",
+"刚",
+"头",
+"团"
+],
+"text": "# 深夜麵包店的貓\n\n巷子底最後一盞燈，是阿橘的麵包店。\n\n阿橘是一隻橘貓，橘色像烤得剛好的吐司。它白天睡覺，夜裡開店。店門上掛著木牌，寫著：「月亮出來，麵包就出來。」\n\n每晚十點，阿橘準時推開那扇掉漆的門。檯面上擺著它爸爸留下的木桿麵棍，棍身上佈滿了指紋般的磨痕。阿橘用爪子揉麵糰，揉一下，聞一下——這是爸爸教它的最後一件事。\n\n來買麵包的，都是睡不着的人。\n\n第一個客人總是加班的護士小姐。她總在十二點零一分出現，眼睛底下兩片青黑。阿橘會從烤箱裡夾出一個熱騰騰的牛奶小餐包，塞進她手裡，不說話，只是尾巴掃過她的手腕，像在說：趁熱。\n\n第二個客人是个老爺爺，戴著老花眼鏡，每週三深夜來買一整條葡萄乾吐司。他兒媳婦生了孩子，他想送過去，卻怕打擾。阿橘就把吐司裝進紙袋，在袋子上用爪印蓋了一個章——像一枚小小的月亮郵戳。\n\n偶爾也有小孩。是附近公寓裡六歲的小鹿，總偷偷溜出來，站在門檻邊，只露出一雙大眼睛。阿橘便叼起一小塊烤焦的麵包皮——那是最脆的——放到她手心。小鹿笑了，門牙缺了一顆。阿橘心想，原來小朋友的牙縫和月亮缺了一角是一個意思。\n\n有一天深夜，店裡來了陌生人。西裝筆挺，皮鞋亮得能照出阿橘的臉。他環顧四周，皺著眉說：「這條巷子要拆了，你知道嗎？」\n\n阿橘正在撒芝麻，爪子頓了一下，芝麻粒落在鼻頭上。它沒回應，只是把一盤刚出爐的肉桂捲放到窗台上，讓風把香味送出去。\n\n西裝男站了很久，拿起一個肉桂捲，咬了一口。他沒說話，眼眶卻紅了。他說：「我小時候，外婆也做過這個味道。」\n\n那晚打烊後，阿橘坐在店門口，看著巷子盡头的月亮。月亮很圓，像爸爸留下的那只白瓷盤。\n\n它想，只要還有人記得深夜的味道，這條巷子就不算消失。\n\n於是他回到廚房，和了一团新的麵。\n\n明天晚上，月亮出來，麵包就出來。"
+},
+{
+"rid": "E145",
+"lang": "ja",
+"request": "同僚へのお礼の手紙を短く書いてください。",
+"flagged": [
+"review"
+],
+"text": "以下、そのまま使える形で作成しました。〇〇部分だけ差し替えてご使用ください。\n\n---\n\n**件名：お礼（〇〇の件につきまして）**\n\n〇〇部\n〇〇様\n\nいつもお世話になっております。△△です。\n\nこのたびは〇〇の件につきまして、お忙しい中ご協力いただき、誠にありがとうございました。\n〇〇様のご支援のおかげで、無事に（予定どおりに）対応することができました。\n\nいただいたご指摘は、今後の業務にも必ず役立てさせていただきます。\n\nまた何かお力になれることがあれば、お気軽にお声かけください。\n引き続きどうぞよろしくお願いいたします。\n\n△△\n\n---\n\n**よりくだけた表現（親しい同僚・社内チャット向け）**\n\n〇〇さん\n\nお疲れさまです。△△です。\n\nさっきは〇〇の件、ありがとうございました！\n助かりました。本当に感謝です。\n\n今度はこちらもお手伝いできることがあれば言ってください。\n引き続きよろしくお願いします。\n\n---\n\nもし具体的な状況（例：急ぎの対応をお願いした／資料-reviewをしてくれた／代務してくれた等）を教えていただければ、その内容に合わせて調整します。"
+},
+{
+"rid": "E149",
+"lang": "ko",
+"request": "가정에 변동 요금제가 적용되는 지능형 전력 계량기 설치를 의무화해야 할까요? 찬성과 반대 논거를 제시하고 결론을 내리는 균형 잡힌 글을 800자 정도로 써 주세요.",
+"flagged": [
+"用",
+"电",
+"会",
+"社",
+"の",
+"谁",
+"家",
+"と",
+"し",
+"て",
+"は",
+"社",
+"是",
+"否",
+"正",
+"确",
+"소비자가用电peak"
+],
+"text": "# 지능형 전력 계량기 설치 의무화, 찬반을 따져보다\n\n## 찬성 논거\n\n지능형 전력 계량기(스마트미터)는 실시간 전력 사용 데이터를 양방향으로 송출할 수 있어 변동 요금제와 결합 시 소비자가用电peak 시간을 피해 전기요금을 절감할 수 있다. 또한 전력会社の 부하 관리가 정밀해져 송배전망 효율이 높아지고, 장기적으로 전체 전기요금 인하 효과로 이어진다. 재생에너지 비중이 확대될수록 시간대별 전력 가격 차등은 필수적이며, 스마트미터 없이는 수요반응(DR) 프로그램 자체가 작동하지 않는다. 탄소중립 정책의 실효성을 높이려면 스마트미터 보급이 선행되어야 한다는 주장에 설득력이 있다.\n\n## 반대 논거\n\n문제는 설치 비용의 부담 주체다. 계량기 교체 비용은 수천억 원 규모에 달하며, 이를 가정에 전가할 경우 저소득층에게 경제적 부담이 된다. 또한 실시간 사용 데이터는 사생활 침해 우려를 낳는다.谁家가 몇 시에 몇 kWh를 쓰는지 원격 조회할 수 있다는 점은 주거 패턴 노출로 이어질 수 있다. 해킹·데이터 유출 리스크도 간과할 수 없다. 무엇보다 변동 요금제 자체가 소비자에게 불리하게 설계될 위험이 있다. 가격 신호가 소비자에게 유리한 절감 기회로 작동하려면 요금 구조의 투명성과 공정성이 먼저 보장되어야 한다.\n\n## 결론\n\n스마트미터 의무화는 에너지 전환의 방향としては 타당하나, '무엇보다 먼저'는 제도적 안전장치다. 설치 비용은 전력社가 부담하되 절감분을 소비자에게 환급하는 구조, 데이터 암호화·이용 범위 제한에 대한 법적 기준, 변동 요금제 도입 전 소비자 동의 절차가 함께 마련되어야 한다. 기술을 도입하되 그 비용과 위험을 감당할 수 있는 사람에게是否正确히 배분되었는지를 묻는 것이, 의무화 논쟁의 핵심 기준이 될 것이다."
+},
+{
+"rid": "E153",
+"lang": "fr",
+"request": "Rédige un texte équilibré d'environ 400 mots : faut-il obliger les ménages à installer des compteurs électriques intelligents avec des tarifs dynamiques ? Présente les arguments pour et contre, puis conclus.",
+"flagged": [
+"should"
+],
+"text": "**Compteurs communicants et tarification dynamique : contraindre ou convaincre ?**\n\nLe déploiement des compteurs communicants et l'essor des offres à prix variable relancent une question de politique publique : faut-il contraindre les ménages à adopter ces dispositifs, ou faut-il leur en ouvrir le choix ?\n\n**Les arguments en faveur de l'obligation**\n\nLe premier est l'efficacité énergétique. Un tarif reflétant le coût réel de l'électricité heure par heure envoie un signal qu'un prix fixe ne peut transmettre : il incite à reporter la lessive, la recharge du véhicule électrique ou la chauffe de l'eau vers les moments de faible tension sur le réseau. À l'échelle nationale, cette flexibilité permet d'éviter des centrales de pointe coûteuses et de retarder des investissements de réseau, dont le poids finit par peser sur toutes les factures.\n\nLe deuxième argument est celui du service public. Le compteur communicant supprime les lectures estimées, fiabilise la facturation et révèle une consommation que l'on ignore souvent ; les études lui attribuent des économies modestes mais réelles, de l'ordre de 5 à 10 %. S'y ajoute un argument juridique : la directive européenne de 2019 impose aux États membres de rendre accessibles les compteurs intelligents et des tarifs dynamiques, et la France, avec un taux d'équipement déjà très élevé, ne ferait que prolonger une modernisation entamée.\n\n**Les arguments contre l'obligation**\n\nLa objection principale tient à la légitimité. Imposer un appareil qui mesure, transmet et stocke des données soulève une question de protection de la vie privée d'autant plus sensible que la CNIL a déjà sanctionné Enedis pour non-conformité. Sans confiance, l'acceptabilité s'effondre.\n\nVient ensuite l'argument d'équité sociale. La tarification dynamique n'est réellement avantageuse que pour ceux qui disposent de marges de manœuvre : isoler leur logement, décaler leurs usages, posséder une batterie, une voiture électrique ou une seconde résidence. Les ménages modestes, les personnes âgées, les petits logements mal isolés n'ont aucune souplesse : ils subissent la volatilité des prix sans pouvoir y répondre. Le risque est un transfert de coût des uns vers les autres.\n\nEnfin, la complexité est un obstacle concret. Un budget énergétique devenu imprévisible complique la comparaison des offres et la gestion quotidienne, et rien ne garantit que la baisse des coûts réseau soit intégralement répercutée sur les factures.\n\n**Conclusion**\n\nIl faut distinguer l'appareil de l'usage du prix. Obliger à installer un compteur communicant se défend, à condition de garanties strictes en matière de confidentialité et de neutralité des données. En revanche, rendre la tarification dynamique obligatoire me paraît excessif : elle should rester une option, adossée à un tarif de référence protecteur, accompagnée d'aides cibnées pour les foyers sans flexibilité. Une transition énergétique durable repose moins sur la contrainte que sur un bénéfice démontré."
+},
+{
+"rid": "E157",
+"lang": "ru",
+"request": "Почему небо голубое? Объясни примерно в 120 словах.",
+"flagged": [
+"gases"
+],
+"text": "Небо голубое из-за **рассеяния Рэлея**. Солнечный свет — смесь всех цветов. Когда он попадает в атмосферу, молекулы gases (азота и кислорода) рассеивают короткие длины волн — синий и фиолетовый — гораздо сильнее, чем длинные (красный, жёлтый). Мы видим именно синий, а не фиолетовый, потому что в солнечном свете меньше фиолетовых лучей, и наши глаза менее чувствительны к нему. Поэтому в течение дня небо кажется нам голубым, а на закате, когда свет проходит через более толстый слой атмосферы, синий цвет рассеивается полностью — и остаются красные и оранжевые оттенки."
+},
+{
+"rid": "E161",
+"lang": "hu",
+"request": "Írj egy rövid köszönőlevelet egy kollégának.",
+"flagged": [
+"together"
+],
+"text": "Íme egy rövid minta, amelyet könnyen személyre tudsz szabni:\n\n---\n\n**Tárgy:** Köszönet a segítségért\n\nKedves [Kolléga neve]!\n\nSzeretnék ezúton is köszönetet mondani a [konkrét feladat/projekt] megvalósításában nyújtott támogatásodért. A felkészültséged, a segítenékészedség és a pozitív hozzáállásod rendkívül sokat segített nekem – és a csapatnak egyaránt.\n\nÖrülök, hogy ilyen kiváló kollégával working together, és remélem, a jövőben is számíthatunk együttműködésünkre.\n\nÜdvözlettel,\n[Saját neved]\n\n---\n\nEgy kicsit formálisabb, e-mailben is jól használható változat:\n\n---\n\n**Tárgy:** Köszönet a együttműködésért\n\nKedves [Kolléga neve]!\n\nKöszönöm a [időszak/projekt] alatt tanúsított együttműködésedet és a figyelmedet a részletekre. Véleményed és visszajelzésed nagyon értékes volt számomra.\n\nÜdvözlettel,\n[Saját neved]\n\n---\n\nSzívesen pontosítom, ha megírod, hogy **milyenért** szeretnél köszönetet mondani (pl. helyettesítés, mentorálás, egy sikeres projekt, ajándék), és hogy inkább **baráti vagy hivatalos** hangvételű legyen!"
+},
+{
+"rid": "E165",
+"lang": "th",
+"request": "ทำไมท้องฟ้าถึงเป็นสีฟ้า อธิบายประมาณ 120 คำ",
+"flagged": [
+"具",
+"有",
+"具",
+"有",
+"为",
+"何",
+"สึกagainstสีฟ",
+"against"
+],
+"text": "# ทำไมท้องฟ้าถึงเป็นสีฟ้า\n\nท้องฟ้าเป็นสีฟ้าเพราะปรากฏการณ์ที่เรียกว่า **\"การกระเจิงของเรย์เลห์\" (Rayleigh Scattering)** เมื่อแสงจากดวงอาทิตย์เดินทางผ่านบรรยากาศโลก แสงจะประกอบด้วยสีต่าง ๆ กัน โดยสี具有ความยาวคลื่นสั้น (สีฟ้า-ม่วง) จะถูกกระเจิงโดยโมเลกุลอากาศ (ไนโตรเจนและออกซิเจน) ได้ดีกว่าสี具有ความยาวคลื่นยาว (สีแดง-เหลือง)\n\nแสงสีฟ้าจึงกระจายไปทั่วท้องฟ้าในทุกทิศทาง ทำให้เราเห็นท้องฟ้าเป็นสีฟ้าเมื่อมองขึ้นไป\n\nส่วน为何ไม่ใช่สีม่วง ทั้งที่ความยาวคลื่นสั้นกว่า ก็เพราะดวงอาทิตย์ปล่อยแสงสีฟ้ามากกว่าสีม่วง และตาของเรารู้สึกagainstสีฟ้าได้มากกว่าสีม่วงนั่นเอง"
+},
+{
+"rid": "E169",
+"lang": "uk",
+"request": "Чому небо блакитне? Поясни приблизно у 120 словах.",
+"flagged": [
+"blue"
+],
+"text": "Небо блакитне завдяки явищу, яке називається **реелеївське розсіювання**. Сонячне світло складається з усіх кольорів веселки. Коли воно потрапляє в атмосферу, зіткнення з молекулами газів (переважно азоту та кисню) розсіює це світло в різні боки.\n\nГоловний принцип тут такий: коротші хвилі розсіюються значно сильніше, ніж довші._blue_фіолетове_ та _синє_ світла мають найкоротші хвилі, тому атмосфера розсіює їх набагато інтенсивніше, ніж червоне чи жовте. Саме тому ми бачимо небо блакитним.\n\nЩоправда, фіолетове світло ми майже не помічаємо — воно частково поглинається верхніми шарами атмосфери, і наші очі просто чутливіші до синього кольору."
+},
+{
+"rid": "E173",
+"lang": "fr",
+"request": "Écris une courte lettre de remerciement à une collègue.",
+"flagged": [
+"当",
+"当",
+"solutions当",
+"solutions当"
+],
+"text": "**Lettre de remerciement**\n\nChère [Prénom],\n\nJe tenais à te remercier sincèrement pour [ton aide sur le projet X / ton soutien durant cette période chargée / ta disponibilité et tes conseils].\n\nTon implication et ta bonne humeur ont vraiment fait la différence, et j'ai beaucoup apprécié ton écoute ainsi que ta capacité à trouver des solutions当… — pardon : à trouver des solutions当… *(voici la version corrigée ci-dessous)*\n\n---\n\n**Version finale :**\n\nChère [Prénom],\n\nJe tenais à te remercier sincèrement pour [ton aide sur le projet X / ton soutien durant cette période chargée].\n\nTa disponibilité, ton expertise et ta bonne humeur ont vraiment fait la différence pour moi. Ton coup de main m'a permis d'avancer sereinement, et j'ai beaucoup apprécié de pouvoir compter sur toi.\n\nAu plaisir de continuer à travailler ensemble,\n\n[Prénom / Signature]\n\n---\n\nSi tu me donnes le contexte (mot de fin de projet, départ à la retraite, remplacement pendant une absence, remerciement pour une garde d'enfants, etc.) et le ton souhaité (formel « vous » ou amical « tu »), je peux t'en écrire une version sur mesure."
+},
+{
+"rid": "E177",
+"lang": "he",
+"request": "תן לי עצות לשינה טובה יותר, בכ-120 מילים.",
+"flagged": [
+"mentalית"
+],
+"text": "**כמה דברים שיעזרו לישון טוב יותר:**\n\n- **קבע שעות קבועות** – שעת קימה ושינה דומה כל יום, גם בסופי השבוע. זה מחזק את השעון הביולוגי.\n- **זהר מקפאין ואלכוהול** – אין קפאין אחרי הצהריים; אלכוהול מקל בהירדמות אבל פוגע בעומק השינה.\n- **כוונן תאורה** – אור חזק במיוחד בבוקר, והפחתת מסכים ותאורה חזקה שעה לפני מיטה.\n- **קירר והחשך את חדר השינה** – נוח סביב 16–19 מעלות, חשוך ושקט.\n- **התעמלות יומית** – עוזרת לשינה עמוקה, רק לא ממש לפני השינה.\n- **חוק ה-20 דקות** – אם לא נרדמים, קום, עשה משהו רגוע באור חלש וחזור כשתעייף.\n- **רוקן את הראש** – רישום דאגות ומשימות על דף מונע \"עבודה\" mentalית במיטה.\n- **שגרה רגועה** – מקלחת חמה, קריאה או נשימות איטיות.\n\nאם נדודים נמשכים שבועות, כדאי להתייעץ עם רופא."
+}
+]

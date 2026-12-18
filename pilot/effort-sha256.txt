@@ -2,3 +2,14 @@ Effort run: sha256 of the rule and the runner, committed after the probe and bef
 
 ca7f094a9f6ca648aaf4d8bdd6a0280ad26694d0cdad78afa0dd9e18bac58a41  effort-rule.md
 df2cbeb9718169d6d6b36864dbd1f8bcff50d5bf7cfb9202a1ba6f02d413f177  run_effort.py
+
+Answers of the four arms, added 2026-12-18 with the result (sha256 of the files as published):
+
+ee1eaae5826951efd2905f1989705343d6c25d63ac603d70a556c170557f3aa9  runs/qwen4-effort-high/qwen4-effort-high.jsonl
+f8b3458b8e4ee32d3371033cdefc65fe2091d742995dda8903522b81838a607b  runs/qwen4-effort-high/qwen4-effort-high.run.json
+ca62d77cc45f5959dfea598b147a82d0cfcff57816bf7168c282604dca01de7c  runs/qwen4-effort-low/qwen4-effort-low.jsonl
+f029deb2f5c54461a435151a6733025f4ae3273d5dc6b78fe9f8cefc699a96a5  runs/qwen4-effort-low/qwen4-effort-low.run.json
+f1b17c3be43f14eea8177417f2c8ca42722db456e10e88539cc12f6e3e84a2a4  runs/qwen4-effort-off/qwen4-effort-off.jsonl
+84c82f5ec71007b758b4a0f85280d2f3929a3d53f704722fbde5daa2b88be458  runs/qwen4-effort-off/qwen4-effort-off.run.json
+67fff1b1e096903f3244ebbd95a23582f5bac7d674e07f96cb00ada699daad43  runs/qwen4-effort-xhigh/qwen4-effort-xhigh.jsonl
+cca0c67e452f3ed95b9223c7b69f846e82f8a6dc9fa269500f3f0a87e9623e47  runs/qwen4-effort-xhigh/qwen4-effort-xhigh.run.json

@@ -128,6 +128,7 @@ def col_defs(d, tier="ranked"):
         "Bench": lambda r: (r["bench_version"], r["bench_version"]),
         "Seeds": lambda r: (str(r["seeds_in_file"]), r["seeds_in_file"]),
         "Note": lambda r: (r.get("note", ""), r.get("note", "")),
+        "N-gram table": lambda r: (NGRAM_TABLE.get(r["id"], ""), NGRAM_TABLE.get(r["id"], "")),
         "Tuned on prompts": lambda r: (r.get("tuned_on_public_prompts") or "", r.get("tuned_on_public_prompts") or ""),
         "Marks": lambda r: marks_cell(r),
         "Quality": lambda r: quality_cell(r),
@@ -536,6 +537,14 @@ def png_size(path):
     return struct.unpack(">II", head[16:24])
 
 
+# The n-gram experiment of 2026-12-16 (results/ngram-2026-12-16): weights and the n-gram table changed one at a time.
+NGRAM_TABLE = {
+    "qwen4-35b-a3b-ngram-iq4xs-iq4nl": "IQ4_NL (as shipped)", "qwen4-35b-a3b-ngram-iq4xs-q51": "Q5_1",
+    "qwen4-35b-a3b-ngram-iq4xs-q80": "Q8_0", "qwen4-35b-a3b-ngram-iq4xs-bf16": "BF16",
+    "qwen4-35b-a3b-ud-iq3s-ref": "IQ4_NL (as shipped)", "qwen4-35b-a3b-ngram-iq3s-q80": "Q8_0",
+    "qwen4-35b-a3b-ista-gsq-rco-iq3s": "Q8_0 (as shipped)", "qwen4-35b-a3b-ngram-iq2m-q80": "Q8_0",
+}
+NGRAM_ROWS = list(NGRAM_TABLE)
 OUTSIDE_FOOTNOTE = "Outside the selection rule: added because its authors say it fixes wrong-language replies, so not a neutral pick."
 PAIRS_ABOUT = ("The exact sign test on prompts (the board's test): the answers given in both rows of a pair, an answer that is "
                "broken in either row left out with its partner (the number left out is printed); a difference is named only where "
@@ -557,6 +566,27 @@ MODEL_NOTES = {
                       "printed; the reference row was asked again because the first one had another set-up.",
                       "Each pair of the GGUF rows compares the files as shipped; the builds do not all ship the same second file."],
 }
+
+
+def qwen4_experiments(d):
+    """The two Qwen4 experiments of 0.4.2: the n-gram rows (on no board) and the effort run (a pilot, asked another way)."""
+    rows = [{"id": i} for i in NGRAM_ROWS if i in d.rows]
+    if not rows:
+        return ""
+    return f"""<h3>Quant or n-gram table?</h3>
+<p>Every Qwen4 GGUF quant ships a second file, a per-layer n-gram table. These rows change the weights and the table one
+at a time (unsloth files of one revision, one llama.cpp build), with ten pairs fixed in advance (k = 10, line 0.005).
+One pair passes: unsloth UD-IQ3_S against ISTA GSQ-RCO IQ3_S, both with the Q8_0 table, 67 against 96 leaks on 178
+answers. No step of the table passes. The 0.4.1 gap between the two IQ3_S builds as shipped goes with the weights file,
+not the table. The rows are on no board. Rule, files and all ten tests:
+<a href="{REPO}/blob/main/results/ngram-2026-12-16/README.md">results/ngram-2026-12-16</a>.</p>
+{table(d, rows, score_cols(d) + ["Broken", "Quant", "N-gram table"], row_prefix="ngram-")}
+<h3>Reasoning effort</h3>
+<p>A pilot with its own rule, asked another way (full tier, six seeds, reasoning effort set per arm), so its numbers
+are compared only with each other and not with the rows above: on the benchmark's 90 leak prompts Qwen4-35B-A3B leaked
+less at its default effort <code>high</code> than with reasoning <code>off</code>, 197 against 263 of 539 pairs (by
+prompt 43 fewer, 21 more, p = 0.008). The thinking pilot, on other prompts, found it leaking about as often in both;
+why the two differ is not known. <a href="{REPO}/tree/main/pilot/effort">pilot/effort</a>.</p>"""
 
 
 def models_section(d, pairs):
@@ -677,6 +707,8 @@ def row_label(r, ref):
         parts.append("six seeds")
     if r.get("source") == "outside":
         parts.append("outside submission")
+    if r["id"].startswith("qwen4-35b-a3b-ngram-"):
+        parts.append(NGRAM_TABLE[r["id"]] + " table (n-gram experiment)")
     suffix = ""
     if r["weights"] == "modified":
         suffix = " (third party, outside the rule)" if "outside the rule" in (r.get("config") or "") else " (third party)"
@@ -831,6 +863,7 @@ the detector's rules were tuned on this model; not ranked. The board of version 
 <figcaption>Is it the engine, the sampling, the drafter, the quant? Dots: measured share of answers with a leak; lines:
 95% range. <a href="hero-debates.svg">SVG</a> · <a href="hero-languages.png">by language</a></figcaption>
 </figure>
+{qwen4_experiments(d)}
 </section>""")
 
     fix_cols = score_cols(d) + ["Weights", "Quant", "Sampling", "Drafter", "Seeds", "Tuned on prompts", "Marks", "Quality"]

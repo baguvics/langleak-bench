@@ -1,6 +1,6 @@
-# Pilots: request kinds, and thinking on
+# Pilots: request kinds, thinking on, and reasoning effort
 
-Two small pre-registered pilots on local models. Both rules, the prompt file and both runners were hashed in public
+Two small pre-registered pilots on local models, and the effort run (`effort/`, its own rule and record). Both rules, the prompt file and both runners were hashed in public
 commits before the first answer existed (`kind-pilot-sha256.txt`, commit c12eb1a; `thinking-pilot-sha256.txt`,
 commit faa8e02); the files here are those bytes. Pilot prompts and answers are not part of any benchmark release.
 The answers are published as the record of the pilots, not as benchmark results.
@@ -52,6 +52,16 @@ final answers.
   `reading-key-think.json`, `marks-think.json`, `reading/` (the leak criteria given to the readers, their marks and
   notes).
 - `result-thinking.md`: the decision, rows left out, secondary figures, changes after the run started, limits.
+
+## Effort run (`effort/`): less leaking at the default effort
+
+**Question:** on the benchmark's own 90 leak prompts (15 languages, six seeds, full tier), does Qwen4-35B-A3B leak
+differently with reasoning `off` than at its default effort `high`? Also asked at `low` and `xhigh`. Rule and runner
+hashed in commit 54ddd0b before the first answer. The rule expected no difference.
+
+**Result:** fewer leaks at `high`: 197 against 263 of 539 pairs, McNemar p = 9.7 × 10⁻⁷; by prompt (added after the
+result) 43 fewer, 21 more, p = 0.008. One model file, one engine build; the thinking pilot's result on other prompts
+(about as often in both) is not explained. Details, files and limits: [effort/README.md](effort/README.md).
 
 ## How the answers were read
 
