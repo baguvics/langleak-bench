@@ -120,14 +120,15 @@ def main():
     main_ids = [b["id"] for b in lb["boards"]["main"]]
     assert sorted(main_ids) == ["gemma-4-e2b-it-iq4xs", "gemma3-12b", "gemma4-26b-a4b", "gemma4-31b", "llama-4-scout",
                                 "ministral-3-14b", "mistral-small-3.2-24b", "mistral-small-4-119b",
+                                "nemotron-c3-iq4xs",
                                 "ornith-1.5-35b-a3b-q4km", "ornith-1.5-9b-q4km", "qwen3-4b", "qwen3.5-9b-iq4xs",
-                                "qwen3.6-35b-a3b", "qwen3.8-27b", "qwen4-stock-standard"], main_ids
+                                "qwen3.6-35b-a3b", "qwen3.8-27b", "qwen38fn-ud-q4kxl", "qwen4-stock-standard"], main_ids
     # the 3-bit, 2-bit, pair and modified rows of the wave are never a model's reference row ("reference": false)
     assert not any("wave-2026-12-14" in rows[i]["file"] and rows[i].get("reference") is False for i in main_ids)
     # ordered by + foreign words; development rows come after the ranked rows, without a rank
     assert lb["order_by"] == "words"
     ranks = {b["id"]: b["rank"] for b in lb["boards"]["main"]}
-    assert ranks["qwen4-stock-standard"] == "13" and ranks["ministral-3-14b"] == "6-12" and ranks["gemma3-12b"] == "" and ranks["qwen3-4b"] == "", ranks
+    assert ranks["qwen4-stock-standard"] == "14-15" and ranks["nemotron-c3-iq4xs"] == "14-15" and ranks["ministral-3-14b"] == "7-13" and ranks["gemma3-12b"] == "" and ranks["qwen3-4b"] == "", ranks
     assert main_ids[-2:] == ["gemma3-12b", "qwen3-4b"], main_ids
     # a check of another row stays off the boards and counts identical answers
     assert all(b["id"] != "gemma4-31b-par4" for b in lb["boards"]["main"])
