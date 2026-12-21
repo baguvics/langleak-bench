@@ -155,6 +155,7 @@ def main():
     ap.add_argument("--leave-out", default="", help="comma list of exact model names (file names before .<arm>.jsonl); "
                                                     "the primary is repeated without each")
     ap.add_argument("--reps", type=int, default=2, help="repeats every arm must hold for every conversation")
+    ap.add_argument("--n-ctx", type=int, default=32768, help="the context the rule fixes for every pilot arm")
     ap.add_argument("--c-check-only", action="store_true",
                     help="print the arm C check of --runs (the probe) and stop; no completeness check, no test")
     ap.add_argument("--out", default=os.path.join(HERE, "result"))
@@ -192,10 +193,20 @@ def main():
             if rec.get("conversations_sha256") != conv_sha:
                 problems.append(f"{m}.{arm}: a run of another conversations file")
         records[(m, arm)] = recs
-    for m in models_all:
-        forms = {(rec.get("budget"), rec.get("paste")) for (mm, _), recs in records.items() if mm == m for rec in recs}
+    def counts(rec):   # a record of a run that wrote nothing and lost nothing does not decide the setting
+        return rec.get("written", 0) or rec.get("lost_to_repeated_errors", 0)
+    for (m, arm), recs in records.items():
+        for rec in recs:
+            if counts(rec) and (rec.get("server") or {}).get("n_ctx") != a.n_ctx:
+                problems.append(f"{m}.{arm}: a run with n_ctx {(rec.get('server') or {}).get('n_ctx')}, the rule's is "
+                                f"{a.n_ctx}")
+    for m in models_all:   # one setting per model across its arms: budget, tool-step form, context, switch, sampling
+        forms = {json.dumps([rec.get("budget"), rec.get("paste"), (rec.get("server") or {}).get("n_ctx"),
+                             rec.get("extra"), rec.get("sampling")], sort_keys=True)
+                 for (mm, _), recs in records.items() if mm == m for rec in recs if counts(rec)}
         if len(forms) > 1:
-            problems.append(f"{m}: arms run with different budgets or forms of the tool step {sorted(map(str, forms))}")
+            problems.append(f"{m}: arms run with different settings [budget, paste, n_ctx, extra, sampling]: "
+                            f"{sorted(forms)}")
     if problems:
         sys.exit("not scored:\n  " + "\n  ".join(problems))
     per_model = collections.defaultdict(dict)
@@ -241,7 +252,9 @@ def main():
            for t in (1, 2, 3)},
     }
     report["run_records"] = {f"{m}.{arm}": [{k: rec.get(k) for k in ("started", "server", "budget", "paste", "limit",
-                                                                     "written", "server_errors")} for rec in recs]
+                                                                     "extra", "sampling", "written", "server_errors",
+                                                                     "lost_to_repeated_errors", "stopped")}
+                                            for rec in recs]
                              for (m, arm), recs in records.items()}
     # blind reading items: flagged turn-3 answers of discordant B/S-on pairs, arm hidden
     items, key = [], {}

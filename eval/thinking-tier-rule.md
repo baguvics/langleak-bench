@@ -146,3 +146,14 @@ decidable at this budget"), Qwen3.6 1/20, Qwen4 and Gemma 0. Median reasoning to
 - Until a second engine has been checked, tier rows are run here only: `check` refuses a file asked with
   `--thinking on`, and SUBMITTING says so. serega404's thinking-on row stays where it is (no board, beside dataset
   PR #5).
+
+## Amendment 1, 2026-12-21 (before any scored answer; from an independent audit)
+- `langleak-bench --thinking on` no longer prints the ordinary score block at the end of a run, nor the hint to
+  submit: that block counts every reply, budget hits included, so it is not the tier's number. It prints
+  "thinking-on file: not scored here" with the reason, and writes no `summary.json` or `REPORT.md`.
+  `langleak-bench score` on such a file (known by its stamp or by the row field `thinking: on`) puts the same line
+  above the block. No count of the rule changes.
+- **Until the amendment with the pair filter is hashed, no thinking-on file of the tier is scored:** neither by
+  `score` for a result, nor by the board build (such rows are never comparable and join no board in any case).
+- The tier's scoring will import `eval/tables.py` (`pair_test`); its sha256 is added to `pilot/multiturn-sha256.txt`
+  with this amendment, with `eval/check_submission.py` (it refuses thinking-on files).

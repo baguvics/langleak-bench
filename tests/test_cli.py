@@ -230,6 +230,8 @@ def test_thinking_on():
                      "--reasoning-budget", "100"], tmp)
             assert r.returncode == 0, r.err[-800:]
             assert "thinking ON" in r.out and "came back with reasoning" not in r.out, r.out[-1500:]
+            # no ordinary block and no hint to submit after a thinking-on run
+            assert "not scored here" in r.out and "langleak-bench submit" not in r.out, r.out[-1500:]
             sent = rows(log)
             P = json.load(open(os.path.join(REPO, "eval", "prompts.json"), encoding="utf8"))
             assert all("chat_template_kwargs" not in b and b["cache_prompt"] is False for b in sent), sent[0]
@@ -246,6 +248,8 @@ def test_thinking_on():
             assert bench["parts"]["request"]["thinking"] == {"on": True, "reasoning_budget": 100}
             run = json.load(open(os.path.join(tmp, "langleak-results", "on", "on.run.json"), encoding="utf8"))[-1]
             assert run["thinking"] == "on" and run["reasoning_budget"] == 100 and run["budget_hits"] == 0
+            r2 = cli(["score", os.path.join(tmp, "langleak-results", "on")], tmp)
+            assert r2.returncode == 0 and "not scored here" in r2.out, r2.out[-800:]
             s = json.load(open(os.path.join(tmp, "langleak-results", "on", "summary.json"), encoding="utf8"))
             assert s["thinking"]["state"] == "on"
             assert s["thinking_budget"] == 100 and s["same_benchmark"] == "same"

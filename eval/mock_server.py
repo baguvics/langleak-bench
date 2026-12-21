@@ -132,6 +132,11 @@ class H(BaseHTTPRequestHandler):
             return self._send({"error": {"code": 500, "message": "The model produced output that does not match the "
                                                                  "expected peg-native format", "type": "server_error"}}, 500)
         POSTS[0] += 1
+        if os.environ.get("MOCK_DIE_AFTER") and POSTS[0] > int(os.environ["MOCK_DIE_AFTER"]):
+            os._exit(0)   # the server goes away: the client sees a dropped connection
+        fail_text = os.environ.get("MOCK_FAIL_TEXT")   # a request whose messages hold this text always fails
+        if fail_text and fail_text in json.dumps(body["messages"], ensure_ascii=False):
+            return self._send({"error": {"message": "stand-in failure", "code": 500}}, 500)
         if FAIL_EVERY and POSTS[0] > 5 and POSTS[0] % FAIL_EVERY == 0:
             return self._send({"error": {"message": "refused by the stand-in"}}, 400)
         hosted = MODE == "hosted"

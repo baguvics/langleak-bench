@@ -64,7 +64,8 @@ def write_runs(d, C, conv_path, reps=2):
                 for r in rows:
                     f.write(json.dumps(r, ensure_ascii=False) + "\n")
             with open(os.path.join(d, f"{model}.{arm}.run.json"), "w", encoding="utf8") as f:
-                json.dump([dict(conversations_sha256=sha, budget=8192, paste=False, written=len(ids) * reps)], f)
+                json.dump([dict(conversations_sha256=sha, budget=8192, paste=False, server=dict(n_ctx=32768),
+                                extra={}, sampling="t07", written=len(ids) * reps)], f)
 
 
 def score(runs, conv_path, *extra):
@@ -106,7 +107,17 @@ def main():
         # refusals
         r = score(runs, conv_path, "--leave-out", "nemotron")
         assert r.returncode != 0 and "unknown model names" in (r.stdout + r.stderr)
-        os.remove(os.path.join(runs, "clean.D.run.json"))
+        rec_path = os.path.join(runs, "clean.D.run.json")
+        rec = json.load(open(rec_path, encoding="utf8"))
+        # a stopped run that wrote nothing does not decide the setting
+        json.dump([dict(rec[0], server=dict(n_ctx=16384), written=0, stopped="OSError")] + rec, open(rec_path, "w",
+                                                                                                    encoding="utf8"))
+        r = score(runs, conv_path)
+        assert r.returncode == 0, r.stdout + r.stderr
+        json.dump([dict(rec[0], server=dict(n_ctx=16384))], open(rec_path, "w", encoding="utf8"))
+        r = score(runs, conv_path)
+        assert r.returncode != 0 and "different settings" in (r.stdout + r.stderr), r.stdout + r.stderr
+        os.remove(rec_path)
         r = score(runs, conv_path)
         assert r.returncode != 0 and "no run record" in (r.stdout + r.stderr)
         write_runs(runs, C, conv_path)

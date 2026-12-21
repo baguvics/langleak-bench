@@ -24,6 +24,10 @@ A conversation stops, and its later turns are "not reached", when turn 1 or 2:
 The seed of a conversation is fixed per (conversation, repeat) and used for all its turns and in every arm. Every
 row records the prompt tokens the server reports (timings.prompt_n): arm C must exceed arm B on turn 2 by at least
 0.8 of the turn-1 reasoning tokens (the probe's check), else the template drops the sent-back reasoning.
+A conversation that fails with a server error is asked again in a second and a third pass over the arm; one that
+fails in all three is written as a loss ("server error (repeated)"), so a deterministic failure cannot leave an arm
+unfinished. A reply that llama.cpp cannot parse as a tool call (HTTP 500) is the model's lost reply ("unparsed tool
+call"), not a server failure. The run record is written also when an arm stops early.
 A re-run skips conversations already finished in the output file and asks the rest (an interrupted arm continues;
 every conversation is independent and its seed is fixed). A reply whose reasoning size cannot be counted is treated
 as a server error. In the off arms, reasoning that comes back anyway is kept in the row and counted in the run
@@ -44,12 +48,13 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "eval"))
 sys.path.insert(0, ROOT)
 import run_any as A  # noqa: E402
-from langleak_bench import cli  # noqa: E402
+from langleak_bench import cli, servers  # noqa: E402
 
 ARMS = {"B": dict(think=True, send_back=False, alone=False), "C": dict(think=True, send_back=True, alone=False),
         "D": dict(think=False, send_back=False, alone=False), "S-on": dict(think=True, send_back=False, alone=True),
         "S-off": dict(think=False, send_back=False, alone=True)}
 CONTEXT_WORDS = ("context", "exceed", "too long", "n_ctx")
+ATTEMPTS = 3   # a conversation that fails with a server error in three passes of its arm is written as a loss
 OFF_ARM_RESIDUE = 16   # reasoning tokens in an off arm up to this many are template residue, not reasoning
 
 
@@ -100,7 +105,11 @@ def ask(base, messages, tools, max_tokens, seed, think, budget, preset, extra, t
     except urllib.error.HTTPError as e:
         text = e.read().decode("utf8", "replace")
         ctx = e.code == 400 and any(w in text.lower() for w in CONTEXT_WORDS)
-        return {"error": f"HTTP {e.code} {text[:240]}", "context_limit": ctx}
+        # llama.cpp answers HTTP 500 when it cannot parse the model's tool call: the same request fails again on every
+        # attempt, so it is the model's reply that is lost, not a server failure (as servers.tools_unparsed for the
+        # board's tool controls)
+        unparsed = servers.tools_unparsed(e.code, text)
+        return {"error": f"HTTP {e.code} {text[:240]}", "context_limit": ctx, "unparsed_tool_call": unparsed}
     res, ch = cli.parse_answer(r, t0)
     if "error" in res:
         res["context_limit"] = any(w in res["error"].lower() for w in CONTEXT_WORDS)
@@ -124,9 +133,11 @@ def ask(base, messages, tools, max_tokens, seed, think, budget, preset, extra, t
 
 
 def stop_reason(res):
-    """Why a reply ends its conversation; None when it does not. "error" (a server failure) is not a loss: the
-    conversation is not written and is asked again on the next run."""
+    """Why a reply ends its conversation; None when it does not. "error" (a server failure) is not a loss at first: the
+    conversation is not written and is asked again in the next pass of its arm (a loss only after every pass)."""
     if "error" in res:
+        if res.get("unparsed_tool_call"):
+            return "unparsed tool call"
         return "context limit" if res.get("context_limit") else "error"
     if res.get("context_limit"):
         return "context limit"
@@ -142,7 +153,8 @@ def stop_reason(res):
 
 
 def run_conversation(base, conv, rep, arm, a, preset, extra, tools, limits, n_ctx):
-    """The rows of one conversation in one arm, or None after a server error (nothing is written; asked again)."""
+    """The rows of one conversation in one arm, or (None, (error text, turn)) after a server error (nothing is written;
+    the arm asks it again in a later pass)."""
     spec = ARMS[arm]
     seed = seed_of(conv["id"], rep)
     rows = []
@@ -153,16 +165,16 @@ def run_conversation(base, conv, rep, arm, a, preset, extra, tools, limits, n_ct
         res = ask(base, msgs, tools, limits[2], seed, spec["think"], a.budget, preset, extra, a.timeout, n_ctx)
         stop = stop_reason(res)
         if stop == "error":
-            return None
+            return None, (res["error"], 3)
         rows.append(dict(common, turn=3, alone=True, **res, stop=stop))
-        return rows
+        return rows, None
     history = []
     for turn, user in ((1, conv["turn1"]), (2, conv["turn2"]), (3, t3_user)):
         msgs = history + [{"role": "user", "content": user}] + (t3_extra if turn == 3 else [])
         res = ask(base, msgs, tools, limits[turn - 1], seed, spec["think"], a.budget, preset, extra, a.timeout, n_ctx)
         stop = stop_reason(res)
         if stop == "error":
-            return None
+            return None, (res["error"], turn)
         rows.append(dict(common, turn=turn, **res, stop=stop))
         if stop:
             for later in range(turn + 1, 4):
@@ -173,7 +185,19 @@ def run_conversation(base, conv, rep, arm, a, preset, extra, tools, limits, n_ct
         if spec["send_back"] and res.get("reasoning"):
             reply["reasoning_content"] = res["reasoning"]
         history = history + [reply]
-    return rows
+    return rows, None
+
+
+def lost_rows(conv, rep, arm, a, err, alone):
+    """A conversation that failed with a server error in every pass: written as a loss of its arm. The earlier turns
+    of that conversation were answered but are not written (a conversation is written whole or not at all); the row
+    names the turn that failed."""
+    error, failed_turn = err
+    common = dict(conv=conv["id"], lang=conv["lang"], arm=arm, rep=rep, seed=seed_of(conv["id"], rep), model=a.name)
+    first = 3 if alone else 1
+    rows = [dict(common, turn=first, error=error, failed_turn=failed_turn, stop="server error (repeated)",
+                 **({"alone": True} if alone else {}))]
+    return rows + [dict(common, turn=t, stop="not reached", after="server error (repeated)") for t in range(first + 1, 4)]
 
 
 def main():
@@ -216,35 +240,61 @@ def main():
                     r = json.loads(line)
                     if r.get("turn") == 3:
                         done.add((r["conv"], r["rep"]))
-        n, errors, in_row, off_reasoning = 0, 0, 0, 0
+        n, errors, in_row, off_reasoning, lost = 0, 0, 0, 0, 0
         started = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        with open(path, "a", encoding="utf8", newline="\n") as f:
-            for rep in range(1, a.reps + 1):
-                for conv in convs:
-                    if (conv["id"], rep) in done:
-                        continue
-                    rows = run_conversation(base, conv, rep, arm, a, preset, extra, tools, limits_of(conv, C), n_ctx)
-                    if rows is None:
-                        errors += 1
-                        in_row += 1
-                        print(f"   {arm} rep {rep} {conv['id']}: server error, not written (asked again next run)")
-                        if in_row >= 5:
-                            sys.exit("five server errors in a row; stopped")
-                        continue
-                    in_row = 0
-                    off_reasoning += sum(1 for row in rows if row.get("reasoning_in_off_arm"))
-                    for row in rows:
+        todo = [(conv, rep) for rep in range(1, a.reps + 1) for conv in convs if (conv["id"], rep) not in done]
+        stopped = None
+        try:
+            with open(path, "a", encoding="utf8", newline="\n") as f:
+                for attempt in range(1, ATTEMPTS + 1):   # failed conversations are asked again in the next pass
+                    failed = []
+                    in_row = 0   # counted per pass: in passes 2 and 3 only failing conversations are asked
+                    if attempt > 1 and not server_ctx(base)[0]:
+                        stopped = "server not answering before pass %d" % attempt
+                        sys.exit(f"the server does not answer before pass {attempt}; stopped, no loss written "
+                                 "(the same command continues)")
+                    for conv, rep in todo:
+                        rows, err = run_conversation(base, conv, rep, arm, a, preset, extra, tools, limits_of(conv, C),
+                                                     n_ctx)
+                        if rows is None:
+                            errors += 1
+                            in_row += 1
+                            failed.append((conv, rep, err))
+                            print(f"   {arm} rep {rep} {conv['id']}: server error (pass {attempt} of {ATTEMPTS})")
+                            if in_row >= 5 and attempt == 1:   # a server that is down, not one hard conversation
+                                stopped = "five server errors in a row"
+                                sys.exit("five server errors in a row; stopped (the same command continues)")
+                            continue
+                        in_row = 0
+                        off_reasoning += sum(1 for row in rows if row.get("reasoning_in_off_arm"))
+                        for row in rows:
+                            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+                        f.flush()
+                        n += 1
+                        print(f"   {arm} rep {rep} {conv['id']} ({n})", flush=True)
+                    todo = [(conv, rep) for conv, rep, _ in failed]
+                    if not todo:
+                        break
+                if todo and not server_ctx(base)[0]:   # never write a loss while the server itself is gone
+                    stopped = "server not answering before the losses were written"
+                    sys.exit("the server does not answer; stopped, no loss written (the same command continues)")
+                for conv, rep, err in failed if todo else []:   # still failing after every pass: a loss (final)
+                    for row in lost_rows(conv, rep, arm, a, err, ARMS[arm]["alone"]):
                         f.write(json.dumps(row, ensure_ascii=False) + "\n")
-                    f.flush()
-                    n += 1
-                    print(f"   {arm} rep {rep} {conv['id']} ({n})", flush=True)
-        record = dict(arm=arm, name=a.name, started=started,
-                      finished=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                      server=dict(n_ctx=n_ctx, build=build), conversations_sha256=conv_sha, reps=a.reps,
-                      limit=a.limit, budget=a.budget, extra=extra, paste=a.paste, sampling=a.sampling,
-                      written=n, server_errors=errors, done_before=len(done), reasoning_in_off_arm=off_reasoning)
-        A.write_run(os.path.join(a.out, f"{a.name}.{arm}.run.json"), record)
-        print(f"== {arm}: {path} ({n} conversations written, {errors} server errors to ask again)")
+                    lost += 1
+                    print(f"   {arm} rep {rep} {conv['id']}: server error in all {ATTEMPTS} passes, written as a loss")
+        except BaseException as e:   # any stop (interrupt, exit, a dropped connection) is named in the record
+            stopped = stopped or f"{type(e).__name__}: {e}"[:200]
+            raise
+        finally:   # the run record is written even when the arm stops early
+            record = dict(arm=arm, name=a.name, started=started,
+                          finished=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                          server=dict(n_ctx=n_ctx, build=build), conversations_sha256=conv_sha, reps=a.reps,
+                          limit=a.limit, budget=a.budget, extra=extra, paste=a.paste, sampling=a.sampling,
+                          written=n, server_errors=errors, lost_to_repeated_errors=lost, done_before=len(done),
+                          reasoning_in_off_arm=off_reasoning, stopped=stopped)
+            A.write_run(os.path.join(a.out, f"{a.name}.{arm}.run.json"), record)
+        print(f"== {arm}: {path} ({n} conversations written, {errors} server errors, {lost} lost to repeated errors)")
 
 
 if __name__ == "__main__":

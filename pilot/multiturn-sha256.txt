@@ -19,3 +19,16 @@ fe509a0c1ed31cffa537d9920d3ccfaf5e7d78b2b46e184b8a17d4c8f5cbfb77  pilot/multitur
 e409b2d4a350d16def5b6981718a4b735010e483abf020a40bb3728c7c4c2694  pilot/multiturn/run_multiturn.py
 c2b6831dbe2e5a26739ccf3809b3321a527eb6e5f2a6d8b303d1eccdc1811a1f  pilot/multiturn/score_multiturn.py
 f733f49a2328f03bb950a67481e461b24c54c612199709c674024d3ebd343835  pilot/multiturn/test_multiturn.py
+
+Amendment 1, 2026-12-21 (before any scored answer): every file it changed or added, as it is after it (the
+last two are test files; eval/tables.py and eval/check_submission.py were not listed above and are added here).
+6ebfd5f0ad272539d696f1aaef7447cf1e61e9d147cd055eb4d0331636f9f27b  eval/thinking-tier-rule.md
+74edfb983df230b294ed1b5b96f1f2bf143e7fdc56de7822f2b40341399b149b  langleak_bench/cli.py
+3cae1e061e34ce3a532d79f2a81784de10a72964daeea4e87fa76107db6a2c2a  pilot/multiturn/multiturn-rule.md
+1e115ec581c3e869af3e6b5a929158e19dd2f91f15ef2fe55e0d75c3fcaa1952  pilot/multiturn/run_multiturn.py
+98a13a94995bf8d1e87e4853ba982a0f71d665c573e5627bf02b6877bbdcf6da  pilot/multiturn/score_multiturn.py
+2de76199001feeb87e9b377fe3cc26e4b1ae1da578906fb39349f5399b5230cd  pilot/multiturn/test_multiturn.py
+15280f4168291e0afc5fc590a60b60575cc8c828c1d51faac839a50d588bf4f1  eval/tables.py
+ee8b5ec7f81556751a570d1c875a1b74d9a048a4ebf3c863644dd43fd91b5ca5  eval/check_submission.py
+2681947327e1507ae1fcb425594a4f293bf4a2fb07b627aca38e6e2faa642ff9  tests/test_cli.py
+d7850fca6f5bacbcfa41eb228eb58ffba06d3bec9e23e83f0789550ab2c0d918  eval/mock_server.py

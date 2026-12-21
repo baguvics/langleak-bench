@@ -53,6 +53,10 @@ LLAMA_FIELDS = {"cache_prompt": False, "chat_template_kwargs": {"enable_thinking
 # with the same budget (llama-server --reasoning-budget). A reply whose reasoning reaches the budget is a budget hit.
 REASONING_BUDGET = 8192
 BUDGET_HIT_MARGIN = 6    # reasoning tokens >= budget - 6 is a budget hit (as in pilot/thinking)
+THINKING_NOT_SCORED = ("thinking-on file: not scored here. The thinking-on tier leaves out budget hits and replies "
+                       "that end inside the reasoning, pairs each row with its thinking-off twin and counts on its own "
+                       "tab (eval/thinking-tier-rule.md); the block of an ordinary run would count every reply. Such "
+                       "files are not accepted from senders yet.")
 LLAMA_KINDS = ("llama.cpp", "strata")   # servers that take the llama.cpp fields; mode "llama" for them
 # The sampling policy of ranked rows (decided 2026-12-09): standard fields only (temperature, top_p), thinking off.
 # Until the comparison run of the unchanged Qwen4 model under that policy is done, mode "llama" still sends top_k
@@ -608,6 +612,10 @@ def score(path, tier=None, no_tools=False, quiet=False):
                 "A control that asks for code passes only when its Python also parses (eval/code_check.py), as in the "
                 "tables and summary.json.\n" + rep + "\n")
     text = S.block(summ)
+    with open(path, encoding="utf8") as f:   # by the stamp, or by the row field of another runner
+        asked_on = summ.get("thinking_budget") or any(json.loads(x).get("thinking") == "on" for x in f if x.strip())
+    if asked_on:   # a thinking-on file: its ordinary block is not the tier's number
+        text = THINKING_NOT_SCORED + "\n(the counts below take every reply as it is)\n\n" + text
     if not quiet:
         print()
         print(text)
@@ -651,6 +659,9 @@ def main(argv=None):
         return 0
     if stopped:
         return 1
+    if getattr(a, "thinking", "off") == "on":   # no block and no hint to submit: see THINKING_NOT_SCORED
+        print(THINKING_NOT_SCORED)
+        return 0
     summ, _ = score(path, a.tier, a.no_tools)
     print(next_step(path, summ))
     return 0

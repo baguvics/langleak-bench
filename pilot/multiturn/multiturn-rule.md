@@ -173,3 +173,27 @@ decided after its result.
 | **pilot total** | **~3 h** |
 
 With the tier (on + fresh off twin, ~1.5–1.8 h) that is about 4.5–5 h per model.
+
+## Amendment 1, 2026-12-21 (before any scored answer; from an independent audit)
+- **A server error that repeats:** a conversation that fails with a server error is asked again in a second and a
+  third pass over its arm, in the same run. One that fails in all three passes is written as a loss of that arm,
+  "server error (repeated)", with the turn that failed, and counts toward the arm's 10% line like any other loss. A
+  written loss is final; the turns of that conversation that were answered before the failing one are not written (a
+  conversation is written whole or not at all). Before this a deterministic failure could leave an arm unfinished, and the scorer refuses
+  unfinished arms.
+  - Five server errors in a row in the first pass still stop the arm (a server that is down, not one hard
+    conversation); the count starts again in each pass.
+  - Before the second and third pass, and before any loss is written, the runner checks that the server answers
+    (`/props`); if it does not, the arm stops and no loss is written (the same command continues later).
+  - If an interrupted arm is run again with three or more failing conversations side by side, the same command can
+    stop again on five in a row: such an arm is decided by a dated amendment before any of its model's other arms is
+    scored.
+- **A tool call the server cannot parse** (llama.cpp answers HTTP 500, "does not match the expected … format") is the
+  model's lost reply, "unparsed tool call", not a server failure; it stops the conversation like "unexpected tool
+  call".
+- **One setting per model:** the scorer now also stops when one model's arms differ in the server's `n_ctx`, the
+  thinking switch sent (`extra`) or the sampling preset, besides budget and tool-step form, and when an arm ran with
+  another `n_ctx` than 32768. A run record that wrote nothing and lost nothing does not count for these checks.
+- The run record of an arm is written also when the arm stops early, for any reason (`stopped` says why, a dropped
+  connection included); the result file lists `stopped`, `lost_to_repeated_errors`, `extra` and `sampling` of each
+  record.
