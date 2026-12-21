@@ -219,6 +219,13 @@ def main():
         problems += found
     except ImportError:
         problems += benchver.problems(rows, prompts_path)
+    def asked_thinking_on(r):   # by the row field, and by the stamp, so a file with the field removed is caught too
+        req = ((r.get("bench") or {}).get("parts") or {}).get("request") or {} if isinstance(r.get("bench"), dict) else {}
+        return r.get("thinking") == "on" or bool(req.get("thinking"))
+    if any(asked_thinking_on(r) for r in rows):
+        problems.append("the rows were asked with --thinking on: the thinking-on tier is not open to submissions yet "
+                        "(its rows are run by the maintainer until a second engine has been checked); send a run "
+                        "with thinking off")
     variants = sorted({r["variant"] for r in rows})
     samplings = sorted({r["sampling"] for r in rows})
     if len(variants) != 1:

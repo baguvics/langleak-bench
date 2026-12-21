@@ -99,7 +99,8 @@ class H(BaseHTTPRequestHandler):
                          "architecture": {"input_modalities": ["text"], "output_modalities": ["image"]}}]
             return self._send({"object": "list", "data": data})
         if self.path.startswith("/props") and KIND in ("llama", "strata"):
-            return self._send({"default_generation_settings": {}, "build_info": "b0000-mock"})
+            return self._send({"default_generation_settings": {"n_ctx": int(os.environ.get("MOCK_NCTX", "16384"))},
+                               "build_info": "b0000-mock"})
         if self.path.startswith("/version") and KIND == "vllm":
             return self._send({"version": "0.0.0-mock"})
         if self.path.startswith("/api/version") and KIND == "ollama":
@@ -118,6 +119,8 @@ class H(BaseHTTPRequestHandler):
         if self._ua():
             return
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])).decode("utf8"))
+        if self.path.startswith("/tokenize"):   # llama.cpp's tokenizer endpoint: one token per word here
+            return self._send({"tokens": list(range(len(str(body.get("content", "")).split())))})
         if LOG:
             with open(LOG, "a", encoding="utf8") as f:
                 f.write(json.dumps(body, ensure_ascii=False) + "\n")
@@ -148,7 +151,7 @@ class H(BaseHTTPRequestHandler):
             msg["reasoning"] = "The user asks in another language."
         if MODE == "think" and (body.get("chat_template_kwargs") or {}).get("enable_thinking") is not False:
             msg["reasoning_content"] = "Let me think about the language of the question."
-        if body.get("tools"):
+        if body.get("tools") and not (os.environ.get("MOCK_TOOL_TEXT") and "TOOLCALL" not in str(asked)):
             fn = body["tools"][0]["function"]["name"]
             args = {"city": "Казань"} if fn == "get_weather" else {"title": "t", "body": "b"}
             msg = {"role": "assistant", "content": "", "tool_calls": [{"type": "function", "function": {

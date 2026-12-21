@@ -1,0 +1,21 @@
+Thinking-on tier (0.5.0) and multi-turn pilot: hashes recorded before any scored answer (2026-12-21).
+
+The two rules, the conversations and the code that asks and counts were written and reviewed before the first
+answer that counts. The review was done by an AI reviewer in notes that are not published; the conversations were
+read by two other AI models; a GPU probe (twenty requests outside the benchmark's sets per model, and three of the six
+probe conversations, not scored) was run before this hash. The files below are published with this commit; their
+sha256 values show that none of them changed after the runs began. A change after this point is a dated amendment at
+the end of the rule it touches, with its own line added below.
+
+93200bbbdb6af56fb05387ab82f1fe126981d02dcb3b85091a02b3d611986690  eval/thinking-tier-rule.md
+47813e0f2311491277b92efc4994a2debad251763a4a372254b11589089cbc1b  langleak_bench/cli.py
+fcd00549134057db6a10e8cb176da323c4857057491d695adb81f72fb554ebe0  langleak_bench/stamp.py
+e95c1d939fbae1db261affe0cc4ddefc0c2ea0da3e7fcdb03f131f22e0462da7  langleak_bench/summary.py
+635c2ba13a2d4167a25044f1e9ba8935e33500053a5fe609cf7e7365a80f0dd7  eval/leaderboard.py
+ce436d2beda1dd8a5fc88b85fe2b33e51e5e9372349e05a7ff1f425f5abadd39  eval/think_probe.py
+92033844b6ada5294a0e977f064c89ecaa9fa2e702bdc461904fb43e8bdbaeaf  pilot/multiturn/multiturn-rule.md
+b42a5ab48f7d492728273a0d082b5b136fa672eca5446cf0b74c369099127837  pilot/multiturn/prompts_multiturn.json
+fe509a0c1ed31cffa537d9920d3ccfaf5e7d78b2b46e184b8a17d4c8f5cbfb77  pilot/multiturn/prompts_multiturn_probe.json
+e409b2d4a350d16def5b6981718a4b735010e483abf020a40bb3728c7c4c2694  pilot/multiturn/run_multiturn.py
+c2b6831dbe2e5a26739ccf3809b3321a527eb6e5f2a6d8b303d1eccdc1811a1f  pilot/multiturn/score_multiturn.py
+f733f49a2328f03bb950a67481e461b24c54c612199709c674024d3ebd343835  pilot/multiturn/test_multiturn.py

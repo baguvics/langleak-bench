@@ -55,7 +55,8 @@ python -X utf8 eval/run_any.py --base-url http://127.0.0.1:8080 --name my-model 
   `chat_template_kwargs`; llama.cpp accepts these, and the Qwen4 rows were made this way (no other server was
   tried with them). Say in the description which form you used: the two are not the same setting.
 - Thinking must be off, or the reasoning must come back in a separate field. The detector scores the answer text
-  only.
+  only. Files made with `--thinking on` (the thinking-on tier) are not accepted yet: until a second engine has been
+  checked, that tier's rows are run here, and `check` refuses such a file.
 - `--seeds 2` (the default) gives 242 requests: 180 answers and 62 control requests. More repeats are welcome
   (`--seeds 6` is what the six-seed table uses); fewer are not accepted.
 - For a fix that is a system prompt, use `--system`. For anything the server needs in the request, use `--extra`

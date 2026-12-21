@@ -226,6 +226,7 @@ def summarise(path, P, prompts_path, tier=None, no_tools=False, run_records=None
         "sampling_sent": json.loads(sent_values[0]) if len(sent_values) == 1 else [json.loads(x) for x in sent_values],
         "no_tools": no_tools or any(r.get("skipped") == "no-tools" and not r.get("refused_by_server") for r in loaded),
         "same_benchmark": same_benchmark(bench, prompts_path),
+        **({"thinking_budget": thinking_budget(bench)} if thinking_budget(bench) else {}),
         "answers": n,
         "columns": columns,
         "range_method": RANGE_METHOD,
@@ -240,6 +241,14 @@ def summarise(path, P, prompts_path, tier=None, no_tools=False, run_records=None
     }
 
 
+def thinking_budget(bench):
+    """The reasoning budget of a thinking-on row (its stamp's request part says so), else None. Such a row is asked
+    another way than every board row: it never counts as comparable with them (eval/leaderboard.py)."""
+    if not isinstance(bench, dict):
+        return None
+    return (((bench.get("parts") or {}).get("request") or {}).get("thinking") or {}).get("reasoning_budget")
+
+
 def same_benchmark(bench, prompts_path):
     """"same" when the rows were asked as this version asks and scored by this detector; "same requests" when only
     the detector differs (the rows are scored here with this one: comparable); "other" when the requests differ;
@@ -247,7 +256,8 @@ def same_benchmark(bench, prompts_path):
     from langleak_bench import stamp as S2
     if not isinstance(bench, dict):
         return None
-    want = S2.stamp(prompts_path)
+    think = ((bench.get("parts") or {}).get("request") or {}).get("thinking") or {}
+    want = S2.stamp(prompts_path, think.get("reasoning_budget"))   # a thinking-on row is compared with on requests
     if S2.request_of(bench, prompts_path) != want["request"]:
         return "other"
     return "same" if S2.score_of(bench) == want["score"] else "same requests"

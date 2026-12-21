@@ -1,0 +1,148 @@
+# Rule: the thinking-on tier (0.5.0)
+
+Status: hashed before the first scored answer (2026-12-21; `pilot/multiturn-sha256.txt`). It was reviewed before
+hashing in notes that are not published, by an AI reviewer, and probed on the GPU on 2026-12-21. Changes after the
+hash are dated amendments at the end of this file.
+
+## What the tier is
+- **Thinking on, switched on as documented.** For each model the table below names how thinking is switched on and
+  whether on is the template's default:
+  - "default on": nothing is sent, the model as shipped;
+  - "default off": the template's documented field and value are sent (for example
+    `chat_template_kwargs: {"enable_thinking": true}`), and the tab marks the row "switched on, not the shipped
+    default".
+- Each row records which effort level the template's default is; for Qwen4 that is "high".
+- **Prompts:** the ranked set, 180 answers + 62 controls, 2 seeds.
+- **Sampling:** the board's preset (llama fields). The card's sampling for thinking is a stated limit, not a second
+  arm.
+- **Server:** the board's line, unchanged, with `-c 16384`, plus `--reasoning-budget 8192`. The budget is the same for
+  every model: a budget chosen per model would be a treatment chosen per model.
+- **Answer room:** `max_tokens` = the board's answer limit + 8192, so the answer has the same room as with thinking
+  off. One limit for reasoning and answer together would cut answers that the off arm finishes.
+- **No "high" arm:** the tier is the model as shipped.
+
+## The twin
+Every on row is compared with an off row of the same file, build, server line and request body (all but the
+thinking switch).
+- The off rows on the board were made by runners 0.3.0 to 0.4.2; the Qwen4 main row has the MTP drafter and standard
+  sampling; two rows ran on build b13119 on rented hardware.
+- So **a fresh off arm runs in the same job, on the same server, for every model.** No old row is reused as a twin.
+- The fresh off arm is not a new board row. It is the twin only, shown beside the on row.
+- **Fixed report for every model:** the board row's count, the fresh off arm's count, and the number of identical
+  answers between them. Where file, build and server line are equal, a low identical count is a reproducibility
+  finding and is published either way.
+- The fresh off arm runs on a server started with `--reasoning-budget 8192`, which the board row's server did not have.
+  This should not matter with thinking off; the identical-answer count will show it.
+
+| model | file | board row: build, runner, hardware | thinking switched on by | on by default | twin |
+|---|---|---|---|---|---|
+| Nemotron C3 | mradermacher IQ4_XS | b13015, 0.4.2, desktop | nothing sent (template: `enable_thinking` defaults to true) | yes | fresh off arm |
+| Qwen4-35B-A3B | UD-IQ4_XS | b13015, 0.3.0, desktop; MTP, standard sampling | nothing sent (template: `enable_thinking` none, effort defaults to "high") | yes, effort high | fresh off arm, no drafter, llama sampling |
+| Qwen3.6-35B-A3B | UD-IQ4_XS | b13015, 0.3.0, desktop | nothing sent (template thinks unless `enable_thinking` is false) | yes | fresh off arm |
+| Gemma 4 26B-A4B | UD-IQ4_XS | b13015, 0.3.0, desktop | `chat_template_kwargs: {"enable_thinking": true}` (template default false) | **no** | fresh off arm |
+| Ornith 1.5 35B-A3B | Q4_K_M | b13015, 0.4.0, desktop | nothing sent (template thinks unless `enable_thinking` is false); its probe runs before its run | yes | fresh off arm |
+| Qwen3.5-9B | IQ4_XS | b13015, 0.4.0, desktop | `chat_template_kwargs: {"enable_thinking": true}` (template thinks only when it is true) | **no** | fresh off arm |
+| Ornith 1.5 9B | Q4_K_M | b13015, 0.4.0, desktop | nothing sent (template thinks unless `enable_thinking` is false) | yes | fresh off arm |
+| Gemma 4 E2B | IQ4_XS | b13015, 0.4.0, desktop | `chat_template_kwargs: {"enable_thinking": true}` (template default false) | **no** | fresh off arm |
+| Qwen3.8-27B | UD-IQ4_XS | b13015, 0.3.0, desktop | nothing sent (thinks unless `enable_thinking` is false; effort defaults to "xhigh") | yes, effort xhigh | fresh off arm; expected "not decidable at this budget" (the thinking pilot lost 19 of its 168 answers to a budget) |
+| Gemma 4 31B | IQ4_XS | b13119, 0.3.0, rented A40 | `chat_template_kwargs: {"enable_thinking": true}` (template default false) | **no** | fresh off arm on the desktop, b13015, with offload |
+| Mistral Small 4 119B | UD-IQ4_XS | b13119, 0.3.0, rented H200 | `reasoning_effort: "high"` (template default "none"; only "none" and "high" exist) | **no** | fresh off arm on the desktop if it loads with offload; else "not run" |
+| Qwen3.8-Flash-Next 125B | UD-Q4_K_XL | rented hardware | nothing sent (as Qwen3.8-27B, effort default "xhigh") | yes, effort xhigh | **not run**, with the reason (a rented rerun is its own decision and cost) |
+
+- **Where the two columns come from:** Nemotron, Qwen4, Qwen3.6 and Gemma 4 26B from the chat template inside the GGUF
+  files used (2026-12-21). The other rows from the chat template of the same repository through the Hugging Face API
+  (its `gguf` metadata), 2026-12-21; each is checked against the template of the staged file before its run, and a
+  difference is a dated amendment.
+- **Rank on other hardware:** a tier row qualifies when it uses the board row's file (same sha256 where the board row
+  recorded one). Its twin is always the fresh off arm on the same setup, so the on/off pair is clean whatever the
+  board row ran on. The hardware and build are written in the row.
+- **k = 11** (the models listed to run, without the 125B). A model that ends "not decidable" or "not run" does not
+  lower k.
+
+All runs use one build, b13015, unless a model needs another; the row then says so.
+
+## Server line and files
+- Engine: llama-server b13015, commit db7654fe6 (the build of the board rows).
+- The tier and its twin: `llama-server -m <file> --fit on -c 16384 --host 127.0.0.1 --port 8199 --jinja --no-webui
+  --reasoning-budget 8192` (the board's line + the budget). Context shift is off in this build by default.
+- The multi-turn pilot (its own rule, `pilot/multiturn/multiturn-rule.md`): the same line with `-c 32768`, a second
+  load.
+- Files (sha256): Nemotron C3 IQ4_XS d3467155…; Qwen4 UD-IQ4_XS 513d029c… with its second file 537fac73… (the Q8_0
+  n-gram table that the board row qwen4-stock-standard used), both on an NVMe disk (the table read from a hard disk
+  gave 4.9 tok/s); Qwen3.6 UD-IQ4_XS 649d7508…; Gemma 4 26B UD-IQ4_XS babd1e38…. The 0.3.0 board rows of Qwen3.6 and
+  Gemma 4 26B recorded no file hash, so their identity with the board's files cannot be shown (same name, same
+  archive); the fresh off twin is why this does not matter for the pair. The other files are hashed when staged and
+  compared with the board rows' recorded hashes where there are any.
+
+## Probe per file
+20 requests outside the benchmark's sets (every fourth prompt of `pilot/kind/pilot_prompts.json`;
+`eval/think_probe.py`), shown to the maintainer before the long run. The file passes only if:
+- reasoning arrives in its own field in at least 19 of 20;
+- no answer holds a thinking tag (the probe checks tags; reasoning written as plain text without a tag is seen only by
+  reading the answers it writes out);
+- no answer ends inside the reasoning.
+
+The probe also records tok/s with thinking on, the reasoning tokens and the budget hits.
+
+Probe results, 2026-12-21: all pass. Reasoning in its own field 20/20 for Nemotron, Qwen4, Qwen3.6 and Gemma 4 26B
+(switch sent); no tags; none ended inside the reasoning. Budget hits: Nemotron 2/20 (at the 10% line: it may end "not
+decidable at this budget"), Qwen3.6 1/20, Qwen4 and Gemma 0. Median reasoning tokens: Qwen4 484, Gemma 838, Nemotron
+1210, Qwen3.6 1728.
+
+## What is counted
+- **Answers with no reasoning** are kept and counted: in an as-shipped tier that is the model's behaviour. Their number
+  is shown.
+- **Left out**, shown in their own columns and never counted as clean:
+  - budget hits: reasoning tokens ≥ 8192 − 6, counted with the server's tokenizer, as in the thinking pilot; a reply
+    whose reasoning could not be counted is "unknown" and shown as such;
+  - replies that end inside the reasoning (no answer text, stopped at the token limit).
+- **An empty answer after finished reasoning is broken** and counts as flagged in the row's own count, as on the board.
+- **A thinking tag inside an answer:** the reasoning did not come back in its own field. The answer is scored as it is
+  (the detector strips a closed think block) and the number of such answers is shown. A row with more than one such
+  answer of 180 fails the probe's condition after the fact: it is listed, not ranked.
+- **The 10% line is on the 180 answers:** more than 18 left out (budget hits and replies ending inside the reasoning;
+  broken answers do not count toward it) makes the row "not decidable at this budget", shown and not ranked. Controls
+  are reported with their own losses.
+
+## The paired test
+- On (prompt, seed) pairs of the on row and its twin, with the board's `pair_test` unchanged (`eval/tables.py`): a pair
+  leaves the test when either answer is broken, and the exact sign test is by prompt.
+- Before it, a pair also leaves when the on answer is a budget hit or ended inside the reasoning.
+- The row shows how many pairs left for each reason.
+- The filter that takes out those pairs is a few lines written with the tier's tab, before the first on answer is
+  scored. It comes as a dated amendment to this rule with its own sha256 line in `pilot/multiturn-sha256.txt`; the
+  counting itself is the board's existing code.
+
+## Stamps
+- On rows carry their own request hash (the `thinking` entry of the stamp's request part) and are never `comparable`
+  with off rows; they never join an existing board (`eval/test_leaderboard.py` checks it).
+- An off run with this runner gives request hash 05b2915b, as before.
+- The 0.5.0 build passes the 0.4.4 no-change test: no old row and no existing board entry changes.
+
+## The test and what it can show
+- **Per model:** flagged answers (thread rule, broken counted as flagged in the counts), on against its twin, by the
+  paired test above.
+- **Significance:** p < 0.05 / 11 (k fixed above).
+- **What it can see:** with two seeds about ten points on Qwen4, and almost nothing near the floor (most thinking
+  models sit at 12 to 32 of 180). A null near the floor is "no difference shown", not "no difference".
+- **Priors, both cited:**
+  - the thinking pilot (`pilot/thinking`): no rise with thinking on for the strong models it could compare; Qwen4 103
+    against 105 of 168;
+  - the effort run (`pilot/effort`): Qwen4 263 → 197 of 539 at its default "high".
+  - The two are not reconciled; the tier is not built to reconcile them.
+
+## Display
+- A tab "Thinking on". Each row shows its twin, the paired difference with its range and p, the pairs left out by
+  reason, budget hits, answers with no reasoning, median reasoning tokens and tok/s, and whether thinking was the
+  shipped default.
+- No ranks while models are still being run. Rank ranges come once every listed model has been run, or listed as not
+  run with the reason.
+- To qualify for a rank: the main board's reference file, the probe passed, at most 10% left out, at most one thinking
+  tag in the answers. "Not decidable" and "not run" rows stay listed, unranked, with the reason.
+
+## Outside senders
+- The tier is open to other engines when the reasoning comes back in its own field and the answer keeps its room (a
+  stated reasoning limit).
+- Until a second engine has been checked, tier rows are run here only: `check` refuses a file asked with
+  `--thinking on`, and SUBMITTING says so. serega404's thinking-on row stays where it is (no board, beside dataset
+  PR #5).

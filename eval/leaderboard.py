@@ -66,6 +66,7 @@ COLUMNS = ("script", "words", "thread")
 COLUMN_NAMES = {"script": "script-level or broken", "words": "+ foreign words", "thread": "thread rule"}
 SHARED_TIER = "ranked"
 REFERENCE = {"weights": "official", "engine": "llama.cpp", "thinking": "off"}
+TIER_BUDGET = 8192   # the reasoning budget of the thinking-on tier (rule of 0.5.0); rows of another budget: no tab
 SAMPLING_PREFERENCE = ("standard", "llama")
 LANG_NAMES = {"ru": "Russian", "uk": "Ukrainian", "de": "German", "fr": "French", "es": "Spanish", "hu": "Hungarian",
               "el": "Greek", "ar": "Arabic", "he": "Hebrew", "hi": "Hindi", "th": "Thai", "ko": "Korean",
@@ -189,7 +190,15 @@ def score_row(entry, base, models, P, prompts_path):
                             (meta or {}).get("bench_version") or "stamp 2")
     row["stamp"] = summ["stamp"]
     row["same_benchmark"] = summ["same_benchmark"]
-    row["comparable"] = summ["same_benchmark"] in COMPARABLE and summ["complete"] and summ["set"] == "main15"
+    # a thinking-on row (0.5.0 tier) is asked another way: never comparable with the boards' rows; the tier takes
+    # only rows of the tier's budget (TIER_BUDGET), on their own tab
+    budget = summ.get("thinking_budget")
+    row["comparable"] = (summ["same_benchmark"] in COMPARABLE and summ["complete"] and summ["set"] == "main15"
+                         and budget is None)
+    if budget is not None:   # the keys exist on thinking-on rows only, so no earlier row changes
+        row["thinking_budget"] = budget
+        row["thinking_tier"] = (budget == TIER_BUDGET and summ["same_benchmark"] in COMPARABLE
+                                and summ["complete"] and summ["set"] == "main15")
     row["complete"] = summ["complete"]
     row["seeds_in_file"] = summ["seeds_in_file"]
     row["tier"] = S.tier_of(summ["seeds_in_file"])

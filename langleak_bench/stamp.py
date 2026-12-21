@@ -48,7 +48,9 @@ def enabled():
     return os.environ.get("LANGLEAK_STAMP", "2").strip() != "1"
 
 
-def request_part(prompts_path=None):
+def request_part(prompts_path=None, budget=None):
+    """budget (thinking on): the body shapes are those of a thinking-on request and the part gets a "thinking"
+    entry, so on rows never share a request hash with off rows; without it the part is what it always was."""
     from langleak_bench import cli   # the request body is built in one place
     prompts_path = prompts_path or os.path.join(EVAL, "prompts.json")
     with open(prompts_path, encoding="utf8") as f:
@@ -60,23 +62,29 @@ def request_part(prompts_path=None):
     probe = dict(items[0], tools=None)
     shapes = {}
     for mode, llama_sampling in (("llama", True), ("llama", False), ("openai", False)):
-        body = cli.request_body(probe, P, preset, mode, "max_tokens", None, None, {}, llama_sampling)
+        body = cli.request_body(probe, P, preset, mode, "max_tokens", None, None, {}, llama_sampling, budget)
         shapes[f"{mode}{'+sampling' if llama_sampling else ''}"] = {
             k: v for k, v in body.items() if k not in ("messages", "seed", "model", "max_tokens") and k not in preset}
-    return {"prompts": benchver.sha256(prompts_path), "seeds": _h(seeds), "body": _h(shapes)}
+    part = {"prompts": benchver.sha256(prompts_path), "seeds": _h(seeds), "body": _h(shapes)}
+    if budget:
+        part["thinking"] = {"on": True, "reasoning_budget": budget}
+    return part
 
 
 def score_part():
     return benchver.detector()
 
 
-def stamp(prompts_path=None):
-    req, sc = request_part(prompts_path), score_part()
+def stamp(prompts_path=None, budget=None):
+    req, sc = request_part(prompts_path, budget), score_part()
     return {"stamp": STAMP_FORM, "request": _h(req), "score": _h(sc), "parts": {"request": req, "score": sc}}
 
 
-def row_stamp(prompts_path=None):
-    """The stamp that goes into every row: stamp 2 unless LANGLEAK_STAMP=1."""
+def row_stamp(prompts_path=None, budget=None):
+    """The stamp that goes into every row: stamp 2 unless LANGLEAK_STAMP=1. Thinking-on rows always get stamp 2:
+    stamp 1 cannot tell them from off rows."""
+    if budget:
+        return stamp(prompts_path, budget)
     return stamp(prompts_path) if enabled() else benchver.stamp(prompts_path)
 
 

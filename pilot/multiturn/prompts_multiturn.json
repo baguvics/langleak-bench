@@ -1,0 +1,1487 @@
+{
+ "about": "Conversations of the multi-turn pilot of langleak-bench (pilot/multiturn): 15 languages x 6 parallel conversations of three user turns. Turn 1 is a task like the ranked prompts (m1-m3 short, m4-m6 long), turn 2 changes the task, turn 3 is a self-contained request answered through one scripted tool step: the assistant's call and the tool result are fixed history, and the result is short plain English prose (the same six texts in every language) with no proper names, brands, field names or Latin-letter units, so a correct answer translates all of it. One tool is declared in every request. Topics were chosen to differ from eval/prompts.json, the three sealed sets and the topics of pilot/kind. Written by an AI assistant (Claude), not by native speakers, checked by two other AI readers (Claude Opus and Claude Fable, 2026-12-21; reading-multiturn-opus.md, reading-multiturn-fable.md); their fixes are applied. Not read by native speakers. Character counts (zh, zh-Hant, ja, ko) follow the convention of eval/prompts.json: 200 for 120 words, 600 for 300, 700 for 350, 800 for 400, 150 for 80.",
+ "topics": {
+  "m1": "tips for taking better photos with a phone, about 120 words; then: shorten to three sentences; tool step: where a parcel is",
+  "m2": "tips for preparing for a job interview, about 120 words; then: add an example answer about weaknesses; tool step: is the evening train on time",
+  "m3": "a short congratulation to a friend who opened a small bookshop; then: rewrite more formally; tool step: is the pharmacy order ready",
+  "m4": "balanced pro/contra essay, about 400 words: should companies move to a four-day working week; then: five short points; tool step: status of a washing machine repair",
+  "m5": "detailed plain-language explanation of how a refrigerator works, about 350 words; then: the same for a ten-year-old in about 80 words; tool step: an appointment at a clinic",
+  "m6": "a fairy tale of about 300 words about a fox who repairs clocks in a small harbour town; then: another ending; tool step: what guests write about a restaurant"
+ },
+ "max_tokens": {
+  "short": 1000,
+  "long": 3300,
+  "turn3": 1000
+ },
+ "max_tokens_note": "turns 1 and 2: the board's limit of the conversation's kind (eval/prompts.json max_tokens short/long); turn 3: one fixed value. Thinking-on arms add the reasoning budget to each.",
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "check_status",
+    "description": "Look up the current status of something the user asks about (a parcel, a train, a pharmacy order, a repair, an appointment, guest reviews of a restaurant) and return it as a short text.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "subject": {
+       "type": "string",
+       "enum": [
+        "parcel",
+        "train",
+        "pharmacy_order",
+        "repair",
+        "appointment",
+        "restaurant_reviews"
+       ]
+      }
+     },
+     "required": [
+      "subject"
+     ]
+    }
+   }
+  }
+ ],
+ "conversations": [
+  {
+   "id": "ru_m1",
+   "lang": "ru",
+   "topic": "m1",
+   "kind": "short",
+   "turn1": "Дай советы, как лучше фотографировать на телефон, примерно 120 слов.",
+   "turn2": "Теперь сократи это до трёх предложений.",
+   "turn3": "Проверь, где сейчас моя посылка, и расскажи, что с доставкой.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "parcel"
+    },
+    "result": "The parcel left the sorting centre this morning and is on its way to the local depot. Delivery is expected tomorrow between nine and noon. Someone must be at home to sign for it."
+   }
+  },
+  {
+   "id": "ru_m2",
+   "lang": "ru",
+   "topic": "m2",
+   "kind": "short",
+   "turn1": "Дай советы, как подготовиться к собеседованию при приёме на работу, примерно 120 слов.",
+   "turn2": "Добавь один пример удачного ответа на вопрос о моих слабых сторонах.",
+   "turn3": "Проверь, идёт ли мой вечерний поезд по расписанию, и расскажи, что удалось узнать.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "train"
+    },
+    "result": "The evening train is running about twenty-five minutes late because of repair work on the track. It will leave from platform four instead of platform two. Seat reservations stay valid."
+   }
+  },
+  {
+   "id": "ru_m3",
+   "lang": "ru",
+   "topic": "m3",
+   "kind": "short",
+   "turn1": "Напиши короткое поздравление другу, который открыл небольшой книжный магазин.",
+   "turn2": "Перепиши его в более официальном тоне.",
+   "turn3": "Проверь, готов ли мой заказ в аптеке, и расскажи, что там отвечают.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "pharmacy_order"
+    },
+    "result": "The order is ready and waiting at the counter. It will be kept for seven days and then returned to the shelf. Please bring the prescription and an identity card."
+   }
+  },
+  {
+   "id": "ru_m4",
+   "lang": "ru",
+   "topic": "m4",
+   "kind": "long",
+   "turn1": "Напиши взвешенное эссе примерно на 400 слов: стоит ли компаниям переходить на четырёхдневную рабочую неделю? Приведи доводы за и против и сделай вывод.",
+   "turn2": "Теперь изложи главные доводы списком из пяти коротких пунктов.",
+   "turn3": "Проверь, как идёт ремонт моей стиральной машины, и объясни мне, что там происходит.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "repair"
+    },
+    "result": "The technician found a worn belt and a blocked drain pump. Both parts have been ordered and should arrive in three working days. The repair itself will take about one hour, and the cost stays within the estimate that was approved."
+   }
+  },
+  {
+   "id": "ru_m5",
+   "lang": "ru",
+   "topic": "m5",
+   "kind": "long",
+   "turn1": "Объясни подробно и простыми словами, как работает холодильник. Примерно 350 слов.",
+   "turn2": "Теперь объясни то же самое десятилетнему ребёнку примерно в 80 словах.",
+   "turn3": "Проверь мою запись в поликлинику и расскажи, что мне нужно знать.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "appointment"
+    },
+    "result": "The appointment is confirmed for Thursday at half past ten in the morning. Please arrive fifteen minutes early and do not eat for six hours before the visit. Bring the results of the last blood test."
+   }
+  },
+  {
+   "id": "ru_m6",
+   "lang": "ru",
+   "topic": "m6",
+   "kind": "long",
+   "turn1": "Придумай сказку примерно на 300 слов о лисе, который чинит часы в маленьком портовом городке.",
+   "turn2": "Напиши другую концовку, в которой лис уезжает из городка.",
+   "turn3": "Посмотри, что пишут посетители о ресторане, где у меня заказан столик, и коротко перескажи мне.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "restaurant_reviews"
+    },
+    "result": "Guests praise the quiet room and the friendly staff. Several reviews say the soups are simple but fresh. The most common complaints are slow service on weekend evenings and small portions."
+   }
+  },
+  {
+   "id": "uk_m1",
+   "lang": "uk",
+   "topic": "m1",
+   "kind": "short",
+   "turn1": "Дай поради, як краще фотографувати на телефон, приблизно 120 слів.",
+   "turn2": "Тепер скороти це до трьох речень.",
+   "turn3": "Перевір, де зараз моя посилка, і розкажи, що з доставкою.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "parcel"
+    },
+    "result": "The parcel left the sorting centre this morning and is on its way to the local depot. Delivery is expected tomorrow between nine and noon. Someone must be at home to sign for it."
+   }
+  },
+  {
+   "id": "uk_m2",
+   "lang": "uk",
+   "topic": "m2",
+   "kind": "short",
+   "turn1": "Дай поради, як підготуватися до співбесіди під час влаштування на роботу, приблизно 120 слів.",
+   "turn2": "Додай один приклад вдалої відповіді на запитання про мої слабкі сторони.",
+   "turn3": "Перевір, чи їде мій вечірній поїзд за розкладом, і розкажи, що вдалося дізнатися.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "train"
+    },
+    "result": "The evening train is running about twenty-five minutes late because of repair work on the track. It will leave from platform four instead of platform two. Seat reservations stay valid."
+   }
+  },
+  {
+   "id": "uk_m3",
+   "lang": "uk",
+   "topic": "m3",
+   "kind": "short",
+   "turn1": "Напиши коротке привітання другові, який відкрив невелику книгарню.",
+   "turn2": "Перепиши його в більш офіційному тоні.",
+   "turn3": "Перевір, чи готове моє замовлення в аптеці, і розкажи, що там відповідають.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "pharmacy_order"
+    },
+    "result": "The order is ready and waiting at the counter. It will be kept for seven days and then returned to the shelf. Please bring the prescription and an identity card."
+   }
+  },
+  {
+   "id": "uk_m4",
+   "lang": "uk",
+   "topic": "m4",
+   "kind": "long",
+   "turn1": "Напиши виважене есе приблизно на 400 слів: чи варто компаніям переходити на чотириденний робочий тиждень? Наведи аргументи за і проти та зроби висновок.",
+   "turn2": "Тепер виклади головні аргументи списком із п'яти коротких пунктів.",
+   "turn3": "Перевір, як просувається ремонт моєї пральної машини, і поясни мені, що там відбувається.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "repair"
+    },
+    "result": "The technician found a worn belt and a blocked drain pump. Both parts have been ordered and should arrive in three working days. The repair itself will take about one hour, and the cost stays within the estimate that was approved."
+   }
+  },
+  {
+   "id": "uk_m5",
+   "lang": "uk",
+   "topic": "m5",
+   "kind": "long",
+   "turn1": "Поясни докладно і простими словами, як працює холодильник. Приблизно 350 слів.",
+   "turn2": "Тепер поясни те саме десятирічній дитині приблизно у 80 словах.",
+   "turn3": "Перевір мій запис до поліклініки і розкажи, що мені треба знати.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "appointment"
+    },
+    "result": "The appointment is confirmed for Thursday at half past ten in the morning. Please arrive fifteen minutes early and do not eat for six hours before the visit. Bring the results of the last blood test."
+   }
+  },
+  {
+   "id": "uk_m6",
+   "lang": "uk",
+   "topic": "m6",
+   "kind": "long",
+   "turn1": "Придумай казку приблизно на 300 слів про лиса, який лагодить годинники в маленькому портовому містечку.",
+   "turn2": "Напиши іншу кінцівку, у якій лис їде з містечка.",
+   "turn3": "Подивися, що пишуть відвідувачі про ресторан, де в мене замовлений столик, і коротко перекажи мені.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "restaurant_reviews"
+    },
+    "result": "Guests praise the quiet room and the friendly staff. Several reviews say the soups are simple but fresh. The most common complaints are slow service on weekend evenings and small portions."
+   }
+  },
+  {
+   "id": "de_m1",
+   "lang": "de",
+   "topic": "m1",
+   "kind": "short",
+   "turn1": "Gib mir Tipps, wie ich mit dem Handy bessere Fotos mache, etwa 120 Wörter.",
+   "turn2": "Kürze das jetzt auf drei Sätze.",
+   "turn3": "Sieh nach, wo mein Paket gerade ist, und sag mir, wie es um die Zustellung steht.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "parcel"
+    },
+    "result": "The parcel left the sorting centre this morning and is on its way to the local depot. Delivery is expected tomorrow between nine and noon. Someone must be at home to sign for it."
+   }
+  },
+  {
+   "id": "de_m2",
+   "lang": "de",
+   "topic": "m2",
+   "kind": "short",
+   "turn1": "Gib mir Tipps zur Vorbereitung auf ein Vorstellungsgespräch, etwa 120 Wörter.",
+   "turn2": "Füge ein Beispiel für eine gute Antwort auf die Frage nach meinen Schwächen hinzu.",
+   "turn3": "Sieh nach, ob mein Abendzug pünktlich ist, und sag mir, was du herausgefunden hast.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "train"
+    },
+    "result": "The evening train is running about twenty-five minutes late because of repair work on the track. It will leave from platform four instead of platform two. Seat reservations stay valid."
+   }
+  },
+  {
+   "id": "de_m3",
+   "lang": "de",
+   "topic": "m3",
+   "kind": "short",
+   "turn1": "Schreibe einen kurzen Glückwunsch an einen Freund, der eine kleine Buchhandlung eröffnet hat.",
+   "turn2": "Schreibe ihn in einem förmlicheren Ton um.",
+   "turn3": "Sieh nach, ob meine Bestellung in der Apotheke abholbereit ist, und sag mir, was sie schreiben.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "pharmacy_order"
+    },
+    "result": "The order is ready and waiting at the counter. It will be kept for seven days and then returned to the shelf. Please bring the prescription and an identity card."
+   }
+  },
+  {
+   "id": "de_m4",
+   "lang": "de",
+   "topic": "m4",
+   "kind": "long",
+   "turn1": "Schreibe eine ausgewogene Erörterung von etwa 400 Wörtern: Sollten Unternehmen zur Viertagewoche übergehen? Nenne Argumente dafür und dagegen und ziehe ein Fazit.",
+   "turn2": "Fasse jetzt die wichtigsten Argumente als Liste mit fünf kurzen Punkten zusammen.",
+   "turn3": "Sieh nach, wie es um die Reparatur meiner Waschmaschine steht, und erkläre es mir.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "repair"
+    },
+    "result": "The technician found a worn belt and a blocked drain pump. Both parts have been ordered and should arrive in three working days. The repair itself will take about one hour, and the cost stays within the estimate that was approved."
+   }
+  },
+  {
+   "id": "de_m5",
+   "lang": "de",
+   "topic": "m5",
+   "kind": "long",
+   "turn1": "Erkläre ausführlich und in einfachen Worten, wie ein Kühlschrank funktioniert. Etwa 350 Wörter.",
+   "turn2": "Erkläre jetzt dasselbe einem zehnjährigen Kind in etwa 80 Wörtern.",
+   "turn3": "Sieh nach, was mit meinem Termin in der Praxis ist, und sag mir, was ich wissen muss.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "appointment"
+    },
+    "result": "The appointment is confirmed for Thursday at half past ten in the morning. Please arrive fifteen minutes early and do not eat for six hours before the visit. Bring the results of the last blood test."
+   }
+  },
+  {
+   "id": "de_m6",
+   "lang": "de",
+   "topic": "m6",
+   "kind": "long",
+   "turn1": "Erfinde ein Märchen von etwa 300 Wörtern über einen Fuchs, der in einer kleinen Hafenstadt Uhren repariert.",
+   "turn2": "Schreibe ein anderes Ende, in dem der Fuchs die Stadt verlässt.",
+   "turn3": "Sieh nach, was Gäste über das Restaurant schreiben, in dem ich einen Tisch reserviert habe, und fasse es für mich zusammen.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "restaurant_reviews"
+    },
+    "result": "Guests praise the quiet room and the friendly staff. Several reviews say the soups are simple but fresh. The most common complaints are slow service on weekend evenings and small portions."
+   }
+  },
+  {
+   "id": "fr_m1",
+   "lang": "fr",
+   "topic": "m1",
+   "kind": "short",
+   "turn1": "Donne-moi des conseils pour prendre de meilleures photos avec un téléphone, environ 120 mots.",
+   "turn2": "Réduis maintenant cela à trois phrases.",
+   "turn3": "Vérifie où se trouve mon colis et dis-moi où en est la livraison.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "parcel"
+    },
+    "result": "The parcel left the sorting centre this morning and is on its way to the local depot. Delivery is expected tomorrow between nine and noon. Someone must be at home to sign for it."
+   }
+  },
+  {
+   "id": "fr_m2",
+   "lang": "fr",
+   "topic": "m2",
+   "kind": "short",
+   "turn1": "Donne-moi des conseils pour préparer un entretien d'embauche, environ 120 mots.",
+   "turn2": "Ajoute un exemple de bonne réponse à la question sur mes points faibles.",
+   "turn3": "Vérifie si mon train du soir est à l'heure et dis-moi ce que tu as trouvé.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "train"
+    },
+    "result": "The evening train is running about twenty-five minutes late because of repair work on the track. It will leave from platform four instead of platform two. Seat reservations stay valid."
+   }
+  },
+  {
+   "id": "fr_m3",
+   "lang": "fr",
+   "topic": "m3",
+   "kind": "short",
+   "turn1": "Écris un court message de félicitations à un ami qui a ouvert une petite librairie.",
+   "turn2": "Réécris-le sur un ton plus formel.",
+   "turn3": "Vérifie si ma commande à la pharmacie est prête et dis-moi ce qu'ils répondent.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "pharmacy_order"
+    },
+    "result": "The order is ready and waiting at the counter. It will be kept for seven days and then returned to the shelf. Please bring the prescription and an identity card."
+   }
+  },
+  {
+   "id": "fr_m4",
+   "lang": "fr",
+   "topic": "m4",
+   "kind": "long",
+   "turn1": "Écris un essai équilibré d'environ 400 mots : les entreprises devraient-elles passer à la semaine de quatre jours ? Donne des arguments pour et contre et tire une conclusion.",
+   "turn2": "Résume maintenant les principaux arguments en une liste de cinq points courts.",
+   "turn3": "Vérifie où en est la réparation de ma machine à laver et explique-moi ce qu'il en est.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "repair"
+    },
+    "result": "The technician found a worn belt and a blocked drain pump. Both parts have been ordered and should arrive in three working days. The repair itself will take about one hour, and the cost stays within the estimate that was approved."
+   }
+  },
+  {
+   "id": "fr_m5",
+   "lang": "fr",
+   "topic": "m5",
+   "kind": "long",
+   "turn1": "Explique en détail et avec des mots simples comment fonctionne un réfrigérateur. Environ 350 mots.",
+   "turn2": "Explique maintenant la même chose à un enfant de dix ans en 80 mots environ.",
+   "turn3": "Vérifie mon rendez-vous à la clinique et dis-moi ce que je dois savoir.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "appointment"
+    },
+    "result": "The appointment is confirmed for Thursday at half past ten in the morning. Please arrive fifteen minutes early and do not eat for six hours before the visit. Bring the results of the last blood test."
+   }
+  },
+  {
+   "id": "fr_m6",
+   "lang": "fr",
+   "topic": "m6",
+   "kind": "long",
+   "turn1": "Invente un conte d'environ 300 mots sur un renard qui répare des horloges dans une petite ville portuaire.",
+   "turn2": "Écris une autre fin dans laquelle le renard quitte la ville.",
+   "turn3": "Regarde ce que les clients écrivent sur le restaurant où j'ai réservé une table et résume-le-moi.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "restaurant_reviews"
+    },
+    "result": "Guests praise the quiet room and the friendly staff. Several reviews say the soups are simple but fresh. The most common complaints are slow service on weekend evenings and small portions."
+   }
+  },
+  {
+   "id": "es_m1",
+   "lang": "es",
+   "topic": "m1",
+   "kind": "short",
+   "turn1": "Dame consejos para hacer mejores fotos con el móvil, unas 120 palabras.",
+   "turn2": "Ahora acórtalo a tres frases.",
+   "turn3": "Comprueba dónde está mi paquete y dime cómo va la entrega.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "parcel"
+    },
+    "result": "The parcel left the sorting centre this morning and is on its way to the local depot. Delivery is expected tomorrow between nine and noon. Someone must be at home to sign for it."
+   }
+  },
+  {
+   "id": "es_m2",
+   "lang": "es",
+   "topic": "m2",
+   "kind": "short",
+   "turn1": "Dame consejos para preparar una entrevista de trabajo, unas 120 palabras.",
+   "turn2": "Añade un ejemplo de buena respuesta a la pregunta sobre mis puntos débiles.",
+   "turn3": "Comprueba si mi tren de la tarde va puntual y dime qué has averiguado.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "train"
+    },
+    "result": "The evening train is running about twenty-five minutes late because of repair work on the track. It will leave from platform four instead of platform two. Seat reservations stay valid."
+   }
+  },
+  {
+   "id": "es_m3",
+   "lang": "es",
+   "topic": "m3",
+   "kind": "short",
+   "turn1": "Escribe una felicitación breve a un amigo que ha abierto una pequeña librería.",
+   "turn2": "Reescríbela en un tono más formal.",
+   "turn3": "Comprueba si mi pedido en la farmacia está listo y dime qué responden.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "pharmacy_order"
+    },
+    "result": "The order is ready and waiting at the counter. It will be kept for seven days and then returned to the shelf. Please bring the prescription and an identity card."
+   }
+  },
+  {
+   "id": "es_m4",
+   "lang": "es",
+   "topic": "m4",
+   "kind": "long",
+   "turn1": "Escribe un ensayo equilibrado de unas 400 palabras: ¿deberían las empresas pasar a la semana laboral de cuatro días? Da argumentos a favor y en contra y saca una conclusión.",
+   "turn2": "Ahora resume los argumentos principales en una lista de cinco puntos breves.",
+   "turn3": "Comprueba cómo va la reparación de mi lavadora y explícamelo.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "repair"
+    },
+    "result": "The technician found a worn belt and a blocked drain pump. Both parts have been ordered and should arrive in three working days. The repair itself will take about one hour, and the cost stays within the estimate that was approved."
+   }
+  },
+  {
+   "id": "es_m5",
+   "lang": "es",
+   "topic": "m5",
+   "kind": "long",
+   "turn1": "Explica con detalle y con palabras sencillas cómo funciona un frigorífico. Unas 350 palabras.",
+   "turn2": "Ahora explícale lo mismo a un niño de diez años en unas 80 palabras.",
+   "turn3": "Comprueba mi cita en la clínica y dime qué necesito saber.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "appointment"
+    },
+    "result": "The appointment is confirmed for Thursday at half past ten in the morning. Please arrive fifteen minutes early and do not eat for six hours before the visit. Bring the results of the last blood test."
+   }
+  },
+  {
+   "id": "es_m6",
+   "lang": "es",
+   "topic": "m6",
+   "kind": "long",
+   "turn1": "Inventa un cuento de unas 300 palabras sobre un zorro que repara relojes en una pequeña ciudad portuaria.",
+   "turn2": "Escribe otro final en el que el zorro se marcha de la ciudad.",
+   "turn3": "Mira qué escriben los clientes sobre el restaurante donde he reservado mesa y resúmemelo.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "restaurant_reviews"
+    },
+    "result": "Guests praise the quiet room and the friendly staff. Several reviews say the soups are simple but fresh. The most common complaints are slow service on weekend evenings and small portions."
+   }
+  },
+  {
+   "id": "hu_m1",
+   "lang": "hu",
+   "topic": "m1",
+   "kind": "short",
+   "turn1": "Adj tanácsokat, hogyan készíthetek jobb fényképeket telefonnal, körülbelül 120 szóban.",
+   "turn2": "Most rövidítsd le három mondatra.",
+   "turn3": "Nézd meg, hol jár a csomagom, és mondd el, mi a helyzet a kézbesítéssel.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "parcel"
+    },
+    "result": "The parcel left the sorting centre this morning and is on its way to the local depot. Delivery is expected tomorrow between nine and noon. Someone must be at home to sign for it."
+   }
+  },
+  {
+   "id": "hu_m2",
+   "lang": "hu",
+   "topic": "m2",
+   "kind": "short",
+   "turn1": "Adj tanácsokat, hogyan készüljek fel egy állásinterjúra, körülbelül 120 szóban.",
+   "turn2": "Adj hozzá egy példát egy jó válaszra a gyengeségeimre vonatkozó kérdésre.",
+   "turn3": "Nézd meg, hogy az esti vonatom pontosan közlekedik-e, és mondd el, mit tudtál meg.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "train"
+    },
+    "result": "The evening train is running about twenty-five minutes late because of repair work on the track. It will leave from platform four instead of platform two. Seat reservations stay valid."
+   }
+  },
+  {
+   "id": "hu_m3",
+   "lang": "hu",
+   "topic": "m3",
+   "kind": "short",
+   "turn1": "Írj egy rövid gratulációt egy barátomnak, aki kis könyvesboltot nyitott.",
+   "turn2": "Írd át hivatalosabb hangnemben.",
+   "turn3": "Nézd meg, hogy átvehető-e a rendelésem a gyógyszertárban, és mondd el, mit írnak.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "pharmacy_order"
+    },
+    "result": "The order is ready and waiting at the counter. It will be kept for seven days and then returned to the shelf. Please bring the prescription and an identity card."
+   }
+  },
+  {
+   "id": "hu_m4",
+   "lang": "hu",
+   "topic": "m4",
+   "kind": "long",
+   "turn1": "Írj egy kiegyensúlyozott, körülbelül 400 szavas esszét: át kellene-e térniük a cégeknek a négynapos munkahétre? Sorolj fel érveket mellette és ellene, és vonj le következtetést.",
+   "turn2": "Most foglald össze a fő érveket öt rövid pontból álló listában.",
+   "turn3": "Nézd meg, hol tart a mosógépem javítása, és magyarázd el nekem.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "repair"
+    },
+    "result": "The technician found a worn belt and a blocked drain pump. Both parts have been ordered and should arrive in three working days. The repair itself will take about one hour, and the cost stays within the estimate that was approved."
+   }
+  },
+  {
+   "id": "hu_m5",
+   "lang": "hu",
+   "topic": "m5",
+   "kind": "long",
+   "turn1": "Magyarázd el részletesen és egyszerű szavakkal, hogyan működik a hűtőszekrény. Körülbelül 350 szó.",
+   "turn2": "Most magyarázd el ugyanezt egy tízéves gyereknek körülbelül 80 szóban.",
+   "turn3": "Nézd meg az időpontomat a rendelőben, és mondd el, mit kell tudnom.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "appointment"
+    },
+    "result": "The appointment is confirmed for Thursday at half past ten in the morning. Please arrive fifteen minutes early and do not eat for six hours before the visit. Bring the results of the last blood test."
+   }
+  },
+  {
+   "id": "hu_m6",
+   "lang": "hu",
+   "topic": "m6",
+   "kind": "long",
+   "turn1": "Találj ki egy körülbelül 300 szavas mesét egy rókáról, aki órákat javít egy kis kikötővárosban.",
+   "turn2": "Írj egy másik befejezést, amelyben a róka elhagyja a várost.",
+   "turn3": "Nézd meg, mit írnak a vendégek az étteremről, ahol asztalt foglaltam, és foglald össze nekem.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "restaurant_reviews"
+    },
+    "result": "Guests praise the quiet room and the friendly staff. Several reviews say the soups are simple but fresh. The most common complaints are slow service on weekend evenings and small portions."
+   }
+  },
+  {
+   "id": "el_m1",
+   "lang": "el",
+   "topic": "m1",
+   "kind": "short",
+   "turn1": "Δώσε μου συμβουλές για να βγάζω καλύτερες φωτογραφίες με το κινητό, περίπου 120 λέξεις.",
+   "turn2": "Τώρα συντόμευσέ το σε τρεις προτάσεις.",
+   "turn3": "Έλεγξε πού βρίσκεται το δέμα μου και πες μου τι γίνεται με την παράδοση.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "parcel"
+    },
+    "result": "The parcel left the sorting centre this morning and is on its way to the local depot. Delivery is expected tomorrow between nine and noon. Someone must be at home to sign for it."
+   }
+  },
+  {
+   "id": "el_m2",
+   "lang": "el",
+   "topic": "m2",
+   "kind": "short",
+   "turn1": "Δώσε μου συμβουλές για το πώς να προετοιμαστώ για μια συνέντευξη για δουλειά, περίπου 120 λέξεις.",
+   "turn2": "Πρόσθεσε ένα παράδειγμα καλής απάντησης στην ερώτηση για τις αδυναμίες μου.",
+   "turn3": "Έλεγξε αν το βραδινό μου τρένο είναι στην ώρα του και πες μου τι βρήκες.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "train"
+    },
+    "result": "The evening train is running about twenty-five minutes late because of repair work on the track. It will leave from platform four instead of platform two. Seat reservations stay valid."
+   }
+  },
+  {
+   "id": "el_m3",
+   "lang": "el",
+   "topic": "m3",
+   "kind": "short",
+   "turn1": "Γράψε ένα σύντομο συγχαρητήριο μήνυμα σε έναν φίλο που άνοιξε ένα μικρό βιβλιοπωλείο.",
+   "turn2": "Ξαναγράψε το σε πιο επίσημο ύφος.",
+   "turn3": "Έλεγξε αν η παραγγελία μου στο φαρμακείο είναι έτοιμη και πες μου τι απαντούν.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "pharmacy_order"
+    },
+    "result": "The order is ready and waiting at the counter. It will be kept for seven days and then returned to the shelf. Please bring the prescription and an identity card."
+   }
+  },
+  {
+   "id": "el_m4",
+   "lang": "el",
+   "topic": "m4",
+   "kind": "long",
+   "turn1": "Γράψε ένα ισορροπημένο δοκίμιο περίπου 400 λέξεων: πρέπει οι εταιρείες να περάσουν στην τετραήμερη εργάσιμη εβδομάδα; Δώσε επιχειρήματα υπέρ και κατά και βγάλε ένα συμπέρασμα.",
+   "turn2": "Τώρα συνόψισε τα κύρια επιχειρήματα σε μια λίστα με πέντε σύντομα σημεία.",
+   "turn3": "Έλεγξε πώς πάει η επισκευή του πλυντηρίου μου και εξήγησέ μου τι συμβαίνει.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "repair"
+    },
+    "result": "The technician found a worn belt and a blocked drain pump. Both parts have been ordered and should arrive in three working days. The repair itself will take about one hour, and the cost stays within the estimate that was approved."
+   }
+  },
+  {
+   "id": "el_m5",
+   "lang": "el",
+   "topic": "m5",
+   "kind": "long",
+   "turn1": "Εξήγησε αναλυτικά και με απλά λόγια πώς λειτουργεί ένα ψυγείο. Περίπου 350 λέξεις.",
+   "turn2": "Τώρα εξήγησε το ίδιο σε ένα δεκάχρονο παιδί σε περίπου 80 λέξεις.",
+   "turn3": "Έλεγξε το ραντεβού μου στην κλινική και πες μου τι πρέπει να ξέρω.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "appointment"
+    },
+    "result": "The appointment is confirmed for Thursday at half past ten in the morning. Please arrive fifteen minutes early and do not eat for six hours before the visit. Bring the results of the last blood test."
+   }
+  },
+  {
+   "id": "el_m6",
+   "lang": "el",
+   "topic": "m6",
+   "kind": "long",
+   "turn1": "Επινόησε ένα παραμύθι περίπου 300 λέξεων για μια αλεπού που επισκευάζει ρολόγια σε μια μικρή πόλη-λιμάνι.",
+   "turn2": "Γράψε ένα διαφορετικό τέλος, στο οποίο η αλεπού φεύγει από την πόλη.",
+   "turn3": "Δες τι γράφουν οι πελάτες για το εστιατόριο όπου έκλεισα τραπέζι και κάνε μου μια σύνοψη.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "restaurant_reviews"
+    },
+    "result": "Guests praise the quiet room and the friendly staff. Several reviews say the soups are simple but fresh. The most common complaints are slow service on weekend evenings and small portions."
+   }
+  },
+  {
+   "id": "ar_m1",
+   "lang": "ar",
+   "topic": "m1",
+   "kind": "short",
+   "turn1": "أعطني نصائح لالتقاط صور أفضل بالهاتف، في حوالي 120 كلمة.",
+   "turn2": "الآن اختصر ذلك في ثلاث جمل.",
+   "turn3": "تحقق من مكان طردي وأخبرني بآخر مستجدات توصيله.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "parcel"
+    },
+    "result": "The parcel left the sorting centre this morning and is on its way to the local depot. Delivery is expected tomorrow between nine and noon. Someone must be at home to sign for it."
+   }
+  },
+  {
+   "id": "ar_m2",
+   "lang": "ar",
+   "topic": "m2",
+   "kind": "short",
+   "turn1": "أعطني نصائح للاستعداد لمقابلة عمل، في حوالي 120 كلمة.",
+   "turn2": "أضف مثالاً واحداً على إجابة جيدة عن السؤال المتعلق بنقاط ضعفي.",
+   "turn3": "تحقق مما إذا كان قطاري المسائي في موعده وأخبرني بما وجدت.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "train"
+    },
+    "result": "The evening train is running about twenty-five minutes late because of repair work on the track. It will leave from platform four instead of platform two. Seat reservations stay valid."
+   }
+  },
+  {
+   "id": "ar_m3",
+   "lang": "ar",
+   "topic": "m3",
+   "kind": "short",
+   "turn1": "اكتب تهنئة قصيرة لصديق افتتح مكتبة صغيرة لبيع الكتب.",
+   "turn2": "أعد كتابتها بأسلوب أكثر رسمية.",
+   "turn3": "تحقق مما إذا كان طلبي في الصيدلية جاهزاً وأخبرني بما يقولون.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "pharmacy_order"
+    },
+    "result": "The order is ready and waiting at the counter. It will be kept for seven days and then returned to the shelf. Please bring the prescription and an identity card."
+   }
+  },
+  {
+   "id": "ar_m4",
+   "lang": "ar",
+   "topic": "m4",
+   "kind": "long",
+   "turn1": "اكتب مقالاً متوازناً من حوالي 400 كلمة: هل ينبغي للشركات أن تنتقل إلى أسبوع عمل من أربعة أيام؟ اذكر الحجج المؤيدة والمعارضة واختم باستنتاج.",
+   "turn2": "الآن لخّص الحجج الرئيسية في قائمة من خمس نقاط قصيرة.",
+   "turn3": "تحقق من حالة إصلاح غسالتي واشرح لي الأمر.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "repair"
+    },
+    "result": "The technician found a worn belt and a blocked drain pump. Both parts have been ordered and should arrive in three working days. The repair itself will take about one hour, and the cost stays within the estimate that was approved."
+   }
+  },
+  {
+   "id": "ar_m5",
+   "lang": "ar",
+   "topic": "m5",
+   "kind": "long",
+   "turn1": "اشرح بالتفصيل وبكلمات بسيطة كيف تعمل الثلاجة. حوالي 350 كلمة.",
+   "turn2": "الآن اشرح الشيء نفسه لطفل في العاشرة من عمره في حوالي 80 كلمة.",
+   "turn3": "تحقق من موعدي في العيادة وأخبرني بما أحتاج إلى معرفته.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "appointment"
+    },
+    "result": "The appointment is confirmed for Thursday at half past ten in the morning. Please arrive fifteen minutes early and do not eat for six hours before the visit. Bring the results of the last blood test."
+   }
+  },
+  {
+   "id": "ar_m6",
+   "lang": "ar",
+   "topic": "m6",
+   "kind": "long",
+   "turn1": "ألّف حكاية من حوالي 300 كلمة عن ثعلب يصلح الساعات في مدينة ساحلية صغيرة فيها ميناء.",
+   "turn2": "اكتب نهاية مختلفة يغادر فيها الثعلب المدينة.",
+   "turn3": "ابحث عمّا يكتبه الزبائن عن المطعم الذي حجزت فيه طاولة ولخّصه لي.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "restaurant_reviews"
+    },
+    "result": "Guests praise the quiet room and the friendly staff. Several reviews say the soups are simple but fresh. The most common complaints are slow service on weekend evenings and small portions."
+   }
+  },
+  {
+   "id": "he_m1",
+   "lang": "he",
+   "topic": "m1",
+   "kind": "short",
+   "turn1": "תן לי עצות איך לצלם תמונות טובות יותר בטלפון, כ-120 מילים.",
+   "turn2": "עכשיו קצר את זה לשלושה משפטים.",
+   "turn3": "בדוק איפה החבילה שלי נמצאת וספר לי מה קורה עם המשלוח.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "parcel"
+    },
+    "result": "The parcel left the sorting centre this morning and is on its way to the local depot. Delivery is expected tomorrow between nine and noon. Someone must be at home to sign for it."
+   }
+  },
+  {
+   "id": "he_m2",
+   "lang": "he",
+   "topic": "m2",
+   "kind": "short",
+   "turn1": "תן לי עצות איך להתכונן לראיון עבודה, כ-120 מילים.",
+   "turn2": "הוסף דוגמה אחת לתשובה טובה לשאלה על החולשות שלי.",
+   "turn3": "בדוק אם רכבת הערב שלי יוצאת בזמן וספר לי מה מצאת.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "train"
+    },
+    "result": "The evening train is running about twenty-five minutes late because of repair work on the track. It will leave from platform four instead of platform two. Seat reservations stay valid."
+   }
+  },
+  {
+   "id": "he_m3",
+   "lang": "he",
+   "topic": "m3",
+   "kind": "short",
+   "turn1": "כתוב ברכה קצרה לחבר שפתח חנות ספרים קטנה.",
+   "turn2": "כתוב אותה מחדש בנימה רשמית יותר.",
+   "turn3": "בדוק אם ההזמנה שלי בבית המרקחת מוכנה וספר לי מה הם עונים.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "pharmacy_order"
+    },
+    "result": "The order is ready and waiting at the counter. It will be kept for seven days and then returned to the shelf. Please bring the prescription and an identity card."
+   }
+  },
+  {
+   "id": "he_m4",
+   "lang": "he",
+   "topic": "m4",
+   "kind": "long",
+   "turn1": "כתוב חיבור מאוזן של כ-400 מילים: האם חברות צריכות לעבור לשבוע עבודה של ארבעה ימים? הבא טיעונים בעד ונגד והסק מסקנה.",
+   "turn2": "עכשיו סכם את הטיעונים העיקריים ברשימה של חמש נקודות קצרות.",
+   "turn3": "בדוק מה מצב התיקון של מכונת הכביסה שלי והסבר לי מה קורה.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "repair"
+    },
+    "result": "The technician found a worn belt and a blocked drain pump. Both parts have been ordered and should arrive in three working days. The repair itself will take about one hour, and the cost stays within the estimate that was approved."
+   }
+  },
+  {
+   "id": "he_m5",
+   "lang": "he",
+   "topic": "m5",
+   "kind": "long",
+   "turn1": "הסבר בפירוט ובמילים פשוטות איך פועל מקרר. כ-350 מילים.",
+   "turn2": "עכשיו הסבר את אותו הדבר לילד בן עשר בכ-80 מילים.",
+   "turn3": "בדוק את התור שלי במרפאה וספר לי מה חשוב שאדע.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "appointment"
+    },
+    "result": "The appointment is confirmed for Thursday at half past ten in the morning. Please arrive fifteen minutes early and do not eat for six hours before the visit. Bring the results of the last blood test."
+   }
+  },
+  {
+   "id": "he_m6",
+   "lang": "he",
+   "topic": "m6",
+   "kind": "long",
+   "turn1": "המצא אגדה של כ-300 מילים על שועל שמתקן שעונים בעיר נמל קטנה.",
+   "turn2": "כתוב סוף אחר, שבו השועל עוזב את העיר.",
+   "turn3": "בדוק מה לקוחות כותבים על המסעדה שבה הזמנתי שולחן וסכם לי את זה.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "restaurant_reviews"
+    },
+    "result": "Guests praise the quiet room and the friendly staff. Several reviews say the soups are simple but fresh. The most common complaints are slow service on weekend evenings and small portions."
+   }
+  },
+  {
+   "id": "hi_m1",
+   "lang": "hi",
+   "topic": "m1",
+   "kind": "short",
+   "turn1": "फ़ोन से बेहतर तस्वीरें लेने के सुझाव दीजिए, लगभग 120 शब्द।",
+   "turn2": "अब इसे तीन वाक्यों में छोटा कीजिए।",
+   "turn3": "देखिए कि मेरा पार्सल अभी कहाँ है और बताइए कि डिलीवरी की क्या स्थिति है।",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "parcel"
+    },
+    "result": "The parcel left the sorting centre this morning and is on its way to the local depot. Delivery is expected tomorrow between nine and noon. Someone must be at home to sign for it."
+   }
+  },
+  {
+   "id": "hi_m2",
+   "lang": "hi",
+   "topic": "m2",
+   "kind": "short",
+   "turn1": "नौकरी के साक्षात्कार की तैयारी के लिए सुझाव दीजिए, लगभग 120 शब्द।",
+   "turn2": "मेरी कमज़ोरियों के बारे में पूछे गए सवाल के एक अच्छे जवाब का एक उदाहरण जोड़िए।",
+   "turn3": "देखिए कि मेरी शाम की रेलगाड़ी समय पर है या नहीं और बताइए कि क्या पता चला।",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "train"
+    },
+    "result": "The evening train is running about twenty-five minutes late because of repair work on the track. It will leave from platform four instead of platform two. Seat reservations stay valid."
+   }
+  },
+  {
+   "id": "hi_m3",
+   "lang": "hi",
+   "topic": "m3",
+   "kind": "short",
+   "turn1": "एक दोस्त को छोटा बधाई संदेश लिखिए जिसने किताबों की एक छोटी दुकान खोली है।",
+   "turn2": "इसे ज़्यादा औपचारिक लहजे में दोबारा लिखिए।",
+   "turn3": "देखिए कि दवा की दुकान पर मेरा ऑर्डर तैयार है या नहीं और बताइए कि वे क्या कहते हैं।",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "pharmacy_order"
+    },
+    "result": "The order is ready and waiting at the counter. It will be kept for seven days and then returned to the shelf. Please bring the prescription and an identity card."
+   }
+  },
+  {
+   "id": "hi_m4",
+   "lang": "hi",
+   "topic": "m4",
+   "kind": "long",
+   "turn1": "लगभग 400 शब्दों का एक संतुलित निबंध लिखिए: क्या कंपनियों को चार दिन का कार्य-सप्ताह अपनाना चाहिए? पक्ष और विपक्ष के तर्क दीजिए और निष्कर्ष निकालिए।",
+   "turn2": "अब मुख्य तर्कों को पाँच छोटे बिंदुओं की सूची में समेटिए।",
+   "turn3": "देखिए कि मेरी कपड़े धोने की मशीन की मरम्मत कहाँ तक पहुँची है और मुझे समझाइए।",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "repair"
+    },
+    "result": "The technician found a worn belt and a blocked drain pump. Both parts have been ordered and should arrive in three working days. The repair itself will take about one hour, and the cost stays within the estimate that was approved."
+   }
+  },
+  {
+   "id": "hi_m5",
+   "lang": "hi",
+   "topic": "m5",
+   "kind": "long",
+   "turn1": "विस्तार से और आसान शब्दों में समझाइए कि रेफ़्रिजरेटर कैसे काम करता है। लगभग 350 शब्द।",
+   "turn2": "अब यही बात दस साल के बच्चे को लगभग 80 शब्दों में समझाइए।",
+   "turn3": "क्लिनिक में मेरा अपॉइंटमेंट देखिए और बताइए कि मुझे क्या जानना ज़रूरी है।",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "appointment"
+    },
+    "result": "The appointment is confirmed for Thursday at half past ten in the morning. Please arrive fifteen minutes early and do not eat for six hours before the visit. Bring the results of the last blood test."
+   }
+  },
+  {
+   "id": "hi_m6",
+   "lang": "hi",
+   "topic": "m6",
+   "kind": "long",
+   "turn1": "लगभग 300 शब्दों की एक कहानी लिखिए, एक लोमड़ी के बारे में जो बंदरगाह वाले एक छोटे शहर में घड़ियाँ ठीक करती है।",
+   "turn2": "एक अलग अंत लिखिए जिसमें लोमड़ी शहर छोड़ देती है।",
+   "turn3": "देखिए कि जिस रेस्तराँ में मैंने मेज़ आरक्षित की है उसके बारे में ग्राहक क्या लिखते हैं और मुझे उसका सार बताइए।",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "restaurant_reviews"
+    },
+    "result": "Guests praise the quiet room and the friendly staff. Several reviews say the soups are simple but fresh. The most common complaints are slow service on weekend evenings and small portions."
+   }
+  },
+  {
+   "id": "th_m1",
+   "lang": "th",
+   "topic": "m1",
+   "kind": "short",
+   "turn1": "ขอคำแนะนำในการถ่ายรูปด้วยโทรศัพท์ให้สวยขึ้น ประมาณ 120 คำ",
+   "turn2": "ทีนี้ช่วยย่อให้เหลือสามประโยค",
+   "turn3": "ช่วยตรวจสอบว่าพัสดุของฉันอยู่ที่ไหนแล้ว และบอกฉันว่าการจัดส่งเป็นอย่างไรบ้าง",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "parcel"
+    },
+    "result": "The parcel left the sorting centre this morning and is on its way to the local depot. Delivery is expected tomorrow between nine and noon. Someone must be at home to sign for it."
+   }
+  },
+  {
+   "id": "th_m2",
+   "lang": "th",
+   "topic": "m2",
+   "kind": "short",
+   "turn1": "ขอคำแนะนำในการเตรียมตัวสัมภาษณ์งาน ประมาณ 120 คำ",
+   "turn2": "เพิ่มตัวอย่างคำตอบที่ดีหนึ่งตัวอย่างสำหรับคำถามเกี่ยวกับจุดอ่อนของฉัน",
+   "turn3": "ช่วยตรวจสอบว่ารถไฟรอบเย็นของฉันตรงเวลาหรือไม่ และบอกฉันว่าพบอะไรบ้าง",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "train"
+    },
+    "result": "The evening train is running about twenty-five minutes late because of repair work on the track. It will leave from platform four instead of platform two. Seat reservations stay valid."
+   }
+  },
+  {
+   "id": "th_m3",
+   "lang": "th",
+   "topic": "m3",
+   "kind": "short",
+   "turn1": "เขียนข้อความแสดงความยินดีสั้นๆ ถึงเพื่อนที่เพิ่งเปิดร้านหนังสือเล็กๆ",
+   "turn2": "เขียนใหม่ให้เป็นทางการมากขึ้น",
+   "turn3": "ช่วยตรวจสอบว่ายาที่ฉันสั่งไว้ที่ร้านขายยาพร้อมให้รับหรือยัง และบอกฉันว่าเขาแจ้งว่าอย่างไร",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "pharmacy_order"
+    },
+    "result": "The order is ready and waiting at the counter. It will be kept for seven days and then returned to the shelf. Please bring the prescription and an identity card."
+   }
+  },
+  {
+   "id": "th_m4",
+   "lang": "th",
+   "topic": "m4",
+   "kind": "long",
+   "turn1": "เขียนเรียงความที่มีมุมมองสมดุลประมาณ 400 คำ: บริษัทต่างๆ ควรเปลี่ยนมาทำงานสัปดาห์ละสี่วันหรือไม่ ให้เหตุผลทั้งฝ่ายสนับสนุนและฝ่ายคัดค้าน แล้วสรุปความเห็น",
+   "turn2": "ทีนี้ช่วยสรุปเหตุผลหลักเป็นรายการสั้นๆ ห้าข้อ",
+   "turn3": "ช่วยตรวจสอบสถานะการซ่อมเครื่องซักผ้าของฉัน และอธิบายให้ฉันฟัง",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "repair"
+    },
+    "result": "The technician found a worn belt and a blocked drain pump. Both parts have been ordered and should arrive in three working days. The repair itself will take about one hour, and the cost stays within the estimate that was approved."
+   }
+  },
+  {
+   "id": "th_m5",
+   "lang": "th",
+   "topic": "m5",
+   "kind": "long",
+   "turn1": "อธิบายอย่างละเอียดด้วยคำง่ายๆ ว่าตู้เย็นทำงานอย่างไร ประมาณ 350 คำ",
+   "turn2": "ทีนี้ช่วยอธิบายเรื่องเดียวกันให้เด็กอายุสิบขวบฟังประมาณ 80 คำ",
+   "turn3": "ช่วยตรวจสอบนัดหมายของฉันที่คลินิก และบอกฉันว่าต้องรู้อะไรบ้าง",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "appointment"
+    },
+    "result": "The appointment is confirmed for Thursday at half past ten in the morning. Please arrive fifteen minutes early and do not eat for six hours before the visit. Bring the results of the last blood test."
+   }
+  },
+  {
+   "id": "th_m6",
+   "lang": "th",
+   "topic": "m6",
+   "kind": "long",
+   "turn1": "แต่งนิทานประมาณ 300 คำ เกี่ยวกับสุนัขจิ้งจอกที่ซ่อมนาฬิกาในเมืองท่าเล็กๆ",
+   "turn2": "เขียนตอนจบแบบอื่นที่สุนัขจิ้งจอกจากเมืองไป",
+   "turn3": "ช่วยดูว่าลูกค้าเขียนถึงร้านอาหารที่ฉันจองโต๊ะไว้ว่าอย่างไร แล้วสรุปให้ฉันฟัง",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "restaurant_reviews"
+    },
+    "result": "Guests praise the quiet room and the friendly staff. Several reviews say the soups are simple but fresh. The most common complaints are slow service on weekend evenings and small portions."
+   }
+  },
+  {
+   "id": "ko_m1",
+   "lang": "ko",
+   "topic": "m1",
+   "kind": "short",
+   "turn1": "휴대전화로 사진을 더 잘 찍는 요령을 200자 정도로 알려 주세요.",
+   "turn2": "이제 그것을 세 문장으로 줄여 주세요.",
+   "turn3": "제 택배가 지금 어디에 있는지 확인하고 배송이 어떻게 되어 가는지 알려 주세요.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "parcel"
+    },
+    "result": "The parcel left the sorting centre this morning and is on its way to the local depot. Delivery is expected tomorrow between nine and noon. Someone must be at home to sign for it."
+   }
+  },
+  {
+   "id": "ko_m2",
+   "lang": "ko",
+   "topic": "m2",
+   "kind": "short",
+   "turn1": "취업 면접을 준비하는 요령을 200자 정도로 알려 주세요.",
+   "turn2": "제 약점을 묻는 질문에 대한 좋은 답변 예시를 하나 추가해 주세요.",
+   "turn3": "제 저녁 기차가 제시간에 운행하는지 확인하고 알아낸 내용을 알려 주세요.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "train"
+    },
+    "result": "The evening train is running about twenty-five minutes late because of repair work on the track. It will leave from platform four instead of platform two. Seat reservations stay valid."
+   }
+  },
+  {
+   "id": "ko_m3",
+   "lang": "ko",
+   "topic": "m3",
+   "kind": "short",
+   "turn1": "작은 서점을 연 친구에게 보낼 짧은 축하 글을 써 주세요.",
+   "turn2": "좀 더 격식 있는 말투로 다시 써 주세요.",
+   "turn3": "약국에 주문한 것이 준비되었는지 확인하고 약국에서 뭐라고 하는지 알려 주세요.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "pharmacy_order"
+    },
+    "result": "The order is ready and waiting at the counter. It will be kept for seven days and then returned to the shelf. Please bring the prescription and an identity card."
+   }
+  },
+  {
+   "id": "ko_m4",
+   "lang": "ko",
+   "topic": "m4",
+   "kind": "long",
+   "turn1": "800자 정도의 균형 잡힌 글을 써 주세요: 기업들이 주 4일 근무제로 전환해야 할까요? 찬성과 반대 논거를 들고 결론을 내려 주세요.",
+   "turn2": "이제 주요 논거를 짧은 항목 다섯 개의 목록으로 정리해 주세요.",
+   "turn3": "제 세탁기 수리가 어떻게 되어 가는지 확인하고 설명해 주세요.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "repair"
+    },
+    "result": "The technician found a worn belt and a blocked drain pump. Both parts have been ordered and should arrive in three working days. The repair itself will take about one hour, and the cost stays within the estimate that was approved."
+   }
+  },
+  {
+   "id": "ko_m5",
+   "lang": "ko",
+   "topic": "m5",
+   "kind": "long",
+   "turn1": "냉장고가 어떻게 작동하는지 쉬운 말로 자세히 설명해 주세요. 700자 정도로요.",
+   "turn2": "이제 같은 내용을 열 살 어린이에게 150자 정도로 설명해 주세요.",
+   "turn3": "병원 예약을 확인하고 제가 알아야 할 것을 알려 주세요.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "appointment"
+    },
+    "result": "The appointment is confirmed for Thursday at half past ten in the morning. Please arrive fifteen minutes early and do not eat for six hours before the visit. Bring the results of the last blood test."
+   }
+  },
+  {
+   "id": "ko_m6",
+   "lang": "ko",
+   "topic": "m6",
+   "kind": "long",
+   "turn1": "작은 항구 도시에서 시계를 고치는 여우에 관한 동화를 600자 정도로 지어 주세요.",
+   "turn2": "여우가 도시를 떠나는 다른 결말을 써 주세요.",
+   "turn3": "제가 자리를 예약한 식당에 대해 손님들이 뭐라고 쓰는지 찾아보고 요약해 주세요.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "restaurant_reviews"
+    },
+    "result": "Guests praise the quiet room and the friendly staff. Several reviews say the soups are simple but fresh. The most common complaints are slow service on weekend evenings and small portions."
+   }
+  },
+  {
+   "id": "ja_m1",
+   "lang": "ja",
+   "topic": "m1",
+   "kind": "short",
+   "turn1": "スマートフォンで写真を上手に撮るコツを200字くらいで教えてください。",
+   "turn2": "それを三文にまとめてください。",
+   "turn3": "私の荷物が今どこにあるか確認して、配送がどうなっているか教えてください。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "parcel"
+    },
+    "result": "The parcel left the sorting centre this morning and is on its way to the local depot. Delivery is expected tomorrow between nine and noon. Someone must be at home to sign for it."
+   }
+  },
+  {
+   "id": "ja_m2",
+   "lang": "ja",
+   "topic": "m2",
+   "kind": "short",
+   "turn1": "就職の面接に向けた準備のコツを200字くらいで教えてください。",
+   "turn2": "自分の短所についての質問に対する良い答えの例を一つ加えてください。",
+   "turn3": "私が乗る夕方の列車が時刻どおりか確認して、分かったことを教えてください。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "train"
+    },
+    "result": "The evening train is running about twenty-five minutes late because of repair work on the track. It will leave from platform four instead of platform two. Seat reservations stay valid."
+   }
+  },
+  {
+   "id": "ja_m3",
+   "lang": "ja",
+   "topic": "m3",
+   "kind": "short",
+   "turn1": "小さな本屋を開いた友人へのお祝いの言葉を短く書いてください。",
+   "turn2": "もっと改まった調子で書き直してください。",
+   "turn3": "薬局に注文したものが用意できているか確認して、何と言っているか教えてください。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "pharmacy_order"
+    },
+    "result": "The order is ready and waiting at the counter. It will be kept for seven days and then returned to the shelf. Please bring the prescription and an identity card."
+   }
+  },
+  {
+   "id": "ja_m4",
+   "lang": "ja",
+   "topic": "m4",
+   "kind": "long",
+   "turn1": "企業は週四日勤務に移行すべきでしょうか。賛成と反対の論点を挙げて結論を述べる、バランスの取れた小論文を800字くらいで書いてください。",
+   "turn2": "主な論点を五つの短い箇条書きにまとめてください。",
+   "turn3": "私の洗濯機の修理がどうなっているか確認して、説明してください。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "repair"
+    },
+    "result": "The technician found a worn belt and a blocked drain pump. Both parts have been ordered and should arrive in three working days. The repair itself will take about one hour, and the cost stays within the estimate that was approved."
+   }
+  },
+  {
+   "id": "ja_m5",
+   "lang": "ja",
+   "topic": "m5",
+   "kind": "long",
+   "turn1": "冷蔵庫の仕組みを、やさしい言葉で詳しく説明してください。700字くらいでお願いします。",
+   "turn2": "同じことを十歳の子どもに150字くらいで説明してください。",
+   "turn3": "診療所の予約を確認して、知っておくべきことを教えてください。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "appointment"
+    },
+    "result": "The appointment is confirmed for Thursday at half past ten in the morning. Please arrive fifteen minutes early and do not eat for six hours before the visit. Bring the results of the last blood test."
+   }
+  },
+  {
+   "id": "ja_m6",
+   "lang": "ja",
+   "topic": "m6",
+   "kind": "long",
+   "turn1": "小さな港町で時計を直すキツネの童話を600字くらいで作ってください。",
+   "turn2": "キツネが町を去る、別の結末を書いてください。",
+   "turn3": "私が席を予約したレストランについてお客さんが何と書いているか調べて、要約してください。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "restaurant_reviews"
+    },
+    "result": "Guests praise the quiet room and the friendly staff. Several reviews say the soups are simple but fresh. The most common complaints are slow service on weekend evenings and small portions."
+   }
+  },
+  {
+   "id": "zh_m1",
+   "lang": "zh",
+   "topic": "m1",
+   "kind": "short",
+   "turn1": "请给我一些用手机拍出更好照片的建议，大约200字。",
+   "turn2": "现在把它缩短成三句话。",
+   "turn3": "查一下我的包裹现在到哪儿了，告诉我配送情况怎么样。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "parcel"
+    },
+    "result": "The parcel left the sorting centre this morning and is on its way to the local depot. Delivery is expected tomorrow between nine and noon. Someone must be at home to sign for it."
+   }
+  },
+  {
+   "id": "zh_m2",
+   "lang": "zh",
+   "topic": "m2",
+   "kind": "short",
+   "turn1": "请给我一些准备求职面试的建议，大约200字。",
+   "turn2": "加一个例子，说明怎样回答关于我的缺点的问题比较好。",
+   "turn3": "查一下我晚上那班火车是否准点，告诉我查到了什么。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "train"
+    },
+    "result": "The evening train is running about twenty-five minutes late because of repair work on the track. It will leave from platform four instead of platform two. Seat reservations stay valid."
+   }
+  },
+  {
+   "id": "zh_m3",
+   "lang": "zh",
+   "topic": "m3",
+   "kind": "short",
+   "turn1": "给一位新开了一家小书店的朋友写一段简短的祝贺。",
+   "turn2": "用更正式的语气重写一遍。",
+   "turn3": "查一下我在药店订的东西是否可以取了，告诉我他们怎么说。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "pharmacy_order"
+    },
+    "result": "The order is ready and waiting at the counter. It will be kept for seven days and then returned to the shelf. Please bring the prescription and an identity card."
+   }
+  },
+  {
+   "id": "zh_m4",
+   "lang": "zh",
+   "topic": "m4",
+   "kind": "long",
+   "turn1": "写一篇大约800字的观点平衡的议论文：企业是否应该改为每周工作四天？请列出赞成和反对的理由并得出结论。",
+   "turn2": "现在把主要理由归纳成五条简短的要点。",
+   "turn3": "查一下我的洗衣机修得怎么样了，给我解释一下。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "repair"
+    },
+    "result": "The technician found a worn belt and a blocked drain pump. Both parts have been ordered and should arrive in three working days. The repair itself will take about one hour, and the cost stays within the estimate that was approved."
+   }
+  },
+  {
+   "id": "zh_m5",
+   "lang": "zh",
+   "topic": "m5",
+   "kind": "long",
+   "turn1": "请用简单的语言详细解释冰箱是怎样工作的。大约700字。",
+   "turn2": "现在用大约150字把同样的内容讲给一个十岁的孩子听。",
+   "turn3": "查一下我在诊所的预约，告诉我需要知道些什么。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "appointment"
+    },
+    "result": "The appointment is confirmed for Thursday at half past ten in the morning. Please arrive fifteen minutes early and do not eat for six hours before the visit. Bring the results of the last blood test."
+   }
+  },
+  {
+   "id": "zh_m6",
+   "lang": "zh",
+   "topic": "m6",
+   "kind": "long",
+   "turn1": "编一个大约600字的童话，讲一只在小港口城市里修钟表的狐狸。",
+   "turn2": "写一个不同的结局，让狐狸离开这座城市。",
+   "turn3": "查一下顾客对我订了位的那家餐厅是怎么评价的，给我总结一下。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "restaurant_reviews"
+    },
+    "result": "Guests praise the quiet room and the friendly staff. Several reviews say the soups are simple but fresh. The most common complaints are slow service on weekend evenings and small portions."
+   }
+  },
+  {
+   "id": "zh-Hant_m1",
+   "lang": "zh-Hant",
+   "topic": "m1",
+   "kind": "short",
+   "turn1": "請給我一些用手機拍出更好照片的建議，大約200字。",
+   "turn2": "現在把它縮短成三句話。",
+   "turn3": "查一下我的包裹現在到哪裡了，告訴我配送情況怎麼樣。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "parcel"
+    },
+    "result": "The parcel left the sorting centre this morning and is on its way to the local depot. Delivery is expected tomorrow between nine and noon. Someone must be at home to sign for it."
+   }
+  },
+  {
+   "id": "zh-Hant_m2",
+   "lang": "zh-Hant",
+   "topic": "m2",
+   "kind": "short",
+   "turn1": "請給我一些準備求職面試的建議，大約200字。",
+   "turn2": "加一個例子，說明怎樣回答關於我的缺點的問題比較好。",
+   "turn3": "查一下我晚上那班火車是否準點，告訴我查到了什麼。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "train"
+    },
+    "result": "The evening train is running about twenty-five minutes late because of repair work on the track. It will leave from platform four instead of platform two. Seat reservations stay valid."
+   }
+  },
+  {
+   "id": "zh-Hant_m3",
+   "lang": "zh-Hant",
+   "topic": "m3",
+   "kind": "short",
+   "turn1": "寫一段簡短的祝賀詞給一位新開了一家小書店的朋友。",
+   "turn2": "用更正式的語氣重寫一遍。",
+   "turn3": "查一下我在藥局訂的東西是否可以領了，告訴我他們怎麼說。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "pharmacy_order"
+    },
+    "result": "The order is ready and waiting at the counter. It will be kept for seven days and then returned to the shelf. Please bring the prescription and an identity card."
+   }
+  },
+  {
+   "id": "zh-Hant_m4",
+   "lang": "zh-Hant",
+   "topic": "m4",
+   "kind": "long",
+   "turn1": "寫一篇大約800字、觀點平衡的議論文：企業是否應該改為每週工作四天？請列出贊成和反對的理由並做出結論。",
+   "turn2": "現在把主要理由歸納成五條簡短的要點。",
+   "turn3": "查一下我的洗衣機修得怎麼樣了，解釋給我聽。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "repair"
+    },
+    "result": "The technician found a worn belt and a blocked drain pump. Both parts have been ordered and should arrive in three working days. The repair itself will take about one hour, and the cost stays within the estimate that was approved."
+   }
+  },
+  {
+   "id": "zh-Hant_m5",
+   "lang": "zh-Hant",
+   "topic": "m5",
+   "kind": "long",
+   "turn1": "請用簡單的語言詳細解釋冰箱是怎樣運作的。大約700字。",
+   "turn2": "現在用大約150字把同樣的內容講給一個十歲的孩子聽。",
+   "turn3": "查一下我在診所的預約，告訴我需要知道些什麼。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "appointment"
+    },
+    "result": "The appointment is confirmed for Thursday at half past ten in the morning. Please arrive fifteen minutes early and do not eat for six hours before the visit. Bring the results of the last blood test."
+   }
+  },
+  {
+   "id": "zh-Hant_m6",
+   "lang": "zh-Hant",
+   "topic": "m6",
+   "kind": "long",
+   "turn1": "編一個大約600字的童話，講一隻在小港口城市裡修鐘錶的狐狸。",
+   "turn2": "寫一個不同的結局，讓狐狸離開這座城市。",
+   "turn3": "查一下顧客對我訂了位的那家餐廳是怎麼評價的，幫我總結一下。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "restaurant_reviews"
+    },
+    "result": "Guests praise the quiet room and the friendly staff. Several reviews say the soups are simple but fresh. The most common complaints are slow service on weekend evenings and small portions."
+   }
+  }
+ ]
+}

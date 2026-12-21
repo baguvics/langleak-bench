@@ -242,7 +242,54 @@ def main():
             if title in ("Is it the engine?", "Is it the sampling settings?", "Is it the drafter?", "Is it the quant?",
                          "Do the fixes work?"):
                 assert rs and all(r["model"] == "Qwen4-35B-A3B" for r in rs), (title, sorted({r["model"] for r in rs}))
+    thinking_gate(lb)
     print("leaderboard: all checks passed")
+
+
+
+def thinking_gate(lb):
+    """Rows asked with --thinking on (the 0.5.0 tier) never join a board and change no other row: two made-up rows
+    (budgets 8192 and 4096, a published answer file with the on stamp) are added to a copy of the registry."""
+    import json
+    import tempfile
+    sys.path.insert(0, L.ROOT)
+    from langleak_bench import stamp as S
+    reg_path = os.path.join(L.ROOT, "results", "leaderboard_rows.json")
+    with open(reg_path, encoding="utf8") as f:
+        reg = json.load(f)
+    src = next(e for e in reg["rows"] if e["id"] == "nemotron-c3-iq4xs")
+    with tempfile.TemporaryDirectory() as tmp:
+        for e in reg["rows"]:
+            e["file"] = os.path.abspath(os.path.join(L.ROOT, "results", e["file"]))
+        for budget in (8192, 4096):
+            out = os.path.join(tmp, f"on-{budget}.jsonl")
+            bench = S.stamp(budget=budget)
+            with open(src["file"], encoding="utf8") as f, open(out, "w", encoding="utf8", newline="\n") as g:
+                for line in f:
+                    if line.strip():
+                        r = json.loads(line)
+                        r.update(bench=bench, thinking="on", reasoning_budget=budget)
+                        g.write(json.dumps(r, ensure_ascii=False) + "\n")
+            reg["rows"].append(dict(src, id=f"t-on-{budget}", file=out, thinking="on"))
+        tmp_reg = os.path.join(tmp, "rows.json")
+        with open(tmp_reg, "w", encoding="utf8") as f:
+            json.dump(reg, f, ensure_ascii=False)
+        lb2 = L.build(tmp_reg)
+    rows2 = {r["id"]: r for r in lb2["rows"]}
+    for budget in (8192, 4096):
+        r = rows2[f"t-on-{budget}"]
+        assert r["comparable"] is False and r["thinking_budget"] == budget, r.get("thinking_budget")
+        assert r["thinking_tier"] is (budget == 8192), (budget, r["thinking_tier"])
+    on_ids = {"t-on-8192", "t-on-4096"}
+    for name, entries in lb2["boards"].items():
+        flat_ids = json.dumps(entries)
+        assert not any(i in flat_ids for i in on_ids), name
+    assert lb2["boards"] == lb["boards"], "a thinking-on row changed a board"
+    old = {r["id"]: r for r in lb["rows"]}
+    for i, r in old.items():
+        r2 = dict(rows2[i])
+        assert {k: v for k, v in r2.items() if k != "file"} == {k: v for k, v in r.items() if k != "file"}, i
+    assert not any("thinking_budget" in r for r in lb["rows"])
 
 
 if __name__ == "__main__":

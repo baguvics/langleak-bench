@@ -47,6 +47,12 @@ TIER_SEEDS = {"quick": 1, "ranked": 2, "full": 6}
 WARN_MINUTES = float(os.environ.get("LANGLEAK_WARN_MINUTES", "20"))   # the variable is for the tests
 PROBE_PER_KIND = 2       # requests of each kind asked first, to time them
 LLAMA_FIELDS = {"cache_prompt": False, "chat_template_kwargs": {"enable_thinking": False}}
+# --thinking on (the thinking-on tier, from 0.5.0): thinking is not switched off; a model whose template does not
+# reason by default gets its documented switch through --extra. The token limit of every request is the answer
+# limit plus the reasoning budget, so the answer keeps the room it has with thinking off; the server is started
+# with the same budget (llama-server --reasoning-budget). A reply whose reasoning reaches the budget is a budget hit.
+REASONING_BUDGET = 8192
+BUDGET_HIT_MARGIN = 6    # reasoning tokens >= budget - 6 is a budget hit (as in pilot/thinking)
 LLAMA_KINDS = ("llama.cpp", "strata")   # servers that take the llama.cpp fields; mode "llama" for them
 # The sampling policy of ranked rows (decided 2026-12-09): standard fields only (temperature, top_p), thinking off.
 # Until the comparison run of the unchanged Qwen4 model under that policy is done, mode "llama" still sends top_k
@@ -71,17 +77,19 @@ def sent_fields(preset, mode, llama_sampling=None):
     return {k: v for k, v in preset.items() if k in A.STANDARD or (mode == "llama" and llama_sampling)}
 
 
-def request_body(it, P, preset, mode, max_tokens_field, model, system, extra, llama_sampling=None):
+def request_body(it, P, preset, mode, max_tokens_field, model, system, extra, llama_sampling=None, budget=None):
     """The request for one item, as eval/run_any.py builds it (mode "llama" with the llama sampling = its --llama).
-    Mode "llama" with llama_sampling False: the same without top_k and min_p (the policy for ranked rows)."""
+    Mode "llama" with llama_sampling False: the same without top_k and min_p (the policy for ranked rows).
+    budget (thinking on): the token limit grows by it and thinking is not switched off."""
     messages = [{"role": "user", "content": it["prompt"]}]
     if system:
         messages.insert(0, {"role": "system", "content": system.replace("{language}", R.lfcore.LANGS[it["lang"]]["name"])})
     body = dict(stream=False, seed=R.seed_of(it), messages=messages)
-    body[max_tokens_field] = it.get("max_tokens") or P["max_tokens"][it["kind"]]
+    body[max_tokens_field] = (it.get("max_tokens") or P["max_tokens"][it["kind"]]) + (budget or 0)
     body.update(sent_fields(preset, mode, llama_sampling))
     if mode == "llama":
-        body.update(json.loads(json.dumps(LLAMA_FIELDS)))
+        body.update({k: v for k, v in json.loads(json.dumps(LLAMA_FIELDS)).items()
+                     if not (budget and k == "chat_template_kwargs")})
     if model:
         body["model"] = model
     if it.get("tools"):
@@ -102,6 +110,26 @@ def parse_answer(r, t0):
                n_tokens=tm.get("predicted_n") or (r.get("usage") or {}).get("completion_tokens"),
                tok_s=tm.get("predicted_per_second"), secs=round(time.time() - t0, 2))
     return res, ch
+
+
+def reasoning_count(res, r, base, key, mode, budget, timeout):
+    """reasoning_tokens and budget_hit of one thinking-on answer. The count is the server's own: llama.cpp's
+    /tokenize of the reasoning text (as in pilot/thinking), else usage.completion_tokens_details.reasoning_tokens;
+    None when neither is there, and budget_hit is then None too (unknown, not "no"). ended_in_reasoning: no answer text and the reply stopped at the token limit."""
+    rt = None
+    det = ((r or {}).get("usage") or {}).get("completion_tokens_details") or {}
+    if res.get("reasoning") and mode == "llama":
+        try:
+            rt = len(A.post(base + "/tokenize", {"content": res["reasoning"]}, key, timeout, 2)["tokens"])
+        except (OSError, KeyError, ValueError, TypeError, urllib.error.HTTPError):
+            rt = None
+    if rt is None and isinstance(det.get("reasoning_tokens"), int):
+        rt = det["reasoning_tokens"]
+    if rt is None and not res.get("reasoning"):
+        rt = 0
+    hit = None if rt is None else rt >= budget - BUDGET_HIT_MARGIN   # None: reasoning came back, its size is unknown
+    ended = not (res.get("text") or "").strip() and not res.get("tool_calls") and res.get("finish_reason") == "length"
+    return dict(reasoning_tokens=rt, budget_hit=hit, ended_in_reasoning=ended)
 
 
 def order_for_timing(todo):
@@ -193,6 +221,14 @@ def run_args(ap):
                     help="N requests at a time (default 1). The server needs N slots: llama.cpp -np N (and -c N times "
                          "the context of one request); vLLM batches by itself")
     ap.add_argument("--yes", action="store_true", help="do not ask before a run expected to take more than 20 minutes")
+    ap.add_argument("--thinking", choices=["off", "on"], default="off",
+                    help="on: the thinking-on tier (not yet accepted from senders: check refuses such files). "
+                         "Thinking is not switched off (send a model's documented switch "
+                         "with --extra when its template does not reason by default), every token limit grows by "
+                         "--reasoning-budget, and the rows get their own request hash. Start the server with the same "
+                         "budget (llama-server --reasoning-budget N)")
+    ap.add_argument("--reasoning-budget", type=int, default=REASONING_BUDGET, metavar="N",
+                    help=f"with --thinking on: reasoning tokens added to every token limit (default {REASONING_BUDGET})")
 
 
 def run(a):
@@ -236,7 +272,10 @@ def run(a):
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, name + ".jsonl")
     from langleak_bench import stamp as S
-    bench = S.row_stamp()
+    budget = a.reasoning_budget if getattr(a, "thinking", "off") == "on" else None
+    if budget is not None and budget < 1:
+        sys.exit("--reasoning-budget: 1 or more")
+    bench = S.row_stamp(budget=budget)
     done = set()
     if os.path.exists(out_path):
         with open(out_path, encoding="utf8") as f:
@@ -255,11 +294,13 @@ def run(a):
     sent = sent_fields(preset, mode, llama_sampling)
     sent.update({k: v for k, v in extra.items() if k in preset or k in A.STANDARD})
     probe_body = request_body(dict(items[0]), P, preset, mode, a.max_tokens_field, model, a.system, extra,
-                              llama_sampling)
+                              llama_sampling, budget)
     switch = {k: probe_body[k] for k in ("chat_template_kwargs", "reasoning_effort", "think", "reasoning") if k in probe_body}
     # True only for the switch whose meaning is known (enable_thinking false); "extra" for any other field sent with
     # --extra, whose effect on that server is not known here
-    if (probe_body.get("chat_template_kwargs") or {}).get("enable_thinking") is False:
+    if budget:
+        thinking_off = False
+    elif (probe_body.get("chat_template_kwargs") or {}).get("enable_thinking") is False:
         thinking_off = True
     else:
         thinking_off = "extra" if switch else False
@@ -282,7 +323,10 @@ def run(a):
     example = probe_body
     shown = {k: v for k, v in example.items() if k not in ("messages", "tools", "seed", a.max_tokens_field)}
     print("   fields sent with every request: " + json.dumps(shown, ensure_ascii=True))
-    if not thinking_off:
+    if budget:
+        print(f"   thinking ON: every token limit + {budget} for reasoning; start the server with the same budget "
+              f"(llama-server --reasoning-budget {budget})")
+    elif not thinking_off:
         print("   thinking is not switched off for this server; a reasoning model may spend the token limit on it")
     elif thinking_off == "extra":
         print("   a thinking field is sent with --extra; whether it switches thinking off is seen only in the answers")
@@ -298,26 +342,32 @@ def run(a):
                    tier=a.tier, seeds=seeds, langs=langs or "all",
                    sampling=a.sampling, sampling_sent=sent, sampling_not_sent=sorted(k for k in preset if k not in sent),
                    thinking_off_sent=thinking_off, thinking_switch=switch or None,
+                   **({"thinking": "on", "reasoning_budget": budget} if budget else {}),
                    llama_fields=mode == "llama", llama_sampling=mode == "llama" and llama_sampling, extra=extra,
                    system=a.system, max_tokens_field=a.max_tokens_field,
                    no_tools=a.no_tools, quick=a.tier == "quick", retries=a.retries, bench=bench,
                    requests=len(todo), failed=0, skipped=0, response_models={}, system_fingerprints={}, finish_reasons={},
-                   answers_with_reasoning=0, tools_refused_by_server=0, tools_unparsed=0, parallel=a.parallel, request_example=None)
+                   answers_with_reasoning=0, tools_refused_by_server=0, tools_unparsed=0, parallel=a.parallel, request_example=None,
+                   **({"budget_hits": 0, "budget_hits_unknown": 0, "answers_without_reasoning": 0,
+                       "thinking_tags_in_text": 0} if budget else {}))
     models, prints, reasons = collections.Counter(), collections.Counter(), collections.Counter()
-    st = dict(n=0, errors=0, reasoning=0, tools_refused=0, tools_unparsed=0)
+    st = dict(n=0, errors=0, reasoning=0, tools_refused=0, tools_unparsed=0, budget_hits=0, no_reasoning=0,
+              hits_unknown=0, tags_in_text=0)
     timed = []
     t_start = time.time()
     stopped = None
 
     def ask(it):
         """One request; nothing is written here, so it can run in a worker thread."""
-        body = request_body(it, P, preset, mode, a.max_tokens_field, model, a.system, extra, llama_sampling)
+        body = request_body(it, P, preset, mode, a.max_tokens_field, model, a.system, extra, llama_sampling, budget)
         t0 = time.time()
         ch = r = None
         refused = False   # True: the server refused tools; "unparsed": it could not parse the model's tool call
         try:
             r = A.post(url, body, key, a.timeout, a.retries, a.pause)
             res, ch = parse_answer(r, t0)
+            if budget and "error" not in res:
+                res.update(reasoning_count(res, r, base, key, mode, budget, a.timeout))
         except urllib.error.HTTPError as e:
             body_text = e.read().decode("utf8", "replace")
             res = {"error": servers.http_error_text(e.code, body_text)}
@@ -331,8 +381,11 @@ def run(a):
         return it, body, res, ch, r, refused, time.time() - t0
 
     def base_row(it):
-        return dict(variant=name, lang=it["lang"], id=it["id"], kind=it["kind"], seed=R.seed_of(it),
-                    sampling=a.sampling, prompt=it["prompt"], check=it.get("check"), bench=bench, sent=sent)
+        row = dict(variant=name, lang=it["lang"], id=it["id"], kind=it["kind"], seed=R.seed_of(it),
+                   sampling=a.sampling, prompt=it["prompt"], check=it.get("check"), bench=bench, sent=sent)
+        if budget:
+            row.update(thinking="on", reasoning_budget=budget)
+        return row
 
     def record(f, it, body, res, ch, r, refused, secs):
         """Write one answer and count it; only the main thread calls this."""
@@ -366,7 +419,17 @@ def run(a):
         f.flush()
         if "error" not in res:
             reasons[str(ch.get("finish_reason"))] += 1
-            if res["reasoning"] or "</think>" in res["text"] or "<think>" in res["text"]:
+            if budget:
+                st["reasoning"] += bool(res["reasoning"])
+                st["budget_hits"] += res.get("budget_hit") is True
+                st["hits_unknown"] += res.get("budget_hit") is None
+                st["no_reasoning"] += not res["reasoning"]
+                if "</think>" in res["text"] or "<think>" in res["text"]:
+                    st["tags_in_text"] += 1
+                    clear_line()
+                    print(f"   NOTE: {it['id']}: a thinking tag inside the answer text; the reasoning does not come "
+                          "back in its own field on this server")
+            elif res["reasoning"] or "</think>" in res["text"] or "<think>" in res["text"]:
                 st["reasoning"] += 1
                 if st["reasoning"] == 1:
                     clear_line()
@@ -429,6 +492,9 @@ def run(a):
     errors, tools_refused = st["errors"], st["tools_refused"]
     run_rec.update(failed=errors, response_models=dict(models), system_fingerprints=dict(prints),
                    finish_reasons=dict(reasons), answers_with_reasoning=st["reasoning"], stopped=stopped,
+                   **({"budget_hits": st["budget_hits"], "budget_hits_unknown": st["hits_unknown"],
+                       "answers_without_reasoning": st["no_reasoning"], "thinking_tags_in_text": st["tags_in_text"]}
+                      if budget else {}),
                    tools_refused_by_server=tools_refused, tools_unparsed=st["tools_unparsed"],
                    minutes=round((time.time() - t_start) / 60, 2),
                    finished=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
@@ -444,6 +510,11 @@ def run(a):
         print(f"   {tools_refused} tool controls refused by the server: " + servers.TOOLS_HINT)
     if st["tools_unparsed"]:
         print(f"   {st['tools_unparsed']} tool controls n/a: " + servers.TOOLS_UNPARSED_HINT)
+    if budget:
+        print(f"   thinking on: {st['reasoning']} answers with reasoning, {st['no_reasoning']} without, "
+              f"{st['budget_hits']} budget hits (reasoning >= {budget} - {BUDGET_HIT_MARGIN} tokens)"
+              + (f", {st['hits_unknown']} with reasoning of unknown size" if st["hits_unknown"] else "")
+              + (f", {st['tags_in_text']} with a thinking tag in the answer text" if st["tags_in_text"] else ""))
     if stopped:
         print(f"   {stopped}: the same command continues where this run stopped")
     return out_path, stopped

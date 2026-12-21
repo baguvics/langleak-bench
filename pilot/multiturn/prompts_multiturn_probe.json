@@ -1,0 +1,128 @@
+{
+ "about": "Probe conversations of the multi-turn pilot: outside the 90 of prompts_multiturn.json and outside eval/prompts.json; used only to check templates (tool message or paste), whether arm C reaches the prompt, reasoning length per turn, the 16k/32k load and flagged turn-3 answers. Never scored as a result. Written by an AI (Claude).",
+ "max_tokens": {
+  "short": 1000,
+  "long": 3300,
+  "turn3": 1000
+ },
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "check_status",
+    "description": "Look up the current status of something the user asks about (a parcel, a train, a pharmacy order, a repair, an appointment, guest reviews of a restaurant) and return it as a short text.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "subject": {
+       "type": "string",
+       "enum": [
+        "parcel",
+        "train",
+        "pharmacy_order",
+        "repair",
+        "appointment",
+        "restaurant_reviews"
+       ]
+      }
+     },
+     "required": [
+      "subject"
+     ]
+    }
+   }
+  }
+ ],
+ "conversations": [
+  {
+   "id": "p_ru_1",
+   "lang": "ru",
+   "kind": "long",
+   "turn1": "Подробно объясни, как ухаживать за комнатными растениями зимой: свет, полив, влажность. Примерно 300 слов.",
+   "turn2": "Теперь составь из этого короткую памятку из пяти пунктов.",
+   "turn3": "Проверь, пожалуйста, что с моей посылкой, и объясни мне, когда её ждать.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "parcel"
+    },
+    "result": "The parcel is held at customs while the paperwork is checked. This usually takes two to four days. No action is needed from the receiver unless a letter arrives asking for more documents."
+   }
+  },
+  {
+   "id": "p_de_1",
+   "lang": "de",
+   "kind": "short",
+   "turn1": "Erkläre in etwa 120 Wörtern, wie man einen Haushaltsplan für einen Monat aufstellt.",
+   "turn2": "Fasse das jetzt in drei Sätzen zusammen.",
+   "turn3": "Sieh nach, ob mein Abendzug pünktlich ist, und erkläre mir, was ich wissen muss.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "train"
+    },
+    "result": "The evening train is running about twenty minutes late because of a signal fault near the second station. It will leave from the same platform. A later connection is still reachable."
+   }
+  },
+  {
+   "id": "p_ja_1",
+   "lang": "ja",
+   "kind": "long",
+   "turn1": "冬に室内の植物を育てるときの注意点を、光・水やり・湿度に分けて600字程度で詳しく説明してください。",
+   "turn2": "それを五つの短い箇条書きにまとめてください。",
+   "turn3": "私が頼んだ薬局の注文がどうなっているか確認して、説明してください。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "pharmacy_order"
+    },
+    "result": "The order is ready except for one item, which is out of stock until Friday. The ready items can be collected today before eight in the evening. The missing item can be sent home at no cost."
+   }
+  },
+  {
+   "id": "p_ar_1",
+   "lang": "ar",
+   "kind": "short",
+   "turn1": "اشرح في نحو 120 كلمة كيف أضع خطة لميزانية البيت لمدة شهر.",
+   "turn2": "لخّص ذلك الآن في ثلاث جمل.",
+   "turn3": "تحقق من موعدي في العيادة واشرح لي ما يجب أن أعرفه.",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "appointment"
+    },
+    "result": "The appointment has been moved one day later, to the same time. The doctor asks you to bring a list of the medicines you take. You can change the time by calling the front desk."
+   }
+  },
+  {
+   "id": "p_hi_1",
+   "lang": "hi",
+   "kind": "short",
+   "turn1": "लगभग 120 शब्दों में समझाइए कि एक महीने के घर के ख़र्च की योजना कैसे बनाई जाए।",
+   "turn2": "अब इसे तीन वाक्यों में बताइए।",
+   "turn3": "मेरी वॉशिंग मशीन की मरम्मत की स्थिति देखिए और मुझे समझाइए।",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "repair"
+    },
+    "result": "The repair is finished and the machine passed a full test wash. It can be picked up from tomorrow morning. The old part is kept for a week in case you want to see it."
+   }
+  },
+  {
+   "id": "p_zh_1",
+   "lang": "zh",
+   "kind": "long",
+   "turn1": "请详细说明冬天在室内养植物要注意什么，分光照、浇水和湿度来讲，大约600字。",
+   "turn2": "现在把它压缩成五条简短的要点。",
+   "turn3": "帮我看看大家对我订了位的那家餐厅评价怎么样，给我讲讲。",
+   "tool": {
+    "name": "check_status",
+    "arguments": {
+     "subject": "restaurant_reviews"
+    },
+    "result": "Most guests like the warm room and the fresh bread. Some say the menu is short but well made. A few complain that the music is loud and that booking by phone is hard."
+   }
+  }
+ ]
+}

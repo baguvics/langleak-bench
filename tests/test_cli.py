@@ -220,6 +220,61 @@ def test_reasoning_is_reported():
             assert s["thinking"]["state"] == "switch-sent" and s["thinking"]["switched_off"] == "extra"
 
 
+def test_thinking_on():
+    """--thinking on: thinking is not switched off, every token limit grows by the budget, the rows carry the
+    reasoning token count from the server's /tokenize and a budget-hit mark, and the request hash is not the off one."""
+    with tempfile.TemporaryDirectory() as tmp:
+        log = os.path.join(tmp, "bodies.jsonl")
+        with Mock(mode="think", kind="llama", log=log) as m:
+            r = cli(["--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--name", "on", "--thinking", "on",
+                     "--reasoning-budget", "100"], tmp)
+            assert r.returncode == 0, r.err[-800:]
+            assert "thinking ON" in r.out and "came back with reasoning" not in r.out, r.out[-1500:]
+            sent = rows(log)
+            P = json.load(open(os.path.join(REPO, "eval", "prompts.json"), encoding="utf8"))
+            assert all("chat_template_kwargs" not in b and b["cache_prompt"] is False for b in sent), sent[0]
+            assert {b["max_tokens"] for b in sent} <= {v + 100 for v in P["max_tokens"].values()} | \
+                {c.get("max_tokens", 0) + 100 for c in P["controls"]}, sorted({b["max_tokens"] for b in sent})
+            res = rows(os.path.join(tmp, "langleak-results", "on", "on.jsonl"))
+            ans = [x for x in res if "text" in x and not x.get("tool_calls")]
+            assert ans and all(x["thinking"] == "on" and x["reasoning_budget"] == 100 for x in res)
+            assert all(x["reasoning_tokens"] == 9 and x["budget_hit"] is False for x in ans), ans[0]
+            bench = res[0]["bench"]
+            sys.path.insert(0, REPO)
+            from langleak_bench import stamp as S
+            assert bench["request"] == S.stamp(budget=100)["request"] != S.stamp()["request"]
+            assert bench["parts"]["request"]["thinking"] == {"on": True, "reasoning_budget": 100}
+            run = json.load(open(os.path.join(tmp, "langleak-results", "on", "on.run.json"), encoding="utf8"))[-1]
+            assert run["thinking"] == "on" and run["reasoning_budget"] == 100 and run["budget_hits"] == 0
+            s = json.load(open(os.path.join(tmp, "langleak-results", "on", "summary.json"), encoding="utf8"))
+            assert s["thinking"]["state"] == "on"
+            assert s["thinking_budget"] == 100 and s["same_benchmark"] == "same"
+            # not accepted from senders yet: check refuses the file
+            r = cli(["check", os.path.join(tmp, "langleak-results", "on", "on.jsonl"), "--model", "mock", "--server",
+                     "mock"], tmp)
+            assert r.returncode != 0 and "thinking-on tier is not open to submissions" in r.out + r.err, r.out[-800:]
+            # the same file with the row field taken out is still refused: the stamp says how it was asked
+            stripped = os.path.join(tmp, "stripped.jsonl")
+            with open(stripped, "w", encoding="utf8", newline="\n") as g:
+                for x in rows(os.path.join(tmp, "langleak-results", "on", "on.jsonl")):
+                    x.pop("thinking", None)
+                    g.write(json.dumps(x, ensure_ascii=False) + "\n")
+            r = cli(["check", stripped, "--model", "mock", "--server", "mock"], tmp)
+            assert r.returncode != 0 and "thinking-on tier is not open to submissions" in r.out + r.err, r.out[-800:]
+            # a budget the reasoning reaches: every answer is a budget hit
+            r = cli(["--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--name", "hit", "--thinking", "on",
+                     "--reasoning-budget", "12"], tmp)
+            assert r.returncode == 0, r.err[-800:]
+            res = [x for x in rows(os.path.join(tmp, "langleak-results", "hit", "hit.jsonl")) if "text" in x and not x.get("tool_calls")]
+            assert res and all(x["budget_hit"] for x in res)
+            # the off run of the same server keeps the switch and the off request hash
+            open(log, "w").close()
+            r = cli(["--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--name", "off"], tmp)
+            assert r.returncode == 0 and all(b["chat_template_kwargs"] == {"enable_thinking": False} for b in rows(log))
+            off = rows(os.path.join(tmp, "langleak-results", "off", "off.jsonl"))
+            assert off[0]["bench"]["request"] == S.stamp()["request"] and "thinking" not in off[0]
+
+
 def test_user_agent():
     """Every request, the probe included, says langleak-bench/<version>: a proxy that refuses the default
     Python-urllib agent (Cloudflare, error 1010) then lets it through."""

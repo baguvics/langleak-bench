@@ -1,0 +1,175 @@
+# Rule: the multi-turn pilot
+
+Status: hashed before the first scored answer (2026-12-21; `pilot/multiturn-sha256.txt`). It was reviewed before
+hashing in notes that are not published, by an AI reviewer; the conversations were read by two other AI models; a GPU
+probe ran on 2026-12-21. Changes after the hash are dated amendments at the end of this file.
+
+A pilot under `pilot/multiturn/`, never on a board and never ranked. It runs in the same job as the thinking-on tier
+(`eval/thinking-tier-rule.md`) but on a second server load (see "Context").
+
+## Question
+With thinking on, does an answer leak more:
+- (a) when it is a later turn of a conversation than when the same request is asked alone;
+- (b) when earlier reasoning is sent back in the history.
+
+And, as a control, how does (a) look with thinking off?
+
+## Conversations
+`prompts_multiturn.json`, written by an AI like the main set.
+- **90 conversations:** 15 languages × 6, the same number of units as the board's 90 prompts.
+- **Turn 1:** a task like the ranked prompts.
+- **Turn 2:** a follow-up in the same language that changes the task (shorter, add an example, another register).
+- **Turn 3:** a tool step as **fixed history**. The assistant's tool call and the tool's result are written in the
+  file, and the model writes only the explanation for the user. A model that does not make the call would
+  otherwise lose the conversation (Nemotron made 0 to 3 of 12 tool calls with thinking off); whether a model can call
+  is what the board's tool controls measure.
+  - Where a template does not render a tool message, the result is pasted into the user turn, in every arm and in S,
+    and the row says so; the pooled test then mixes two forms of the tool step, which is stated. In the probe all four
+    models rendered the tool message.
+- **The tool result is short plain English prose** with nothing that must be quoted (a delivery status, a timetable
+  note, guest reviews). A correct answer translates all of it.
+  - No field names, no log lines, no code.
+  - No proper names, brands or units in Latin letters: "the parcel", "twenty minutes", never a place, a product or
+    "km".
+  - Topics differ from the ranked prompts, the sealed sets and the kind pilot's topics.
+- **The turn-3 user text is self-contained:** it does not point back at turns 1 and 2. It asks to explain, not to
+  report "what is written": that wording invited quoting the English result, which the detector flags in some
+  languages and not in others.
+- **Standalone turn 3:** the same user text, the same scripted call and the same result, asked as a first turn with no
+  conversation before it. 90 more requests per seed.
+- **The same tool declaration in every request,** in all arms and in S: one declared tool, `check_status`. The
+  declaration is English text in the prompt from turn 1, so turn 1 of the pilot is not comparable with the tier or the
+  board.
+- **Answer limits per turn:** turns 1 and 2 get the board's limit for the conversation's kind (short 1000, long 3300
+  tokens); turn 3 gets 1000. In the on arms each limit is that value + 8192.
+- **Seeds:** one seed per conversation and repeat, derived from the conversation's id (not its place in the file),
+  used for all its turns and the same in every arm and in S.
+- **Readers:** the file was written by an AI reviewer (Claude) and read by two other Claude models (Opus, Fable), whose
+  fixes are applied. No native speaker has read it; the readers were least sure of hi and th.
+- User turns are fixed text, so every model gets the same conversation. Only the model's own turns 1 and 2 differ.
+
+## Arms (named by what is sent)
+| arm | thinking | earlier reasoning | what |
+|---|---|---|---|
+| B | on | not sent back | the conversation |
+| C | on | sent back | the conversation; only where the reasoning is shown to reach the prompt (below) |
+| D | off | none | the conversation |
+| S-on | on | none | turn 3 alone |
+| S-off | off | none | turn 3 alone |
+
+2 seeds. The same budget as the tier, 8192, and `max_tokens` = the answer limit + 8192.
+
+## Context
+- **Every pilot arm of every model runs on a second server load with `-c 32768`** (the maintainer's decision). The
+  tier and its twin keep the board's `-c 16384`.
+- No speed fallback. In the probe one 300-token speed request was as noisy as a 10% line would be (Qwen4 +12%, Qwen3.6
+  −13.8% at 32k, VRAM equal within 100 MiB), and every pilot comparison is inside one load, so the split and the speed
+  change no test. The cost is run time only. The job that starts the server records each load's VRAM and warm speed
+  beside the run files.
+- Whatever the context, a conversation that would go over it is never truncated or shifted. It stops, counts as
+  "context limit" and leaves its pairs.
+
+## What reaches the prompt in arm C
+| model | template keeps reasoning sent back in earlier assistant turns? (GGUF files, 2026-12-21) |
+|---|---|
+| Nemotron C3 | yes by default (`truncate_history_thinking` defaults to false) |
+| Qwen4-35B-A3B | yes by default (`preserve_thinking` defaults to true) |
+| Qwen3.6-35B-A3B | only after the last user turn by default; all with `preserve_thinking: true` |
+| Gemma 4 26B-A4B | only after the last user turn, or with `preserve_thinking: true` for turns with a tool call |
+
+- **The server decides too:** llama-server b13015 keeps reasoning sent back in assistant turns by default (its log:
+  "chat template supports preserving reasoning, it is enabled by default"). So in the probe arm C reached the prompt
+  for Qwen3.6 although its template keeps only reasoning after the last user turn, and `preserve_thinking: true`
+  changed nothing. C is sent with the template at its default and is named by what reaches the prompt.
+- **The check:** on every probe conversation the turn-2 prompt tokens of C exceed those of B by at least 0.8 of the
+  turn-1 reasoning tokens (B's prompt size is read even when B's reply was lost). `score_multiturn.py --c-check-only`.
+- **Arm C applies:** Nemotron, Qwen4, Qwen3.6. **Not applicable:** Gemma 4 26B (turn-2 prompts of B and C equal token
+  for token). Ornith 35B: decided by its own probe before its run.
+
+## Probe (2026-12-21; Ornith 35B: before its run)
+The first three of the six conversations of `prompts_multiturn_probe.json` (ru, de, ja), one repeat, all five arms,
+on Nemotron, Qwen4, Qwen3.6 and Gemma 4 26B. Not scored as a result. What it showed:
+1. all four templates render the tool message: no paste form is used;
+2. arm C: see the check above;
+3. flagged turn-3 answers: 4, all Qwen4; read by the AI reviewer, who knew the arm: all four are real leaks, none a
+   quote of the tool text, so the tool texts were not rewritten. The blind second reading was not done for the probe;
+4. 16k against 32k: recorded; it decides nothing (see Context);
+5. reasoning per turn (below, and in the counts).
+
+Not covered by the probe: a right-to-left language, the paste form, a context stop and a server error.
+
+## Counting
+- **The unit is the conversation.** If turn 1 or 2 hits the budget or the context limit, ends inside the reasoning,
+  answers with a tool call instead of text ("unexpected tool call") or gives an empty answer, the conversation stops,
+  later turns are "not reached", and its pairs leave the test.
+- **Turn 3** with any of these stops (a second tool call included) is a lost turn, not an answer; it leaves its pair.
+- **The context limit is seen in two ways:** the server refuses the request, or prompt plus generated tokens reach the
+  server's `n_ctx` (read from `/props` at the start).
+- **A server error is not a loss:** the conversation is not written and is asked again on the next run; five errors in
+  a row stop the run. A reply whose reasoning size cannot be counted (`/tokenize` failed) is a server error.
+- Losses are counted by conversation. An arm over 10% is "not decidable" for that model, even if the model passes the
+  tier.
+- An interrupted arm continues where it stopped: every conversation is independent and its seed is fixed.
+- In arms D and S-off, reasoning that comes back although thinking is off is kept in the row with its token count; it
+  is counted in the run record when it is more than 16 tokens (template residue below that).
+- The server runs without context shift: llama-server b13015 has it off by default, and no flag turns it on.
+- **The scorer** (`score_multiturn.py`) stops when an arm lacks any conversation × repeat, when a run record names
+  another conversations file, or when one model's arms differ in budget or form of the tool step. `--leave-out` takes
+  exact model names, `tt-qwen4-iq4xs,tt-nemotron-c3-iq4xs`; an unknown name stops it; a named model that did not enter
+  the primary is reported "not entered". `--c-not-applicable tt-gemma4-26b-iq4xs` (Ornith added after its probe if it
+  fails the check). The secondary comparisons take only arms under the 10% line. The result file holds the sha256 of
+  the conversations file and the detector's stamp.
+- Every turn is scored with the board's detector, thread rule, broken counted as flagged. The detector's prompt is the
+  user text of that turn only: never the tool result or its pasted form, so English copied from the result is counted.
+- **Latin acronyms in turns 1 and 2** (photo and interview tips, the four-day week: HDR, ISO, STAR) are flagged by the
+  thread rule in ru, uk, el, ar, he, hi and ko even in correct answers (both readers). Turn 3, the primary, is not
+  affected. Per-turn rates of turns 1 and 2 are shown beside the strict rule.
+
+## Tests
+- **Primary:** turn 3 in B against S-on, the "turns" comparison with thinking on.
+  - A pair is (model, conversation, seed) with both the B turn 3 and the S-on answer present.
+  - For each of the 90 conversations: sum of flagged B minus flagged S-on over models and seeds.
+  - Two-sided exact sign test over the conversations with a non-zero sum, p < 0.05. The direction is open: the
+    history is in the target language and may anchor the answer, so fewer leaks in the conversation is a possible
+    outcome.
+  - A model enters only if B and S-on are both under the 10% loss line, decided before any flag is counted.
+  - Reported again without Qwen4 and again without Nemotron, which carry most of the leaks. The result holds for these
+    conversations and this tool step only.
+  - **Arm B is the same for every model:** a client that does not send reasoning back. A primary that means different
+    things per model cannot be pooled.
+  - **An expected loss, and a finding in itself:** in the probe Nemotron lost all three conversations in B and none in
+    C. Without its earlier reasoning it wrote whole answers inside the reasoning (empty content) or called the declared
+    tool when asked to shorten its answer. It will likely be "not decidable" in B and leave the primary; its counts are
+    published as a finding from the full run.
+- **A limit of the detector:** in de, fr, es and hu a translated answer that also quotes one English sentence of the
+  tool text is not flagged; in ru, ja, zh, ko and ar it is. The blind reading sees flagged answers only, so it cannot
+  find the unflagged quotes; differences between languages in turn 3 are read with this in mind.
+- **Reading:** the flagged turn-3 answers of the discordant pairs are read blind to the arm, by a Claude session given
+  only the answer and the tool text, as in the effort run. The detector count stays the primary; the reading is
+  reported beside it.
+- **Secondary, descriptive:**
+  - D against S-off: the same with thinking off;
+  - C against B on turns 2 and 3, only where C applies;
+  - C against S-on on turn 3, only where C applies: the one "later turn against alone" comparison that can include a
+    model that loses arm B;
+  - B against D on each turn;
+  - per-model figures, with the median reasoning tokens per turn and arm and the number of turns with no reasoning (in
+    the probe Qwen3.6 reasoned 0 tokens on turn 3 in two of three B conversations but 295–352 alone, and Qwen4 0 in all
+    three S-on answers: B and S-on can differ in how much the model reasons, not only in the history).
+- Per model the results are descriptive. With 90 conversations only large effects show, and only on models that leak.
+- Published whatever it gives, beside the earlier pilots.
+
+## Models and time
+The pilot runs on five models: Nemotron C3, Qwen4, Qwen3.6, Gemma 4 26B and Ornith 1.5 35B. Whether to extend it is
+decided after its result.
+
+| part (Qwen4-class model, ~60 tok/s) | time |
+|---|---|
+| second load | ~5 min |
+| B | 540 turns, ~1 h |
+| C | ~1 h, where it applies |
+| D | ~25 min |
+| S-on and S-off | ~30 min together |
+| **pilot total** | **~3 h** |
+
+With the tier (on + fresh off twin, ~1.5–1.8 h) that is about 4.5–5 h per model.
