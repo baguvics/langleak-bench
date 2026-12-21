@@ -82,6 +82,15 @@ fields are described at the top of `leaderboard_rows.json`; the row format of th
   Q5_1, Q8_0, BF16), one at a time. They are on no board. The rule, the ten pairs and the result are in
   `results/ngram-2026-12-16/README.md`: one pair passes (unsloth UD-IQ3_S against ISTA GSQ-RCO IQ3_S, both with the Q8_0
   table); no step of the table does.
+- **Qwen3.8-Flash-Next 125B, large-model track** (0.4.3): three rows of unsloth's files in
+  `results/large-models/qwen38fn/`, under a rule hashed before the first answer (`results/large-models/rule.md`).
+  UD-Q4_K_XL on one rented RTX PRO 6000 96 GB is the model's main-board row; UD-Q2_0 and UD-IQ1_M ran on the reference
+  desktop with the weights paged from NVMe and are shown without a rank. Where the runs departed from the rule's
+  wording is in `results/large-models/qwen38fn/departures-2026-12-18.md`.
+- **Nemotron-Labs-Cascade-3-30B-A3B, a requested row** (0.4.3), in `results/nemotron-labs-cascade-3/`: mradermacher's
+  static IQ4_XS (no importance matrix) is the model's main-board row, taken under a dated note pushed before the run
+  (`selection-note-2026-12-21.md`), because no 4-bit file came from the repos the wave rule names within 72 hours. A
+  Q4_K_M from Jpluethe, run on release day, is kept as a provisional row without a rank.
 - **Qwen3-4B-Instruct-2507** and **Gemma 3 12B it QAT**: *development rows*. The detector's rules were tuned while
   reading these two models' answers, so they are shown without a rank and are not independent measurements.
 
