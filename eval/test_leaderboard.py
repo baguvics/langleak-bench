@@ -143,9 +143,29 @@ def main():
             assert s["engine"] != "llama.cpp" or s.get("reference", True) is not False, (r["id"], s["id"])
     # every fix row names a stock row of the same engine and sampling
     for r in lb["rows"]:
-        if r["weights"] in ("lora", "merged"):
+        if r["weights"] in ("lora", "merged") and not r.get("setup_group"):
             s = rows[r["stock_row"]]
             assert s["weights"] == "official" and s["sampling"] == r["sampling"], (r["id"], s["id"])
+    # fixes on another setup (0.4.4): their own block, led by their own base, tested against it, never ranked,
+    # on no other board and never the stock row of another fix
+    grp = {g["group"]: g for g in lb["boards"]["setups"]["Qwen4-35B-A3B"]}
+    vl = grp["qwen4-vllm-xpu-w4a16"]
+    assert vl["base"] == "qwen4-w4a16-base-lxkees" and vl["rows"][0]["id"] == vl["base"], vl
+    assert all("rank" not in e for g in grp.values() for e in g["rows"])
+    vb = rows["qwen4-w4a16-lpfchan31-lxkees"]["vs_base"]
+    assert (vb["prompts_fewer"], vb["prompts_more"], vb["diff_pts"]) == (40, 6, -24.6), vb
+    assert rows["qwen4-w4a16-langfix-nl-lxkees"]["vs_base"]["diff_pts"] == -43.0
+    assert rows["qwen4-w4a16-langfix-nl-lxkees"]["marks"]["stock_row"] == "qwen4-w4a16-base-lxkees"
+    bs = grp["qwen4-basalt-0.8.0-nvfp4"]
+    assert bs["base"] is None and "vs_base" not in rows["qwen4-basalt080-mlfix32-serega404"], bs   # base pending
+    setup_ids = {e["id"] for g in grp.values() for e in g["rows"]}
+    for name, board in lb["boards"].items():
+        if name == "setups":
+            continue
+        for part in ([board] if isinstance(board, list) else board.values()):
+            assert not setup_ids & {e["id"] for e in part}, (name, setup_ids & {e["id"] for e in part})
+    assert all((r.get("marks") or {}).get("stock_row") not in setup_ids for r in lb["rows"] if not r.get("setup_group"))
+    assert "qwen4-kasch1-merged-v1-q8-cpu" in [e["id"] for e in lb["boards"]["fixes_author"]["Qwen4-35B-A3B"]]
     assert rows["qwen4-strata-merged-v1-q8"]["stock_row"] == "qwen4-strata-stock"
     assert rows["qwen4-fix-v1"]["stock_row"] == "qwen4-stock-llama-6s"   # the usual drafter, not the speculation runs
     # comparison boards: one field varies, the others are held
@@ -158,7 +178,8 @@ def main():
            "qwen4-35b-a3b-unbound-1.3-basalt-nvfp4"]
     for name, board in lb["boards"].items():
         for part in ([board] if isinstance(board, list) else board.values()):
-            assert not set(off) & {e["id"] for e in part}, (name, off)
+            ids_ = {e["id"] for e in part} if name != "setups" else {e["id"] for g in part for e in g["rows"]}
+            assert not set(off) & ids_, (name, off)
     assert all(rows[i]["weights"] == "modified" and rows[i]["on_boards"] is False for i in off[1:])
     # the main board is the models themselves: every modified third-party build is on no board, so the variants board is empty
     mods = [r["id"] for r in lb["rows"] if r["weights"] == "modified"]
@@ -176,7 +197,7 @@ def main():
     assert fx["qwen4-stock-llama-6s"]["rank_best"] > fx["qwen4-ungarbled2"]["rank_worst"]
     # the author's fixes (author_row) are in a block of their own, without ranks, and in no ranked fixes board
     mine = [b["id"] for b in lb["boards"]["fixes_author"]["Qwen4-35B-A3B"]]
-    assert len(mine) == 12 and all(rows[i].get("author_row") for i in mine), mine
+    assert len(mine) == 13 and all(rows[i].get("author_row") for i in mine), mine   # 0.4.4: + the CPU run sent by kasch1
     assert all("rank" not in b for b in lb["boards"]["fixes_author"]["Qwen4-35B-A3B"])
     assert not set(mine) & set(fx)
     # the Models tab: a block for every model, every wave row once and in its model's block, no rank anywhere in it

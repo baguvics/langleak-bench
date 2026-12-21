@@ -91,6 +91,11 @@ fields are described at the top of `leaderboard_rows.json`; the row format of th
   static IQ4_XS (no importance matrix) is the model's main-board row, taken under a dated note pushed before the run
   (`selection-note-2026-12-21.md`), because no 4-bit file came from the repos the wave rule names within 72 hours. A
   Q4_K_M from Jpluethe, run on release day, is kept as a provisional row without a rank.
+- **Rows sent by others** (0.4.4), in `results/qwen4-35b-a3b/outside-2026-12-21/`: three rows by lxkees on vLLM
+  (an unchanged W4A16 build, LPFchan's fix merged, a Dutch LoRA on top), one by serega404 on Basalt 0.8.0 (LPFchan's
+  fix in an NVFP4 pack, its base still to come) and a CPU run of the benchmark author's own merged fix by kasch1.
+  Fixes on another setup are shown against the unchanged model on their own setup, not ranked
+  ([SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md#fixes-on-another-setup)).
 - **Qwen3-4B-Instruct-2507** and **Gemma 3 12B it QAT**: *development rows*. The detector's rules were tuned while
   reading these two models' answers, so they are shown without a rank and are not independent measurements.
 

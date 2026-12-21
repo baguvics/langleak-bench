@@ -220,6 +220,47 @@ same request was answered later in the same file, as after a run that was contin
 file with or without such rows. Nothing else may be removed, and the description should say when a run was
 continued; the run record shows it as a second entry.
 
+**A result that is already on the board.** Rows are matched by the sha256 of the weights (and adapters), the
+engine and its build, and the request settings, so send the hashes with `--files`.
+- Everything the same: the row is a **repeat** of the existing one, by another person on other hardware. It is
+  kept in the dataset and will be shown on the model's page beside the original, marked as a repeat, when the
+  first one is sent; it is not ranked a second time.
+- Anything different (engine, build, quant, CPU instead of GPU): it is a **row of its own**, described by what
+  differs.
+- A submitted row never replaces an existing one, the maintainer's own included; both stay. Two rows are only
+  compared with a test when a written rule says so (a rule of a batch written before its runs, or the rule for fixes
+  on another setup below); otherwise they are shown side by side as they are.
+
+### Fixes on another setup
+
+Where a fix row goes depends on the setup it ran on (written 2026-12-21, release 0.4.4, when two such groups had
+been sent; neither meets the conditions for a ranking of its own).
+
+- **The ranked Fixes board.** Fixes of other people run here, on the reference llama.cpp build of the model, with
+  the sampling and thinking setting of its stock row, ranked tier. They are ranked together with that stock row. A
+  row sent from outside on that setup is run again here before it is ranked. A new row there can move the ranks of
+  the others; the release notes say so.
+- **Another setup** (another engine or engine version, quant, hardware, server): the rows go into a block under the
+  Fixes board, one group per setup, each group led by the unchanged model on the same setup. Send that row too, as
+  its own pull request: without it the fix is shown as "base pending". Each fix is shown with the paired test
+  against its own base (the thread rule by prompt, answers broken in either file left out), not with a rank, and
+  the rows are on no other board.
+- **A ranking inside a group.** A group gets rank ranges of its own, inside its block and never mixed with the
+  ranked Fixes board, when all of these hold:
+  1. one setup: one engine version, base quant, sampling, thinking off, ranked tier. Rows on another version of the
+     engine form another group, each with its own base;
+  2. the unchanged base row on that setup;
+  3. at least two alternative fixes over that base, each with public weights and their hashes. A fix whose weights
+     contain another fix of the group is a step of that fix's stack and counts as one with it; a fix without
+     public weights is shown and tested but has no rank and does not count;
+  4. fixes by at least two different authors. Who ran the rows does not matter.
+
+  All rows of a qualifying group then get ranges, the base among them. A group's ranking names who ran its rows;
+  the tuned mark stays on the row. The senders of a group are told before its first ranking is published.
+- **The fixes of the benchmark's author** stay in a block of their own without a rank, whoever ran them: the author
+  also chose the prompts, the detector and the board. This is the only reason they are kept apart. They do not
+  count toward conditions 3 and 4 in another group.
+
 ## The row format
 
 One JSON object per line; `eval/result_row.schema.json` describes the fields. The ones the detector needs:

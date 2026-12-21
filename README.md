@@ -161,8 +161,8 @@ by an AI assistant, not by native speakers; the author also made two of the meas
 its rows kept apart). [Status and limits](#status) ·
 [Results for Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#the-short-version)
 
-Version 0.4.3. Results are comparable when they were asked the same way: equal request hashes in their stamps (see
-[Versions](#versions)). Rows of 0.2.0 to 0.4.3 may share a table and are scored with the detector of 0.4.0;
+Version 0.4.4. Results are comparable when they were asked the same way: equal request hashes in their stamps (see
+[Versions](#versions)). Rows of 0.2.0 to 0.4.4 may share a table and are scored with the detector of 0.4.0;
 rows of 0.1.0 may not. The board of 0.3.2, before the detector change of 0.4.0, is kept as it was:
 [archive/0.3.2](https://baguvics.github.io/langleak-bench/archive/0.3.2/). The Qwen4 page is the record of 0.1.0 and has
 one section with the 15 rows of its six-seed table asked again under 0.2.0.
@@ -318,7 +318,8 @@ Qwen4-35B-A3B's 90; the two development rows have 7 and 12 ([main board](https:/
 The public fixes measured here:
 [LPFchan's Multilingual-Fix LoRA](https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA),
 [Cold-ServeLabs' Ungarbled LoRA](https://huggingface.co/Cold-ServeLabs/Qwen4-35B-A3B-Ungarbled-v2-JP-DE-FR-PL-LoRA),
-[kataguru's No-CJK-Bleed builds](https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF), and
+[kataguru's No-CJK-Bleed builds](https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF),
+[lxkees' Dutch fix](https://huggingface.co/lxkees/Qwen4-35B-A3B-W4A16-langfix-nl) (sent on its own setup, vLLM), and
 [qwen4-langleak-fix](https://github.com/baguvics/qwen4-langleak-fix) by the author of this benchmark (finished).
 Their numbers are on the [Fixes tab](https://baguvics.github.io/langleak-bench/#fixes); none removes the leaks
 entirely. The author's rows sit in a block of their own there and are not ranked against the other fixes.
@@ -450,6 +451,20 @@ One thing changed inside 0.1.0: since 2026-12-08 the table step counts a control
 if its Python parses (`eval/code_check.py`). The prompts, the seeds and the detector are the same, so the stamp and
 every leak number are unchanged, and the published answers were counted again from their text. Control counts
 printed before that date are not comparable with those printed now.
+
+**Two kinds of change.** A row's own numbers (its counts and their ranges) change only when the detector, the
+prompts or the scoring code change; a release that only adds rows says "no published number moves". Ranks are
+ranges among the rows of one board, so they shift when a comparable row joins that board (0.4.3 added two models to
+the main board this way).
+
+### Version 0.4.4
+
+- Rows sent by others: three of one setup on vLLM (an unchanged W4A16 build, LPFchan's fix merged, and a Dutch LoRA
+  on top), one on Basalt 0.8.0 (LPFchan v3.2 in an NVFP4 pack, its base still to come), and a CPU run of the
+  author's own merged fix. Fixes on another setup are shown in a block under the Fixes board, each tested against
+  the unchanged model on its own setup and not ranked; when such a group can get a ranking of its own is written in
+  [SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md#fixes-on-another-setup).
+  The prompts, seeds, runner and detector are unchanged; no published number and no existing rank moves.
 
 ### Version 0.4.3
 

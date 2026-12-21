@@ -3,6 +3,41 @@
 The version in `VERSION` is the version of the benchmark and of the package. The section "Versions" of the README
 says what a version change means for the comparability of results.
 
+## 0.4.4
+
+Rows sent by others, and a block for fixes run on another setup. The prompts, seeds, runner and detector are those of
+0.4.0 (stamp 2, no stamped file changed); no published row's numbers move and no existing rank moves (checked:
+every row and every board entry of 0.4.3 is unchanged apart from one added entry in the author's block). The
+package's code is unchanged; `eval/leaderboard.py` and `leaderboard/build_site.py` gain the new block.
+
+Added
+- **Fixes on another setup** (`eval/leaderboard.py`, board `setups`; fields `setup_group`, `setup_label`,
+  `base_row`): rows sent on another engine, quant or hardware are shown under the Fixes board, one group per setup,
+  led by the unchanged model on the same setup, each fix with the paired test against that base (`vs_base`) and no
+  rank. They are on no other board and never the stock row of another fix. The rule, including when a group can get a
+  ranking of its own, is in `SUBMITTING.md`, "Fixes on another setup"; it was written after the two groups below were
+  seen, and neither meets it. New CSV columns, last: `setup_group`, `base_row`, `vs_base_pts`, `vs_base_ci`,
+  `vs_base_prompts`, `vs_base_p`.
+- **lxkees, vLLM 0.35.0rc1 XPU on an Intel Arc Pro B60** (dataset PRs #4, #6, #7), in
+  `results/qwen4-35b-a3b/outside-2026-12-21/`: the unchanged W4A16 AutoRound build of ultimaterex (104 of 180, thread
+  rule), the same with LPFchan's v3.1 merged into lm_head (60; weights not public) and with lxkees' Dutch LoRA on top
+  (27; tuned on these prompts: yes, by the rule's wording, as the sender described). Against their base: −24.6 points
+  (−32.8 to −15.2; 40 prompts fewer, 6 more) and −43.0 (−51.7 to −33.9; 52 fewer, 1 more).
+- **serega404, Basalt 0.8.0 on an RTX 5090** (dataset PR #5): pierpaolo's NVFP4 pack with LPFchan's v3.2 merged, 49 of
+  180; base pending (the unchanged pack on Basalt 0.8.0 is to be sent as its own row).
+- **kasch1, a CPU run of the author's own fix** (dataset PR #2, merged 2026-12-16 and left out of 0.4.2 and 0.4.3 by
+  mistake): adapter v1.0 merged with Q8_0 tensors on llama.cpp 1579b02, CPU only, llama sampling (top_k 20 and
+  min_p 0 sent), 32 of 180; in the author's block, not ranked.
+- `SUBMITTING.md`: "A result that is already on the board" (a repeat or a row of its own; a submitted row never
+  replaces another) and "Fixes on another setup".
+- README: the two kinds of change (a row's numbers, ranks); lxkees' fix in the FAQ list of public fixes.
+
+Fixed
+- `results/qwen4-35b-a3b/wave-2026-12-14/WHAT.txt` said the fresh UD-IQ3_S reference row used the "same files" as the
+  row of 2026-12-10. That cannot be shown: the earlier row recorded no file hashes. It now says which revision the
+  fresh row used and that the files of the earlier row were not recorded.
+- The Fixes tab no longer says that nobody else has rerun the author's fixes.
+
 ## 0.4.3
 
 Two models join the main board. The prompts, seeds, runner and detector are those of 0.4.0 (stamp 2, no stamped file

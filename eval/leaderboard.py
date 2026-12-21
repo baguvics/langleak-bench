@@ -27,6 +27,12 @@ Boards (lists of row ids in leaderboard.json):
              the column; they are never ranked against other people's fixes
   fixes      per model: its stock rows and every adapter or merged row of other people, each fix with the stock row of the same
              engine and sampling next to it (field "stock_row")
+  setups     per model: rows sent by others on another setup (field "setup_group": one server, engine version, quant
+             and sampling), grouped by setup, each group led by its own unchanged row (the fix rows name it in
+             "base_row"). Not ranked: each fix carries "vs_base", the paired test against its own base (eval/tables.py
+             pair_test); a fix whose base has not been sent is "base pending". These rows are on no other board and
+             are never a stock row of another fix. When a group gets a ranking of its own: SUBMITTING.md, "Fixes on
+             another setup".
   engines    per model: the same weights and sampling on more than one engine (usual drafter only)
   sampling   per model: one configuration with more than one sampling policy
   drafters   per model: one configuration with more than one speculative-decoding setting
@@ -85,9 +91,20 @@ def mark_rows(rows, base):
         if r["id"] not in cache:
             cache[r["id"]] = M.counts(os.path.join(base, r["file"]))
         return cache[r["id"]]
-    stock = [r for r in rows if r.get("weights") == "official" and r["comparable"]]
+    # rows of a setup group are compared with their own base only, and are never the stock row of another fix
+    stock = [r for r in rows if r.get("weights") == "official" and r["comparable"] and not r.get("setup_group")]
+    by_id = {r["id"]: r for r in rows}
     for r in rows:
         if r.get("weights") not in FIX_WEIGHTS or not r["comparable"]:
+            continue
+        if r.get("setup_group"):
+            b = by_id.get(r.get("base_row"))
+            if b is None or not b["comparable"]:
+                continue   # base pending: no marks
+            f, s_ = counts(r), counts(b)
+            slim = lambda c: {k: v for k, v in c.items() if k not in ("caps_keys", "flagged")}  # noqa: E731
+            r["marks"] = {"stock_row": b["id"], "same_setup": True, "fix": slim(f), "stock": slim(s_),
+                          "marks": M.compare(f, s_, True)}
             continue
         cand = [s for s in stock if s["model"] == r["model"] and engine_family(s) == engine_family(r)
                 and s.get("sampling") == r.get("sampling")]
@@ -244,6 +261,9 @@ def vary(rows, dim, hold):
 
 def boards(rows, col):
     shown = [r for r in rows if r["comparable"] and not r["hidden"] and r["on_boards"]]
+    # rows of a setup group leave the pool before any rank or comparison board is made (see the module text)
+    grouped = [r for r in shown if r.get("setup_group")]
+    shown = [r for r in shown if not r.get("setup_group")]
     by_model = {}
     for r in shown:
         by_model.setdefault(r["model"], []).append(r)
@@ -288,6 +308,23 @@ def boards(rows, col):
             if entries:
                 out[name][model] = entries
     out["variants"] = rank_ranges([r for r in rows if r["comparable"] and r["hidden"] and r["on_boards"]], col)
+    # other setups: per model, per group; the base first, then the fixes in the order of the column; no rank
+    out["setups"] = {}
+    for r in sorted(grouped, key=lambda r: (r["model"], r["setup_group"])):
+        groups = out["setups"].setdefault(r["model"], [])
+        if not groups or groups[-1]["group"] != r["setup_group"]:
+            groups.append({"group": r["setup_group"], "base": None, "rows": []})
+        groups[-1]["rows"].append(r)
+    for groups in out["setups"].values():
+        for g in groups:
+            members = g["rows"]
+            ids = {m["id"] for m in members}
+            bases = {m.get("base_row") for m in members if m.get("base_row") in ids}
+            base = next((m for m in members if m["id"] in bases), None)
+            g["base"] = base["id"] if base else None
+            fixes = sorted([m for m in members if m is not base],
+                           key=lambda m: (rate(m, col), m["id"]))
+            g["rows"] = [{"id": m["id"]} for m in ([base] if base else []) + fixes]
     return out
 
 
@@ -321,6 +358,14 @@ def flat(row):
         d[f"words_{lang}"] = f"{p['words']}/{p['n']}" if p else None
     d["file"] = row["file"]
     d["sha256"] = row["sha256"]
+    # new columns go last (0.4.4): rows sent on another setup
+    vb = row.get("vs_base")
+    d["setup_group"] = row.get("setup_group")
+    d["base_row"] = row.get("base_row")
+    d["vs_base_pts"] = vb["diff_pts"] if vb else None
+    d["vs_base_ci"] = f"{vb['ci'][0]} to {vb['ci'][1]}" if vb else None
+    d["vs_base_prompts"] = f"{vb['prompts_fewer']} fewer, {vb['prompts_more']} more" if vb else None
+    d["vs_base_p"] = vb["p"] if vb else None
     return d
 
 
@@ -353,6 +398,13 @@ def build(rows_path, order_by="words"):
     rows = [score_row(e, base, reg.get("models", {}), P, prompts_path) for e in reg["rows"]]
     by_id = {r["id"]: r for r in rows}
     mark_rows(rows, base)
+    import tables as T   # noqa: E402  (the paired test of the wave rule, for rows of a setup group)
+    for r in rows:   # a fix of a setup group against its own base; none while the base is pending
+        b = by_id.get(r.get("base_row")) if r.get("setup_group") else None
+        if b is not None and b is not r and r["comparable"] and b["comparable"]:
+            t = T.pair_test(os.path.join(base, b["file"]), os.path.join(base, r["file"]))
+            r["vs_base"] = dict(base_row=b["id"], **{k: t[k] for k in (
+                "n", "left_out_broken", "base_leaks", "row_leaks", "prompts_fewer", "prompts_more", "p", "diff_pts", "ci")})
     for r in rows:   # a check of another row: how many answers are the same text
         if r.get("pair_with") in by_id:
             r["identical_to_pair"] = identical(os.path.join(base, r["file"]), os.path.join(base, by_id[r["pair_with"]]["file"]))

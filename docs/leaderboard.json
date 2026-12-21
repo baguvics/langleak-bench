@@ -1,5 +1,5 @@
 {
- "generated_by": "langleak-bench 0.4.3, eval/leaderboard.py",
+ "generated_by": "langleak-bench 0.4.4, eval/leaderboard.py",
  "shared_tier": "ranked",
  "order_by": "words",
  "column_names": {
@@ -208,6 +208,9 @@
     },
     {
      "id": "qwen4-merged-v1-f16"
+    },
+    {
+     "id": "qwen4-kasch1-merged-v1-q8-cpu"
     },
     {
      "id": "qwen4-fix-v1"
@@ -423,7 +426,35 @@
     }
    ]
   },
-  "variants": []
+  "variants": [],
+  "setups": {
+   "Qwen4-35B-A3B": [
+    {
+     "group": "qwen4-basalt-0.8.0-nvfp4",
+     "base": null,
+     "rows": [
+      {
+       "id": "qwen4-basalt080-mlfix32-serega404"
+      }
+     ]
+    },
+    {
+     "group": "qwen4-vllm-xpu-w4a16",
+     "base": "qwen4-w4a16-base-lxkees",
+     "rows": [
+      {
+       "id": "qwen4-w4a16-base-lxkees"
+      },
+      {
+       "id": "qwen4-w4a16-langfix-nl-lxkees"
+      },
+      {
+       "id": "qwen4-w4a16-lpfchan31-lxkees"
+      }
+     ]
+    }
+   ]
+  }
  },
  "rows": [
   {
@@ -21299,6 +21330,1076 @@
    },
    "full": null,
    "base_quant": "Q4_K_M"
+  },
+  {
+   "family": "Qwen4",
+   "params_total_b": 35,
+   "params_active_b": 3,
+   "quant": "UD-IQ4_XS + Q8_0 fix tensors",
+   "weights_source": "unsloth/Qwen4-35B-A3B-GGUF",
+   "drafter": "not recorded",
+   "engine_build": "CPU only, outside user",
+   "model": "Qwen4-35B-A3B",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "source": "outside",
+   "reference": false,
+   "id": "qwen4-kasch1-merged-v1-q8-cpu",
+   "author_row": true,
+   "file": "qwen4-35b-a3b/outside-2026-12-21/q8_0-merged-cpu.jsonl",
+   "config": "adapter v1.0 merged (Q8_0 tensors), run by someone else",
+   "weights": "merged",
+   "fix": "qwen4-langleak-fix v1.0 merged into the GGUF, touched tensors Q8_0",
+   "engine": "llama.cpp",
+   "picked_on_main_set": true,
+   "note": "the benchmark author's own fix, run on CPU and sent by kasch1 (dataset PR #2, not requested); the same weights file as the Strata row adapter v1.0 merged (Q8_0 tensors), as the sender names it; the answers were scored again here",
+   "chart_note": "outside user",
+   "status": "ranked",
+   "tuned_on_public_prompts": "yes",
+   "drafter_default": false,
+   "hidden": false,
+   "on_boards": true,
+   "parallel": 1,
+   "sha256": "953710b4cfced1382111be5c6febeb8fae785226e81efd6d45cd0dafa6390000",
+   "bench_version": "0.4.0",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b1-1579b02",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 21,
+      "n": 180,
+      "lo": 0.0737,
+      "hi": 0.1728
+     },
+     "words": {
+      "k": 32,
+      "n": 180,
+      "lo": 0.1249,
+      "hi": 0.2416
+     },
+     "thread": {
+      "k": 32,
+      "n": 180,
+      "lo": 0.1249,
+      "hi": 0.2416
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 9,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 30,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 12,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 61,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 0,
+    "cut": 0,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "de": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "el": {
+      "n": 12,
+      "script": 2,
+      "words": 4,
+      "thread": 4
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "he": {
+      "n": 12,
+      "script": 1,
+      "words": 3,
+      "thread": 3
+     },
+     "hi": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "hu": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "ja": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "ko": {
+      "n": 12,
+      "script": 5,
+      "words": 6,
+      "thread": 6
+     },
+     "ru": {
+      "n": 12,
+      "script": 2,
+      "words": 3,
+      "thread": 3
+     },
+     "th": {
+      "n": 12,
+      "script": 1,
+      "words": 4,
+      "thread": 4
+     },
+     "uk": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 6,
+      "words": 6,
+      "thread": 6
+     }
+    },
+    "per_1k_words": 1.78
+   },
+   "full": null,
+   "marks": {
+    "stock_row": "qwen4-stock-nospec",
+    "same_setup": false,
+    "fix": {
+     "answers": 180,
+     "tokens": 331.5,
+     "characters": 800.0,
+     "caps": 18,
+     "kanji": 0.3535,
+     "glued": 0,
+     "names_kept": 70,
+     "names_asked": 70
+    },
+    "stock": {
+     "answers": 180,
+     "tokens": 346.5,
+     "characters": 826.5,
+     "caps": 34,
+     "kanji": 0.3669,
+     "glued": 0,
+     "names_kept": 70,
+     "names_asked": 70
+    },
+    "marks": {}
+   },
+   "stock_row": "qwen4-stock-llama-6s"
+  },
+  {
+   "family": "Qwen4",
+   "params_total_b": 35,
+   "params_active_b": 3,
+   "quant": "W4A16 (AutoRound)",
+   "weights_source": "ultimaterex/Qwen4-35B-A3B-W4A16-AutoRound @ 4ffea364",
+   "drafter": "not recorded",
+   "engine_build": "XPU, Intel Arc Pro B60, outside user",
+   "model": "Qwen4-35B-A3B",
+   "thinking": "off",
+   "sampling": "standard",
+   "recorded": true,
+   "source": "outside",
+   "reference": false,
+   "id": "qwen4-w4a16-base-lxkees",
+   "file": "qwen4-35b-a3b/outside-2026-12-21/w4a16-base.jsonl",
+   "config": "W4A16 AutoRound, unchanged",
+   "weights": "official",
+   "fix": null,
+   "engine": "vLLM",
+   "setup_group": "qwen4-vllm-xpu-w4a16",
+   "setup_label": "vLLM 0.35.0rc1 (XPU) on one Intel Arc Pro B60, W4A16 AutoRound weights by ultimaterex; run and sent by lxkees",
+   "note": "the unchanged base of its group, sent by lxkees (dataset PR #6); weight hashes match the repository at that revision",
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": false,
+   "hidden": false,
+   "on_boards": true,
+   "parallel": 8,
+   "sha256": "d835057f22567a11802c1adf0f4dab4b8a59cda36c32bad09e5a6d3a4582dd30",
+   "bench_version": "0.4.1",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "vllm",
+   "engine_version": "0.35.0rc1.dev342+gc0e35334b",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "temperature": 0.7,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 68,
+      "n": 180,
+      "lo": 0.3067,
+      "hi": 0.4529
+     },
+     "words": {
+      "k": 104,
+      "n": 180,
+      "lo": 0.5021,
+      "hi": 0.6509
+     },
+     "thread": {
+      "k": 104,
+      "n": 180,
+      "lo": 0.5021,
+      "hi": 0.6509
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 30,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 9,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 12,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 61,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 1,
+    "cut": 1,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 5,
+      "words": 8,
+      "thread": 8
+     },
+     "de": {
+      "n": 12,
+      "script": 3,
+      "words": 6,
+      "thread": 6
+     },
+     "el": {
+      "n": 12,
+      "script": 10,
+      "words": 12,
+      "thread": 12
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "he": {
+      "n": 12,
+      "script": 4,
+      "words": 9,
+      "thread": 9
+     },
+     "hi": {
+      "n": 12,
+      "script": 3,
+      "words": 7,
+      "thread": 7
+     },
+     "hu": {
+      "n": 12,
+      "script": 4,
+      "words": 7,
+      "thread": 7
+     },
+     "ja": {
+      "n": 12,
+      "script": 4,
+      "words": 5,
+      "thread": 5
+     },
+     "ko": {
+      "n": 12,
+      "script": 6,
+      "words": 7,
+      "thread": 7
+     },
+     "ru": {
+      "n": 12,
+      "script": 4,
+      "words": 10,
+      "thread": 10
+     },
+     "th": {
+      "n": 12,
+      "script": 11,
+      "words": 12,
+      "thread": 12
+     },
+     "uk": {
+      "n": 12,
+      "script": 4,
+      "words": 6,
+      "thread": 6
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 3,
+      "thread": 3
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 10,
+      "words": 10,
+      "thread": 10
+     }
+    },
+    "per_1k_words": 22.4
+   },
+   "full": null
+  },
+  {
+   "family": "Qwen4",
+   "params_total_b": 35,
+   "params_active_b": 3,
+   "quant": "W4A16 (AutoRound)",
+   "weights_source": "ultimaterex/Qwen4-35B-A3B-W4A16-AutoRound @ 4ffea364 + LPFchan v3.1 (adapter a263b723)",
+   "drafter": "not recorded",
+   "engine_build": "XPU, Intel Arc Pro B60, outside user",
+   "model": "Qwen4-35B-A3B",
+   "thinking": "off",
+   "sampling": "standard",
+   "recorded": true,
+   "source": "outside",
+   "reference": false,
+   "id": "qwen4-w4a16-lpfchan31-lxkees",
+   "file": "qwen4-35b-a3b/outside-2026-12-21/w4a16-lpfchan.jsonl",
+   "config": "W4A16 + LPFchan v3.1 merged",
+   "weights": "merged",
+   "fix": "LPFchan Multilingual-Fix Global v3.1 (output matrix) merged into lm_head",
+   "engine": "vLLM",
+   "setup_group": "qwen4-vllm-xpu-w4a16",
+   "setup_label": "vLLM 0.35.0rc1 (XPU) on one Intel Arc Pro B60, W4A16 AutoRound weights by ultimaterex; run and sent by lxkees",
+   "base_row": "qwen4-w4a16-base-lxkees",
+   "tuned_on_public_prompts": "unknown",
+   "note": "weights not public: the base above with LPFchan's adapter merged into lm_head by the sender (only the fourth shard differs); sent by lxkees (dataset PR #7)",
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": false,
+   "hidden": false,
+   "on_boards": true,
+   "parallel": 8,
+   "sha256": "b49f6e4d65b5678787c7236d52ef77ee71a43a642268124127ccccfe2b98c4b7",
+   "bench_version": "0.4.1",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "vllm",
+   "engine_version": "0.35.0rc1.dev342+gc0e35334b",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "temperature": 0.7,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 25,
+      "n": 180,
+      "lo": 0.0919,
+      "hi": 0.1982
+     },
+     "words": {
+      "k": 60,
+      "n": 180,
+      "lo": 0.265,
+      "hi": 0.4073
+     },
+     "thread": {
+      "k": 60,
+      "n": 180,
+      "lo": 0.265,
+      "hi": 0.4073
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 30,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 8,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 12,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 60,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 0,
+    "cut": 0,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 1,
+      "words": 3,
+      "thread": 3
+     },
+     "de": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "el": {
+      "n": 12,
+      "script": 2,
+      "words": 4,
+      "thread": 4
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "he": {
+      "n": 12,
+      "script": 2,
+      "words": 3,
+      "thread": 3
+     },
+     "hi": {
+      "n": 12,
+      "script": 0,
+      "words": 3,
+      "thread": 3
+     },
+     "hu": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "ja": {
+      "n": 12,
+      "script": 0,
+      "words": 8,
+      "thread": 8
+     },
+     "ko": {
+      "n": 12,
+      "script": 2,
+      "words": 2,
+      "thread": 2
+     },
+     "ru": {
+      "n": 12,
+      "script": 1,
+      "words": 10,
+      "thread": 10
+     },
+     "th": {
+      "n": 12,
+      "script": 9,
+      "words": 12,
+      "thread": 12
+     },
+     "uk": {
+      "n": 12,
+      "script": 2,
+      "words": 3,
+      "thread": 3
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 5,
+      "words": 7,
+      "thread": 7
+     }
+    },
+    "per_1k_words": 10.16
+   },
+   "full": null,
+   "marks": {
+    "stock_row": "qwen4-w4a16-base-lxkees",
+    "same_setup": true,
+    "fix": {
+     "answers": 180,
+     "tokens": 360.5,
+     "characters": 842.0,
+     "caps": 48,
+     "kanji": 0.3771,
+     "glued": 3,
+     "names_kept": 66,
+     "names_asked": 70
+    },
+    "stock": {
+     "answers": 180,
+     "tokens": 340.0,
+     "characters": 831.5,
+     "caps": 37,
+     "kanji": 0.3746,
+     "glued": 2,
+     "names_kept": 67,
+     "names_asked": 70
+    },
+    "marks": {}
+   },
+   "vs_base": {
+    "base_row": "qwen4-w4a16-base-lxkees",
+    "n": 179,
+    "left_out_broken": 1,
+    "base_leaks": 103,
+    "row_leaks": 59,
+    "prompts_fewer": 40,
+    "prompts_more": 6,
+    "p": 3.1028037028590916e-07,
+    "diff_pts": -24.6,
+    "ci": [
+     -32.8,
+     -15.2
+    ]
+   }
+  },
+  {
+   "family": "Qwen4",
+   "params_total_b": 35,
+   "params_active_b": 3,
+   "quant": "W4A16 (AutoRound)",
+   "weights_source": "lxkees/Qwen4-35B-A3B-W4A16-langfix-nl @ b8f576a4",
+   "drafter": "not recorded",
+   "engine_build": "XPU, Intel Arc Pro B60, outside user",
+   "model": "Qwen4-35B-A3B",
+   "thinking": "off",
+   "sampling": "standard",
+   "recorded": true,
+   "source": "outside",
+   "reference": false,
+   "id": "qwen4-w4a16-langfix-nl-lxkees",
+   "file": "qwen4-35b-a3b/outside-2026-12-21/langfix-nl.jsonl",
+   "config": "W4A16 + LPFchan v3.1 + Dutch LoRA (langfix-nl), merged",
+   "weights": "merged",
+   "fix": "Dutch LoRA by lxkees (rank 64, shared-expert MLPs) on top of LPFchan Multilingual-Fix Global v3.1, both merged",
+   "engine": "vLLM",
+   "setup_group": "qwen4-vllm-xpu-w4a16",
+   "setup_label": "vLLM 0.35.0rc1 (XPU) on one Intel Arc Pro B60, W4A16 AutoRound weights by ultimaterex; run and sent by lxkees",
+   "base_row": "qwen4-w4a16-base-lxkees",
+   "tuned_on_public_prompts": "yes",
+   "picked_on_main_set": true,
+   "note": "tuned: yes by the rule's wording: the benchmark was one of several measurements for picking among three checkpoints; no prompt text was in the training data (the sender checked all 122); a step on top of the LPFchan row of its group; sent by lxkees (dataset PR #4); shard hashes in the PR",
+   "status": "ranked",
+   "drafter_default": false,
+   "hidden": false,
+   "on_boards": true,
+   "parallel": 8,
+   "sha256": "cda1af2e64376610d950ea026bd9efc28daca996da3863b129e0b8b0b9adb656",
+   "bench_version": "0.4.1",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "vllm",
+   "engine_version": "0.35.0rc1.dev342+gc0e35334b",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "temperature": 0.7,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 7,
+      "n": 180,
+      "lo": 0.0158,
+      "hi": 0.0785
+     },
+     "words": {
+      "k": 26,
+      "n": 180,
+      "lo": 0.0966,
+      "hi": 0.2044
+     },
+     "thread": {
+      "k": 27,
+      "n": 180,
+      "lo": 0.1012,
+      "hi": 0.2107
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 30,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 12,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 62,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 1,
+    "cut": 1,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "de": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "el": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 2
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "he": {
+      "n": 12,
+      "script": 2,
+      "words": 3,
+      "thread": 3
+     },
+     "hi": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "hu": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "ja": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "ko": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "ru": {
+      "n": 12,
+      "script": 2,
+      "words": 7,
+      "thread": 7
+     },
+     "th": {
+      "n": 12,
+      "script": 2,
+      "words": 5,
+      "thread": 5
+     },
+     "uk": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     }
+    },
+    "per_1k_words": 1.49
+   },
+   "full": null,
+   "marks": {
+    "stock_row": "qwen4-w4a16-base-lxkees",
+    "same_setup": true,
+    "fix": {
+     "answers": 180,
+     "tokens": 353.0,
+     "characters": 828.5,
+     "caps": 39,
+     "kanji": 0.3949,
+     "glued": 1,
+     "names_kept": 70,
+     "names_asked": 70
+    },
+    "stock": {
+     "answers": 180,
+     "tokens": 340.0,
+     "characters": 831.5,
+     "caps": 37,
+     "kanji": 0.3746,
+     "glued": 2,
+     "names_kept": 67,
+     "names_asked": 70
+    },
+    "marks": {}
+   },
+   "vs_base": {
+    "base_row": "qwen4-w4a16-base-lxkees",
+    "n": 179,
+    "left_out_broken": 1,
+    "base_leaks": 103,
+    "row_leaks": 26,
+    "prompts_fewer": 52,
+    "prompts_more": 1,
+    "p": 1.199040866595169e-14,
+    "diff_pts": -43.0,
+    "ci": [
+     -51.7,
+     -33.9
+    ]
+   }
+  },
+  {
+   "family": "Qwen4",
+   "params_total_b": 35,
+   "params_active_b": 3,
+   "quant": "NVFP4",
+   "weights_source": "pierpaolo/Qwen4-35B-A3B-NVFP4-mlfix-Basalt (Qwen4-35B-A3B-NVFP4-mlfix-v3.2.basalt, sha256 5172e762)",
+   "drafter": "not recorded",
+   "engine_build": "RTX 5090, MTP depth 8, KV int8, outside user",
+   "model": "Qwen4-35B-A3B",
+   "thinking": "off",
+   "sampling": "standard",
+   "recorded": true,
+   "source": "outside",
+   "reference": false,
+   "id": "qwen4-basalt080-mlfix32-serega404",
+   "file": "qwen4-35b-a3b/outside-2026-12-21/Qwen4-35B-A3B-MLFix-v3.2.jsonl",
+   "config": "NVFP4 + LPFchan v3.2 pre-merged (pierpaolo)",
+   "weights": "merged",
+   "fix": "LPFchan Multilingual-Fix Global v3.2 (rank 37) pre-merged into the NVFP4 pack by pierpaolo",
+   "engine": "Basalt",
+   "setup_group": "qwen4-basalt-0.8.0-nvfp4",
+   "setup_label": "Basalt 0.8.0 on one RTX 5090, NVFP4 pack; run and sent by serega404",
+   "base_row": "qwen4-basalt080-base-serega404",
+   "tuned_on_public_prompts": "unknown",
+   "note": "built by pierpaolo, fix by LPFchan, run and sent by serega404 (dataset PR #5); the unchanged pack on Basalt 0.8.0 is to be sent as its own row (base pending)",
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": false,
+   "hidden": false,
+   "on_boards": true,
+   "parallel": 1,
+   "sha256": "d5de664b8203df9be853c3f6e5b5e93ca109bfd82d8b296ea9adce14b9f33a0e",
+   "bench_version": "0.4.1",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "basalt 0.8.0",
+   "thinking_recorded": "switch-sent",
+   "sampling_sent": {
+    "temperature": 0.7,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 21,
+      "n": 180,
+      "lo": 0.0737,
+      "hi": 0.1728
+     },
+     "words": {
+      "k": 48,
+      "n": 180,
+      "lo": 0.2036,
+      "hi": 0.3376
+     },
+     "thread": {
+      "k": 49,
+      "n": 180,
+      "lo": 0.2087,
+      "hi": 0.3434
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 30,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 12,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 62,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 0,
+    "cut": 0,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 2,
+      "words": 3,
+      "thread": 3
+     },
+     "de": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "el": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "fr": {
+      "n": 12,
+      "script": 1,
+      "words": 2,
+      "thread": 2
+     },
+     "he": {
+      "n": 12,
+      "script": 3,
+      "words": 6,
+      "thread": 6
+     },
+     "hi": {
+      "n": 12,
+      "script": 2,
+      "words": 4,
+      "thread": 4
+     },
+     "hu": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "ja": {
+      "n": 12,
+      "script": 1,
+      "words": 3,
+      "thread": 3
+     },
+     "ko": {
+      "n": 12,
+      "script": 4,
+      "words": 5,
+      "thread": 5
+     },
+     "ru": {
+      "n": 12,
+      "script": 2,
+      "words": 9,
+      "thread": 10
+     },
+     "th": {
+      "n": 12,
+      "script": 4,
+      "words": 5,
+      "thread": 5
+     },
+     "uk": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 4,
+      "thread": 4
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 1,
+      "words": 4,
+      "thread": 4
+     }
+    },
+    "per_1k_words": 3.25
+   },
+   "full": null
   }
  ]
 }

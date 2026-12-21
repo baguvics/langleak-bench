@@ -132,7 +132,24 @@ def col_defs(d, tier="ranked"):
         "Tuned on prompts": lambda r: (r.get("tuned_on_public_prompts") or "", r.get("tuned_on_public_prompts") or ""),
         "Marks": lambda r: marks_cell(r),
         "Quality": lambda r: quality_cell(r),
+        "Against its own base": lambda r: vs_base_cell(r),
     }
+
+
+def vs_base_cell(r):
+    """A row of a setup group: the base itself, the paired test against the base, or "base pending"."""
+    vb = r.get("vs_base")
+    if vb:
+        sign = lambda x: f"{x:+.1f}".replace("-", "−")  # noqa: E731
+        return (f"{sign(vb['diff_pts'])} points ({sign(vb['ci'][0])} to {sign(vb['ci'][1])}); "
+                f"{vb['prompts_fewer']} prompts fewer, {vb['prompts_more']} more, p {p_short(vb['p'])}", vb["diff_pts"])
+    if r.get("setup_group") and r.get("weights") == "official":
+        return ("the group's base", 0)
+    return ("base pending", 999)
+
+
+def p_short(p):
+    return "< 0.001" if p < 0.001 else f"{p:.3f}"
 
 
 def quality_cell(r):
@@ -176,7 +193,7 @@ def table(d, entries, cols, caption=None, tier="ranked", lead=(), link_models=Fa
     if caption:
         out.append(f"<caption>{E(caption)}</caption>")
     head = (['<th scope="col" data-type="num">Rank</th>'] if has_rank else []) + [
-        f'<th scope="col" data-type="{"num" if n not in ("Model", "Configuration", "Weights", "Quant", "Engine", "Sampling", "Drafter", "Thinking", "Family", "Bench", "Note", "Tuned on prompts", "Marks", "Quality") else "text"}">{E(n)}</th>'
+        f'<th scope="col" data-type="{"num" if n not in ("Model", "Configuration", "Weights", "Quant", "Engine", "Sampling", "Drafter", "Thinking", "Family", "Bench", "Note", "Tuned on prompts", "Marks", "Quality", "Against its own base") else "text"}">{E(n)}</th>'
         for n in names]
     out.append("<thead><tr>" + "".join(head) + "</tr></thead><tbody>")
     for e in entries:
@@ -912,8 +929,24 @@ the detector's rules were tuned on this model; not ranked. The board of version 
         fixes += (f"<details><summary>Fixes by the author of this benchmark, {E(m)} ({len(entries)} rows, not ranked)"
                   f"</summary>\n<p>The author of the benchmark also made a fix for this model "
                   f'(<a href="{FIX_REPO}">qwen4-langleak-fix</a>, finished). Its rows, alone and stacked with other '
-                  "fixes, are kept apart: they are not ranked against other people's fixes, and nobody else has rerun "
-                  "them.</p>\n" + table(d, entries, fix_cols, lead=("Engine",)) + "</details>\n")
+                  "fixes, are kept apart: they are not ranked against other people's fixes, because the author of the "
+                  "benchmark also chose its prompts, detector and board. Rows run by someone else are marked in the "
+                  "Note column.</p>\n" + table(d, entries, fix_cols, lead=("Engine",)) + "</details>\n")
+    for m, groups in (lb["boards"].get("setups") or {}).items():
+        n = sum(len(g["rows"]) for g in groups)
+        fixes += (f"<h3>{E(m)}: sent by others, other setups, not ranked</h3>\n"
+                  "<p>Rows that other people ran on their own setup (engine, quant, hardware) and sent with "
+                  "<code>langleak-bench submit</code>. The answers were scored again here; the runs were not repeated "
+                  "here. A different setup changes the numbers of the unchanged model too, so these rows are not "
+                  "ranked against the rows above: each fix is compared with the unchanged model on its own setup "
+                  "(\"Against its own base\": the paired test of the thread rule by prompt, answers broken in either "
+                  "file left out; minus is fewer leaks). A fix whose base has not been sent yet is \"base pending\". "
+                  "This display rule was written after these rows were seen. When a group can get a ranking of its own: "
+                  f'<a href="{REPO}/blob/main/SUBMITTING.md#fixes-on-another-setup">SUBMITTING.md</a>.</p>\n')
+        for g in groups:
+            label = d.rows[g["rows"][0]["id"]].get("setup_label") or g["group"]
+            fixes += (f"<h4>{E(label)}</h4>\n" + table(d, g["rows"], ["Against its own base"] + fix_cols,
+                                                         lead=("Engine",)))
     s.append(f"""<section class="tab" id="fixes">
 <h2>Fixes and weight variants</h2>
 <p>Adapters loaded at run time and adapters merged into the weights, next to the stock rows of the same model.
