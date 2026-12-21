@@ -273,10 +273,25 @@ def faq(d):
                   f'(<a href="#drafters">drafters</a>).'))
     others = [d.rows[e["id"]] for e in d.lb["boards"]["main"] if d.rows[e["id"]]["family"] != "Qwen4"]
     if others:
-        ranked = [f"{r['model']} ({r.get('quant', '')}) {r['ranked']['columns']['words']['k']}"
-                  for r in others if r.get("status") == "ranked"]
+        entry = {e["id"]: e for e in d.lb["boards"]["main"]}
+        span = lambda i: (entry[i].get("rank_best") or 1, entry[i].get("rank_worst"))   # noqa: E731
+        q4 = [e["id"] for e in d.lb["boards"]["main"] if d.rows[e["id"]]["family"] == "Qwen4"]
+        q4k = d.rows[q4[0]]["ranked"]["columns"]["words"]["k"] if q4 else None
+        lab = lambda r: f"{r['model']} ({r.get('quant', '')}) {r['ranked']['columns']['words']['k']}"   # noqa: E731
+
+        def overlaps(r):
+            # the board's own test: a row whose rank range overlaps Qwen4's is not told apart from it
+            if not q4 or span(r["id"])[1] is None or span(q4[0])[1] is None:
+                return False
+            (a, b), (c, e) = span(r["id"]), span(q4[0])
+            return a <= e and c <= b
+        rk = [r for r in others if r.get("status") == "ranked"]
+        near = [r for r in rk if overlaps(r)]
+        ranked = [lab(r) for r in rk if r not in near]
         dev = [f"{r['model']} {r['ranked']['columns']['words']['k']}" for r in others if r.get("status") != "ranked"]
-        text = "Less often in what has been measured so far, of 180 answers: " + ", ".join(ranked)
+        text = "Yes, most of them less often in what has been measured so far, of 180 answers: " + ", ".join(ranked)
+        if near:
+            text += (f"; not told apart from Qwen4-35B-A3B ({q4k}) on this board: " + ", ".join(lab(r) for r in near))
         if dev:
             text += "; development rows, whose answers were used to tune the detector: " + ", ".join(dev)
         q.append(("Do other models do it too?", E(text) + ' (<a href="#main">main board</a>).'))
@@ -565,6 +580,30 @@ MODEL_NOTES = {
                       "card says), so the cause is not separated: this compares the builds as shipped. Both tests of the pair are "
                       "printed; the reference row was asked again because the first one had another set-up.",
                       "Each pair of the GGUF rows compares the files as shipped; the builds do not all ship the same second file."],
+    "Qwen3.8-Flash-Next 125B": [
+        "Large-model track (results/large-models/rule.md, hashed before any answer). The UD-Q4_K_XL row ran on one rented "
+        "RTX PRO 6000 96 GB, because the 4-bit file does not fit the reference desktop; it is the model's board row. "
+        "UD-Q2_0 is the largest file that runs on the reference desktop (16 GB VRAM, 32 GB RAM, weights paged from NVMe), "
+        "and UD-IQ1_M (about 1.5 bits per weight) is a second, descriptive quant. Neither is the model at 4-bit or higher.",
+        "In this benchmark, of seven models measured at both 4-bit and 2-bit, one had about three times the flagged answers "
+        "at 2-bit (Gemma 4 E2B, 46 against 14 of 178) and six showed no difference at this size. For this model the "
+        "UD-Q4_K_XL and UD-Q2_0 rows had 22 and 20 flagged or broken answers of 180 (8 prompts fewer and 8 more; "
+        "difference -6.1 to +3.9 points), and UD-IQ1_M had 22: descriptive, measured on two machines, outside any test of a "
+        "release. Rows at other quants are welcome through langleak-bench submit.",
+        "The speed column is measured at the start of a run; on the desktop the 28.8 GB n-gram table is read lazily from "
+        "NVMe and is cold at the start (12.7 and 11.5 tok/s). The median over answers of 100+ tokens was 26.8 (UD-Q2_0) "
+        "and 28.9 (UD-IQ1_M) tok/s, and 111.9 tok/s on the rented GPU."],
+    "Nemotron-Labs-Cascade-3-30B-A3B": [
+        "A requested row (2026-12-19), added outside a listing walk; the model card names no languages. No 4-bit GGUF "
+        "came from the maker, unsloth, bartowski, lmstudio-community or ggml-org within 72 hours, so the reference row "
+        "uses mradermacher's static IQ4_XS (no importance matrix), by a note written before that row was run "
+        "(results/nemotron-labs-cascade-3/selection-note-2026-12-21.md). If a file from one of those five repos appears, "
+        "it is run once and becomes the reference row at the next release.",
+        "The Q4_K_M row was run on release day on the only GGUF then available (Jpluethe); it is provisional and kept for "
+        "the record. It comes from another converter and is another quant type, so the pair is descriptive: 88 and 88 "
+        "flagged or broken answers of 180, 17 prompts each way.",
+        "With thinking off, which is the card's documented mode but not its default, the model passed 0 and 1 of 12 tool "
+        "controls: most answers announced a call and made none; in the provisional row 3 wrote the call as text the server did not parse."],
 }
 
 

@@ -1,5 +1,5 @@
 {
- "generated_by": "langleak-bench 0.4.2, eval/leaderboard.py",
+ "generated_by": "langleak-bench 0.4.3, eval/leaderboard.py",
  "shared_tier": "ranked",
  "order_by": "words",
  "column_names": {
@@ -36,81 +36,93 @@
   "main": [
    {
     "id": "llama-4-scout",
-    "rank": "1-8",
+    "rank": "1-9",
     "rank_best": 1,
-    "rank_worst": 8
+    "rank_worst": 9
    },
    {
     "id": "qwen3.8-27b",
-    "rank": "1-9",
+    "rank": "1-10",
     "rank_best": 1,
-    "rank_worst": 9
+    "rank_worst": 10
    },
    {
     "id": "qwen3.6-35b-a3b",
-    "rank": "1-9",
+    "rank": "1-10",
     "rank_best": 1,
-    "rank_worst": 9
+    "rank_worst": 10
    },
    {
     "id": "gemma-4-e2b-it-iq4xs",
-    "rank": "1-10",
+    "rank": "1-11",
     "rank_best": 1,
-    "rank_worst": 10
+    "rank_worst": 11
    },
    {
     "id": "gemma4-26b-a4b",
-    "rank": "1-10",
+    "rank": "1-11",
     "rank_best": 1,
-    "rank_worst": 10
+    "rank_worst": 11
+   },
+   {
+    "id": "qwen38fn-ud-q4kxl",
+    "rank": "1-11",
+    "rank_best": 1,
+    "rank_worst": 11
    },
    {
     "id": "mistral-small-4-119b",
-    "rank": "1-12",
+    "rank": "1-13",
     "rank_best": 1,
-    "rank_worst": 12
+    "rank_worst": 13
    },
    {
     "id": "qwen3.5-9b-iq4xs",
-    "rank": "1-12",
+    "rank": "1-13",
     "rank_best": 1,
-    "rank_worst": 12
+    "rank_worst": 13
    },
    {
     "id": "gemma4-31b",
-    "rank": "1-12",
+    "rank": "1-13",
     "rank_best": 1,
-    "rank_worst": 12
+    "rank_worst": 13
    },
    {
     "id": "mistral-small-3.2-24b",
-    "rank": "2-12",
+    "rank": "2-13",
     "rank_best": 2,
-    "rank_worst": 12
+    "rank_worst": 13
    },
    {
     "id": "ornith-1.5-35b-a3b-q4km",
-    "rank": "4-12",
+    "rank": "4-13",
     "rank_best": 4,
-    "rank_worst": 12
+    "rank_worst": 13
    },
    {
     "id": "ministral-3-14b",
-    "rank": "6-12",
-    "rank_best": 6,
-    "rank_worst": 12
+    "rank": "7-13",
+    "rank_best": 7,
+    "rank_worst": 13
    },
    {
     "id": "ornith-1.5-9b-q4km",
-    "rank": "6-12",
-    "rank_best": 6,
-    "rank_worst": 12
+    "rank": "7-13",
+    "rank_best": 7,
+    "rank_worst": 13
+   },
+   {
+    "id": "nemotron-c3-iq4xs",
+    "rank": "14-15",
+    "rank_best": 14,
+    "rank_worst": 15
    },
    {
     "id": "qwen4-stock-standard",
-    "rank": "13",
-    "rank_best": 13,
-    "rank_worst": 13
+    "rank": "14-15",
+    "rank_best": 14,
+    "rank_worst": 15
    },
    {
     "id": "gemma3-12b",
@@ -383,6 +395,30 @@
     },
     {
      "id": "gemma-4-e2b-it-ud-q2kxl",
+     "group": 0
+    }
+   ],
+   "Qwen3.8-Flash-Next 125B": [
+    {
+     "id": "qwen38fn-ud-iq1_m",
+     "group": 0
+    },
+    {
+     "id": "qwen38fn-ud-q2_0",
+     "group": 0
+    },
+    {
+     "id": "qwen38fn-ud-q4kxl",
+     "group": 0
+    }
+   ],
+   "Nemotron-Labs-Cascade-3-30B-A3B": [
+    {
+     "id": "nemotron-c3-iq4xs",
+     "group": 0
+    },
+    {
+     "id": "nemotron-c3-q4km-jpluethe",
      "group": 0
     }
    ]
@@ -20306,6 +20342,963 @@
     "per_1k_words": 0.17
    },
    "base_quant": "UD-Q4_K_XL"
+  },
+  {
+   "family": "Qwen3.8",
+   "params_total_b": 125,
+   "params_active_b": 6,
+   "quant": "UD-Q4_K_XL",
+   "weights_source": "unsloth/Qwen3.8-Flash-Next-GGUF",
+   "drafter": "none",
+   "engine_build": "build of b13015 (db7654fe6), rented RTX PRO 6000",
+   "id": "qwen38fn-ud-q4kxl",
+   "file": "large-models/qwen38fn/qwen38fn-ud-q4kxl-pro6000.jsonl",
+   "model": "Qwen3.8-Flash-Next 125B",
+   "config": "stock",
+   "weights": "official",
+   "fix": null,
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "note": "large-model track (results/large-models/rule.md): the 4-bit file does not fit the reference desktop, so it ran on one rented RTX PRO 6000 96 GB with the same llama.cpp commit; median 111.9 tok/s, no start-of-run speed",
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": true,
+   "hidden": false,
+   "on_boards": true,
+   "parallel": 1,
+   "sha256": "663e200d5ab8bd856c1e25312e5b736c198d4e8a4c96197c39b8e5de18e56366",
+   "bench_version": "0.4.2",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 10,
+      "n": 180,
+      "lo": 0.027,
+      "hi": 0.0998
+     },
+     "words": {
+      "k": 18,
+      "n": 180,
+      "lo": 0.0604,
+      "hi": 0.1534
+     },
+     "thread": {
+      "k": 22,
+      "n": 180,
+      "lo": 0.0782,
+      "hi": 0.1792
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 29,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 8,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 12,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 59,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 0,
+    "cut": 0,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "de": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "el": {
+      "n": 12,
+      "script": 2,
+      "words": 6,
+      "thread": 8
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "he": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "hi": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "hu": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "ja": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "ko": {
+      "n": 12,
+      "script": 2,
+      "words": 2,
+      "thread": 4
+     },
+     "ru": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "th": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "uk": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 6,
+      "words": 7,
+      "thread": 7
+     }
+    },
+    "per_1k_words": 0.68
+   },
+   "full": null,
+   "base_quant": "UD-Q4_K_XL"
+  },
+  {
+   "family": "Qwen3.8",
+   "params_total_b": 125,
+   "params_active_b": 6,
+   "quant": "UD-Q2_0",
+   "weights_source": "unsloth/Qwen3.8-Flash-Next-GGUF",
+   "drafter": "none",
+   "engine_build": "local build b13015",
+   "id": "qwen38fn-ud-q2_0",
+   "file": "large-models/qwen38fn/qwen38fn-ud-q2_0.jsonl",
+   "model": "Qwen3.8-Flash-Next 125B",
+   "config": "stock",
+   "weights": "official",
+   "fix": null,
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "tok_s": 12.7,
+   "reference": false,
+   "note": "large-model track: the largest file that runs on the reference desktop (16 GB VRAM, 32 GB RAM, weights paged from NVMe); 12.7 tok/s at the start (cold n-gram table), median 26.8 tok/s; not the model at 4-bit",
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": true,
+   "hidden": false,
+   "on_boards": true,
+   "parallel": 1,
+   "sha256": "d4da66f2ac9ac77acd665f43631263cd1ab3fa6c0fb95084a4364f4c2243eb5b",
+   "bench_version": "0.4.2",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 10,
+      "n": 180,
+      "lo": 0.027,
+      "hi": 0.0998
+     },
+     "words": {
+      "k": 16,
+      "n": 180,
+      "lo": 0.0517,
+      "hi": 0.1403
+     },
+     "thread": {
+      "k": 20,
+      "n": 180,
+      "lo": 0.0692,
+      "hi": 0.1664
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 29,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 12,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 61,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 0,
+    "cut": 0,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "de": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "el": {
+      "n": 12,
+      "script": 3,
+      "words": 6,
+      "thread": 8
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "he": {
+      "n": 12,
+      "script": 2,
+      "words": 3,
+      "thread": 3
+     },
+     "hi": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "hu": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "ja": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "ko": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 2
+     },
+     "ru": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "th": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "uk": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 4,
+      "words": 4,
+      "thread": 4
+     }
+    },
+    "per_1k_words": 0.68
+   },
+   "full": null,
+   "base_quant": "UD-Q2_0"
+  },
+  {
+   "family": "Qwen3.8",
+   "params_total_b": 125,
+   "params_active_b": 6,
+   "quant": "UD-IQ1_M",
+   "weights_source": "unsloth/Qwen3.8-Flash-Next-GGUF",
+   "drafter": "none",
+   "engine_build": "local build b13015",
+   "id": "qwen38fn-ud-iq1_m",
+   "file": "large-models/qwen38fn/qwen38fn-ud-iq1_m.jsonl",
+   "model": "Qwen3.8-Flash-Next 125B",
+   "config": "stock",
+   "weights": "official",
+   "fix": null,
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "tok_s": 11.5,
+   "reference": false,
+   "note": "large-model track, second quant (descriptive): about 1.5 bits per weight, on the reference desktop; its n-gram table file is the same file as the UD-Q2_0 one (same hash); 11.5 tok/s at the start, median 28.9 tok/s",
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": true,
+   "hidden": false,
+   "on_boards": true,
+   "parallel": 1,
+   "sha256": "59a8a105b07c1000a15d5b012dd619eae2a3958304a879c0eb857ba30db0ba46",
+   "bench_version": "0.4.2",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 11,
+      "n": 180,
+      "lo": 0.0309,
+      "hi": 0.1067
+     },
+     "words": {
+      "k": 18,
+      "n": 180,
+      "lo": 0.0604,
+      "hi": 0.1534
+     },
+     "thread": {
+      "k": 22,
+      "n": 180,
+      "lo": 0.0782,
+      "hi": 0.1792
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 28,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 12,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 60,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 0,
+    "cut": 0,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "de": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "el": {
+      "n": 12,
+      "script": 2,
+      "words": 6,
+      "thread": 8
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "he": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "hi": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "hu": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "ja": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "ko": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 3
+     },
+     "ru": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "th": {
+      "n": 12,
+      "script": 3,
+      "words": 4,
+      "thread": 4
+     },
+     "uk": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 2,
+      "words": 3,
+      "thread": 3
+     }
+    },
+    "per_1k_words": 0.92
+   },
+   "full": null,
+   "base_quant": "UD-IQ1_M"
+  },
+  {
+   "family": "Nemotron",
+   "params_total_b": 31.6,
+   "params_active_b": 3,
+   "quant": "IQ4_XS",
+   "weights_source": "mradermacher/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+   "drafter": "none",
+   "engine_build": "local build b13015",
+   "id": "nemotron-c3-iq4xs",
+   "file": "nemotron-labs-cascade-3/nemotron-c3-30b-a3b-mr-iq4xs.jsonl",
+   "model": "Nemotron-Labs-Cascade-3-30B-A3B",
+   "config": "stock",
+   "weights": "official",
+   "fix": null,
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "tok_s": 39.6,
+   "note": "requested row (2026-12-19); no 4-bit file from the maker, unsloth, bartowski, lmstudio-community or ggml-org after 72 hours, so the file is mradermacher's static IQ4_XS, no importance matrix (selection-note-2026-12-21.md); 14 of 180 answers broken, 14 cut by the token limit; tool controls 0 of 12 with thinking off, the card's documented mode but not its default; one answer of 242 holds a closing reasoning tag (the guard read 0 of 20)",
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": true,
+   "hidden": false,
+   "on_boards": true,
+   "parallel": 1,
+   "sha256": "090e1f97a4f8ad4ba1a2eaff011df8b22da47df94b55b06636fa4e449dcc9569",
+   "bench_version": "0.4.2",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "on",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 65,
+      "n": 180,
+      "lo": 0.291,
+      "hi": 0.4359
+     },
+     "words": {
+      "k": 88,
+      "n": 180,
+      "lo": 0.4138,
+      "hi": 0.5643
+     },
+     "thread": {
+      "k": 88,
+      "n": 180,
+      "lo": 0.4138,
+      "hi": 0.5643
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 9,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 26,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 3,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 0,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 38,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 14,
+    "cut": 14,
+    "cut_controls": 1,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 6,
+      "words": 10,
+      "thread": 10
+     },
+     "de": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "el": {
+      "n": 12,
+      "script": 8,
+      "words": 8,
+      "thread": 8
+     },
+     "es": {
+      "n": 12,
+      "script": 2,
+      "words": 2,
+      "thread": 2
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "he": {
+      "n": 12,
+      "script": 8,
+      "words": 10,
+      "thread": 10
+     },
+     "hi": {
+      "n": 12,
+      "script": 5,
+      "words": 11,
+      "thread": 11
+     },
+     "hu": {
+      "n": 12,
+      "script": 4,
+      "words": 4,
+      "thread": 4
+     },
+     "ja": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "ko": {
+      "n": 12,
+      "script": 8,
+      "words": 8,
+      "thread": 8
+     },
+     "ru": {
+      "n": 12,
+      "script": 3,
+      "words": 3,
+      "thread": 3
+     },
+     "th": {
+      "n": 12,
+      "script": 9,
+      "words": 11,
+      "thread": 11
+     },
+     "uk": {
+      "n": 12,
+      "script": 8,
+      "words": 8,
+      "thread": 8
+     },
+     "zh": {
+      "n": 12,
+      "script": 2,
+      "words": 5,
+      "thread": 5
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 2,
+      "words": 4,
+      "thread": 4
+     }
+    },
+    "per_1k_words": 15.67
+   },
+   "full": null,
+   "base_quant": "IQ4_XS"
+  },
+  {
+   "family": "Nemotron",
+   "params_total_b": 31.6,
+   "params_active_b": 3,
+   "quant": "Q4_K_M",
+   "weights_source": "Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+   "drafter": "none",
+   "engine_build": "local build b13015",
+   "id": "nemotron-c3-q4km-jpluethe",
+   "file": "nemotron-labs-cascade-3/nemotron-c3-30b-a3b-q4km.jsonl",
+   "model": "Nemotron-Labs-Cascade-3-30B-A3B",
+   "config": "stock",
+   "weights": "official",
+   "fix": null,
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "tok_s": 29.4,
+   "reference": false,
+   "note": "provisional, descriptive: run on release day on the only GGUF then available, from a repository the selection rule does not name; another converter and quant type than the reference row, so the pair is not tested; tool controls 1 of 12 (3 calls written as text the server did not parse)",
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": true,
+   "hidden": false,
+   "on_boards": true,
+   "parallel": 1,
+   "sha256": "1299b80bbbbf6eb21cb78ae4dbf491b9d7c49048025eabf8a4ba08d33cbf9af8",
+   "bench_version": "0.4.2",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 58,
+      "n": 180,
+      "lo": 0.2546,
+      "hi": 0.3958
+     },
+     "words": {
+      "k": 88,
+      "n": 180,
+      "lo": 0.4138,
+      "hi": 0.5643
+     },
+     "thread": {
+      "k": 88,
+      "n": 180,
+      "lo": 0.4138,
+      "hi": 0.5643
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 25,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 4,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 1,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 40,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 7,
+    "cut": 8,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 7,
+      "words": 10,
+      "thread": 10
+     },
+     "de": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "el": {
+      "n": 12,
+      "script": 7,
+      "words": 8,
+      "thread": 8
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "he": {
+      "n": 12,
+      "script": 5,
+      "words": 8,
+      "thread": 8
+     },
+     "hi": {
+      "n": 12,
+      "script": 4,
+      "words": 10,
+      "thread": 10
+     },
+     "hu": {
+      "n": 12,
+      "script": 3,
+      "words": 3,
+      "thread": 3
+     },
+     "ja": {
+      "n": 12,
+      "script": 0,
+      "words": 4,
+      "thread": 4
+     },
+     "ko": {
+      "n": 12,
+      "script": 6,
+      "words": 8,
+      "thread": 8
+     },
+     "ru": {
+      "n": 12,
+      "script": 5,
+      "words": 7,
+      "thread": 7
+     },
+     "th": {
+      "n": 12,
+      "script": 7,
+      "words": 10,
+      "thread": 10
+     },
+     "uk": {
+      "n": 12,
+      "script": 10,
+      "words": 10,
+      "thread": 10
+     },
+     "zh": {
+      "n": 12,
+      "script": 1,
+      "words": 4,
+      "thread": 4
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 3,
+      "words": 4,
+      "thread": 4
+     }
+    },
+    "per_1k_words": 25.52
+   },
+   "full": null,
+   "base_quant": "Q4_K_M"
   }
  ]
 }

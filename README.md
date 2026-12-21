@@ -161,8 +161,8 @@ by an AI assistant, not by native speakers; the author also made two of the meas
 its rows kept apart). [Status and limits](#status) ·
 [Results for Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#the-short-version)
 
-Version 0.4.2. Results are comparable when they were asked the same way: equal request hashes in their stamps (see
-[Versions](#versions)). Rows of 0.2.0 to 0.4.2 may share a table and are scored with the detector of 0.4.0;
+Version 0.4.3. Results are comparable when they were asked the same way: equal request hashes in their stamps (see
+[Versions](#versions)). Rows of 0.2.0 to 0.4.3 may share a table and are scored with the detector of 0.4.0;
 rows of 0.1.0 may not. The board of 0.3.2, before the detector change of 0.4.0, is kept as it was:
 [archive/0.3.2](https://baguvics.github.io/langleak-bench/archive/0.3.2/). The Qwen4 page is the record of 0.1.0 and has
 one section with the 15 rows of its six-seed table asked again under 0.2.0.
@@ -310,8 +310,8 @@ the llama.cpp fields. Over six seeds (540 answers) it has 259 without a drafter,
 
 ### Do other models do it too?
 
-Less often in what has been measured so far: between 9 and 41 of 180 for the twelve other ranked models; the two
-development rows have 7 and 12 ([main board](https://baguvics.github.io/langleak-bench/#main)).
+Yes. Thirteen other ranked models have between 9 and 41 of 180; one, Nemotron-Labs-Cascade-3-30B-A3B, has 88, next to
+Qwen4-35B-A3B's 90; the two development rows have 7 and 12 ([main board](https://baguvics.github.io/langleak-bench/#main)).
 
 ### How do I fix it for Qwen4?
 
@@ -450,6 +450,15 @@ One thing changed inside 0.1.0: since 2026-12-08 the table step counts a control
 if its Python parses (`eval/code_check.py`). The prompts, the seeds and the detector are the same, so the stamp and
 every leak number are unchanged, and the published answers were counted again from their text. Control counts
 printed before that date are not comparable with those printed now.
+
+### Version 0.4.3
+
+- Two models join the main board, with all answers: Qwen3.8-Flash-Next 125B (large-model track; the 4-bit row ran on a
+  rented GPU, and a 2-bit and a 1.5-bit row ran on the reference desktop with weights paged from NVMe,
+  [results/large-models](https://github.com/baguvics/langleak-bench/blob/main/results/large-models/README.md)) and
+  Nemotron-Labs-Cascade-3-30B-A3B (a requested row,
+  [results/nemotron-labs-cascade-3](https://github.com/baguvics/langleak-bench/blob/main/results/nemotron-labs-cascade-3/README.md)).
+  The prompts, seeds, runner and detector are unchanged; no published number moves, ranks shift by the two new rows.
 
 ### Version 0.4.2
 

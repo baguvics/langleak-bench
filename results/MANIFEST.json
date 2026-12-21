@@ -1,5 +1,5 @@
 {
- "bench_version": "0.4.2",
+ "bench_version": "0.4.3",
  "stamp2": {
   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521",
   "score": "78b9de66dda02286fb944e33dadebca32b0347655e9056620bec76f380a77b74"
@@ -21,7 +21,7 @@
    "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
    "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
-  "0.4.2": {
+  "0.4.3": {
    "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
    "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   }
@@ -347,6 +347,63 @@
   "results/labels/ru/score_round2.py": {
    "sha256": "2fa1f1c26dc76b5972a718b4f3339506d01f8720db041d118d55df4e446d4ed7"
   },
+  "results/large-models/qwen38fn/qwen38fn-ud-iq1_m.jsonl": {
+   "sha256": "59a8a105b07c1000a15d5b012dd619eae2a3958304a879c0eb857ba30db0ba46",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "qwen38fn-ud-iq1_m"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/large-models/qwen38fn/qwen38fn-ud-iq1_m.meta.json": {
+   "sha256": "148349c96f1a5732c380853b13959ed533a5e97583e3036c3e731e362edf3933"
+  },
+  "results/large-models/qwen38fn/qwen38fn-ud-q2_0.jsonl": {
+   "sha256": "d4da66f2ac9ac77acd665f43631263cd1ab3fa6c0fb95084a4364f4c2243eb5b",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "qwen38fn-ud-q2_0"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/large-models/qwen38fn/qwen38fn-ud-q2_0.meta.json": {
+   "sha256": "08e249d278331ceb14bf93de35cfb67f3289bc39c396333699451853fe7f7f76"
+  },
+  "results/large-models/qwen38fn/qwen38fn-ud-q4kxl-pro6000.jsonl": {
+   "sha256": "663e200d5ab8bd856c1e25312e5b736c198d4e8a4c96197c39b8e5de18e56366",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "qwen38fn-ud-q4kxl-pro6000"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/large-models/qwen38fn/qwen38fn-ud-q4kxl-pro6000.meta.json": {
+   "sha256": "dd8c103c57201778a31b10993dec2fb2fc05d2672c40da3c85899df5c150e35b"
+  },
+  "results/large-models/qwen38fn/weights-sha256.txt": {
+   "sha256": "7adb51e2de163030da6f8ae34b16c1298e1fc135c77f3eef3ed16d0ab4f47ce1"
+  },
   "results/large-models/sha256.txt": {
    "sha256": "e72ff55f8b130093cce9a902ce0f4fedfadbeaab957a348458354958f7b6e0ed"
   },
@@ -357,7 +414,7 @@
    "sha256": "d399c1df44d8f0a5cc9002fb6452c9ae4f65698b8ebd6fcf2befdd4792d250a2"
   },
   "results/leaderboard_rows.json": {
-   "sha256": "8e8f0a7bd19ebe8bb77f2bdd49454e374c91879c07cf39180ab99a73bc999e02"
+   "sha256": "5629683dd159b05d5c4761c4eeea59522b5a298b1f36d988441548e41b5ddde0"
   },
   "results/llama-4-scout-17b-16e/WHAT.txt": {
    "sha256": "3b204e9f294ffa332722b63540455f9608a2601fbfc43e73ade8d9ff48ea67cd"
@@ -442,6 +499,45 @@
   },
   "results/mistral-small-4-119b/mistral-small-4-119b-iq4xs-h200-par4.meta.json": {
    "sha256": "0a369d3dea5a0175f900e27cf0604f9a43d69e80bf71438854e3be8fdabd23dd"
+  },
+  "results/nemotron-labs-cascade-3/nemotron-c3-30b-a3b-mr-iq4xs.jsonl": {
+   "sha256": "090e1f97a4f8ad4ba1a2eaff011df8b22da47df94b55b06636fa4e449dcc9569",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "nemotron-c3-30b-a3b-mr-iq4xs"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/nemotron-labs-cascade-3/nemotron-c3-30b-a3b-mr-iq4xs.meta.json": {
+   "sha256": "f0381be31f0e8b4729a94b3fed1f6c0f2fdc59e1790334a9cad1a2f62cb243a9"
+  },
+  "results/nemotron-labs-cascade-3/nemotron-c3-30b-a3b-q4km.jsonl": {
+   "sha256": "1299b80bbbbf6eb21cb78ae4dbf491b9d7c49048025eabf8a4ba08d33cbf9af8",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "nemotron-c3-30b-a3b-q4km"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/nemotron-labs-cascade-3/nemotron-c3-30b-a3b-q4km.meta.json": {
+   "sha256": "19499d72406c38a6f4ebc0c9e7d6e96af17b90d3780730cc6d5a89237f3adfec"
+  },
+  "results/nemotron-labs-cascade-3/selection-note.sha256": {
+   "sha256": "de952710399fbc8dd83a03f459f716833e70663a071d2f45fcfccca4691960fb"
   },
   "results/ngram-2026-12-16/queue.json": {
    "sha256": "0a24312d8f0489e316232db21dcb20acd82fda0b50d77a21559ca9f8e2e45512"

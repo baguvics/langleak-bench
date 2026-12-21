@@ -3,6 +3,37 @@
 The version in `VERSION` is the version of the benchmark and of the package. The section "Versions" of the README
 says what a version change means for the comparability of results.
 
+## 0.4.3
+
+Two models join the main board. The prompts, seeds, runner and detector are those of 0.4.0 (stamp 2, no stamped file
+changed); no published row's numbers move; the ranks of the main board shift by the two new rows. The package's code is
+unchanged; the version is raised for the new rows.
+
+Added
+- **Qwen3.8-Flash-Next 125B, large-model track** ([results/large-models](results/large-models/README.md); rule hashed
+  and pushed in 0c73624 before any answer). Three rows of unsloth's files at one revision, every shard hash checked:
+  - UD-Q4_K_XL on one rented RTX PRO 6000 96 GB with the same llama.cpp commit: 22 of 180 flagged or broken, controls
+    59/62; the model's main-board row.
+  - UD-Q2_0 on the reference desktop (16 GB VRAM, 32 GB RAM, weights paged from NVMe): 20 of 180, controls 61/62.
+  - UD-IQ1_M on the reference desktop, descriptive: 22 of 180, controls 60/62.
+  - No reasoning, no answer cut by the limit. Pairs against UD-Q4_K_XL are descriptive (two machines). Where the runs
+    departed from the rule's wording is written in `results/large-models/qwen38fn/departures-2026-12-18.md`; `rule.md`
+    is unchanged.
+- **Nemotron-Labs-Cascade-3-30B-A3B, a requested row** ([results/nemotron-labs-cascade-3](results/nemotron-labs-cascade-3/README.md)).
+  No 4-bit GGUF came from the five repos of the wave rule's row (a) within 72 hours; a dated note, pushed in 325f592
+  before the row was run, takes mradermacher's static repo, which edit 3 of that rule names as a plain quantiser.
+  - IQ4_XS (static, no importance matrix): 88 of 180 flagged or broken (thread rule 81, broken 14, 7 of them both), controls 38/62, tool
+    controls 0/12 with thinking off; the model's main-board row.
+  - Q4_K_M from Jpluethe, run on release day on the only GGUF then available: provisional, kept in the model's table,
+    88 of 180; the pair is descriptive.
+  - The note also defines requested rows for later releases.
+- Site: the two models on the main board and the Models tab, with notes; the FAQ names models that leak about as often
+  as Qwen4-35B-A3B apart from those that leak less (`leaderboard/build_site.py`).
+
+Known gap
+- `tools_unparsed` in `.meta.json` did not count tool calls that a model wrote as text in a syntax the server does not
+  parse (3 answers of the provisional Nemotron row).
+
 ## 0.4.2
 
 Two Qwen4 experiments and their records. The prompts, seeds, runner and detector are those of 0.4.0 (stamp 2, no stamped
