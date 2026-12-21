@@ -673,6 +673,13 @@ Limits of the detector:
   done by an AI assistant that knew the rules. They are not a human annotation.
 - **It sees scripts and word lists, and the language of an answer only as a whole.** A German word in a Hungarian
   text, an accented Latin word in Thai, a misspelt native word: none of these is counted.
+- **Mainland vocabulary in Traditional characters is not counted.** A Traditional Chinese answer that uses Mainland
+  words written in Traditional script (such as 摩托車 or 氣門) passes as clean: the detector checks characters, not
+  vocabulary. A reader found such words in many answers
+  ([discussion](https://huggingface.co/Baguvics/Qwen4-35B-A3B-langleak-fix-LoRA/discussions/1)); six of the words
+  named there occur in 225 of the 1548 Traditional Chinese answers of the published rows, 206 of them in one prompt.
+  One such word, 動態電價, is in the benchmark's own prompt `zh-Hant_l1`, and the models repeat it. The wording will
+  be changed when the prompt set next changes; a check for such words would first be reported as its own column.
 - **Languages are not comparable with each other.** A foreign word in brackets is excused in languages written
   with spaces and counted in Thai, Japanese and Chinese. Compare variants within a language, not languages.
 - **Names.** The thread rule counts a capitalised Latin word between two native words, so a brand name written in
