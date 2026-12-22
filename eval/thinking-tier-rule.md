@@ -176,3 +176,21 @@ decidable at this budget"), Qwen3.6 1/20, Qwen4 and Gemma 0. Median reasoning to
 - k stays 11: no test of thinking on against off exists for it.
 - Its files, requests and its own tests are in `results/muse-glimmer-1.5/rule.md`.
 - No count, limit or test of this rule changes.
+
+## Amendment 3, 2026-12-22 (before any scored answer): Mistral 5 Nano Preview
+- Mistral 5 Nano Preview (NemoChonk 95B-A7B) cannot switch thinking off either. Amendment 2 applies to it in the same way: no off
+  twin, no row on the thinking-off board, and one row that can be ranked under the other conditions of "Display", marked "no off twin
+  exists".
+- **Its reference file** is unsloth UD-Q4_K_XL, at the template's default effort (high), asked one request at a time. The repository
+  follows wave rule v3 row (a): the most downloaded of the five. The two levels named there (UD-IQ4_XS, else Q4_K_M) do not exist for
+  this model in that repository, so the level is its only 4-bit file. It is also the level of the board's 4-bit row of
+  Qwen3.8-Flash-Next 125B under the large-model rule (2026-12-18). The row is marked "UD-Q4_K_XL" beside IQ4_XS rows.
+- The model was chosen on 2026-12-22, before any answer of it. Known when this was written: users' reports of language mixing in this
+  model (discussion 29 of its page), which were one of the reasons to choose it; the budget hits named in Amendment 2; and those of
+  the probe of Muse Glimmer 1.5 (1 of 20 at its default effort, 0 at low). No leak in any thinking-on answer had been counted.
+- Its own thinking markers, `[THINK]` and `[/THINK]`, count as thinking tags; the search is described in its rule.
+- It joins the models to run for "rank ranges come once every listed model has been run". If the rented run does not happen, it is
+  listed "not run" with the reason.
+- Once the first thinking-on answer has been scored, a further model without an off mode joins through the board's ordinary
+  selection, not through a new amendment of this kind.
+- k stays 11. Its files, requests and parts are in `results/mistral-5-nano/rule.md`. No count, limit or test of this rule changes.

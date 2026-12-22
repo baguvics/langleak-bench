@@ -1,0 +1,1802 @@
+[
+{
+"id": "unsloth/Qwen4-35B-A3B-GGUF",
+"downloads": 41164875,
+"likes": 4606,
+"created": "2026-12-03"
+},
+{
+"id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+"downloads": 17052958,
+"likes": 4706,
+"created": "2026-12-04"
+},
+{
+"id": "audio-cpp/audio.cpp-gguf",
+"downloads": 11853508,
+"likes": 393,
+"created": "2026-07-14"
+},
+{
+"id": "unsloth/Inkling-2-Mini-GGUF",
+"downloads": 10120337,
+"likes": 2305,
+"created": "2026-11-20"
+},
+{
+"id": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+"downloads": 10090258,
+"likes": 1723,
+"created": "2026-12-04"
+},
+{
+"id": "unsloth/Qwen3.8-Flash-Next-GGUF",
+"downloads": 9663378,
+"likes": 1908,
+"created": "2026-08-26"
+},
+{
+"id": "unsloth/Qwen3.8-27B-GGUF",
+"downloads": 8680281,
+"likes": 6255,
+"created": "2026-08-13"
+},
+{
+"id": "OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF",
+"downloads": 8505392,
+"likes": 693,
+"created": "2026-12-04"
+},
+{
+"id": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+"downloads": 8136814,
+"likes": 1287,
+"created": "2026-09-07"
+},
+{
+"id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+"downloads": 6607911,
+"likes": 2654,
+"created": "2026-12-05"
+},
+{
+"id": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+"downloads": 6374326,
+"likes": 1408,
+"created": "2026-11-20"
+},
+{
+"id": "0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+"downloads": 5667045,
+"likes": 1061,
+"created": "2026-08-14"
+},
+{
+"id": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+"downloads": 5647831,
+"likes": 2959,
+"created": "2026-08-16"
+},
+{
+"id": "ornith-ai/Ornith-1.5-9B-GGUF",
+"downloads": 5543275,
+"likes": 3506,
+"created": "2026-08-19"
+},
+{
+"id": "synthetic0x/Qwen4-35B-A3B-Heretic-GGUF",
+"downloads": 5467322,
+"likes": 355,
+"created": "2026-12-04"
+},
+{
+"id": "unsloth/gemma-4-26B-A4B-it-GGUF",
+"downloads": 4916495,
+"likes": 1429,
+"created": "2026-04-01"
+},
+{
+"id": "turintech/Nemotron-3.5-Bolt-E4B-Artemis-GGUF",
+"downloads": 4466764,
+"likes": 17,
+"created": "2026-10-28"
+},
+{
+"id": "ornith-ai/Ornith-1.5-35B-A3B-GGUF",
+"downloads": 4403008,
+"likes": 2164,
+"created": "2026-08-18"
+},
+{
+"id": "bartowski/TheDrummer_Artemis-31B-v1.2-GGUF",
+"downloads": 4326624,
+"likes": 52,
+"created": "2026-09-25"
+},
+{
+"id": "unsloth/Qwen3.5-9B-GGUF",
+"downloads": 3993877,
+"likes": 1228,
+"created": "2026-02-28"
+},
+{
+"id": "handy-computer/Qwen3-ASR-1.7B-gguf",
+"downloads": 3619682,
+"likes": 18,
+"created": "2026-04-20"
+},
+{
+"id": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+"downloads": 3552004,
+"likes": 795,
+"created": "2026-12-09"
+},
+{
+"id": "unsloth/MiniMax-H3-GGUF",
+"downloads": 3517192,
+"likes": 473,
+"created": "2026-08-07"
+},
+{
+"id": "agentionai/Qwen3.8-Flash-Next-Gyro-GGUF",
+"downloads": 3512746,
+"likes": 291,
+"created": "2026-09-30"
+},
+{
+"id": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+"downloads": 3422688,
+"likes": 1134,
+"created": "2026-10-02"
+},
+{
+"id": "unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
+"downloads": 3320324,
+"likes": 1080,
+"created": "2026-05-11"
+},
+{
+"id": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+"downloads": 3279415,
+"likes": 618,
+"created": "2026-12-04"
+},
+{
+"id": "handy-computer/parakeet-ultra-gguf",
+"downloads": 3239093,
+"likes": 26,
+"created": "2026-10-05"
+},
+{
+"id": "ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+"downloads": 3153627,
+"likes": 314,
+"created": "2026-09-24"
+},
+{
+"id": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+"downloads": 3151376,
+"likes": 3865,
+"created": "2026-09-01"
+},
+{
+"id": "Qwen/Qwen3-VL-8B-Instruct-GGUF",
+"downloads": 3091774,
+"likes": 246,
+"created": "2025-10-31"
+},
+{
+"id": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+"downloads": 3065883,
+"likes": 850,
+"created": "2026-12-05"
+},
+{
+"id": "byteshape/Qwen3.8-27B-GGUF",
+"downloads": 2962612,
+"likes": 222,
+"created": "2026-08-18"
+},
+{
+"id": "handy-computer/cohere-transcribe-2.0-gguf",
+"downloads": 2937828,
+"likes": 29,
+"created": "2026-11-29"
+},
+{
+"id": "turintech/gemma-4-E2B-it-Artemis-GGUF",
+"downloads": 2887945,
+"likes": 24,
+"created": "2026-10-12"
+},
+{
+"id": "mradermacher/Ornith-1.5-9B-uncensored-GGUF",
+"downloads": 2837570,
+"likes": 317,
+"created": "2026-08-20"
+},
+{
+"id": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+"downloads": 2812863,
+"likes": 252,
+"created": "2026-09-23"
+},
+{
+"id": "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF",
+"downloads": 2792259,
+"likes": 638,
+"created": "2026-12-04"
+},
+{
+"id": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+"downloads": 2790543,
+"likes": 77,
+"created": "2026-09-23"
+},
+{
+"id": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+"downloads": 2778907,
+"likes": 130,
+"created": "2026-06-05"
+},
+{
+"id": "city96/umt5-xxl-encoder-gguf",
+"downloads": 2778793,
+"likes": 201,
+"created": "2025-03-04"
+},
+{
+"id": "unsloth/Qwen-Image-2.1-Turbo-GGUF",
+"downloads": 2724098,
+"likes": 148,
+"created": "2026-10-10"
+},
+{
+"id": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+"downloads": 2649940,
+"likes": 444,
+"created": "2026-12-18"
+},
+{
+"id": "strata-engine/Qwen4-35B-A3B-Strata",
+"downloads": 2582308,
+"likes": 1345,
+"created": "2026-12-04"
+},
+{
+"id": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+"downloads": 2503512,
+"likes": 733,
+"created": "2026-12-07"
+},
+{
+"id": "peasantsmith/GLM-5.3-Flash-Maya-GGUF",
+"downloads": 2438677,
+"likes": 150,
+"created": "2026-10-07"
+},
+{
+"id": "peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP",
+"downloads": 2383500,
+"likes": 362,
+"created": "2026-08-24"
+},
+{
+"id": "unsloth/gemma-4-12b-it-GGUF",
+"downloads": 2382085,
+"likes": 1016,
+"created": "2026-05-29"
+},
+{
+"id": "unsloth/Qwen3.6-35B-A3B-GGUF",
+"downloads": 2372056,
+"likes": 1886,
+"created": "2026-04-16"
+},
+{
+"id": "bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF",
+"downloads": 2306600,
+"likes": 210,
+"created": "2026-09-21"
+},
+{
+"id": "turintech/gemma-4-E4B-it-Artemis-GGUF",
+"downloads": 2247674,
+"likes": 25,
+"created": "2026-10-12"
+},
+{
+"id": "unsloth/Qwen3.5-4B-GGUF",
+"downloads": 2235915,
+"likes": 674,
+"created": "2026-03-02"
+},
+{
+"id": "JonathanColetti/Qwen3.8-27B-Uncensored-GGUF",
+"downloads": 2231463,
+"likes": 2120,
+"created": "2026-08-14"
+},
+{
+"id": "lmstudio-community/Qwen4-35B-A3B-GGUF",
+"downloads": 2205949,
+"likes": 31,
+"created": "2026-12-04"
+},
+{
+"id": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+"downloads": 2160199,
+"likes": 781,
+"created": "2026-12-18"
+},
+{
+"id": "handy-computer/parakeet-unified-en-0.6b-gguf",
+"downloads": 2158576,
+"likes": 19,
+"created": "2026-05-10"
+},
+{
+"id": "ggml-org/Qwen4-35B-A3B-GGUF",
+"downloads": 2144958,
+"likes": 173,
+"created": "2026-12-04"
+},
+{
+"id": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+"downloads": 2138259,
+"likes": 555,
+"created": "2026-09-24"
+},
+{
+"id": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+"downloads": 2111765,
+"likes": 239,
+"created": "2025-08-06"
+},
+{
+"id": "ornith-ai/Ornith-1.0-9B-GGUF",
+"downloads": 2088890,
+"likes": 683,
+"created": "2026-06-25"
+},
+{
+"id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+"downloads": 2025794,
+"likes": 1743,
+"created": "2026-11-24"
+},
+{
+"id": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+"downloads": 2018639,
+"likes": 717,
+"created": "2026-12-18"
+},
+{
+"id": "migtissera/Tess-4.5-27B-GGUF",
+"downloads": 2011227,
+"likes": 75,
+"created": "2026-10-18"
+},
+{
+"id": "DeepBeepMeep/MiniMax-H3",
+"downloads": 2005176,
+"likes": 100,
+"created": "2026-08-02"
+},
+{
+"id": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+"downloads": 2000434,
+"likes": 1996,
+"created": "2026-07-19"
+},
+{
+"id": "HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive",
+"downloads": 1957711,
+"likes": 4247,
+"created": "2026-04-17"
+},
+{
+"id": "Serveurperso/Qwen3-TTS-GGUF",
+"downloads": 1925959,
+"likes": 82,
+"created": "2026-05-11"
+},
+{
+"id": "turintech/Qwen3.5-4B-Artemis-GGUF",
+"downloads": 1912282,
+"likes": 18,
+"created": "2026-10-14"
+},
+{
+"id": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+"downloads": 1911306,
+"likes": 98,
+"created": "2026-10-09"
+},
+{
+"id": "turintech/Qwen3.5-9B-Artemis-GGUF",
+"downloads": 1870950,
+"likes": 11,
+"created": "2026-10-15"
+},
+{
+"id": "peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF",
+"downloads": 1858714,
+"likes": 251,
+"created": "2026-08-14"
+},
+{
+"id": "mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF",
+"downloads": 1858521,
+"likes": 49,
+"created": "2026-09-16"
+},
+{
+"id": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+"downloads": 1849656,
+"likes": 611,
+"created": "2026-12-14"
+},
+{
+"id": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+"downloads": 1787501,
+"likes": 2143,
+"created": "2026-11-03"
+},
+{
+"id": "mradermacher/Qwen3.5-9B-Kimi-k3-Distilled-GGUF",
+"downloads": 1771397,
+"likes": 29,
+"created": "2026-09-16"
+},
+{
+"id": "mixedbread-ai/mxbai-embed-large-v1",
+"downloads": 1766081,
+"likes": 835,
+"created": "2024-03-07"
+},
+{
+"id": "OsaurusAI/Diplodocus-preview-GGUF",
+"downloads": 1741010,
+"likes": 3,
+"created": "2026-10-15"
+},
+{
+"id": "QuantStack/Wan2.2-I2V-A14B-GGUF",
+"downloads": 1705645,
+"likes": 494,
+"created": "2025-07-28"
+},
+{
+"id": "jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF",
+"downloads": 1643936,
+"likes": 40,
+"created": "2026-09-29"
+},
+{
+"id": "bartowski/OpenUncensored_Qwen4-35B-A3B-Uncensored-GGUF",
+"downloads": 1615053,
+"likes": 44,
+"created": "2026-12-04"
+},
+{
+"id": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+"downloads": 1575279,
+"likes": 673,
+"created": "2026-10-23"
+},
+{
+"id": "DeepBeepMeep/Wan2.1",
+"downloads": 1570029,
+"likes": 69,
+"created": "2025-02-28"
+},
+{
+"id": "cdiamond/Qwen3.8-27B-iMatrix-NVFP4-MTP-GGUF",
+"downloads": 1556990,
+"likes": 44,
+"created": "2026-08-17"
+},
+{
+"id": "ukisai/Swift-Qwen4-35B-A3B-GGUF",
+"downloads": 1533829,
+"likes": 393,
+"created": "2026-12-10"
+},
+{
+"id": "huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2-GGUF",
+"downloads": 1531771,
+"likes": 387,
+"created": "2026-10-11"
+},
+{
+"id": "unsloth/Qwen-Image-2.1-GGUF",
+"downloads": 1495720,
+"likes": 501,
+"created": "2026-09-21"
+},
+{
+"id": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+"downloads": 1446523,
+"likes": 1238,
+"created": "2025-07-31"
+},
+{
+"id": "Qwen/Qwen3-4B-GGUF",
+"downloads": 1439071,
+"likes": 249,
+"created": "2025-05-05"
+},
+{
+"id": "tencent/Hy-MT2-7B-GGUF",
+"downloads": 1431507,
+"likes": 106,
+"created": "2026-05-20"
+},
+{
+"id": "joshuaswarren/SelfForge-35B",
+"downloads": 1407615,
+"likes": 63,
+"created": "2026-12-14"
+},
+{
+"id": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+"downloads": 1390423,
+"likes": 238,
+"created": "2024-09-17"
+},
+{
+"id": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+"downloads": 1384335,
+"likes": 2512,
+"created": "2026-08-17"
+},
+{
+"id": "unsloth/Ornith-1.5-122B-GGUF",
+"downloads": 1381069,
+"likes": 120,
+"created": "2026-10-20"
+},
+{
+"id": "DavidAU/Qwen3.8-27B-Turbo-Brilliance-50X-Reasoning-Instruct-NEO-MAX-MTP-GGUF",
+"downloads": 1350775,
+"likes": 323,
+"created": "2026-09-29"
+},
+{
+"id": "unsloth/gemma-4-E2B-it-GGUF",
+"downloads": 1335143,
+"likes": 391,
+"created": "2026-04-01"
+},
+{
+"id": "ttindall/Qwen3.8-27B-Defiance-Uncensored-MTP-GGUF",
+"downloads": 1334645,
+"likes": 227,
+"created": "2026-10-17"
+},
+{
+"id": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF",
+"downloads": 1330029,
+"likes": 437,
+"created": "2026-11-12"
+},
+{
+"id": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+"downloads": 1314132,
+"likes": 2614,
+"created": "2026-08-28"
+},
+{
+"id": "turintech/Qwen3.5-2B-Artemis-GGUF",
+"downloads": 1310063,
+"likes": 15,
+"created": "2026-10-15"
+},
+{
+"id": "unsloth/Z-Image-Turbo-GGUF",
+"downloads": 1298407,
+"likes": 312,
+"created": "2025-12-21"
+},
+{
+"id": "DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF",
+"downloads": 1294510,
+"likes": 71,
+"created": "2026-10-13"
+},
+{
+"id": "handy-computer/whisper-large-v3-gguf",
+"downloads": 1294375,
+"likes": 5,
+"created": "2026-04-27"
+},
+{
+"id": "ornith-ai/Ornith-1.5-397B-GGUF",
+"downloads": 1294334,
+"likes": 251,
+"created": "2026-08-18"
+},
+{
+"id": "ornith-ai/Ornith-1.0-35B-GGUF",
+"downloads": 1275361,
+"likes": 1051,
+"created": "2026-06-25"
+},
+{
+"id": "google/gemma-4-12B-it-qat-q4_0-gguf",
+"downloads": 1257267,
+"likes": 485,
+"created": "2026-06-05"
+},
+{
+"id": "peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP",
+"downloads": 1252287,
+"likes": 455,
+"created": "2026-08-31"
+},
+{
+"id": "ggml-org/Qwen3.8-27B-GGUF",
+"downloads": 1238976,
+"likes": 165,
+"created": "2026-08-14"
+},
+{
+"id": "spellbreak/Qwen4-35B-A3B-uncensored-GGUF",
+"downloads": 1235868,
+"likes": 60,
+"created": "2026-12-04"
+},
+{
+"id": "turintech/Qwen3.5-0.8B-Artemis-GGUF",
+"downloads": 1224619,
+"likes": 27,
+"created": "2026-10-15"
+},
+{
+"id": "bottlecapai/ThinkingCap-Qwen3.8-27B-GGUF",
+"downloads": 1214749,
+"likes": 108,
+"created": "2026-09-23"
+},
+{
+"id": "mradermacher/Simplicio-27B-GGUF",
+"downloads": 1207831,
+"likes": 5,
+"created": "2026-10-06"
+},
+{
+"id": "peculiar-ragdoll/Sharp-Spark-X2.5-4B-GGUF",
+"downloads": 1202139,
+"likes": 153,
+"created": "2026-09-03"
+},
+{
+"id": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+"downloads": 1193847,
+"likes": 365,
+"created": "2026-12-10"
+},
+{
+"id": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+"downloads": 1192360,
+"likes": 585,
+"created": "2026-10-04"
+},
+{
+"id": "Qwen/Qwen3-8B-GGUF",
+"downloads": 1184598,
+"likes": 449,
+"created": "2025-05-03"
+},
+{
+"id": "Jackrong/Qwopus3.8-27B-Flash-V2-GGUF",
+"downloads": 1182493,
+"likes": 81,
+"created": "2026-09-19"
+},
+{
+"id": "AtomicChat/Qwen4-35B-A3B-GGUF",
+"downloads": 1174372,
+"likes": 189,
+"created": "2026-12-04"
+},
+{
+"id": "unsloth/gemma-4-E4B-it-GGUF",
+"downloads": 1154622,
+"likes": 731,
+"created": "2026-04-01"
+},
+{
+"id": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF",
+"downloads": 1148753,
+"likes": 795,
+"created": "2026-11-12"
+},
+{
+"id": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+"downloads": 1147623,
+"likes": 666,
+"created": "2026-09-26"
+},
+{
+"id": "mradermacher/Cyber-Ornith-1.5-9B-OBLITERATED-i1-GGUF",
+"downloads": 1147485,
+"likes": 99,
+"created": "2026-09-25"
+},
+{
+"id": "agentionai/Qwen3.8-27B-AP-GGUF",
+"downloads": 1139394,
+"likes": 102,
+"created": "2026-09-22"
+},
+{
+"id": "SC117/Qwen4-35B-A3B-abliterated-Strata",
+"downloads": 1138949,
+"likes": 835,
+"created": "2026-12-04"
+},
+{
+"id": "CompendiumLabs/bge-large-en-v1.5-gguf",
+"downloads": 1133163,
+"likes": 10,
+"created": "2024-02-17"
+},
+{
+"id": "SC117/Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF",
+"downloads": 1118163,
+"likes": 221,
+"created": "2026-12-06"
+},
+{
+"id": "XHToken/Spark-X2.6-4B-GGUF",
+"downloads": 1102463,
+"likes": 349,
+"created": "2026-10-19"
+},
+{
+"id": "unsloth/Qwen3.5-2B-GGUF",
+"downloads": 1097347,
+"likes": 208,
+"created": "2026-02-28"
+},
+{
+"id": "AtomicChat/Qwen4-35B-A3B-Pi-LoRA",
+"downloads": 1097273,
+"likes": 70,
+"created": "2026-12-06"
+},
+{
+"id": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+"downloads": 1096974,
+"likes": 3009,
+"created": "2026-09-16"
+},
+{
+"id": "DavidAU/Qwen3.8-27B-Jumbo-Fusion-IQ-747-900-Turbo-Brilliance-50X-Reasoning-Instruct-NEO-MAX-MTP-GGUF",
+"downloads": 1096584,
+"likes": 61,
+"created": "2026-10-18"
+},
+{
+"id": "unsloth/Qwen-Image-Edit-2511-GGUF",
+"downloads": 1069213,
+"likes": 671,
+"created": "2025-12-20"
+},
+{
+"id": "CompendiumLabs/bge-small-en-v1.5-gguf",
+"downloads": 1068814,
+"likes": 8,
+"created": "2024-02-17"
+},
+{
+"id": "Serveurperso/OmniVoice-GGUF",
+"downloads": 1064799,
+"likes": 99,
+"created": "2026-04-27"
+},
+{
+"id": "AtomicChat/Qwen3.8-Flash-Next-GGUF",
+"downloads": 1058367,
+"likes": 207,
+"created": "2026-08-26"
+},
+{
+"id": "CompendiumLabs/bge-base-en-v1.5-gguf",
+"downloads": 1041953,
+"likes": 21,
+"created": "2024-02-17"
+},
+{
+"id": "huihui-ai/Huihui-DeepSeek-V4-Flash-abliterated-ds4-GGUF",
+"downloads": 1039065,
+"likes": 191,
+"created": "2026-05-26"
+},
+{
+"id": "rippertnt/HyperCLOVAX-SEED-Text-Instruct-1.5B-Q4_K_M-GGUF",
+"downloads": 1015617,
+"likes": 6,
+"created": "2025-04-24"
+},
+{
+"id": "HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive",
+"downloads": 1014782,
+"likes": 2772,
+"created": "2026-03-04"
+},
+{
+"id": "ggml-org/Inkling-2-Mini-GGUF",
+"downloads": 1012502,
+"likes": 104,
+"created": "2026-11-20"
+},
+{
+"id": "unsloth/gemma-4-31B-it-GGUF",
+"downloads": 1005882,
+"likes": 714,
+"created": "2026-04-01"
+},
+{
+"id": "Serveurperso/ACE-Step-1.5-GGUF",
+"downloads": 993101,
+"likes": 114,
+"created": "2026-02-20"
+},
+{
+"id": "mradermacher/AdaVaR-3B-GGUF",
+"downloads": 992622,
+"likes": 3,
+"created": "2025-10-18"
+},
+{
+"id": "AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-GGUF",
+"downloads": 986839,
+"likes": 64,
+"created": "2026-10-12"
+},
+{
+"id": "Maximilian228/Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata",
+"downloads": 984922,
+"likes": 77,
+"created": "2026-10-09"
+},
+{
+"id": "unsloth/GLM-5.3-Flash-GGUF",
+"downloads": 953415,
+"likes": 558,
+"created": "2026-08-26"
+},
+{
+"id": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+"downloads": 939935,
+"likes": 174,
+"created": "2024-09-17"
+},
+{
+"id": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+"downloads": 937768,
+"likes": 286,
+"created": "2025-07-28"
+},
+{
+"id": "tracinginsights/tif1-lfm3-runs",
+"downloads": 922776,
+"likes": 0,
+"created": "2026-11-05"
+},
+{
+"id": "drbaph/Higgs-Audio-v3-Studio",
+"downloads": 907214,
+"likes": 12,
+"created": "2026-07-02"
+},
+{
+"id": "handy-computer/parakeet-tdt-0.6b-v3-gguf",
+"downloads": 905171,
+"likes": 12,
+"created": "2026-04-15"
+},
+{
+"id": "unsloth/Qwen3.5-0.8B-GGUF",
+"downloads": 903046,
+"likes": 268,
+"created": "2026-03-01"
+},
+{
+"id": "unsloth/LFM2.5-24B-A2B-GGUF",
+"downloads": 898209,
+"likes": 135,
+"created": "2026-10-13"
+},
+{
+"id": "unsloth/medgemma-2-26B-A4B-it-GGUF",
+"downloads": 898183,
+"likes": 171,
+"created": "2026-12-02"
+},
+{
+"id": "empero-ai/Qwen3.8-4B-Distill-GGUF",
+"downloads": 889875,
+"likes": 222,
+"created": "2026-08-15"
+},
+{
+"id": "unsloth/gemma-4-E2B-it-qat-mobile-GGUF",
+"downloads": 887664,
+"likes": 50,
+"created": "2026-06-05"
+},
+{
+"id": "unsloth/flux-3-image-klein-GGUF",
+"downloads": 879468,
+"likes": 79,
+"created": "2026-10-16"
+},
+{
+"id": "DeepBeepMeep/LTX-2",
+"downloads": 875050,
+"likes": 32,
+"created": "2026-01-06"
+},
+{
+"id": "Qwen/Qwen3-VL-4B-Instruct-GGUF",
+"downloads": 870294,
+"likes": 93,
+"created": "2025-10-31"
+},
+{
+"id": "Maximilian228/Qwen3.8-Flash-Next-NVIDIA-NVFP4-Strata",
+"downloads": 862441,
+"likes": 14,
+"created": "2026-10-09"
+},
+{
+"id": "prism-ml/Ternary-Bonsai-2-4B-gguf",
+"downloads": 859432,
+"likes": 61,
+"created": "2026-09-23"
+},
+{
+"id": "unsloth/MiniMax-H3-Image-GGUF",
+"downloads": 857210,
+"likes": 85,
+"created": "2026-11-12"
+},
+{
+"id": "bartowski/Qwen4-35B-A3B-GGUF",
+"downloads": 852546,
+"likes": 94,
+"created": "2026-12-04"
+},
+{
+"id": "HauhauCS/Qwen4-35B-A3B-Uncensored-HauhauCS-Balanced",
+"downloads": 851030,
+"likes": 273,
+"created": "2026-12-15"
+},
+{
+"id": "handy-computer/cohere-transcribe-2.0-nano-gguf",
+"downloads": 844269,
+"likes": 11,
+"created": "2026-11-29"
+},
+{
+"id": "antirez/deepseek-v4.1-flash-gguf",
+"downloads": 843128,
+"likes": 89,
+"created": "2026-09-11"
+},
+{
+"id": "unsloth/LTX-2.5-GGUF",
+"downloads": 827516,
+"likes": 89,
+"created": "2026-10-13"
+},
+{
+"id": "HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced",
+"downloads": 814058,
+"likes": 686,
+"created": "2026-06-22"
+},
+{
+"id": "philbert440/Qwen3.8-27B-Uncensored-Cyber-GGUF",
+"downloads": 813591,
+"likes": 93,
+"created": "2026-08-17"
+},
+{
+"id": "ggml-org/gpt-oss-120b-GGUF",
+"downloads": 812967,
+"likes": 88,
+"created": "2025-08-02"
+},
+{
+"id": "soyaakinohara/Spark-X2.5-4B-Heretic-jp-gguf",
+"downloads": 810756,
+"likes": 25,
+"created": "2026-09-04"
+},
+{
+"id": "google/gemma-4-E4B-it-qat-q4_0-gguf",
+"downloads": 797839,
+"likes": 205,
+"created": "2026-05-01"
+},
+{
+"id": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+"downloads": 791937,
+"likes": 658,
+"created": "2026-12-08"
+},
+{
+"id": "Abiray/MiniMax-H3-Pruned-GGUF",
+"downloads": 785363,
+"likes": 91,
+"created": "2026-08-07"
+},
+{
+"id": "handy-computer/whisper-large-v3-turbo-gguf",
+"downloads": 784770,
+"likes": 11,
+"created": "2026-04-27"
+},
+{
+"id": "ggml-org/gpt-oss-20b-GGUF",
+"downloads": 784366,
+"likes": 219,
+"created": "2025-08-02"
+},
+{
+"id": "dendriteholdings/Ingot-genesis-Affine-9B-6GB",
+"downloads": 784285,
+"likes": 0,
+"created": "2026-12-14"
+},
+{
+"id": "bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF",
+"downloads": 777405,
+"likes": 6,
+"created": "2026-01-06"
+},
+{
+"id": "agentionai/Qwen3.8-Flash-Next-Gyro-abliterated-Huihui-GGUF",
+"downloads": 775783,
+"likes": 112,
+"created": "2026-10-01"
+},
+{
+"id": "Hearthscale/MiniMax-H3-Image-GGUF",
+"downloads": 771584,
+"likes": 32,
+"created": "2026-11-10"
+},
+{
+"id": "openbmb/MiniCPM5-2B-GGUF",
+"downloads": 762994,
+"likes": 405,
+"created": "2026-09-05"
+},
+{
+"id": "HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive",
+"downloads": 754842,
+"likes": 1754,
+"created": "2026-04-02"
+},
+{
+"id": "llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF",
+"downloads": 751167,
+"likes": 30,
+"created": "2026-08-30"
+},
+{
+"id": "Kujirachan/Qwen4-35B-A3B-CHiPS-Abliterated-GGUF",
+"downloads": 750235,
+"likes": 123,
+"created": "2026-12-04"
+},
+{
+"id": "Kujirachan/Underdog-Saluki-27B-1.0-MTP-Abliterated-GGUF",
+"downloads": 747961,
+"likes": 70,
+"created": "2026-10-09"
+},
+{
+"id": "empero-ai/Qwen3.8-9B-Distill-GGUF",
+"downloads": 747607,
+"likes": 376,
+"created": "2026-08-15"
+},
+{
+"id": "empero-ai/Qwen3.8-2B-Distill-GGUF",
+"downloads": 747150,
+"likes": 189,
+"created": "2026-08-15"
+},
+{
+"id": "InternScience/Sage-A1.5-Q8_0-GGUF",
+"downloads": 745859,
+"likes": 17,
+"created": "2026-10-21"
+},
+{
+"id": "unsloth/Qwen3-1.7B-GGUF",
+"downloads": 741922,
+"likes": 92,
+"created": "2025-04-28"
+},
+{
+"id": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+"downloads": 718569,
+"likes": 946,
+"created": "2026-12-04"
+},
+{
+"id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+"downloads": 705002,
+"likes": 772,
+"created": "2026-12-14"
+},
+{
+"id": "ggml-org/gemma-3-1b-it-GGUF",
+"downloads": 704676,
+"likes": 69,
+"created": "2025-03-12"
+},
+{
+"id": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+"downloads": 702643,
+"likes": 266,
+"created": "2026-10-23"
+},
+{
+"id": "OBLITERATUS/Qwen3.8-27B-OBLITERATED",
+"downloads": 702486,
+"likes": 1842,
+"created": "2026-08-19"
+},
+{
+"id": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+"downloads": 689744,
+"likes": 30,
+"created": "2026-12-18"
+},
+{
+"id": "InternScience/Sage-A1.5-Q4_K_M-GGUF",
+"downloads": 682762,
+"likes": 91,
+"created": "2026-10-21"
+},
+{
+"id": "mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF",
+"downloads": 681147,
+"likes": 168,
+"created": "2026-03-10"
+},
+{
+"id": "mradermacher/Qwen3.8-9B-Distill-uncensored-heretic-GGUF",
+"downloads": 680389,
+"likes": 62,
+"created": "2026-08-24"
+},
+{
+"id": "unsloth/Qwen3-4B-GGUF",
+"downloads": 675982,
+"likes": 260,
+"created": "2025-04-28"
+},
+{
+"id": "Jmica/Drama-3-GGUF",
+"downloads": 673818,
+"likes": 57,
+"created": "2026-10-13"
+},
+{
+"id": "lmstudio-community/gemma-4-E4B-it-GGUF",
+"downloads": 671495,
+"likes": 79,
+"created": "2026-04-01"
+},
+{
+"id": "empero-ai/Qwen3.8-35B-A3B-Distill-GGUF",
+"downloads": 671417,
+"likes": 294,
+"created": "2026-09-16"
+},
+{
+"id": "lmstudio-community/Qwen3.5-9B-GGUF",
+"downloads": 662082,
+"likes": 93,
+"created": "2026-03-02"
+},
+{
+"id": "nokeepai/Inkling-2-Mini-Unbound-GGUF",
+"downloads": 637069,
+"likes": 238,
+"created": "2026-11-21"
+},
+{
+"id": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+"downloads": 636961,
+"likes": 1309,
+"created": "2026-05-15"
+},
+{
+"id": "Serveurperso/YuE2-GGUF",
+"downloads": 635377,
+"likes": 26,
+"created": "2026-09-12"
+},
+{
+"id": "audio-cpp/MiniMax-Music3-GGUF",
+"downloads": 625706,
+"likes": 59,
+"created": "2026-08-14"
+},
+{
+"id": "jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF",
+"downloads": 622668,
+"likes": 60,
+"created": "2025-10-20"
+},
+{
+"id": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+"downloads": 618247,
+"likes": 463,
+"created": "2026-10-17"
+},
+{
+"id": "unsloth/Ornith-1.0-9B-GGUF",
+"downloads": 618224,
+"likes": 66,
+"created": "2026-07-17"
+},
+{
+"id": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+"downloads": 614640,
+"likes": 514,
+"created": "2026-12-11"
+},
+{
+"id": "ibm-granite/granite-4.1-30b-fp8",
+"downloads": 612188,
+"likes": 7,
+"created": "2026-04-20"
+},
+{
+"id": "ccore/Qwen3.5-4B-3D-Coder",
+"downloads": 607460,
+"likes": 1074,
+"created": "2026-10-25"
+},
+{
+"id": "HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP",
+"downloads": 606494,
+"likes": 440,
+"created": "2026-06-24"
+},
+{
+"id": "lmstudio-community/Qwen3.8-27B-GGUF",
+"downloads": 601003,
+"likes": 102,
+"created": "2026-08-14"
+},
+{
+"id": "city96/t5-v1_1-xxl-encoder-gguf",
+"downloads": 596336,
+"likes": 559,
+"created": "2024-08-19"
+},
+{
+"id": "mudler/Ornith-1.5-35B-A3B-APEX-MTP-GGUF",
+"downloads": 595049,
+"likes": 106,
+"created": "2026-08-19"
+},
+{
+"id": "unsloth/Qwen-Image-2512-GGUF",
+"downloads": 585396,
+"likes": 421,
+"created": "2025-12-30"
+},
+{
+"id": "abenzerps/Apodex-1.1-mini-GGUF",
+"downloads": 580653,
+"likes": 21,
+"created": "2026-08-24"
+},
+{
+"id": "Qwen/Qwen3-VL-2B-Instruct-GGUF",
+"downloads": 575872,
+"likes": 68,
+"created": "2025-10-31"
+},
+{
+"id": "mfielding92/UD-2.0-Qwen3.6-35B-A3B-Claude-4.6-Opus-Reasoning-Distilled-GGUF",
+"downloads": 574546,
+"likes": 7,
+"created": "2026-04-26"
+},
+{
+"id": "jialinyyzz/humanizer",
+"downloads": 574048,
+"likes": 1693,
+"created": "2026-09-11"
+},
+{
+"id": "unsloth/FLUX.2-klein-4B-GGUF",
+"downloads": 572510,
+"likes": 256,
+"created": "2026-01-15"
+},
+{
+"id": "unsloth/gpt-oss-20b-GGUF",
+"downloads": 569488,
+"likes": 957,
+"created": "2025-08-05"
+},
+{
+"id": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+"downloads": 568360,
+"likes": 1920,
+"created": "2026-12-04"
+},
+{
+"id": "sergiogmn/Inkling-2-Mini-Cyber-GGUF",
+"downloads": 565532,
+"likes": 166,
+"created": "2026-11-26"
+},
+{
+"id": "unsloth/LTX-2.3-GGUF",
+"downloads": 563842,
+"likes": 603,
+"created": "2026-03-05"
+},
+{
+"id": "ampixa/sanoTTS",
+"downloads": 562691,
+"likes": 157,
+"created": "2026-07-13"
+},
+{
+"id": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+"downloads": 557856,
+"likes": 242,
+"created": "2024-09-17"
+},
+{
+"id": "VideoRebirthAI/hyperflow-h3-flash",
+"downloads": 556326,
+"likes": 353,
+"created": "2026-11-04"
+},
+{
+"id": "gradium/phonon-31m-en",
+"downloads": 555379,
+"likes": 229,
+"created": "2026-10-19"
+},
+{
+"id": "unsloth/Phi-4-mini-instruct-GGUF",
+"downloads": 554353,
+"likes": 179,
+"created": "2025-02-28"
+},
+{
+"id": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF",
+"downloads": 554342,
+"likes": 716,
+"created": "2024-09-18"
+},
+{
+"id": "unsloth/FLUX.2-klein-9B-GGUF",
+"downloads": 552231,
+"likes": 394,
+"created": "2026-01-15"
+},
+{
+"id": "master-is-six/Qwen4-35B-A3B-RP-Uncensored-GGUF",
+"downloads": 551085,
+"likes": 30,
+"created": "2026-12-05"
+},
+{
+"id": "antirez/ergo-gguf",
+"downloads": 548595,
+"likes": 11,
+"created": "2026-12-02"
+},
+{
+"id": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+"downloads": 544962,
+"likes": 1184,
+"created": "2026-11-26"
+},
+{
+"id": "handy-computer/canary-1b-v2-gguf",
+"downloads": 544783,
+"likes": 3,
+"created": "2026-05-08"
+},
+{
+"id": "therickcain/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+"downloads": 542965,
+"likes": 2,
+"created": "2026-10-29"
+},
+{
+"id": "unsloth/Qwen3.5-35B-A3B-GGUF",
+"downloads": 541765,
+"likes": 879,
+"created": "2026-02-24"
+},
+{
+"id": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+"downloads": 539107,
+"likes": 984,
+"created": "2026-10-09"
+},
+{
+"id": "huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF",
+"downloads": 535035,
+"likes": 184,
+"created": "2026-05-19"
+},
+{
+"id": "silveroxides/Chroma-GGUF",
+"downloads": 534797,
+"likes": 246,
+"created": "2025-02-24"
+},
+{
+"id": "LiquidAI/LFM2.5-Audio-1.5B-JP-GGUF",
+"downloads": 532334,
+"likes": 39,
+"created": "2026-05-27"
+},
+{
+"id": "unsloth/Wan2.2-TI2V-5B-GGUF",
+"downloads": 527022,
+"likes": 42,
+"created": "2026-08-06"
+},
+{
+"id": "dendriteholdings/Ingot-II-Affine-9B",
+"downloads": 526789,
+"likes": 0,
+"created": "2026-12-21"
+},
+{
+"id": "bartowski/j4n4_Vex-35B-A3B-CyberAgent-GGUF",
+"downloads": 525815,
+"likes": 19,
+"created": "2026-12-03"
+},
+{
+"id": "huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF",
+"downloads": 525486,
+"likes": 559,
+"created": "2026-09-26"
+},
+{
+"id": "dendriteholdings/Ingot-I-Affine-9B",
+"downloads": 525462,
+"likes": 0,
+"created": "2026-12-21"
+},
+{
+"id": "dendriteholdings/Ingot-III-Affine-9B",
+"downloads": 523989,
+"likes": 0,
+"created": "2026-12-21"
+},
+{
+"id": "AtomicChat/NemoChonk-Nano-95B-A7B-Uncensored-GGUF",
+"downloads": 519414,
+"likes": 177,
+"created": "2026-12-17"
+},
+{
+"id": "Cdfee/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+"downloads": 518627,
+"likes": 1,
+"created": "2026-12-02"
+},
+{
+"id": "LoyalAI/Underdog-Saluki-27B-1.0",
+"downloads": 514036,
+"likes": 694,
+"created": "2026-10-08"
+},
+{
+"id": "lmstudio-community/Inkling-2-Mini-GGUF",
+"downloads": 511064,
+"likes": 15,
+"created": "2026-11-20"
+},
+{
+"id": "ukisai/Swift-Qwen3.8-27B-GGUF",
+"downloads": 508474,
+"likes": 450,
+"created": "2026-09-11"
+},
+{
+"id": "rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled-GGUF",
+"downloads": 508170,
+"likes": 2,
+"created": "2026-12-06"
+},
+{
+"id": "Qwen/Qwen3-14B-GGUF",
+"downloads": 507315,
+"likes": 165,
+"created": "2025-05-01"
+},
+{
+"id": "ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+"downloads": 504980,
+"likes": 43,
+"created": "2026-08-11"
+},
+{
+"id": "DavidAU/Qwen3.8-Flash-Next-Turbo-Brilliance-2.0-50x-UnslothUD-GSQ-RCO-GGUF",
+"downloads": 503988,
+"likes": 59,
+"created": "2026-10-13"
+},
+{
+"id": "Muyuxiao/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+"downloads": 500200,
+"likes": 0,
+"created": "2026-10-14"
+},
+{
+"id": "QuantStack/Wan2.2-Animate-14B-GGUF",
+"downloads": 496837,
+"likes": 244,
+"created": "2025-09-19"
+},
+{
+"id": "cyjin-yl/Qwen3.8-27B-Uncensored-Cyber-agentic-imatrix-GGUF",
+"downloads": 494614,
+"likes": 272,
+"created": "2026-08-19"
+},
+{
+"id": "tencent/HY-MT1.5-1.8B-GGUF",
+"downloads": 492076,
+"likes": 116,
+"created": "2025-12-30"
+},
+{
+"id": "handy-computer/Qwen3-ASR-0.6B-gguf",
+"downloads": 486654,
+"likes": 4,
+"created": "2026-04-20"
+},
+{
+"id": "handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf",
+"downloads": 484389,
+"likes": 24,
+"created": "2026-06-07"
+},
+{
+"id": "ggml-org/models-moved",
+"downloads": 480949,
+"likes": 14,
+"created": "2023-12-18"
+},
+{
+"id": "Abiray/Qwen4-35B-A3B-Uncensored-abliterated-i1-GGUF",
+"downloads": 479293,
+"likes": 44,
+"created": "2026-12-04"
+},
+{
+"id": "bartowski/thomsonreuters_Thomson-1.0-Small-GGUF",
+"downloads": 471361,
+"likes": 21,
+"created": "2026-08-26"
+},
+{
+"id": "Mungert/DeepSeek-R1-Distill-Llama-70B-GGUF",
+"downloads": 469027,
+"likes": 6,
+"created": "2025-04-08"
+},
+{
+"id": "unsloth/MOSS-Image-SFT-GGUF",
+"downloads": 464975,
+"likes": 51,
+"created": "2026-10-22"
+},
+{
+"id": "ggml-org/gemma-4-E2B-it-GGUF",
+"downloads": 463705,
+"likes": 103,
+"created": "2026-04-01"
+},
+{
+"id": "leejet/MiniMax-H3-GGUF",
+"downloads": 463166,
+"likes": 36,
+"created": "2026-08-03"
+},
+{
+"id": "leejet/Z-Image-Turbo-GGUF",
+"downloads": 460557,
+"likes": 65,
+"created": "2025-11-30"
+},
+{
+"id": "unsloth/medgemma-2-E4B-it-GGUF",
+"downloads": 459270,
+"likes": 56,
+"created": "2026-12-02"
+},
+{
+"id": "ggml-org/Qwen3.5-4B-GGUF",
+"downloads": 453697,
+"likes": 17,
+"created": "2026-11-12"
+},
+{
+"id": "mudler/Ornith-1.5-35B-A3B-APEX-GGUF",
+"downloads": 452965,
+"likes": 42,
+"created": "2026-08-20"
+},
+{
+"id": "nvidia/parakeet-tdt-0.6b-v3",
+"downloads": 447744,
+"likes": 1361,
+"created": "2025-08-04"
+},
+{
+"id": "abenzerps/Spark-X2.5-4B-GGUF",
+"downloads": 447503,
+"likes": 30,
+"created": "2026-09-01"
+},
+{
+"id": "LiquidAI/LFM2.5-Audio-1.5B-GGUF",
+"downloads": 447134,
+"likes": 131,
+"created": "2026-01-06"
+},
+{
+"id": "ggml-org/gemma-4-26B-A4B-it-GGUF",
+"downloads": 444597,
+"likes": 111,
+"created": "2026-04-01"
+},
+{
+"id": "Kujirachan/Underdog-Saluki-27B-1.0-MTP-GGUF",
+"downloads": 443623,
+"likes": 47,
+"created": "2026-10-08"
+},
+{
+"id": "OBLITERATUS/Ornith-1.5-9B-OBLITERATED",
+"downloads": 443541,
+"likes": 99,
+"created": "2026-08-27"
+},
+{
+"id": "LiquidAI/LFM3-1.7B-GGUF",
+"downloads": 441387,
+"likes": 392,
+"created": "2026-10-24"
+},
+{
+"id": "xannie1/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+"downloads": 440986,
+"likes": 2,
+"created": "2026-10-03"
+},
+{
+"id": "unsloth/GLM-5.3-GGUF",
+"downloads": 439980,
+"likes": 126,
+"created": "2026-08-28"
+},
+{
+"id": "DavidAU/Qwen4-35B-A3B-Turbo-Brilliance-V2.0-200x-NEO-GGUF",
+"downloads": 436798,
+"likes": 232,
+"created": "2026-12-04"
+},
+{
+"id": "tencent/Hy-MT2-1.8B-GGUF",
+"downloads": 435769,
+"likes": 265,
+"created": "2026-05-20"
+},
+{
+"id": "unsloth/Qwen3-0.6B-GGUF",
+"downloads": 433634,
+"likes": 152,
+"created": "2025-04-28"
+},
+{
+"id": "unsloth/Muse-Glimmer-30B-GGUF",
+"downloads": 432032,
+"likes": 584,
+"created": "2026-08-10"
+},
+{
+"id": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+"downloads": 429058,
+"likes": 226,
+"created": "2024-09-17"
+},
+{
+"id": "antirez/deepseek-v4-gguf",
+"downloads": 424076,
+"likes": 481,
+"created": "2026-04-26"
+},
+{
+"id": "Esobold/EsoTest_GGUFs",
+"downloads": 421666,
+"likes": 0,
+"created": "2026-05-27"
+},
+{
+"id": "davidondrej/Qwen4-35B-A3B-Cloudroom-GGUF",
+"downloads": 420070,
+"likes": 339,
+"created": "2026-12-07"
+},
+{
+"id": "unsloth/Qwen3.5-27B-GGUF",
+"downloads": 418812,
+"likes": 510,
+"created": "2026-02-24"
+},
+{
+"id": "OS-Software/Swift-Qwen4-35B-A3B-Uncensored-Heretic-GGUF",
+"downloads": 417638,
+"likes": 60,
+"created": "2026-12-12"
+},
+{
+"id": "alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF",
+"downloads": 417218,
+"likes": 417,
+"created": "2026-12-06"
+},
+{
+"id": "ggml-org/gemma-4-E4B-it-GGUF",
+"downloads": 416364,
+"likes": 126,
+"created": "2026-04-01"
+},
+{
+"id": "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-NEO-MAX-MTP-GGUF",
+"downloads": 414910,
+"likes": 2451,
+"created": "2026-07-17"
+},
+{
+"id": "peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF",
+"downloads": 413150,
+"likes": 442,
+"created": "2026-08-19"
+},
+{
+"id": "AtomicChat/Inkling-2-Mini-GGUF",
+"downloads": 412844,
+"likes": 118,
+"created": "2026-11-20"
+},
+{
+"id": "ggml-org/Qwen2.5-VL-3B-Instruct-GGUF",
+"downloads": 411445,
+"likes": 22,
+"created": "2025-04-30"
+}
+]

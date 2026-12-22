@@ -37,3 +37,8 @@ Amendment 2 of the tier rule and two rules for runs on a rented machine, 2026-12
 beb48d629a7a8d2c5988e5e8ad3ff1e9fa7fd3df2e49c90c5462e5d74522be69  eval/thinking-tier-rule.md
 24ff646a4354607cbdb172d56edc7b19f73f6d2eae3dce2f6d7c23c8d04cbaf0  results/nemotron-labs-cascade-3/precision-rule.md
 1d3488df414ba140088e6b9f349f7cc34e28c4b0176a413a532c5bc292453ffa  results/muse-glimmer-1.5/rule.md
+
+Amendment 3 of the tier rule and the rule for Mistral 5 Nano Preview, 2026-12-22 (before its first answer):
+09331d112220cc83cfd6527550e366aeb1a15a5b4c50502fb22815289d37a1a8  eval/thinking-tier-rule.md
+d55a8249b28757efcd45e68b8c5ad7c7e1a180660f16591272b59f004ab9a7c2  results/mistral-5-nano/rule.md
+d650b2728a14de2aff59f5d2c5e547d69e29697e09ec466fa1d541d6be388fe3  results/mistral-5-nano/hf-gguf-downloads-2026-12-22.json
