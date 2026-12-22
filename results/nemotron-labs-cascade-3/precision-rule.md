@@ -1,0 +1,49 @@
+# Rule: Nemotron-Labs-Cascade-3-30B-A3B at Q8_0 and BF16
+
+Written and hashed before the first answer (2026-12-22; `pilot/multiturn-sha256.txt`). Reviewed by an AI reviewer in notes
+that are not published. A later change is a dated amendment at the end of this file.
+
+**Question.** Both 4-bit rows on the board flag 88 of 180 answers. Is the count lower without 4-bit rounding?
+
+## Files (downloaded on the rented machine, sha256 checked there)
+| id | repository @ revision | file | sha256 |
+|---|---|---|---|
+| N0 | mradermacher/Nemotron-Labs-Cascade-3-30B-A3B-GGUF @ a09b21b9 | IQ4_XS (the file of the board row `nemotron-c3-iq4xs`) | d3467155c3c36a203059ed3d1fb6338d38b123b218c8411da4205c0d4f795803 |
+| N1 | bartowski/Nemotron-Labs-Cascade-3-30B-A3B-GGUF @ c7f1d2f6 | bf16, part 1 of 2 | c299c37c1ba1620af0617d610ca9bb9354b8fb72dc86428986f911117a2f40b6 |
+| | | bf16, part 2 of 2 | 48e3153a54f795b543992b90430f8161552d568a3231f81a6fbfdc56da18e647 |
+| N2 | the same | Q8_0 | 82900b52e767786fe6511b198df0c92202a45fbec642801479dcbc16b4f69537 |
+| N3 | synthetic0x/Nemotron-Labs-Cascade-3-30B-A3B-Heretic-GGUF @ 7f8e0574 | Q8_0 (modified build, third party) | 283c31a1df03449eb87cde83392ec48fcb5ed73437ed48e92902fd46faddf717 |
+
+The chat template and the tokenizer metadata of N0, N1 and N2 are identical (read from the GGUF headers, 2026-12-22). Those of N3
+are compared before its run; a difference is written in its row.
+
+## Runs
+- Thinking off, the ranked set (180 answers + 62 controls, 2 seeds), the board row's request settings and server line
+  (`-c 16384`), one request at a time. llama.cpp b13015, commit db7654fe6, built on the rented machine. All four on that machine.
+- N0 is run again there because the board row differs in machine and binary. It is the base of the tests.
+- Order: N0, N1, N2, N3. A run that fails to load, or answers with reasoning, is repeated once, then listed as "not run".
+
+## Tests, fixed now
+All with the thread rule and the board's `pair_test` unchanged (`eval/tables.py`): pairs by prompt and seed, exact sign test by
+prompt.
+- **Primary:** N1 (BF16) against N0 (IQ4_XS), p < 0.05.
+- **Modified build:** N3 against N2, its own test at 0.05. The format is the same; the converter differs, and this is said with
+  the number. The build is named, and nothing is claimed about its method.
+- **Descriptive, no test counted:** N2 against N0; N2 against N1; N1 and N2 against the board rows; the script and
+  foreign-word columns; controls by group; counts per language (12 answers each).
+- **Reproducibility:** N0, the board row and the fresh thinking-off twin of the thinking-on tier: the three counts, and for N0
+  against each of the other two the number of identical answers and `pair_test`. A fixed report without a reading word, published
+  either way.
+- Beside every test: the broken answers of each row and the pairs left out (the board's IQ4_XS row has 14 broken answers).
+
+## Reading, fixed now
+- N1 lower with p < 0.05: this 4-bit file flags more answers than BF16; the size is given with its interval.
+- N1 higher with p < 0.05: said the same way.
+- Otherwise: "no difference shown", with the interval. Never "quantization does not matter".
+- N1's own count is reported with its range, beside the board's rows.
+- What the test can see: with two seeds about ten points.
+- Limits: N0 and N1 come from different converters; one machine; two seeds.
+
+## Where the rows go
+Another quant on other hardware is another setup: these rows go into the model's setups block with their paired tests, not
+ranked. N3 is listed with the modified builds, against N2. All are published whatever they show.

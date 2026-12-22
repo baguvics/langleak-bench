@@ -32,3 +32,8 @@ last two are test files; eval/tables.py and eval/check_submission.py were not li
 ee8b5ec7f81556751a570d1c875a1b74d9a048a4ebf3c863644dd43fd91b5ca5  eval/check_submission.py
 2681947327e1507ae1fcb425594a4f293bf4a2fb07b627aca38e6e2faa642ff9  tests/test_cli.py
 d7850fca6f5bacbcfa41eb228eb58ffba06d3bec9e23e83f0789550ab2c0d918  eval/mock_server.py
+
+Amendment 2 of the tier rule and two rules for runs on a rented machine, 2026-12-22 (before their first answer):
+beb48d629a7a8d2c5988e5e8ad3ff1e9fa7fd3df2e49c90c5462e5d74522be69  eval/thinking-tier-rule.md
+24ff646a4354607cbdb172d56edc7b19f73f6d2eae3dce2f6d7c23c8d04cbaf0  results/nemotron-labs-cascade-3/precision-rule.md
+1d3488df414ba140088e6b9f349f7cc34e28c4b0176a413a532c5bc292453ffa  results/muse-glimmer-1.5/rule.md

@@ -157,3 +157,22 @@ decidable at this budget"), Qwen3.6 1/20, Qwen4 and Gemma 0. Median reasoning to
   `score` for a result, nor by the board build (such rows are never comparable and join no board in any case).
 - The tier's scoring will import `eval/tables.py` (`pair_test`); its sha256 is added to `pilot/multiturn-sha256.txt`
   with this amendment, with `eval/check_submission.py` (it refuses thinking-on files).
+
+## Amendment 2, 2026-12-22 (before any scored answer): a model that cannot switch thinking off
+- Muse Glimmer 1.5 30B has no thinking-off mode, so it has no off twin and no row on the thinking-off board. The rank in this tab
+  compares models with thinking on; the twin serves the comparison inside one model and is not a condition for a rank.
+- **Its reference file** follows the board's existing file order (row (a) of wave rule v3, 2026-12-13; only the file order is taken
+  from it): the most downloaded of five repositories, UD-IQ4_XS first. Downloads on 2026-12-22: unsloth 2,018,639, the maker's own
+  1,193,847, ggml-org 254,178, lmstudio-community 217,406, bartowski 115,642. So: unsloth UD-IQ4_XS, at the template's default
+  effort, asked one request at a time like every other row of the tier.
+- The model was chosen on 2026-12-21, before any answer of it. Known when this was written: the budget hits of three thinking-on
+  runs (Nemotron C3 24 of 180, Qwen3.6 17, Qwen4 0) and of the probes. No leak in any thinking-on answer had been counted.
+- It joins the models to run for "rank ranges come once every listed model has been run". If the rented run does not happen, it is
+  listed "not run" with the reason.
+- That row can be ranked under the other conditions of "Display", unchanged: the probe passed, at most 10% left out, at most one
+  thinking tag in the answers. It is marked "no off twin exists". If it misses one, it is listed unranked with the reason.
+- Its other quants, modified builds and the run at effort low are listed as setups of the model, not ranked. Effort low is never
+  shown as an off row.
+- k stays 11: no test of thinking on against off exists for it.
+- Its files, requests and its own tests are in `results/muse-glimmer-1.5/rule.md`.
+- No count, limit or test of this rule changes.
