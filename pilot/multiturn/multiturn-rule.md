@@ -197,3 +197,32 @@ With the tier (on + fresh off twin, ~1.5–1.8 h) that is about 4.5–5 h per mo
 - The run record of an arm is written also when the arm stops early, for any reason (`stopped` says why, a dropped
   connection included); the result file lists `stopped`, `lost_to_repeated_errors`, `extra` and `sampling` of each
   record.
+
+## Amendment 2, 2026-12-23 (before any scored answer of the full runs): conversations from other people
+
+**Known when this was written.** All five models of the pilot are finished. Conversations lost of 180: Nemotron C3 B 168, C 22, S-on 18;
+Qwen3.6 B 10, C 8, D 1; Qwen4 B 1, D 13, S-on 1; Gemma 4 26B S-off 2; Ornith D 4; none in the other arms. The ends of some lost Nemotron replies
+were read to see why they stopped (the answer stands inside the reasoning). No leak in any
+conversation of the full runs had been counted (the four of the probe are named above).
+
+- **The pilot does not change:** its five models, its counts and its test stay as they are. Nothing below enters them.
+- **From version 0.5.0 on other people can send conversations.** They are exploratory, like those of Muse Glimmer and Mistral: a folder of their own, no
+  rank. The scorer prints a sign test for any folder; its p is not reported. Shown: flagged turn-3 answers of B beside S-on with the paired difference and its interval (the code for
+  the interval comes with 0.5.0 and its own sha256 line), the count per turn, and the losses by reason. An arm that lost more than 10% gives counts of losses only.
+- **What to send:** all 90 conversations, 2 repeats, at least arms B and S-on. D and S-off are asked for when thinking can be switched
+  off. C is optional and counts only where the check of arm C passes.
+- **Conditions:** points 1 to 5 and 7 of "Runs from other people" in Amendment 4 of the tier rule, and
+  - a context of 32768 or more, the same in every arm; it is named in the row, and the scorer gets that value. Rows of one model are
+    compared only at the same context;
+  - the server tells its context (`/props`) and the prompt size, and renders the tool message or the run uses `--paste` in every arm;
+  - in D and S-off no more than 16 reasoning tokens in any answer, else thinking was not off and the arm is not shown;
+  - first the probe, into a folder of its own: the same command with `--conversations pilot/multiturn/prompts_multiturn_probe.json
+    --limit 3`. Its files are sent with the run. (`--limit 3` alone would ask three of the 90 conversations.)
+- **Servers covered in 0.5.0:** llama-server, and any other server that works with `run_multiturn.py` as it is hashed: it answers `/props` with
+  `n_ctx` and `/tokenize`, takes the llama.cpp request fields, switches thinking off through `chat_template_kwargs` `enable_thinking: false`, and
+  needs no API key. The probe shows whether a server does. Basalt documents the first two; the rest is not tried. Other servers
+  need a change of the runner, which comes as a dated amendment of its own.
+- **One setting per person's run:** the arms are made with one server setting and one command; after a stop the same command continues.
+- No one has checked the conversations as a native speaker. The page says so, and corrections are welcome; a changed text is a new version of
+  the file, never compared with the old one.
+- Whether conversations get a ranked tab is decided after the pilot's result, by a rule of its own.

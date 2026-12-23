@@ -77,3 +77,9 @@ the default, G5, multi-turn. What was not run is listed as not run.
 - Tab "Thinking on": the G2 row above can be ranked under the tier's conditions, marked "no off twin exists". All other rows are
   setups of the model, not ranked; effort low is shown as "effort low", never as off. See Amendment 2 of the tier rule.
 - No answer is scored, tool controls included, before the either-row filter above is hashed.
+
+## Amendment 1, 2026-12-23 (before any scored answer): the either-row filter
+- The filter named in this rule is `either` in `eval/think_pairs.py`: a (prompt, seed) pair leaves when the answer in either row reached
+  the budget, ended inside the reasoning, has a reasoning of unknown size, or a reasoning the server closed below the budget. The counts and the paired test are those of Amendment 4 of
+  `eval/thinking-tier-rule.md`.
+- Known when this was written: every row of this rule is finished; at most 2 of 180 answers are left out in any of them. No leak had been counted.

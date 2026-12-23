@@ -194,3 +194,71 @@ decidable at this budget"), Qwen3.6 1/20, Qwen4 and Gemma 0. Median reasoning to
 - Once the first thinking-on answer has been scored, a further model without an off mode joins through the board's ordinary
   selection, not through a new amendment of this kind.
 - k stays 11. Its files, requests and parts are in `results/mistral-5-nano/rule.md`. No count, limit or test of this rule changes.
+
+## Amendment 4, 2026-12-23 (before any scored answer of the tier's own runs): the pair filter, the controls, and runs from other people
+
+**Known when this was written.**
+- All runs of the first five models, of Muse Glimmer 1.5 and of Mistral 5 Nano Preview are finished. Left out of 180: Nemotron C3 24,
+  Qwen3.6 17, Gemma 4 26B 2, Ornith 35B 1, Qwen4 0, Muse Glimmer 2 at its default and 0 at low, Mistral 0 at high and at low. No
+  reply ended inside the reasoning, no reasoning size is unknown.
+- No leak in any thinking-on answer of these runs had been counted.
+- The answers of both Mistral rows and its conversations were searched for `[THINK]` and `[/THINK]`: none.
+- One thinking-on file from another person has public counts, made by its sender: Qwen4 with a fix, 36 of 180 with thinking on and 49
+  with it off (dataset PRs 5 and 9). An earlier one (PR 3) was counted here on 2026-12-18: 35 against 49 of 179.
+
+### The filter (`eval/think_pairs.py`)
+- **An answer is left out** when its reasoning reached the budget, when it ended inside the reasoning, when its reasoning came back
+  and its size is unknown, or when the server closed the reasoning below the budget (point 3 below; seen in none of our files). One
+  reason per answer, in this order.
+- **On against its twin:** a (prompt, seed) pair leaves when the on answer is left out. The twin has no budget, so nothing leaves on
+  its side.
+- **Between two rows with thinking on** (the tests of the rules for Muse Glimmer and Mistral, and any other such pair): a pair leaves
+  when either answer is left out.
+- After that `pair_test` of `eval/tables.py` runs unchanged: a pair with a broken answer leaves too, and the sign test is by prompt.
+- **A row's own count** is "flagged of the answers that were kept", with its range computed on the kept answers and the number left out
+  beside it. Flags of left-out answers are not shown.
+- **The order of the tab and its rank ranges use that share**, never the bare count: a row with 17 left out has 163 answers that can be
+  flagged, one with none has 180. A limit: the answers left out are not a random part of the set (long reasoning is more likely on
+  hard prompts), which is why the line of 18 exists.
+- **The line is 18 of the 180 answers**, all reasons together. That an unknown size counts is a tightening of the rule above, which names
+  two reasons there; it changes no finished row, because none has one. A file that does not hold all 180 answers and 62 controls, or
+  holds a request that ended in an error, is refused with the rows named.
+- **Controls:** a control answer that is left out is "n/a", in neither number, and is shown by reason. Controls have no line and no test.
+
+### Runs from other people
+This replaces the section "Outside senders" from version 0.5.0 on. Files made with `--thinking on` are accepted when:
+1. **Own field:** the reasoning comes back in its own field; at most one answer of 180 holds a thinking tag: the tags the runner and
+   the probe look for (`<think>`, `</think>` and the rest of the probe's list), and a model's own markers named in its rule.
+2. **Room:** the request limit is the answer limit + 8192 (what `--thinking on` sends) and the server's reasoning limit is 8192.
+3. **Early closing by the server:** some servers keep part of the limit for the answer and close the reasoning themselves. That setting
+   should be off. Each reasoning the server closed below the budget is left out as "closed by the server", a fourth reason that counts
+   toward the line of 18, and the row says how many. It is a budget hit at a lower budget; the other answers of the file are not
+   touched by it. The sign is per engine and version; the code looks for the known sentences in every file.
+4. **Size:** the server gives the size of the reasoning (`/tokenize` or `usage.completion_tokens_details.reasoning_tokens`).
+5. **Effort:** the model's default, or the level is named in the row. Setting the budget must not change the level.
+6. **Twin:** a run of the same file on the same server version with thinking off and the same settings, sent with it or already
+   published. Without one the row is listed as "no off twin sent"; for a model that cannot switch thinking off, "no off twin exists".
+7. The server command and the sha256 of the files are given.
+
+**The first file of an engine is its check**, the "second engine checked" of the section above. The maintainer compares:
+- the server command and the settings the sender states with the engine's documentation of that version;
+- what the file shows: a reasoning size for every answer, the largest sizes against the budget, the sign of an early close, and the
+  effort in the rendered prompt where the server returns it.
+
+The result goes into a public list of checked engines with the version and the date; an engine that fails is listed with the reason. A
+later version whose documentation changes these settings is checked again.
+
+**Where the rows go:** the tab "Thinking on", in the group of their setup, with the sender's name. They are shown without a rank:
+as on the main board, a row sent from outside is run again here before it is ranked. If its model is one of the tier's, it stands beside our
+row as a repeat on other hardware. They take no part in the 11 tests (k stays 11). Shown for them, descriptive:
+- the row against its own twin;
+- for a fix, also against the unchanged model with thinking on in the same setup, when that file exists.
+
+**Files made before 0.5.0 with thinking on** (dataset PR 9) stay in the dataset as "thinking on, shared limit": on no tab, no count by us.
+The reasons do not depend on its counts: reasoning and answer shared one limit, and 43 reasonings were closed early, against a line of 18.
+
+**Basalt** (settings read in its documentation of 0.7.3, to be confirmed on the version used; the sentence below was seen in a file of
+0.8.0): `reasoning-budget-tokens` 8192 and `answer-room` 0,
+both set on the server. The default `answer-room` is `auto`: it keeps up to half of the limit for the answer. The request field
+`reasoning_budget` is not used, because 8192 there also sets the effort to medium. Sign of an early close: the reasoning ends with "I
+have thought about this long enough; time to give my answer." In PR 9, which names no such setting, 43 of 180 answers end so (41 of the 90 short ones).

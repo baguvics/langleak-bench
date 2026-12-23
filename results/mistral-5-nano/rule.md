@@ -72,3 +72,9 @@ not started is listed "not run", and one that was cut off "not finished", withou
 - No hypothesis is tested here. k of the tier rule stays 11.
 - Everything that ran is published, whatever it shows.
 - No answer is scored, tool controls included, before the filters for left-out pairs (the tier's and the either-row filter) are hashed.
+
+## Amendment 1, 2026-12-23 (before any scored answer): the either-row filter
+- The filter named in this rule is `either` in `eval/think_pairs.py`: a (prompt, seed) pair leaves when the answer in either row reached
+  the budget, ended inside the reasoning, has a reasoning of unknown size, or a reasoning the server closed below the budget. The counts and the paired test are those of Amendment 4 of
+  `eval/thinking-tier-rule.md`.
+- Known when this was written: every row of this rule is finished; at most 2 of 180 answers are left out in any of them. No leak had been counted.

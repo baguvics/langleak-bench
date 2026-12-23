@@ -42,3 +42,11 @@ Amendment 3 of the tier rule and the rule for Mistral 5 Nano Preview, 2026-12-22
 09331d112220cc83cfd6527550e366aeb1a15a5b4c50502fb22815289d37a1a8  eval/thinking-tier-rule.md
 d55a8249b28757efcd45e68b8c5ad7c7e1a180660f16591272b59f004ab9a7c2  results/mistral-5-nano/rule.md
 d650b2728a14de2aff59f5d2c5e547d69e29697e09ec466fa1d541d6be388fe3  results/mistral-5-nano/hf-gguf-downloads-2026-12-22.json
+
+Amendment 4 of the tier rule with its filter, the either-row filter of two rules and Amendment 2 of the multi-turn rule,
+2026-12-23 (before any answer of these runs was scored; eval/tables.py is unchanged since the line above):
+67e6e4e6d461d6c9138dbf3ad0c49c239cb42df6ede71b1c6a66fcf70f0915ff  eval/thinking-tier-rule.md
+879292babd4bba745b9f7f295e03000e71c3f99588216438de088eba7d3e9738  results/muse-glimmer-1.5/rule.md
+9e5457db7171c92da83442dac30f48fb782fc24e8844773b63417fd05b671a11  results/mistral-5-nano/rule.md
+fd31db0273c2f6a76005b7b1b1464bf51c093d5e02e9233078385363d5704d28  pilot/multiturn/multiturn-rule.md
+bd93f5fa041fb8504dd064b55520fcee31a487983434627f65d5f7823920e407  eval/think_pairs.py
