@@ -1,7 +1,7 @@
 # Changelog
 
-The version in `VERSION` is the version of the benchmark and of the package. The section "Versions" of the README
-says what a version change means for the comparability of results.
+The version in `VERSION` is the version of the benchmark and of the package. The section "Versions and
+comparability" of [METHOD.md](METHOD.md#versions-and-comparability) says what a version change means for the comparability of results.
 
 ## 0.6.0
 
@@ -449,8 +449,156 @@ Known
 ## 0.2.0
 
 A revised detector and runner after an independent audit, token limits 1,000 / 3,300 / 2,100 (were 500 / 1,100 /
-700), and a table across models with three columns. See "Version 0.2.0" in the README.
+700), and a table across models with three columns. See [Version 0.2.0](#version-020) below.
 
 ## 0.1.0
 
 First release: 15 languages, 90 prompts, 31 controls, the detector, the first model measured (Qwen4-35B-A3B).
+
+## Older version notes
+
+These stood in the README until 0.6.0 and are kept word for word.
+
+### Version 0.4.1
+
+- New rows (a batch of 40: 37 under a selection rule written before the list was drawn, 3 added outside it) and the tools that print them;
+  see the CHANGELOG and [results/wave-2026-12-14](results/wave-2026-12-14/README.md).
+  The prompts, seeds, runner and detector are unchanged, so every row of 0.2.0 to 0.4.0 stays comparable and none of
+  its numbers moves; only `eval/tables.py`, which the package ships, gained table modes; the version is raised for that reason.
+
+### Version 0.4.0
+
+- **A new rule, `english_word`, for German, French and Spanish**: a lowercase common English word that the
+  language's own word list lacks counts as an English word ("kleine controlled Explosion", "les humans"). Until
+  0.3.2 only about 200 English function words were counted in these languages, while Russian was judged on any
+  lowercase Latin word. The rule, its checks on text written by people and its known errors are under
+  [The detector: rules and limits](METHOD.md#the-detector-rules-and-limits).
+- Every published row was scored again from its stored answers: 17 of 40 rows move on the ranked tier, by 0 to 5
+  answers of 180, and five more only on the six-seed tier.
+  The CHANGELOG lists every row's old and new number, the author's own rows apart from the others.
+  `LANGLEAK_OFF=english_word` reproduces 0.3.2.
+- The prompts, seeds and runner did not change, so rows of 0.2.0 to 0.3.2 are still asked the same way and are
+  scored with this detector. The board of 0.3.2 is kept at
+  [archive/0.3.2](https://baguvics.github.io/langleak-bench/archive/0.3.2/).
+- The next change of the detector rules comes no sooner than eight weeks after this one, unless a bug is found.
+
+### Version 0.3.2
+
+- `langleak-bench submit <folder>` sends a checked row: it runs `check` (or takes the `.meta.json` that `check`
+  wrote for the file as it is now), shows what would go out, asks, and opens a pull request on the results dataset
+  with the answer file and its description. Standard library only; the Hugging Face token goes only into the
+  header of the two requests. Without a token it prints the browser route. Nothing changes in the prompts, the
+  requests or the detector: stamp-2 rows are the same as in 0.3.1, and stamp-1 rows of 0.3.1 are taken as
+  before.
+- After a run the command prints how the row gets onto the leaderboard.
+
+### Version 0.3.1
+
+- The stamp of a row is now stamp 2 (`langleak_bench/stamp.py`): a hash of what decides the request (the prompts
+  file, the seeds, the fixed fields of the request body) and a hash of what decides the score (the detector files),
+  without the version number and the code of the runners. `check` takes a file whose request hash is this
+  version's and scores it here; stamp-1 rows of 0.2.0, 0.3.0 and 0.3.1 with this prompts file count as asked the
+  same way, which `results/MANIFEST.json` records (`stamp1_to_stamp2`, and `request` for every answer file). So the
+  published 0.2.0 files pass `check` again. `LANGLEAK_STAMP=1` writes the old stamp.
+- The code check takes the common indent of a block away before parsing. Of the 2,314 code answers under
+  `results/` one changes: the unchanged Qwen4 model, `c_code_el` seed 564064, now parses; its control count is
+  182/186 instead of 181/186. No leak number changes.
+- `--parallel N` asks N requests at a time (the server needs N slots), and a run that reuses answers of its
+  folder says so.
+- The report that `eval/detect.py` prints is in `eval/report.py`, so that `eval/detect.py` holds only what decides
+  a score.
+
+### Version 0.3.0
+
+The benchmark as a package: `uvx langleak-bench --base-url ... --quick`. The prompts, the seeds, the token limits
+and the detector are those of 0.2.0, and so is every request for the same options. The tiers are new (quick, ranked,
+full by the number of seeds) and so are `summary.json` and the block. The stamp still holds the version number
+and the hashes of the runner files, so a file of 0.3.0 and one of 0.2.0 carry different stamps although nothing
+that decides a request or a score changed; `eval/check_submission.py` therefore takes 0.3.0 files only, and the
+published 0.2.0 files can no longer go through `check` with a 0.3.0 checkout. Rows of 0.2.0 and of 0.3.0 may still
+stand in one table: what makes rows comparable is equal `prompts` and `detector` hashes in their stamps (and the
+same request settings, which every row records in `sent`), and these are equal between the two versions; the block
+of `langleak-bench score` says so for a 0.2.0 file. A form of the stamp that hashes only what decides the request
+and the score is in `langleak_bench/stamp.py`, switched off (`LANGLEAK_STAMP=2`); do not make rows with it yet:
+`check` of 0.3.0 refuses them (0.3.1 made it the default). [CHANGELOG.md](CHANGELOG.md) lists the changes.
+
+### Version 0.2.0
+
+Made after an independent audit of the benchmark (2026-12-09): a revised detector and runner, higher token
+limits, and a table across models with three columns.
+
+Tables of answer files made under an older version keep the rules of that version (`"rules_off"` in
+`eval/tables.json`), so they print what was published; `python -X utf8 eval/tables.py <set> --current-rules`
+scores the same files with the present rules, and every such table says under its heading which rules scored
+it. The Qwen4 page is the record of 0.1.0; the numbers on this page are those of 0.2.0 unless a sentence names
+0.1.0. To print the numbers of 0.1.0 from one of its files with the detector itself, put `LANGLEAK_OFF=all` in
+front: `LANGLEAK_OFF=all python -X utf8 eval/detect.py results/qwen4-35b-a3b/main/stock.jsonl` (263 answers;
+without it the present rules give 269 for the same file; in PowerShell set `$env:LANGLEAK_OFF = "all"` first).
+The 15 six-seed rows of the page were asked again under 0.2.0
+([what changed](results/qwen4-35b-a3b/README.md#version-020-the-six-seed-table-asked-again)): of the 10,521
+answers that had ended by themselves under the old limits, 10,506 came back identical character for character,
+text and tool calls (the unchanged model: 700 of 701), and the answers that had been cut are longer.
+
+- **Token limits 1,000 / 3,300 / 2,100** (short prompts, long prompts, controls) in place of 500 / 1,100 / 700.
+  The old limits cut answers of a model whose tokeniser is poor for a language (Greek at 5.7 tokens per word in one
+  of the calibration models), and two thirds of the answers to the controls that ask for code. The new ones are the
+  tokens that the longest answer of any measured model needs under the costliest tokeniser of the Qwen 3, Qwen4,
+  Gemma and Llama 3 families, plus 10%; [`eval/audit/LIMITS.md`](eval/audit/LIMITS.md) has the numbers. Tokenisers
+  that split a script into bytes need more and are not covered. The same limits are in `eval/prompts_code.json`,
+  `eval/prompts_hard.json` and `eval/prompts_tools.json`; the two sealed files keep the old ones, their hashes
+  are published. The answer files of the hard, code, tool, Latin and external sets on the Qwen4 page were made
+  under the old limits.
+- **Cut answers are counted and said out loud.** The table across models, the paired table and the code table have a column "Cut" (answers that ended at the
+  token limit). A control that asks for code and was cut is not scored (rule `ctl_cut`; a looping answer still fails).
+  The runners print a banner when more than 2% of the answers of a kind are cut, `eval/run_any.py` records the
+  counts in the run record, and `eval/check_submission.py` puts them among the warnings of the row.
+- **A table across models has three columns** (a set with `"cross"` in `eval/tables.json`), and the second orders
+  the rows (`"order": "words"`): *script-level, wrong language or broken* (a character of another script, a glued
+  word, an answer that is as a whole in another language, an empty or looping answer; no word list is involved),
+  then *plus foreign
+  words*, then the *thread rule* of the Qwen4 page, kept for continuity. In the second column a capitalised or
+  all-capitals Latin word between two native words counts only when it is a common word of English, French,
+  German or Spanish ("Such", "MUCH", "Votre") and not a name or an acronym ("Rayleigh", "iPhone", "USB"); the
+  thread rule counts both, the strict rule neither. The list is `common_words.txt`
+  (made by `eval/make_common_words.py` from the OpenSubtitles word counts of hermitdave/FrequencyWords; that one
+  file is under CC-BY-SA-4.0, as its header says). The table also gives leaking fragments per 1,000 words, since
+  tokens are not comparable between tokenisers.
+- **Rows under 5% are read.** For such a row every flagged answer is read, the verdicts are committed next to the
+  result file (`<name>.labels.json`, which also says who read them), and the table prints "flagged / confirmed".
+  The five Qwen4 rows that are under 5% were read by an AI assistant, not by speakers of the languages.
+- **A reference row of text written by people** (`results/reference/`: 325 pieces of Wikipedia articles on the
+  six topics in the 15 languages, CC BY-SA 4.0) is scored by the same code, from the file in the repository: no
+  model is asked, and it costs a submitter nothing. Nothing in it is a leak, and yet the
+  three columns flag 3.7%, 16.3% and 20.0% of the pieces. Almost all of it is foreign text that the authors put
+  there on purpose: the original title of a tale or the English term in brackets, counted as a Latin run (16
+  pieces) or as lowercase Latin words in a language written without spaces (21), names and acronyms (12, thread
+  rule only), characters of another script or a large share of Latin letters (12, the first column), "The" in an
+  English title (2). The list of common words adds two pieces. So the row is not a
+  noise floor for chat answers: it shows that the detector counts foreign text and cannot tell a quotation from a
+  leak, and that an answer which quotes terms in the original will be flagged.
+
+The rules added after 0.1.0, before the limits changed:
+
+- Every rule added after 0.1.0 has a name (`RULES` in `eval/detect.py`) and can be switched off:
+  `LANGLEAK_OFF=wrong_lang,latin_run python -X utf8 eval/tables.py`, or `LANGLEAK_OFF=all` for the rules of
+  0.1.0. With all of them off the scorer gives the numbers of 0.1.0 row by row.
+- New columns: **wrong language** (the answer as a whole is in another language: the share of the language's own
+  script, kana for Japanese, letters and function words for languages that share a script, Simplified against
+  Traditional forms) and **Latin run** (a run of Latin-script words, or one at the edge of a line, in a language of
+  another script). Both count under the thread rule and the strict rule.
+- Fewer false alarms: a short Latin gloss in brackets after a word, e-mail addresses and file names, units and
+  names of mathematical functions, a Hebrew or Arabic prefix written onto a name, English list words inside
+  hyphenated compounds.
+- Broken answers: a stretch of 20 to 600 characters repeated four times is a loop; a short loop must cover 15% of
+  the answer or 300 characters.
+- Controls: the language controls check the language, a tool argument in a foreign script fails, hyphen variants
+  of a brand pass, and the tool controls are "n/a" for a model that was run with `--no-tools`, or when the server refused tool calls or
+  could not parse the model's tool call (HTTP 5xx about the tool-call format, as llama.cpp does for some models).
+- The detector imports no package: the Simplified and Traditional character table is the file `han_forms.txt`.
+  0.1.0 used OpenCC when it was installed and a code-page test when not, which gave different counts.
+- The stamp also records `han_forms.txt`, `eval/code_check.py`, `common_words.txt` and the runner files; `eval/tables.py`,
+  `eval/intervals.py` and `eval/check_submission.py` take every number from one function (`detect.verdict`).
+- `eval/validate_rules.py` and `eval/audit/VALIDATION.md`: how the revised rules were checked, what they still
+  miss and what they flag wrongly. On the two sealed sets, which were scored with them only after the rules were
+  frozen, 23 of 49 newly flagged answers hold a real leak; most of the others come from one prompt where the model
+  adds a second version of a message in English.

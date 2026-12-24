@@ -1,4 +1,4 @@
-"""The human-text floor: how often the detector flags text written by people (README, "Text written by people").
+"""The human-text floor: how often the detector flags text written by people (METHOD.md, "Text written by people").
 
 Pieces of about 130 words (Chinese, Japanese and Thai counted by detect.count_words), one per document from a random
 paragraph on, 1,000 per language and source, drawn with a fixed seed from:

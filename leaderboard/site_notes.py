@@ -177,7 +177,9 @@ def llms_txt(d, pages):
     lines += ["", "## Pages", ""]
     lines += [f"- [{title}]({PAGES_URL}{'' if f == 'index.html' else f}): {about[f]}" for f, title in pages]
     lines += ["", "## Docs", "",
-              f"- [README]({REPO}/blob/main/README.md): quick start, tiers, what is measured, detector rules and limits",
+              f"- [README]({REPO}/blob/main/README.md): what it is, quick start, the main board",
+              f"- [METHOD.md]({REPO}/blob/main/METHOD.md): what is measured, detector rules and limits, versions",
+              f"- [USAGE.md]({REPO}/blob/main/USAGE.md): tiers, servers, thinking on, conversations, the scripts",
               f"- [Qwen4-35B-A3B results]({REPO}/blob/main/results/qwen4-35b-a3b/README.md): all tables, fixes, sampling, method",
               f"- [SUBMITTING.md]({REPO}/blob/main/SUBMITTING.md): how to send a result",
               f"- [PyPI package]({PYPI}): `uvx langleak-bench`",

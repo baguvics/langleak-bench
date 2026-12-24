@@ -38,6 +38,7 @@ jobs:
           "$PY" -X utf8 pilot/multiturn/test_multiturn.py
           "$PY" -X utf8 eval/test_leaderboard.py
           "$PY" -X utf8 eval/test_thinking_board.py
+          "$PY" -X utf8 eval/test_texts.py
       - name: the command langleak-bench
         shell: bash
         run: '"$PY" -X utf8 tests/test_cli.py'

@@ -25,7 +25,9 @@ Key facts, ranked tier (180 answers, 15 languages, 2 seeds, thinking off, column
 
 ## Docs
 
-- [README](https://github.com/baguvics/langleak-bench/blob/main/README.md): quick start, tiers, what is measured, detector rules and limits
+- [README](https://github.com/baguvics/langleak-bench/blob/main/README.md): what it is, quick start, the main board
+- [METHOD.md](https://github.com/baguvics/langleak-bench/blob/main/METHOD.md): what is measured, detector rules and limits, versions
+- [USAGE.md](https://github.com/baguvics/langleak-bench/blob/main/USAGE.md): tiers, servers, thinking on, conversations, the scripts
 - [Qwen4-35B-A3B results](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md): all tables, fixes, sampling, method
 - [SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md): how to send a result
 - [PyPI package](https://pypi.org/project/langleak-bench/): `uvx langleak-bench`

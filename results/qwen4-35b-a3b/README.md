@@ -42,7 +42,7 @@ limits); they are in [Version 0.2.0: the six-seed table asked again](#version-02
 with what changed.
 
 What the columns mean, how the detector counts and what it misses is described in
-[the benchmark's README](../../README.md#the-detector-rules-and-limits). Every file named on this page is in this
+[the benchmark's README](../../METHOD.md#the-detector-rules-and-limits). Every file named on this page is in this
 folder or in `eval/` of the repository.
 
 ## The short version
@@ -126,7 +126,7 @@ and short programs. What was not measured is listed under [Limits](#limits).
 
 Version 0.2.0 of the benchmark raises the token limits to 1,000 / 3,300 / 2,100 tokens (short prompt, long prompt,
 control; 0.1.0 had 500 / 1,100 / 700), no longer scores a code control that the limit ended, and adds a table with
-three columns ([the benchmark's README](../../README.md#version-020)). On 2026-12-09 the 15 rows of the
+three columns ([the benchmark's README](../../CHANGELOG.md#version-020)). On 2026-12-09 the 15 rows of the
 [six-seed table](#six-seeds-the-variants-that-matter-540-answers-186-control-requests) were asked again under it:
 the same model file, adapters, server arguments, prompts and seeds, 726 requests a row. The files are in
 [`v020/`](v020/), and `v020/WHAT.txt` says which file is which.
@@ -2331,7 +2331,7 @@ Outside the selection rule: added because its authors say it fixes wrong-languag
 ## How the numbers are made
 
 - **Detector**: `eval/detect.py`, rules in its header and in
-  [the benchmark's README](../../README.md#the-detector-rules-and-limits). It follows the counting rules used in the
+  [the benchmark's README](../../METHOD.md#the-detector-rules-and-limits). It follows the counting rules used in the
   thread and is
   validated against yi-sudo's published answer files (`eval/validate_detector.py`).
 - **Audit by reading** (`eval/audit/`): 230 answers were sampled, per language 8 flagged and 8 unflagged, and 218

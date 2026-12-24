@@ -107,4 +107,6 @@ include = [
     "/README.md",
     "/CHANGELOG.md",
     "/SUBMITTING.md",
+    "/METHOD.md",
+    "/USAGE.md",
 ]

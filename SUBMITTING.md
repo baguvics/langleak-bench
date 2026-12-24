@@ -118,7 +118,7 @@ python -X utf8 eval/detect.py out/my-model/*.jsonl --show 3
 ```
 
 Read some of the flagged fragments and the failed controls before sending anything. The detector has known blind
-spots and false alarms; they are listed in the README under "The detector: rules and limits" and in
+spots and false alarms; they are listed in [METHOD.md](METHOD.md#the-detector-rules-and-limits) and in
 `eval/audit/AUDIT.md`.
 
 The controls that ask for code are checked twice: by the words the detector looks for, and by parsing the Python

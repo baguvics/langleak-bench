@@ -12,7 +12,7 @@ What goes into the list: each of the TOP (5,000) most frequent English entries t
 letters a-z, with the languages among German, French and Spanish whose whole 50,000-entry list does not hold it.
 A German, French or Spanish answer counts such a word, written in lowercase, as an English word (the rule in
 eval/detect.py says where it is not counted: in the prompt, in quotation marks or brackets, in code). The constants
-were fixed on 2026-12-11 with the human-text floor (see the README) and are not tuned further.
+were fixed on 2026-12-11 with the human-text floor (see METHOD.md) and are not tuned further.
 
 Each line is "word<TAB>languages", for example "breathing<TAB>de,fr,es"; a word that all three lists hold is left
 out.

@@ -33,6 +33,12 @@ jobs:
           python -X utf8 pilot/multiturn/test_multiturn.py
           python -X utf8 eval/test_leaderboard.py
           python -X utf8 tests/test_cli.py
+          python -X utf8 eval/test_texts.py
+      - name: the texts and the site name this version and are built from the answers
+        run: |
+          pip install matplotlib
+          python -X utf8 leaderboard/export.py --out out/release --pages out/release/pages
+          python -X utf8 leaderboard/fill_texts.py --check --release --built out/release
       - name: build
         run: uv build
       - name: the built wheel works
