@@ -2176,6 +2176,11 @@
      "e: NVFP4 Basalt pack (jesdga)",
      "wave-2026-12-14/qwen4-35b-a3b-basalt-nvfp4.jsonl",
      "Basalt 0.7.3, NVFP4 pack; jesdga/Qwen4-35B-A3B-Basalt, Qwen4-35B-A3B-NVFP4.basalt"
+    ],
+    [
+     "e: CreeJee heretic build + 0xHgageface Russian-Fix LoRA, UD-IQ4_XS, sent 2026-12-24",
+     "outside-2026-12-24/swift-heretic-qwen4-35b-a3b-iq4xs-lora.jsonl",
+     "CreeJee/Swift-Qwen4-35B-A3B-Heretic-Cyber-Multilingual-Fix-GGUF, UD-IQ4_XS -00001-of-00002 (+ 2 files); plus 0xHgageface/Qwen4-35B-A3B-Russian-Fix-LoRA as a GGUF LoRA, scale 1.0; asked 2026-12-24, benchmark 0.4.4, seppia v0.8.2, thinking off, 6 seeds per prompt (first_seeds 2 gives the 180-answer row)"
     ]
    ],
    "pairs": [
