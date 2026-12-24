@@ -28,6 +28,10 @@ jobs:
         run: |
           python -X utf8 eval/test_runner.py
           python -X utf8 eval/test_columns.py
+          python -X utf8 eval/code_check.py --selftest
+          python -X utf8 eval/think_pairs.py --selftest
+          python -X utf8 pilot/multiturn/test_multiturn.py
+          python -X utf8 eval/test_leaderboard.py
           python -X utf8 tests/test_cli.py
       - name: build
         run: uv build

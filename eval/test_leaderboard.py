@@ -120,7 +120,7 @@ def main():
     main_ids = [b["id"] for b in lb["boards"]["main"]]
     assert sorted(main_ids) == ["gemma-4-e2b-it-iq4xs", "gemma3-12b", "gemma4-26b-a4b", "gemma4-31b", "llama-4-scout",
                                 "ministral-3-14b", "mistral-small-3.2-24b", "mistral-small-4-119b",
-                                "nemotron-c3-iq4xs",
+                                "nemotron-c3-iq4xs-nobos",
                                 "ornith-1.5-35b-a3b-q4km", "ornith-1.5-9b-q4km", "qwen3-4b", "qwen3.5-9b-iq4xs",
                                 "qwen3.6-35b-a3b", "qwen3.8-27b", "qwen38fn-ud-q4kxl", "qwen4-stock-standard"], main_ids
     # the 3-bit, 2-bit, pair and modified rows of the wave are never a model's reference row ("reference": false)
@@ -128,8 +128,15 @@ def main():
     # ordered by + foreign words; development rows come after the ranked rows, without a rank
     assert lb["order_by"] == "words"
     ranks = {b["id"]: b["rank"] for b in lb["boards"]["main"]}
-    assert ranks["qwen4-stock-standard"] == "14-15" and ranks["nemotron-c3-iq4xs"] == "14-15" and ranks["ministral-3-14b"] == "7-13" and ranks["gemma3-12b"] == "" and ranks["qwen3-4b"] == "", ranks
+    assert ranks["qwen4-stock-standard"] == "14-15" and ranks["nemotron-c3-iq4xs-nobos"] == "14-15" and ranks["ministral-3-14b"] == "7-13" and ranks["gemma3-12b"] == "" and ranks["qwen3-4b"] == "", ranks
     assert main_ids[-2:] == ["gemma3-12b", "qwen3-4b"], main_ids
+    # Nemotron C3: the rerun without the extra start token is the board's row; the row before it is kept, on no board
+    assert cols(rows["nemotron-c3-iq4xs-nobos"]["ranked"]) == (63, 83, 84), cols(rows["nemotron-c3-iq4xs-nobos"]["ranked"])
+    assert rows["nemotron-c3-iq4xs"]["ranked"]["columns"]["words"]["k"] == 88
+    off = ("nemotron-c3-iq4xs", "nemotron-c3-iq4xs-a100", "nemotron-c3-bf16-a100", "nemotron-c3-q8-a100",
+           "nemotron-c3-synthetic0x-q8-a100")
+    assert not any(rows[i]["on_boards"] for i in off)
+    assert not [e for b in ("engines", "sampling", "drafters", "quants") for es in lb["boards"][b].values() for e in es if e["id"] in off]
     # a check of another row stays off the boards and counts identical answers
     assert all(b["id"] != "gemma4-31b-par4" for b in lb["boards"]["main"])
     assert rows["gemma4-31b-par4"]["identical_to_pair"] == {"same": 36, "n": 242}
@@ -140,7 +147,10 @@ def main():
     for r in lb["rows"]:
         if r["weights"] == "modified" and r.get("marks"):
             s = rows[r["marks"]["stock_row"]]   # (a Basalt row is marked against the one Basalt stock row there is)
-            assert s["engine"] != "llama.cpp" or s.get("reference", True) is not False, (r["id"], s["id"])
+            # or against the official weights at its own quant of 4 bits or more in the same setup (Nemotron C3 at Q8_0)
+            same = r["marks"]["same_setup"] and s["quant"] == r["quant"] and not s["quant"].startswith(("IQ1", "IQ2", "IQ3", "Q2", "Q3", "UD-IQ1", "UD-IQ2", "UD-IQ3", "UD-Q2", "UD-Q3"))
+            assert s["engine"] != "llama.cpp" or s.get("reference", True) is not False or same, (r["id"], s["id"])
+    assert rows["nemotron-c3-synthetic0x-q8-a100"]["marks"]["stock_row"] == "nemotron-c3-q8-a100"
     # every fix row names a stock row of the same engine and sampling
     for r in lb["rows"]:
         if r["weights"] in ("lora", "merged") and not r.get("setup_group"):
@@ -157,7 +167,9 @@ def main():
     assert rows["qwen4-w4a16-langfix-nl-lxkees"]["vs_base"]["diff_pts"] == -43.0
     assert rows["qwen4-w4a16-langfix-nl-lxkees"]["marks"]["stock_row"] == "qwen4-w4a16-base-lxkees"
     bs = grp["qwen4-basalt-0.8.0-nvfp4"]
-    assert bs["base"] is None and "vs_base" not in rows["qwen4-basalt080-mlfix32-serega404"], bs   # base pending
+    assert bs["base"] == "qwen4-basalt080-base-serega404" == bs["rows"][0]["id"], bs   # the base came with 0.5.0
+    vb = rows["qwen4-basalt080-mlfix32-serega404"]["vs_base"]
+    assert (vb["prompts_fewer"], vb["prompts_more"], vb["diff_pts"]) == (38, 8, -21.8), vb
     setup_ids = {e["id"] for g in grp.values() for e in g["rows"]}
     for name, board in lb["boards"].items():
         if name == "setups":
@@ -183,7 +195,7 @@ def main():
     assert all(rows[i]["weights"] == "modified" and rows[i]["on_boards"] is False for i in off[1:])
     # the main board is the models themselves: every modified third-party build is on no board, so the variants board is empty
     mods = [r["id"] for r in lb["rows"] if r["weights"] == "modified"]
-    assert len(mods) == 18 and all(rows[i]["on_boards"] is False for i in mods), mods
+    assert len(mods) == 19 and all(rows[i]["on_boards"] is False for i in mods), mods   # 0.5.0: + N3 of the precision rule
     assert lb["boards"]["variants"] == [], lb["boards"]["variants"]
     # the author's merged build is on no comparison board from 0.4.0: the engine pair is the stock file on both
     assert ids("engines") == ["qwen4-stock-llama-6s", "qwen4-strata-stock"], ids("engines")
@@ -242,6 +254,12 @@ def main():
             if title in ("Is it the engine?", "Is it the sampling settings?", "Is it the drafter?", "Is it the quant?",
                          "Do the fixes work?"):
                 assert rs and all(r["model"] == "Qwen4-35B-A3B" for r in rs), (title, sorted({r["model"] for r in rs}))
+    # one CSV column, one meaning: the upper end of the range is a number, the languages have names of their own
+    for r in lb["rows"]:
+        line = L.flat(r)
+        w = r["ranked"]["columns"]["words"]
+        assert w is None or (line["words_lo"], line["words_hi"]) == (w["lo"], w["hi"]), (r["id"], line["words_hi"])
+        assert "/" in (line["words_lang_hi"] or "/"), r["id"]
     thinking_gate(lb)
     print("leaderboard: all checks passed")
 

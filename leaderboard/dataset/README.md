@@ -90,12 +90,19 @@ fields are described at the top of `leaderboard_rows.json`; the row format of th
 - **Nemotron-Labs-Cascade-3-30B-A3B, a requested row** (0.4.3), in `results/nemotron-labs-cascade-3/`: mradermacher's
   static IQ4_XS (no importance matrix) is the model's main-board row, taken under a dated note pushed before the run
   (`selection-note-2026-12-21.md`), because no 4-bit file came from the repos the wave rule names within 72 hours. A
-  Q4_K_M from Jpluethe, run on release day, is kept as a provisional row without a rank.
+  Q4_K_M from Jpluethe, run on release day, is kept as a provisional row without a rank. Since 0.5.0 the board's row is a rerun
+  of the same file without the extra start token its GGUF adds (`rerun-2026-12-24/`, with the model card's sampling and the
+  conversations beside it); IQ4_XS, Q8_0, BF16 and one third-party build on a rented GPU are in `precision-2026-12-22/`.
 - **Rows sent by others** (0.4.4), in `results/qwen4-35b-a3b/outside-2026-12-21/`: three rows by lxkees on vLLM
   (an unchanged W4A16 build, LPFchan's fix merged, a Dutch LoRA on top), one by serega404 on Basalt 0.8.0 (LPFchan's
-  fix in an NVFP4 pack, its base still to come) and a CPU run of the benchmark author's own merged fix by kasch1.
+  fix in an NVFP4 pack; its unchanged base came with 0.5.0, in `outside-2026-12-23/`) and a CPU run of the benchmark author's own merged fix by kasch1.
   Fixes on another setup are shown against the unchanged model on their own setup, not ranked
   ([SUBMITTING.md](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md#fixes-on-another-setup)).
+- **Thinking on** (0.5.0), in `results/thinking-2026-12-23/`, `results/muse-glimmer-1.5/` and `results/mistral-5-nano/`: seven
+  models with thinking on, five of them with a thinking-off twin of the same file. They are listed in
+  `results/thinking_rows.json`, counted under `eval/thinking-tier-rule.md`, on a page of their own and not ranked.
+- **Conversations of three turns** (0.5.0), in `pilot/multiturn/`: a pilot on five models with its rule, runner, scorer,
+  answers and result; Mistral 5 Nano Preview, exploratory, in `results/mistral-5-nano/conversations/`.
 - **Qwen3-4B-Instruct-2507** and **Gemma 3 12B it QAT**: *development rows*. The detector's rules were tuned while
   reading these two models' answers, so they are shown without a rank and are not independent measurements.
 

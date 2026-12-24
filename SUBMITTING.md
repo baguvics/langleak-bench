@@ -55,8 +55,8 @@ python -X utf8 eval/run_any.py --base-url http://127.0.0.1:8080 --name my-model 
   `chat_template_kwargs`; llama.cpp accepts these, and the Qwen4 rows were made this way (no other server was
   tried with them). Say in the description which form you used: the two are not the same setting.
 - Thinking must be off, or the reasoning must come back in a separate field. The detector scores the answer text
-  only. Files made with `--thinking on` (the thinking-on tier) are not accepted yet: until a second engine has been
-  checked, that tier's rows are run here, and `check` refuses such a file.
+  only. A run with reasoning under the ordinary token limits goes on no tab; to send a run with thinking on, see
+  "Thinking on" below.
 - `--seeds 2` (the default) gives 242 requests: 180 answers and 62 control requests. More repeats are welcome
   (`--seeds 6` is what the six-seed table uses); fewer are not accepted.
 - For a fix that is a system prompt, use `--system`. For anything the server needs in the request, use `--extra`
@@ -98,9 +98,10 @@ listed in `eval/variants.json`.
 ### The token limits
 
 The prompts file sets the limits: 1,000 tokens for a short prompt, 3,300 for a long one and 2,100 for a control
-(version 0.2.0; with reasoning switched on the runner adds 4,000). They were chosen so that the longest answers
-seen so far fit under the costliest tokeniser of four model families ([the numbers](eval/audit/LIMITS.md)). A
-tokeniser that splits a script into bytes needs more.
+(version 0.2.0). With reasoning switched on, `eval/run_eval.py` adds 4,000 and `langleak-bench --thinking on` adds
+8,192 (see "Thinking on"). The limits were chosen so that the longest answers seen so far fit under the costliest
+tokeniser of four model families ([the numbers](eval/audit/LIMITS.md)). A tokeniser that splits a script into bytes
+needs more.
 
 - At the end of a run the runner counts the answers that ended at the limit, by kind and by language. Above 2% of
   a kind it prints a banner, `<name>.run.json` records the counts, and `eval/check_submission.py` puts the same
@@ -156,13 +157,24 @@ and of the runner files, the numbers the tables will print, the warnings, and th
 changes, rows that stay in a current table are scored again from their answers (when the prompts or the token
 limits change, they have to be asked again), and the description shows which code a published number came from.
 
-**Read `runs` in the description before you send it.** It is published as it is. It holds the model name as the
-server reported it, the address of the server, the system prompt of `--system` and the JSON of `--extra`. A
-llama.cpp server reports the path given to `-m` as the model name, so the checker keeps only the file name of a
-model name that is a path, writes `local` for a loopback or private address, writes "rented server (address removed)" for the proxy address of a
-rented GPU server (`proxy.runpod.net`, `trycloudflare.com`, ngrok), warns about any other public host, and says so among the notes. It
-does this for the description only: `<name>.run.json` is left as the runner wrote it and is not one of the files
-to send. Nothing else is cleaned for you, so look for a user name, a machine name or a key before sending.
+**Read what goes out before you send it.** The run record (`runs`) holds the model name as the server reported it,
+the address of the server, the system prompt of `--system` and the fields of `--extra`. A llama.cpp server reports
+the path given to `-m` as the model name, so only the file name of such a name is kept; a loopback or private address
+is written `local`, the proxy address of a rented GPU server (`proxy.runpod.net`, `trycloudflare.com`, ngrok) "rented
+server (address removed)", and `check` warns about any other public host of the run record.
+
+One cleaner goes over every published text: the server command, the run records, the notes and names you give, and
+the error texts of rows (answer texts are never changed). It removes values under names with KEY, TOKEN, SECRET or
+PASS (settings such as `add_bos_token` stay), values that look like keys (`hf_...`, `sk-...`, `Bearer ...`), e-mail and network addresses, host names and
+folders; of a path only a file name with a model or program extension, or a program name, stays. When it changes an
+error text, the file is sent with that change, `.meta.json` says so (field `cleaned`, with the sha256 before) and its
+sha256 is that of the file as sent; your own file is left as it is, and so is `<name>.run.json`. From the run record only
+the fields that the runner writes are published. A row with a field of its own is refused.
+
+It cannot know everything: a name of a person or machine in plain words, a secret with no telling name and no known
+shape, a folder written without any slash, the owner and name of a model repository, or a file name that is itself private
+can stay. Read the description
+`submit --dry-run` shows.
 
 **For a fix** (an adapter, merged weights, edited weights), say in the description:
 - **Tuned on these prompts:** yes, no or unknown. "Yes" when the fix was chosen, tuned or trained while looking at
@@ -181,7 +193,8 @@ to send. Nothing else is cleaned for you, so look for a user name, a machine nam
 **With the command.** `langleak-bench submit langleak-results/<name>` opens a pull request on the
 [results dataset](https://huggingface.co/datasets/Baguvics/langleak-bench-results) that adds
 `submissions/<name>/<name>.jsonl` and `submissions/<name>/<name>.meta.json`, with the model, the server, the numbers
-and the warnings of `check` in its description. It refuses a file that changed after `check`, and it asks before it
+and the warnings of `check` in its description. It refuses a file that changed after `check` (for thinking-on files
+and conversations it runs the whole check again and refuses any difference), and it asks before it
 sends (`--yes` without a terminal, `--dry-run` to send nothing). It needs a Hugging Face token with write access:
 `HF_TOKEN`, or the one `hf auth login` stored; the token goes only into the header of the request to huggingface.co.
 Without a token it writes the description to `<name>.submit.md` and prints the browser route: the upload page of
@@ -261,6 +274,91 @@ been sent; neither meets the conditions for a ranking of its own).
 - **The fixes of the benchmark's author** stay in a block of their own without a rank, whoever ran them: the author
   also chose the prompts, the detector and the board. This is the only reason they are kept apart. They do not
   count toward conditions 3 and 4 in another group.
+
+## Thinking on
+
+Rows with thinking on have their own tab. The rule is Amendment 4 of
+[eval/thinking-tier-rule.md](eval/thinking-tier-rule.md).
+
+**The server** must stop the reasoning at 8192 tokens, return it in its own field and give its size.
+
+```
+llama-server -m model.gguf -c 16384 --jinja --reasoning-budget 8192
+```
+
+Basalt: `--reasoning-budget-tokens 8192 --answer-room 0`, both on the server, not in the request. Tried on 0.7.3 in a short
+run: the limit holds, and the conversations below work too; confirm it on the version you use. Strata: `reasoning_budget_tokens`
+8192 in its config; a short run of both worked on engine 0.1.75.1. LM Studio and Ollama: ordinary rows only; the
+conversations need `/props`, which they do not have, and a reasoning limit of 8192 was not found there.
+
+**The twin** is the same file, server version, server line and settings with thinking off. On llama.cpp the command switches
+thinking off by itself; elsewhere send the server's own switch, and check that no reasoning comes back. LM Studio and Ollama take
+`--extra reasoning_effort=none` (they refuse `"off"`); on Basalt both the command's own switch and `"off"` work.
+
+`--extra` takes `key=value` pairs for simple values, which every shell passes as they are (quote the whole when there
+is more than one: `"a=1,b=2"`), `--extra=@file.json` for nested fields, or a JSON object (Windows PowerShell 5.1
+removes the quotes inside it). It must not set a token limit or a reasoning budget: such a file is refused.
+
+```
+langleak-bench --base-url http://127.0.0.1:8080 --thinking on --name my-model-on
+langleak-bench --base-url http://127.0.0.1:8080 --name my-model-off
+langleak-bench submit langleak-results/my-model-on --model "Some-Model-8B, Q4_K_M" --server "llama.cpp b1234" \
+    --files "model.gguf=<sha256>" --server-command "llama-server -m model.gguf -c 16384 --jinja --reasoning-budget 8192" \
+    --twin langleak-results/my-model-off
+```
+
+- A model whose template does not reason by default gets its documented switch with `--extra`. A level of
+  `reasoning_effort`, when sent, is named with `--effort`.
+- Instead of `--twin`: `--twin-published NAME` for a published thinking-off run, `--no-off-mode` for a model that
+  cannot switch thinking off. With none of them the row says "no off twin sent".
+- `--server-command` goes through the cleaner (see "Check and describe"). Read it in the description anyway.
+- `--dry-run` shows everything and sends nothing.
+
+**What is checked:** budget 8192; the full ranked set (two repeats; of more, the first two count), every control
+answered, no failed requests; reasoning in its own field, at most one answer with a thinking tag; the size of the
+reasoning given by the server; the server command (no reasoning limit other than 8192; when it names none that `check`
+knows, the row says "limit not verified" and waits for a look by hand) and the sha256 of the files;
+the run record `<name>.run.json`, with no token limit or reasoning budget set by `--extra`; the twin complete, without
+reasoning and with the same settings. A model without tool calls cannot be sent here, as all 62 controls are needed.
+
+**What is counted:** flagged of the answers that were kept. Left out: reasoning that reached the budget, that the
+answer ended inside of, of unknown size, or that the server closed early. More than 18 of 180 left out: "not
+decidable at this budget".
+
+**Where the row appears:** the tab "Thinking on", with your name, without a rank. A row from outside is run again
+here before it is ranked. The first file of an engine is also its check, and the result is listed with the version.
+
+## Conversations of three turns
+
+The third turn explains the result of a tool call. They are **exploratory**: a folder of their own, no rank, and
+**no native speaker has checked the conversations**; corrections are welcome. The rule is Amendment 2 of
+[pilot/multiturn/multiturn-rule.md](pilot/multiturn/multiturn-rule.md).
+
+```
+llama-server -m model.gguf -c 32768 --jinja --reasoning-budget 8192
+langleak-bench multiturn --base-url http://127.0.0.1:8080 --name my-model
+langleak-bench multiturn check langleak-results/my-model-multiturn --model "Some-Model-8B, Q4_K_M" \
+    --server "llama.cpp b1234" --files "model.gguf=<sha256>" \
+    --server-command "llama-server -m model.gguf -c 32768 --jinja --reasoning-budget 8192"
+langleak-bench multiturn submit langleak-results/my-model-multiturn
+```
+
+- A probe of three other conversations runs first; the full run follows only when every arm answers and nothing
+  reasons with thinking off. Its files are sent too. `--probe-only` and `--skip-probe` exist; `check` still wants, for
+  every arm sent, all of its probe conversations, at least one usable answer among them and no reasoning in D and S-off.
+  So a model that loses every probe conversation of B or S-on cannot be sent in this version.
+- Arms: B (conversation, thinking on), S-on (turn 3 alone), and D and S-off (the same with thinking off). Add
+  `--arms B,C,D,S-on,S-off` for C (earlier reasoning sent back). B and S-on are needed. For a model that cannot switch
+  thinking off: `--arms B,S-on`.
+- The server is llama-server, or one that answers `/props` with `n_ctx`, gives the size of the reasoning (`/tokenize` or
+  `usage`), takes the llama.cpp request fields, switches thinking off through `chat_template_kwargs` and needs no API key.
+- **What is checked:** 90 conversations, 2 repeats in every arm; budget 8192; one setting and the same context
+  (32768 or more) in all arms; the probe files; the server command and the sha256 of the files; no token limit or
+  reasoning budget in `--extra`. A thinking-off arm with more than 16 reasoning tokens in an answer is not shown.
+- **Losses:** those of the scorer, and also a conversation in which the server closed a reasoning before the budget
+  (that server setting should be off); both numbers are shown. An arm that lost more than 10% of its conversations
+  shows its losses only.
+- `check` counts no leaks; they are counted when the row is published.
 
 ## The row format
 

@@ -364,7 +364,8 @@ def flat(row):
         d["full_words"] = f"{f['words']['k']}/{f['words']['n']}" if f["words"] else None
     for lang in LANG_NAMES:
         p = rk["per_language"].get(lang)
-        d[f"words_{lang}"] = f"{p['words']}/{p['n']}" if p else None
+        # words_lang_xx, not words_xx: until 0.4.4 the Hindi count was written over words_hi, the upper end of the range
+        d[f"words_lang_{lang}"] = f"{p['words']}/{p['n']}" if p else None
     d["file"] = row["file"]
     d["sha256"] = row["sha256"]
     # new columns go last (0.4.4): rows sent on another setup

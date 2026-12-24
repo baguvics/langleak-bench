@@ -63,6 +63,14 @@ packages = ["langleak_bench"]
 "eval/run_any.py" = "langleak_bench/eval/run_any.py"
 "eval/run_eval.py" = "langleak_bench/eval/run_eval.py"
 "eval/tables.py" = "langleak_bench/eval/tables.py"
+"eval/think_pairs.py" = "langleak_bench/eval/think_pairs.py"
+"eval/think_probe.py" = "langleak_bench/eval/think_probe.py"
+# the conversations of three turns (langleak-bench multiturn): the runner finds ../../eval from its own folder
+"pilot/multiturn/run_multiturn.py" = "langleak_bench/pilot/multiturn/run_multiturn.py"
+"pilot/multiturn/score_multiturn.py" = "langleak_bench/pilot/multiturn/score_multiturn.py"
+"pilot/multiturn/prompts_multiturn.json" = "langleak_bench/pilot/multiturn/prompts_multiturn.json"
+"pilot/multiturn/prompts_multiturn_probe.json" = "langleak_bench/pilot/multiturn/prompts_multiturn_probe.json"
+"pilot/multiturn/multiturn-rule.md" = "langleak_bench/pilot/multiturn/multiturn-rule.md"
 "eval/variants.json" = "langleak_bench/eval/variants.json"
 
 [tool.hatch.build.targets.sdist]
@@ -81,6 +89,13 @@ include = [
     "/eval/run_any.py",
     "/eval/run_eval.py",
     "/eval/tables.py",
+    "/eval/think_pairs.py",
+    "/eval/think_probe.py",
+    "/pilot/multiturn/run_multiturn.py",
+    "/pilot/multiturn/score_multiturn.py",
+    "/pilot/multiturn/prompts_multiturn.json",
+    "/pilot/multiturn/prompts_multiturn_probe.json",
+    "/pilot/multiturn/multiturn-rule.md",
     "/eval/variants.json",
     "/lfcore.py",
     "/han_forms.txt",

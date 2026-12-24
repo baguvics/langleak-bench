@@ -35,10 +35,26 @@ jobs:
           "$PY" -X utf8 eval/test_columns.py
           "$PY" -X utf8 eval/code_check.py --selftest
           "$PY" -X utf8 eval/think_pairs.py --selftest
+          "$PY" -X utf8 pilot/multiturn/test_multiturn.py
           "$PY" -X utf8 eval/test_leaderboard.py
+          "$PY" -X utf8 eval/test_thinking_board.py
       - name: the command langleak-bench
         shell: bash
         run: '"$PY" -X utf8 tests/test_cli.py'
+
+  site:
+    name: the site, built from the answer files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: build and check the pages
+        run: |
+          pip install matplotlib
+          python -X utf8 leaderboard/export.py --out out/hf --pages out/pages
+          python -X utf8 eval/test_site.py --build out/hf/build
 
   wheel:
     name: the built wheel, installed (${{ matrix.os }})

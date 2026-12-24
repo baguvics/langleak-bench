@@ -10,6 +10,14 @@ and a sampler, come from the sister repository
 [qwen4-langleak-fix](https://github.com/baguvics/qwen4-langleak-fix), by the same author. Here they are rows among
 the others.
 
+**Which detector counted these tables.** The tables and the text of this page up to the section of 2026-12-14 were counted with
+the detector of before 0.4.0 and are kept as the record of that time. Since 0.4.0 the detector also counts single common
+English words in German, French and Spanish answers, which adds up to five flagged answers of 540 to a row here: the
+unchanged model has 269 instead of 266, LPFchan v3.1 145 instead of 142, Ungarbled v1 130 instead of 128, adapter v1.0 81 instead
+of 76.
+The [leaderboard](https://baguvics.github.io/langleak-bench/) shows the present counts. To print them for this page:
+`python -X utf8 eval/tables.py --readme` with a copy of this file.
+
 **Status: second release.** The trunk adapter of the sister repository is now version 1.0. It is the third training
 run, and all three builds are rows on this page: `preview adapter` (the file published on 2026-12-07),
 `second adapter` (measured, never published as a file) and `adapter v1.0`. Version 1.0 was measured on the main

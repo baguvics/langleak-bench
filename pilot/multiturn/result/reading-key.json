@@ -1,0 +1,434 @@
+{
+ "R001": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "uk_m6",
+  "rep": 2
+ },
+ "R002": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "th_m1",
+  "rep": 1
+ },
+ "R003": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "es_m4",
+  "rep": 1
+ },
+ "R004": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "ko_m2",
+  "rep": 2
+ },
+ "R005": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "th_m3",
+  "rep": 1
+ },
+ "R006": {
+  "model": "tt-ornith35-q4km",
+  "arm": "B",
+  "conv": "zh_m2",
+  "rep": 2
+ },
+ "R007": {
+  "model": "tt-gemma4-26b-iq4xs",
+  "arm": "B",
+  "conv": "hu_m5",
+  "rep": 1
+ },
+ "R008": {
+  "model": "tt-ornith35-q4km",
+  "arm": "B",
+  "conv": "zh-Hant_m5",
+  "rep": 1
+ },
+ "R009": {
+  "model": "tt-ornith35-q4km",
+  "arm": "S-on",
+  "conv": "ja_m3",
+  "rep": 2
+ },
+ "R010": {
+  "model": "tt-ornith35-q4km",
+  "arm": "S-on",
+  "conv": "zh-Hant_m5",
+  "rep": 2
+ },
+ "R011": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "ar_m5",
+  "rep": 2
+ },
+ "R012": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "el_m2",
+  "rep": 2
+ },
+ "R013": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "S-on",
+  "conv": "ja_m4",
+  "rep": 1
+ },
+ "R014": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "hu_m1",
+  "rep": 1
+ },
+ "R015": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "S-on",
+  "conv": "es_m6",
+  "rep": 1
+ },
+ "R016": {
+  "model": "tt-ornith35-q4km",
+  "arm": "S-on",
+  "conv": "hi_m3",
+  "rep": 1
+ },
+ "R017": {
+  "model": "tt-ornith35-q4km",
+  "arm": "S-on",
+  "conv": "ko_m2",
+  "rep": 1
+ },
+ "R018": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "el_m5",
+  "rep": 2
+ },
+ "R019": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "ar_m6",
+  "rep": 1
+ },
+ "R020": {
+  "model": "tt-gemma4-26b-iq4xs",
+  "arm": "B",
+  "conv": "el_m6",
+  "rep": 1
+ },
+ "R021": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "ru_m4",
+  "rep": 1
+ },
+ "R022": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "he_m2",
+  "rep": 1
+ },
+ "R023": {
+  "model": "tt-ornith35-q4km",
+  "arm": "B",
+  "conv": "ja_m5",
+  "rep": 2
+ },
+ "R024": {
+  "model": "tt-ornith35-q4km",
+  "arm": "S-on",
+  "conv": "ru_m2",
+  "rep": 2
+ },
+ "R025": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "S-on",
+  "conv": "de_m3",
+  "rep": 1
+ },
+ "R026": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "S-on",
+  "conv": "de_m5",
+  "rep": 1
+ },
+ "R027": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "ja_m5",
+  "rep": 2
+ },
+ "R028": {
+  "model": "tt-ornith35-q4km",
+  "arm": "S-on",
+  "conv": "hi_m5",
+  "rep": 2
+ },
+ "R029": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "uk_m5",
+  "rep": 1
+ },
+ "R030": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "S-on",
+  "conv": "th_m6",
+  "rep": 1
+ },
+ "R031": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "zh-Hant_m5",
+  "rep": 2
+ },
+ "R032": {
+  "model": "tt-ornith35-q4km",
+  "arm": "S-on",
+  "conv": "hi_m5",
+  "rep": 1
+ },
+ "R033": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "zh-Hant_m1",
+  "rep": 2
+ },
+ "R034": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "ja_m6",
+  "rep": 2
+ },
+ "R035": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "ja_m4",
+  "rep": 2
+ },
+ "R036": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "he_m4",
+  "rep": 2
+ },
+ "R037": {
+  "model": "tt-ornith35-q4km",
+  "arm": "S-on",
+  "conv": "de_m5",
+  "rep": 2
+ },
+ "R038": {
+  "model": "tt-ornith35-q4km",
+  "arm": "S-on",
+  "conv": "he_m1",
+  "rep": 1
+ },
+ "R039": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "S-on",
+  "conv": "de_m3",
+  "rep": 2
+ },
+ "R040": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "S-on",
+  "conv": "hi_m6",
+  "rep": 2
+ },
+ "R041": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "zh-Hant_m1",
+  "rep": 1
+ },
+ "R042": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "ko_m5",
+  "rep": 1
+ },
+ "R043": {
+  "model": "tt-ornith35-q4km",
+  "arm": "B",
+  "conv": "zh-Hant_m6",
+  "rep": 2
+ },
+ "R044": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "S-on",
+  "conv": "ko_m1",
+  "rep": 2
+ },
+ "R045": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "uk_m3",
+  "rep": 2
+ },
+ "R046": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "uk_m5",
+  "rep": 2
+ },
+ "R047": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "ar_m5",
+  "rep": 1
+ },
+ "R048": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "ja_m6",
+  "rep": 1
+ },
+ "R049": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "he_m5",
+  "rep": 1
+ },
+ "R050": {
+  "model": "tt-ornith35-q4km",
+  "arm": "B",
+  "conv": "zh-Hant_m1",
+  "rep": 1
+ },
+ "R051": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "th_m3",
+  "rep": 2
+ },
+ "R052": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "el_m4",
+  "rep": 1
+ },
+ "R053": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "uk_m4",
+  "rep": 2
+ },
+ "R054": {
+  "model": "tt-gemma4-26b-iq4xs",
+  "arm": "B",
+  "conv": "el_m6",
+  "rep": 2
+ },
+ "R055": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "S-on",
+  "conv": "he_m5",
+  "rep": 2
+ },
+ "R056": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "hu_m4",
+  "rep": 1
+ },
+ "R057": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "he_m6",
+  "rep": 2
+ },
+ "R058": {
+  "model": "tt-ornith35-q4km",
+  "arm": "B",
+  "conv": "zh-Hant_m3",
+  "rep": 1
+ },
+ "R059": {
+  "model": "tt-gemma4-26b-iq4xs",
+  "arm": "S-on",
+  "conv": "he_m5",
+  "rep": 2
+ },
+ "R060": {
+  "model": "tt-qwen36-iq4xs",
+  "arm": "B",
+  "conv": "de_m4",
+  "rep": 1
+ },
+ "R061": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "S-on",
+  "conv": "th_m1",
+  "rep": 2
+ },
+ "R062": {
+  "model": "tt-gemma4-26b-iq4xs",
+  "arm": "B",
+  "conv": "hi_m4",
+  "rep": 2
+ },
+ "R063": {
+  "model": "tt-gemma4-26b-iq4xs",
+  "arm": "S-on",
+  "conv": "el_m5",
+  "rep": 2
+ },
+ "R064": {
+  "model": "tt-qwen36-iq4xs",
+  "arm": "B",
+  "conv": "zh-Hant_m5",
+  "rep": 1
+ },
+ "R065": {
+  "model": "tt-ornith35-q4km",
+  "arm": "S-on",
+  "conv": "hu_m4",
+  "rep": 1
+ },
+ "R066": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "ja_m2",
+  "rep": 1
+ },
+ "R067": {
+  "model": "tt-ornith35-q4km",
+  "arm": "S-on",
+  "conv": "hi_m6",
+  "rep": 1
+ },
+ "R068": {
+  "model": "tt-ornith35-q4km",
+  "arm": "S-on",
+  "conv": "hi_m2",
+  "rep": 1
+ },
+ "R069": {
+  "model": "tt-ornith35-q4km",
+  "arm": "S-on",
+  "conv": "ru_m4",
+  "rep": 1
+ },
+ "R070": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "B",
+  "conv": "zh-Hant_m5",
+  "rep": 1
+ },
+ "R071": {
+  "model": "tt-ornith35-q4km",
+  "arm": "B",
+  "conv": "el_m4",
+  "rep": 2
+ },
+ "R072": {
+  "model": "tt-qwen4-iq4xs",
+  "arm": "S-on",
+  "conv": "hi_m4",
+  "rep": 1
+ }
+}

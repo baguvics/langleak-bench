@@ -47,3 +47,25 @@ prompt.
 ## Where the rows go
 Another quant on other hardware is another setup: these rows go into the model's setups block with their paired tests, not
 ranked. N3 is listed with the modified builds, against N2. All are published whatever they show.
+
+## Amendment 1, 2026-12-24 (AFTER all runs of this rule had been scored)
+
+**Primary test.** N1 (BF16) 86 of 180, N0 (IQ4_XS) 83 of 180: +5.6 points (-2.5 to 13.8), p = 0.243, 160 pairs, 20 left out with a
+broken answer. No difference shown. The test can see about ten points with two seeds.
+
+**Modified build.** N3 85 of 180, N2 (the official weights at Q8_0) 80 of 180: +1.8 points (-5.4 to 9.5), p = 0.736, 167 pairs, 13 left out
+with a broken answer. No difference shown. The two files come from different converters. The chat template and the tokenizer metadata of
+N3, compared before its run, are identical to those of N2.
+
+**Descriptive.** N2 (Q8_0) 80 of 180; N2 against N0 +0.6 (-7.6 to 8.3); N1 against N2 +3.0 (-4.7 to 10.7); against the board row of that
+time N1 -1.2 (-10.8 to 7.9) and N2 -3.1 (-11.7 to 5.0). Broken answers: N0 20, N1 8, N2 7, N3 10.
+
+**Reproducibility, the fixed report.** N0 on the rented machine 83, the board row 88, the fresh thinking-off twin 88. N0 against each of
+the two: 2 of 242 answers identical, -5.2 points (-13.3 to 3.1), p = 0.200. The board row and the twin, both from the desktop: 242 of 242
+identical.
+
+**What differs from the text above.**
+- "The board row" and "the twin" are the rows of 0.4.4 and of 2026-12-21, asked with an extra start token `<s>` that the GGUF puts
+  before every prompt. All runs of this rule carry it too. The board's row has since been replaced by a run without it (README.md).
+- The rows, N3 among the third-party builds, are on the Models page and in the section on this model on the Experiments page, not in the block of other setups on the
+  Fixes page: that block holds rows sent by other people.

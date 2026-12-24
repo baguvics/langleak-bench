@@ -27,6 +27,7 @@ request whose User-Agent starts with it, with HTTP 403 and "error code: 1010", a
 refuses every request with tools with HTTP 400, as vLLM started without --enable-auto-tool-choice does;
 MOCK_TOOLS_UNPARSED=1 answers every request with tools with HTTP 500 "does not match the expected peg-native
 format", as llama.cpp does for a model whose tool call it cannot parse;
+MOCK_PROMPT_TOKENS=1 adds usage.prompt_tokens to every answer, as llama.cpp reports the prompt size;
 MOCK_DELAY=seconds waits that long before each answer (requests are served in threads, so N at a time take about
 as long as one).
 """
@@ -166,6 +167,8 @@ class H(BaseHTTPRequestHandler):
                "timings": {"predicted_n": 120, "predicted_per_second": 100.0 if MODE == "leaky" else 97.0}}
         if hosted:
             out.update(model="mock-model-2026-01-01", system_fingerprint="fp_mock")
+        if os.environ.get("MOCK_PROMPT_TOKENS"):   # the size of the prompt, one token per word of the messages
+            out["usage"] = {"prompt_tokens": len(" ".join(str(m.get("content")) for m in body["messages"]).split())}
         self._send(out)
 
 

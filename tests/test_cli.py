@@ -28,8 +28,15 @@ Also runs under pytest. What is checked:
   - stamp 2 only with LANGLEAK_STAMP=2;
   - submit: needs the .meta.json of check (or runs check), refuses a file changed after check, asks or needs
     --yes, opens one pull request with the two files and the description (a stand-in for huggingface.co), sends
-    the token only in the header, and without a token writes the description and prints the browser route.
+    the token only in the header, and without a token writes the description and prints the browser route;
+  - a thinking-on file: taken at budget 8192 with or without its thinking-off twin, refused at another budget, with
+    tag answers, without the server command or the file hashes; early closes are left out; the server command keeps
+    no folder or key; a file with reasoning under one token limit gets the shared-limit note; submit sends the twin;
+  - multiturn: the server it needs, the probe gate, the full run, check (losses, no leak counts) and submit;
+  - the cleaner on a table of hostile commands and texts, the three forms of --extra, and the refusals of check and
+    submit: limits set another way, broken or edited records and small files, probe files that do not show a probe.
 """
+import hashlib
 import json
 import os
 import socket
@@ -160,7 +167,7 @@ def test_servers_and_names():
         with Mock(kind="ollama", log=log) as m:
             r = cli(["--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0"], tmp)
             assert r.returncode == 0, r.err[-800:]
-            assert "server: ollama" in r.out and "thinking is not switched off" in r.out
+            assert "server: ollama" in r.out and "thinking is not switched off" in r.out and "--extra reasoning_effort=none" in r.out
             sent = rows(log)
             assert all(b.get("model") == "mock:4b" and "top_k" not in b and "chat_template_kwargs" not in b for b in sent)
             folder = os.path.join(tmp, "langleak-results", "mock-4b")
@@ -253,10 +260,10 @@ def test_thinking_on():
             s = json.load(open(os.path.join(tmp, "langleak-results", "on", "summary.json"), encoding="utf8"))
             assert s["thinking"]["state"] == "on"
             assert s["thinking_budget"] == 100 and s["same_benchmark"] == "same"
-            # not accepted from senders yet: check refuses the file
+            # another budget than the tier's: check refuses the file
             r = cli(["check", os.path.join(tmp, "langleak-results", "on", "on.jsonl"), "--model", "mock", "--server",
                      "mock"], tmp)
-            assert r.returncode != 0 and "thinking-on tier is not open to submissions" in r.out + r.err, r.out[-800:]
+            assert r.returncode != 0 and "the tier takes 8192 only" in r.out, r.out[-800:]
             # the same file with the row field taken out is still refused: the stamp says how it was asked
             stripped = os.path.join(tmp, "stripped.jsonl")
             with open(stripped, "w", encoding="utf8", newline="\n") as g:
@@ -264,7 +271,7 @@ def test_thinking_on():
                     x.pop("thinking", None)
                     g.write(json.dumps(x, ensure_ascii=False) + "\n")
             r = cli(["check", stripped, "--model", "mock", "--server", "mock"], tmp)
-            assert r.returncode != 0 and "thinking-on tier is not open to submissions" in r.out + r.err, r.out[-800:]
+            assert r.returncode != 0 and "the tier takes 8192 only" in r.out, r.out[-800:]
             # a budget the reasoning reaches: every answer is a budget hit
             r = cli(["--base-url", m.url, "--quick", "--langs", "ru", "--pause", "0", "--name", "hit", "--thinking", "on",
                      "--reasoning-budget", "12"], tmp)
@@ -351,6 +358,60 @@ def test_one_setting_per_file():
                 f.write("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rs))
             c = cli(["check", path, "--model", "m", "--server", "s"], tmp)
             assert c.returncode != 0 and "different sampling settings" in c.out, c.out[-600:]
+
+
+def test_other_sampling_values_are_refused():
+    """--extra with another temperature: the rows still carry the preset's name, so check refuses the file."""
+    with tempfile.TemporaryDirectory() as tmp:
+        with Mock(kind="llama") as m:
+            r = cli(["--base-url", m.url, "--tier", "ranked", "--pause", "0", "--name", "hot",
+                     "--extra", '{"temperature": 1.0, "top_p": 0.95, "top_k": -1}'], tmp)
+            assert r.returncode == 0, r.err[-600:]
+            c = cli(["check", os.path.join(tmp, "langleak-results", "hot", "hot.jsonl"), "--model", "m", "--server", "s"], tmp)
+            assert c.returncode != 0 and "asked with temperature 1.0, top_k -1, top_p 0.95, not with the values" in c.out, c.out[-900:]
+
+
+def test_rows_that_the_runner_does_not_write():
+    """A finished file, one value changed at a time: check says what is wrong, without a traceback; submit asks check again
+    for an ordinary file too, so a hash rewritten in the .meta.json lets nothing through."""
+    with tempfile.TemporaryDirectory() as tmp:
+        with Mock(kind="llama") as m:
+            r = cli(["--base-url", m.url, "--tier", "ranked", "--pause", "0", "--name", "x"], tmp)
+            assert r.returncode == 0, r.err[-600:]
+        path = os.path.join(tmp, "langleak-results", "x", "x.jsonl")
+        with open(path, "rb") as f:
+            good = f.read()
+        check = ["check", path, "--model", "m", "--server", "s"]
+        assert cli(check, tmp).returncode == 0
+        first = json.loads(good.split(b"\n")[0])
+
+        def with_first(line):
+            with open(path, "wb") as f:
+                f.write((line if isinstance(line, bytes) else json.dumps(line, ensure_ascii=False).encode("utf8"))
+                        + b"\n" + good.split(b"\n", 1)[1])
+            return cli(check, tmp)
+        for change, words in (
+                (dict(first, debug="/home/john/x"), "does not write"), (dict(first, kind="control"), "the kind, the language"),
+                (dict(first, lang="de" if first["lang"] != "de" else "ru"), "the kind, the language"),
+                (dict(first, check={"code": True}), "the check of 1 rows"), (dict(first, sampling="warm"), "sampling preset"),
+                ({k: v for k, v in first.items() if k != "sent"}, "do not say with which temperature"),
+                (dict(first, sent=[1]), "sent has another type"), (dict(first, bench=7), "bench has another type"),
+                (dict(first, n_tokens="9"), "not a whole number"), (dict(first, variant="C:\\Users\\john\\x"), "not a plain short text"),
+                (dict(first, text=5), "text is not a text"), (b"[1, 2]", "not a row"), (b"\xff\xfe{}", "not UTF-8"),
+                (b'{"id": "a", "id": "b"}', "stands in it twice")):
+            r = with_first(change)
+            refused(r, words)
+            assert "john" not in r.out, r.out
+        # a file that check refuses, with its hash written into the .meta.json by hand
+        with open(path, "wb") as f:
+            f.write(good)
+        assert cli(check, tmp).returncode == 0
+        short = b"\n".join(good.split(b"\n")[30:])
+        with open(path, "wb") as f:
+            f.write(short)
+        change_json(path[:-6] + ".meta.json", lambda d: d.update(result_sha256=hashlib.sha256(short).hexdigest()))
+        refused(cli(["submit", path, "--dry-run"], tmp, **NO_HF), "check does not pass", "requests are missing")
+        refused(cli(["check", os.path.join(tmp, "none.jsonl"), "--model", "m", "--server", "s"], tmp))
 
 
 def test_model_path_not_in_run_record():
@@ -771,6 +832,670 @@ def test_submit():
         finally:
             hf2.close()
 
+
+
+NO_HF = dict(HF_TOKEN="", HUGGING_FACE_HUB_TOKEN="")
+
+
+def variant_of(src, tmp, folder, change):
+    """A copy of a result file and its run record in a new folder, every row passed through change(n, row)."""
+    out = os.path.join(tmp, folder)
+    os.makedirs(out, exist_ok=True)
+    path = os.path.join(out, os.path.basename(src))
+    with open(path, "w", encoding="utf8", newline="\n") as f:
+        f.write("".join(json.dumps(change(n, dict(x)), ensure_ascii=False) + "\n" for n, x in enumerate(rows(src))))
+    with open(src[:-len(".jsonl")] + ".run.json", encoding="utf8") as f:
+        record = f.read()
+    with open(path[:-len(".jsonl")] + ".run.json", "w", encoding="utf8", newline="\n") as f:
+        f.write(record)
+    return path
+
+
+def test_thinking_on_submission():
+    close = "I have thought about this long enough; time to give my answer."
+    secret = "D:\\people\\secret-folder\\"
+    command = (f'"{secret}llama-server.exe" -m {secret}model.gguf --chat-template-file="/home/secret-folder/t.jinja" '
+               "--api-key sk-secret-value --host 192.168.1.7 -hf owner/name-GGUF --reasoning-budget 8192")
+    files = ["--files", secret + "model.gguf=" + "a" * 64]
+    with tempfile.TemporaryDirectory() as tmp:
+        with Mock(mode="think", kind="llama") as m:
+            r = cli(["--base-url", m.url, "--pause", "0", "--name", "on", "--thinking", "on", "--parallel", "4"], tmp)
+            assert r.returncode == 0, r.err[-800:]
+            assert "thinking on: flagged " in r.out and "of 180 kept" in r.out and "left out: none, controls" in r.out, r.out[-1500:]
+            assert "--server-command" in r.out and "--twin FOLDER" in r.out and "not scored here" not in r.out
+            r = cli(["--base-url", m.url, "--pause", "0", "--name", "off", "--parallel", "4"], tmp)
+            assert r.returncode == 0, r.err[-800:]
+        on_dir, off_dir = (os.path.join(tmp, "langleak-results", x) for x in ("on", "off"))
+        on, off = os.path.join(on_dir, "on.jsonl"), os.path.join(off_dir, "off.jsonl")
+        r = cli(["score", on_dir], tmp)
+        assert r.returncode == 0 and "of 180 kept" in r.out and "script-level" not in r.out, r.out
+        base = ["--model", "mock", "--server", "llama.cpp b0000"]
+        full = base + files + ["--server-command", command]
+
+        def check(path, *more, args=full):
+            return cli(["check", path] + args + list(more), tmp)
+
+        def meta_of(path):
+            with open(path[:-len(".jsonl")] + ".meta.json", encoding="utf8") as f:
+                return json.load(f)
+
+        r = check(on)                                                    # without a twin
+        assert r.returncode == 0 and "no off twin sent" in r.out and "thinking on: flagged" in r.out, r.out[-1500:]
+        assert "leak or broken" not in r.out
+        meta = meta_of(on)
+        assert meta["thinking"]["twin"] == {"how": "not sent"} and meta["thinking"]["budget"] == 8192
+        assert meta["thinking"]["effort"] == "model default" and meta["scores"]["kept"] == 180
+        assert "leak_or_broken" not in meta["scores"] and meta["files"] == {"model.gguf": "a" * 64}
+        sent = meta["thinking"]["server_command"]
+        assert sent == ("llama-server.exe -m model.gguf --chat-template-file=t.jinja --api-key removed --host local "
+                        "-hf owner/name-GGUF --reasoning-budget 8192"), sent
+        assert "secret" not in json.dumps(meta) and "secret" not in r.out, r.out
+
+        r = check(on, "--twin", off_dir)                                 # with a twin
+        assert r.returncode == 0 and "against its thinking-off twin: " in r.out, r.out[-1500:] + r.err[-800:]
+        meta = meta_of(on)
+        assert meta["thinking"]["twin"]["how"] == "sent" and meta["scores"]["against_twin"]["n"] == 180
+        twin_meta = os.path.join(on_dir, "on.twin.meta.json")
+        assert os.path.exists(twin_meta) and tmp not in open(twin_meta, encoding="utf8").read()
+        for more, how in ((["--twin-published", "qwen-off"], "published"), (["--no-off-mode"], "no off mode")):
+            r = check(on, *more)
+            assert r.returncode == 0 and meta_of(on)["thinking"]["twin"]["how"] == how, r.out[-800:]
+        r = check(on, "--no-off-mode", "--twin", off_dir)
+        assert r.returncode != 0 and "not allowed with" in r.err, r.err[-400:]
+        r = check(on, args=base + files)                                 # no server command
+        assert r.returncode != 0 and "--server-command is needed" in r.out, r.out[-800:]
+        r = check(on, args=base + ["--server-command", command])
+        assert r.returncode != 0 and "--files is needed" in r.out, r.out[-800:]
+        r = check(on, args=base + files + ["--server-command", "llama-server --reasoning-budget 4096"])
+        assert r.returncode != 0 and "reasoning limit to 4096" in r.out, r.out[-800:]
+
+        def close_some(n, x):
+            if n in (0, 1, 2):
+                x["reasoning"] = "Let me see. " + close
+            return x
+        r = check(variant_of(on, tmp, "closed", close_some))
+        path = os.path.join(tmp, "closed", "on.jsonl")
+        assert r.returncode == 0 and "closed by the server 3" in r.out and "should be off" in r.out, r.out[-1500:]
+        assert meta_of(path)["thinking"]["closed_by_server"] == 3 and meta_of(path)["scores"]["kept"] == 177
+
+        def tag(count):
+            def change(n, x):
+                if n < count:
+                    x["text"] = "<think>x</think>" + x["text"]
+                return x
+            return change
+        r = check(variant_of(on, tmp, "tag1", tag(1)))
+        assert r.returncode == 0, r.out[-800:]
+        r = check(variant_of(on, tmp, "tag2", tag(2)))
+        assert r.returncode != 0 and "hold a thinking tag" in r.out, r.out[-800:]
+        r = check(variant_of(on, tmp, "none", lambda n, x: dict(x, reasoning="")))
+        assert r.returncode != 0 and "no reasoning came back" in r.out, r.out[-800:]
+        r = check(variant_of(on, tmp, "err", lambda n, x: {k: v for k, v in dict(x, error="HTTP 500").items()
+                                                           if k != "text"} if n == 0 else x))
+        assert r.returncode != 0 and "ended in an error" in r.out and "Traceback" not in r.err, r.out + r.err[-800:]
+
+        # a twin that reasons, and a twin asked another way
+        def think(n, x):
+            if n < 3:
+                x["reasoning"] = "a long thought " * 10
+            return x
+        r = check(on, "--twin", variant_of(off, tmp, "twin-thinks", think))
+        assert r.returncode != 0 and "thinking was not off" in r.out, r.out[-800:]
+        other = variant_of(off, tmp, "twin-other", lambda n, x: x)
+        record = other[:-len(".jsonl")] + ".run.json"
+        with open(record, encoding="utf8") as f:
+            recs = json.load(f)
+        for rec in recs:
+            rec["server"]["version"] = "b9999"
+            rec["system"] = "Answer briefly."
+        with open(record, "w", encoding="utf8") as f:
+            json.dump(recs, f)
+        r = check(on, "--twin", other)
+        assert r.returncode != 0 and "server version differs" in r.out and "system prompt differs" in r.out, r.out[-800:]
+
+        # reasoning under one token limit: taken as before, with the plain note
+        shared = variant_of(off, tmp, "shared", think)
+        r = check(shared, args=base)
+        assert r.returncode == 0 and "shared one token limit" in r.out and "--thinking on" in r.out, r.out[-1200:]
+        assert meta_of(shared)["thinking"] == {"shared_limit": True}
+        r = check(off, args=base)
+        assert r.returncode == 0 and "thinking" not in meta_of(off), r.out[-800:]
+
+        # submit: the twin goes with it
+        hf = FakeHF()
+        env = dict(NO_HF, HF_TOKEN="secret-test-token", LANGLEAK_HF_ENDPOINT=hf.url)
+        try:
+            r = cli(["submit", on_dir] + full + ["--twin", off_dir, "--dry-run"], tmp, **env)
+            assert r.returncode == 0 and "dry run: nothing sent" in r.out and not hf.calls, r.out[-1500:] + r.err[-800:]
+            for word in ("submissions/on/on.twin.jsonl", "submissions/on/on.twin.meta.json", "All 4 files",
+                         "thinking: on, reasoning budget 8192 (limit of the server: verified), effort: model default", "twin: sent with it",
+                         "answers left out: none", "against its thinking-off twin"):
+                assert word in r.out, (word, r.out)
+            assert "secret" not in r.out.replace("secret-test-token", "")
+            r = cli(["submit", on_dir, "--yes"], tmp, **env)
+            assert r.returncode != 0 and "--twin" in r.err and not hf.calls, r.err[-400:]
+            r = cli(["submit", on_dir, "--twin", off_dir, "--yes"], tmp, **env)
+            assert r.returncode == 0 and "discussions/7" in r.out, r.out[-800:] + r.err[-800:]
+            assert hf.calls[1]["body"].count(b'"key": "file"') == 4
+        finally:
+            hf.close()
+
+
+MT_MOCK = dict(mode="think", kind="llama", MOCK_NCTX="32768", MOCK_PROMPT_TOKENS="1")
+
+
+def test_multiturn_gate():
+    """A context that is too small stops before the first request; a probe whose arms give no answer stops before the
+    full run; the default arms are asked in the probe."""
+    with tempfile.TemporaryDirectory() as tmp:
+        with Mock(mode="think", kind="llama") as m:                       # a context of 16384
+            r = cli(["multiturn", "--base-url", m.url, "--name", "mt"], tmp)
+            assert r.returncode != 0 and "16384" in r.err and "Servers covered" in r.err, r.err[-600:]
+        with Mock(**MT_MOCK) as m:                                        # every conversation ends in a tool call
+            r = cli(["multiturn", "--base-url", m.url, "--name", "bad"], tmp)
+            assert r.returncode == 1 and "the full run was not started" in r.out, r.out[-800:] + r.err[-800:]
+            assert "no turn-3 answer with text (lost: unexpected tool call" in r.out
+            assert os.listdir(os.path.join(tmp, "langleak-results", "bad-multiturn")) == ["probe"]
+        with Mock(MOCK_TOOL_TEXT="1", **MT_MOCK) as m:
+            r = cli(["multiturn", "--base-url", m.url + "/v1", "--name", "mt", "--probe-only"], tmp)
+            assert r.returncode == 0 and "probe passed" in r.out and "full run" not in r.out, r.out[-800:] + r.err[-800:]
+        folder = os.path.join(tmp, "langleak-results", "mt-multiturn")
+        assert os.listdir(folder) == ["probe"]
+        assert sorted(x for x in os.listdir(os.path.join(folder, "probe")) if x.endswith(".jsonl")) == \
+            ["mt.B.jsonl", "mt.D.jsonl", "mt.S-off.jsonl", "mt.S-on.jsonl"]
+        assert len(rows(os.path.join(folder, "probe", "mt.B.jsonl"))) == 18
+
+
+def test_multiturn_check_submit():
+    """The full run of arm S-on (arms B and D are made from its rows, to keep the test short), check and submit."""
+    command = ["--model", "mock", "--server", "llama.cpp b0000", "--files", "m.gguf=" + "b" * 64, "--server-command",
+               "/opt/secret-folder/llama-server -m /opt/secret-folder/m.gguf -c 32768 --reasoning-budget 8192"]
+    with tempfile.TemporaryDirectory() as tmp:
+        with Mock(MOCK_TOOL_TEXT="1", **MT_MOCK) as m:
+            r = cli(["multiturn", "--base-url", m.url, "--name", "mt", "--arms", "B,D", "--probe-only"], tmp)
+            assert r.returncode == 0, r.out[-800:] + r.err[-800:]
+            r = cli(["multiturn", "--base-url", m.url, "--name", "mt", "--arms", "S-on"], tmp)
+            assert r.returncode == 0 and "probe passed" in r.out, r.out[-800:] + r.err[-800:]
+        folder = os.path.join(tmp, "langleak-results", "mt-multiturn")
+        alone = rows(os.path.join(folder, "mt.S-on.jsonl"))
+        assert len(alone) == 180
+        with open(os.path.join(folder, "mt.S-on.run.json"), encoding="utf8") as f:
+            record = json.load(f)
+        for arm in ("B", "D"):   # three turns made from the answer of turn 3 alone
+            with open(os.path.join(folder, f"mt.{arm}.jsonl"), "w", encoding="utf8", newline="\n") as f:
+                for x in alone:
+                    x = dict({k: v for k, v in x.items() if k != "alone"}, arm=arm)
+                    if arm == "D":
+                        x.update(reasoning="", reasoning_tokens=None)
+                    f.write("".join(json.dumps(dict(x, turn=t), ensure_ascii=False) + "\n" for t in (1, 2, 3)))
+            with open(os.path.join(folder, f"mt.{arm}.run.json"), "w", encoding="utf8") as f:
+                json.dump([dict(x, arm=arm) for x in record], f)
+        r = cli(["multiturn", "check", folder] + command, tmp)
+        assert r.returncode == 0 and "counted when the row is published" in r.out, r.out[-1500:] + r.err[-800:]
+        assert "flagged" not in r.out
+        meta_path = os.path.join(folder, "mt.meta.json")
+        meta = json.load(open(meta_path, encoding="utf8"))
+        assert meta["kind"] == "multiturn" and meta["n_ctx"] == 32768 and meta["arms"]["B"]["lost"] == 0
+        assert meta["server_command"].startswith("llama-server -m m.gguf") and "secret" not in json.dumps(meta)
+
+        hf = FakeHF()
+        hfenv = dict(NO_HF, HF_TOKEN="secret-test-token", LANGLEAK_HF_ENDPOINT=hf.url)
+        try:
+            r = cli(["multiturn", "submit", folder, "--dry-run"], tmp, **hfenv)
+            assert r.returncode == 0 and "dry run: nothing sent" in r.out and not hf.calls, r.out[-900:] + r.err[-900:]
+            for word in ("submissions/multiturn/mt/mt.B.jsonl", "submissions/multiturn/mt/probe/mt.D.run.json",
+                         "submissions/multiturn/mt/mt.meta.json", "no native speaker"):
+                assert word in r.out, (word, r.out)
+            r = cli(["multiturn", "submit", folder, "--yes"], tmp, **hfenv)
+            assert r.returncode == 0 and "discussions/7" in r.out, r.out[-800:] + r.err[-800:]
+            assert hf.calls[1]["body"].count(b'"key": "file"') == 13   # 3 arms: rows and records, twice; the meta
+            with open(os.path.join(folder, "mt.B.jsonl"), "a", encoding="utf8") as f:
+                f.write("\n")
+            r = cli(["multiturn", "submit", folder, "--yes"], tmp, **hfenv)
+            assert r.returncode != 0 and "changed or is gone" in r.err and len(hf.calls) == 2, r.err[-400:]
+        finally:
+            hf.close()
+
+        meta_text = open(meta_path, "rb").read()
+        send = ["multiturn", "submit", folder, "--dry-run"]
+        with open(os.path.join(folder, "mt.B.jsonl"), "rb") as f:
+            b_rows = f.read()
+        with open(os.path.join(folder, "mt.B.jsonl"), "wb") as f:   # back to the file check read
+            f.write(b_rows.rstrip(b"\n") + b"\n")
+        assert cli(["multiturn", "check", folder] + command, tmp).returncode == 0
+        r = cli(send, tmp, **hfenv)
+        assert r.returncode == 0 and "no local file was written" in r.out, r.out[-900:] + r.err[-900:]
+        # submit counts again: an edited meta, an edited run record, a deleted probe record
+        for name_, change, word in (
+                ("mt.meta.json", lambda x: x["arms"]["B"].update(lost=0, lost_closed_by_server=5), "now in: arms"),
+                ("mt.meta.json", lambda x: x.update(n_ctx=65536), "n_ctx"),
+                ("mt.meta.json", lambda x: x["runs"]["B"][0].update(budget=8192, note="x"), "runs"),
+                ("mt.B.run.json", lambda x: x[0].update(budget=4096), "mt.B.run.json changed"),
+                (os.path.join("probe", "mt.D.run.json"), lambda x: x[0].update(extra={"a": 1}), "probe/mt.D.run.json changed")):
+            path = os.path.join(folder, name_)
+            with open(path, "rb") as f:
+                before = f.read()
+            change_json(path, change)
+            refused(cli(send, tmp, **hfenv), word)
+            with open(path, "wb") as f:
+                f.write(before)
+
+        def with_file(name_, data, *words, at=None):
+            """check (or the command at) with one file replaced, or removed when data is None; the file is put back."""
+            path = os.path.join(folder, *name_.split("/"))
+            with open(path, "rb") as f:
+                before = f.read()
+            if data is None:
+                os.remove(path)
+            else:
+                with open(path, "wb") as f:
+                    f.write(data(before))
+            r = cli(at or ["multiturn", "check", folder] + command, tmp, **(hfenv if at else {}))
+            refused(r, *words)
+            with open(path, "wb") as f:
+                f.write(before)
+
+        def changed(change):
+            return lambda data: "".join(json.dumps(change(json.loads(x)), ensure_ascii=False) + "\n"
+                                        for x in data.split(b"\n") if x.strip()).encode("utf8")
+
+        def record(change):
+            def f(data):
+                value = json.loads(data)
+                change(value[0])
+                return json.dumps(value).encode()
+            return f
+        probe_record = "probe/mt.D.run.json"
+        with_file(probe_record, None, "probe files of arm D are missing")
+        with_file(probe_record, None, "mt.D.run.json changed or is gone", at=send)
+        with_file("probe/mt.B.jsonl", lambda d: b"", "probe of arm B", "the file has 0 rows", "no conversation has a usable")
+        with_file("probe/mt.B.jsonl", changed(lambda x: dict(x, text="")), "no conversation has a usable answer")
+        with_file("probe/mt.D.jsonl", changed(lambda x: dict(x, reasoning="a " * 200, reasoning_tokens=200)),
+                  "probe of arm D: more than 16 reasoning tokens")
+        with_file("probe/mt.D.jsonl", lambda d: d[:-20], "probe/mt.D.jsonl", "is not JSON")
+        with_file("mt.B.jsonl", lambda d: d[:-20], "mt.B.jsonl: line", "is not JSON")
+        with_file("mt.B.jsonl", lambda d: b"[1]\n" + d, "is not a row of a conversation")
+        with_file("mt.B.run.json", lambda d: b'{"a": 1}', "is not a run record")
+        with_file(probe_record, record(lambda x: x.update(conversations_sha256="0")), "not asked with the probe file")
+        with_file(probe_record, record(lambda x: x.update(budget=4096)), "another setting than the full run")
+        with_file(probe_record, record(lambda x: x.update(extra={"reasoning_budget": 9})), "--extra sets reasoning_budget")
+        with_file("mt.S-on.run.json", record(lambda x: x.update(extra={"max_tokens": 9})), "--extra sets max_tokens")
+        refused(cli(["multiturn", "check", folder] + command[:-1] + ["llama-server reasoning_budget_tokens=4096"], tmp),
+                "reasoning limit to 4096")
+        refused(cli(["multiturn", "check", folder] + command[:-1] + ["llama-server -c 4096 --reasoning-budget 8192"], tmp),
+                "sets a context of 4096")
+        with_file("mt.B.jsonl", changed(lambda x: dict(x, text="")), "are lost by their own fields")
+        with_file("mt.B.jsonl", changed(lambda x: dict(x, john="x")), "does not write")
+        os.remove(os.path.join(folder, "mt.meta.json"))
+        refused(cli(send, tmp, **hfenv), "multiturn check")
+        with open(meta_path, "wb") as f:
+            f.write(meta_text)
+
+        def edit(name, change):
+            path = os.path.join(folder, name)
+            new = [change(x) for x in rows(path)]
+            with open(path, "w", encoding="utf8", newline="\n") as f:
+                f.write("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in new if x))
+        sys.path.insert(0, REPO)
+        from langleak_bench import multiturn as MT
+        scorer = MT.script("score_multiturn")
+        conv = {c["id"]: c for c in MT.read_json(MT.conversations_path())["conversations"]}
+
+        def same_as_scorer(arm):
+            of = rows(os.path.join(folder, f"mt.{arm}.jsonl"))
+            _, lost, convs = scorer.answers(of, conv)
+            return MT.arm_losses(of), len(lost), len(convs)
+        ours, lost, convs = same_as_scorer("B")   # no early closing: the scorer's own number
+        assert (ours["lost"], ours["conversations"], ours["lost_closed_by_server"]) == (lost, convs, 0) == (0, 180, 0)
+        # the server closed reasonings in 20 conversations of arm B (over 10%); thinking came back in arm D
+        closed = {(x["conv"], x["rep"]) for x in rows(os.path.join(folder, "mt.B.jsonl"))[:60]}
+        assert len(closed) == 20
+        edit("mt.B.jsonl", lambda x: dict(x, reasoning="I have thought about this long enough; time to give my answer.")
+             if (x["conv"], x["rep"]) in closed and x["turn"] == 1 else x)
+        ours, lost, _ = same_as_scorer("B")
+        assert lost == 0 and ours["lost"] == ours["lost_closed_by_server"] == 20 and ours["over_10_percent"], ours
+        edit("mt.D.jsonl", lambda x: dict(x, reasoning_tokens=40, reasoning_in_off_arm=True) if x["turn"] == 3 else x)
+        r = cli(["multiturn", "check", folder] + command, tmp)
+        meta = json.load(open(meta_path, encoding="utf8"))
+        assert r.returncode == 0 and meta["arms"]["B"]["reasons"] == {"closed by the server": 20}, r.out[-1500:]
+        assert meta["arms"]["B"]["over_10_percent"] and not meta["arms"]["D"]["shown"] and meta["arms"]["S-on"]["shown"]
+        assert meta["arms"]["B"]["lost"] == meta["arms"]["B"]["lost_closed_by_server"] == 20
+        assert "lost 20 of 180 conversations, 20 of them only because" in r.out and "should be off" in r.out, r.out
+        # a lost conversation with its error text: sent cleaned, and the hashes are those of what is sent
+        edit("mt.S-on.jsonl", lambda x: dict(x, stop="server error (repeated)", error="HTTP 500 /home/john/x")
+             if (x["conv"], x["rep"]) == ("ru_m1", 1) else x)
+        r = cli(["multiturn", "check", folder] + command, tmp)
+        assert r.returncode == 0 and "error texts are cleaned in 1 row files" in r.out, r.out[-900:] + r.err[-900:]
+        r = cli(send, tmp, **hfenv)
+        assert r.returncode == 0 and "john" not in r.out, r.out[-900:] + r.err[-900:]
+        edit("mt.S-on.jsonl", lambda x: None if x["conv"] == "ru_m1" else x)
+        os.remove(os.path.join(folder, "probe", "mt.B.jsonl"))
+        r = cli(["multiturn", "check", folder] + command, tmp)
+        assert r.returncode != 0 and "arm S-on: 2 of 180" in r.out and "probe files of arm B" in r.out, r.out[-900:]
+
+
+HF, SK = "hf_FAKEfakeFAKE123456", "sk-fake-0000-1111-2222"
+# (server command as given, words that must be gone, words that must stay)
+HOSTILE_COMMANDS = (
+    (f'$env:HF_TOKEN="{HF}"; llama-server -m m.gguf', (HF,), ("llama-server", "m.gguf")),
+    ("$env:HF_TOKEN = 'plainvalue77'; llama-server -m m.gguf", ("plainvalue77",), ("m.gguf",)),
+    ('docker run -e "HF_TOKEN=plainvalue77" img', ("plainvalue77",), ("docker",)),
+    ("docker run -e HF_TOKEN=plainvalue77 img", ("plainvalue77",), ("img",)),
+    ("docker run --env=DB_PASS=plainvalue77 img", ("plainvalue77",), ()),
+    ("docker run --env MY_SECRET='two words77' img", ("two", "words77"), ("img",)),
+    ('set "API_KEY=plain value77" && llama-server -c 512', ("plain", "value77"), ("-c 512",)),
+    ("export OPENAI_API_KEY=plainvalue77; llama-server", ("plainvalue77",), ("llama-server",)),
+    ('curl --header "Authorization: Bearer plainvalue77" x', ("plainvalue77",), ()),
+    ('llama-server -H "X-Api-Key: plainvalue77" -c 512', ("plainvalue77",), ("-c 512",)),
+    ("llama-server --api-key -plainvalue77 -c 512", ("plainvalue77",), ("-c 512",)),
+    ("llama-server --api-key=-plainvalue77 -c 512", ("plainvalue77",), ("-c 512",)),
+    ("llama-server --api-key plainvalue77 -c 512", ("plainvalue77",), ("--api-key removed", "-c 512")),
+    ('llama-server --hf-token "plain value77"', ("plain", "value77"), ()),
+    ("llama-server -hft plainvalue77", ("plainvalue77",), ()),
+    (f"llama-server {HF} -c 512", (HF,), ("-c 512",)),
+    (f"llama-server --x {SK}", (SK,), ()),
+    ("cd /home/john && ./llama-server -m m.gguf", ("john", "home"), ("llama-server -m m.gguf",)),
+    ("cd C:\\Users\\john && llama-server.exe", ("john", "Users"), ("llama-server.exe",)),
+    ("cd john; llama-server", ("john",), ("llama-server",)),
+    ("C:\\Users\\John Smith\\llama\\llama-server.exe -m C:\\Users\\John Smith\\My Models\\m.gguf -c 512",
+     ("John", "Smith", "My "), ("llama-server.exe -m m.gguf -c 512",)),
+    ("/home/john doe/llama/llama-server -m /home/john doe/models/m.gguf", ("john", "doe"), ("llama-server -m m.gguf",)),
+    ("llama-server --models-dir C:\\Users\\John Smith -c 512", ("John", "Smith"), ("-c 512",)),
+    ("llama-server --slot-save-path /home/john/ --jinja", ("john",), ("--jinja",)),
+    ("llama-server --log-file /home/john/llama.d --jinja", ("john",), ("--jinja",)),
+    ("llama-server -m \\\\nas-john\\share\\models\\m.gguf", ("nas-john", "share"), ("-m m.gguf",)),
+    ("llama-server -m //nas-john/share/m.gguf", ("nas-john", "share"), ("m.gguf",)),
+    ("llama-server -m ~john/models/m.gguf", ("john",), ("-m m.gguf",)),
+    ("llama-server -m %USERPROFILE%\\john\\m.gguf", ("john",), ("-m m.gguf",)),
+    ("llama-server -m john\\private\\m.gguf", ("john", "private"), ("-m m.gguf",)),
+    ("llama-server -m models/john/private", ("john", "private"), ("-m",)),
+    ('llama-server --chat-template-file="/home/john/t.jinja"', ("john",), ("t.jinja",)),
+    ("docker run -v /home/john/models:/models img", ("john",), ("docker run -v",)),
+    ("llama-server --rpc john-box:50052", ("john-box",), ("--rpc",)),
+    ("llama-server --host gpu.example.com --port 8080", ("example.com",), ("--port 8080",)),
+    ("llama-server --host 192.168.1.7", ("192.168",), ("--host local",)),
+    ("llama-server --host 8.8.4.4", ("8.8.4.4",), ("--host removed",)),
+    ("ssh john@gpubox llama-server", ("john", "gpubox"), ("llama-server",)),
+    ("llama-server --alias john.doe@example.org", ("john", "example"), ()),
+    ("llama-server --webhook box.lan:9000/x --proxy http://john:pw77@10.0.0.2:3128", ("box.lan", "john", "pw77", "10.0.0"), ()),
+    ("llama-server --bind [2001:db8::17]:80", ("2001", "db8"), ()),
+    ("llama-server \\\n  -m /opt/john/m.gguf \\\n  -c 512", ("john",), ("llama-server -m m.gguf -c 512",)),
+    ("llama-server -m C:\\Users\\O'Brien\\x\\m.gguf", ("Brien",), ("m.gguf",)),
+    ("llama-server -IC:\\Users\\john\\inc", ("john",), ()),
+    ("HF_HOME=/home/john/cache llama-server -m m.gguf", ("john",), ("llama-server -m m.gguf",)),
+)
+# texts of errors and run records: (text, must be gone, must stay)
+HOSTILE_TEXTS = (
+    (f"HTTP 401 Invalid token {HF} for http://10.1.2.3:8000/v1", (HF, "10.1.2.3"), ("HTTP 401",)),
+    ("HTTP 500 failed to open /home/john doe/x: denied", ("john", "doe"), ("HTTP 500",)),
+    ('HTTP 500 {"error":"no file\\nC:\\\\Users\\\\john\\\\m.gguf"}', ("john",), ("m.gguf",)),
+    ("URLError <urlopen error [Errno 11001] host gpu-box.local not found>", ("gpu-box",), ("Errno 11001",)),
+    ("connection to mybox:8080 refused (1.2.3.4)", ("mybox", "1.2.3.4"), ("refused",)),
+    ('{"api_key": "plainvalue77", "max_tokens": 5}', ("plainvalue77",), ('"max_tokens": 5',)),
+    ("Authorization: Bearer plainvalue77", ("plainvalue77",), ()),
+    ("mail john.smith@example.co.uk now", ("john", "smith"), ("now",)),
+    ("key r8_plainvalue77AAAABBBB or gsk_plainvalue77AAAABBBB", ("plainvalue77",), ("or",)),
+    ("nvapi-plainvalue77AAAA glpat-plainvalue77AAAA xai-plainvalue77AAAA", ("plainvalue77",), ()),
+    ("X-Auth: plainvalue77", ("plainvalue77",), ()), ("the pw is plainvalue77", ("plainvalue77",), ("the pw is",)),
+    ("in home/john/models and Users\\john\\x", ("john",), ("in ",)), ("john-gpu.fritz.box:8080 down", ("john", "fritz"), ("down",)),
+    ("ssh john@1.2.3.4 now", ("john", "1.2.3.4"), ("now",)), ("started with --host john-box", ("john",), ("--host",)),
+    ("bos_token=<s> HF_TOKEN=plainvalue77", ("plainvalue77",), ("bos_token=<s>", "HF_TOKEN=removed")),
+)
+# what a clean command or record holds: the cleaner changes none of it
+KEPT = (
+    "/v1/chat/completions", "owned_by 'llamacpp' in /v1/models", "b13015-db7654fe6", "0.1.75.1", "engine 0.1.75.1",
+    "version 1.4.2.7", "Ornith-1.5-35B-Q4_K_M.gguf", "Qwen/Qwen3-4B", "owner/name-GGUF:Q4_K_M", "mock:4b", "qwen3-8b@q4_k_m",
+    "2026-12-23T18:37:03Z", "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521", "llama.cpp b1234",
+    "max_tokens 9192", "reasoning-budget-tokens=8192", "eval/detect.py", "thinking off, --llama", "std::bad_alloc",
+    "the server does not take /think or /no_think", "HTTP 500 The model produced output that does not match the expected "
+    "peg-native format", "reasoning size unknown (/tokenize failed)", "top_k 20/min_p 0", "127.0.0.1:8080", "</think> tags",
+    # settings that hold a word like "token" or "key", versions and model names: a record that loses one is wrong
+    "--override-kv tokenizer.ggml.add_bos_token=bool:false", "a.eos_token_id=int:2", "bos_token=<s>", "token_count: 5",
+    "version 10.2.3.4", "general.key=str:abc", "keyword=foo", "~twice as slow", "Seed:12345",
+    "max_keys=4", "llama.attention.key_length=int:128", "koboldcpp 1.98.1.2", "ctx:8192", "int:4096", "gemma-4b.it",
+    "llama.cpp@b13015", "model@69f8b672dd1512d2c3025183798d2276ef400c52",
+)
+
+
+def test_cleaner():
+    for d in (REPO, os.path.join(REPO, "eval")):
+        if d not in sys.path:
+            sys.path.insert(0, d)
+    import check_submission as C
+    wrong = []
+    assert len(HOSTILE_COMMANDS) >= 25
+    for given, gone, stay in HOSTILE_COMMANDS:
+        out = C.clean_command(given)
+        if any(x in out for x in gone) or not all(x in out for x in stay) or C.clean_command(out) != out:
+            wrong.append((given, out, C.clean_command(out)))
+    for given, gone, stay in HOSTILE_TEXTS:
+        out = C.clean_text(given)
+        if any(x in out for x in gone) or not all(x in out for x in stay) or C.clean_text(out) != out:
+            wrong.append((given, out, C.clean_text(out)))
+    wrong += [(x, C.clean_text(x)) for x in KEPT if C.clean_text(x) != x]
+    kept = ("llama-server.exe -m Ornith-1.5-35B-Q4_K_M.gguf --fit on -c 16384 --host 127.0.0.1 --port 8199 --jinja "
+            "--no-webui --reasoning-budget 8192")
+    wrong += [(x, C.clean_command(x)) for x in (kept, "basalt --reasoning-budget-tokens 8192 --answer-room 0",
+                                                "llama-server -hf owner/name-GGUF --override-kv a.b=int:4 -ts 1/1")
+              if C.clean_command(x) != x]
+    assert not wrong, "\n".join(map(repr, wrong))
+    # the limit is read from the command as given, in every form, and the cleaner does not hide one
+    for form in ("--reasoning-budget 4096", "--reasoning-budget=4096", "reasoning_budget_tokens=4096",
+                 "reasoning-budget-tokens: 4096", '{"reasoning_budget_tokens": 4096}', "--reasoning-budget-tokens 4096",
+                 'LLAMA_ARG_THINK_BUDGET="4096" llama-server', "--reasoning-budget -1", "--reasoning-budget 8192 --reasoning-budget 0"):
+        for raw in (form, "llama-server " + form):
+            assert C.command_problems(C.clean_command(raw), raw)[0], (raw, C.clean_command(raw))
+            assert C.command_problems(C.clean_command(raw))[0], (raw, C.clean_command(raw))
+    record = [{"host": "api.example.com", "path": "/openai/x", "extra": {"api_key": "plainvalue77", "max_tokens": 5},
+               "server": {"build": "1.4.2.7", "version": "0.1.75.1"}, "response_models": {"/home/john/m.gguf": 2, "m.gguf": 1},
+               "stopped": "OSError: /home/john/x", "answers_with_reasoning": 3}]
+    out = C.clean_data(record)[0]
+    assert out == {"host": "api.example.com", "path": "/openai/x", "extra": {"api_key": "removed", "max_tokens": 5},
+                   "server": {"build": "1.4.2.7", "version": "0.1.75.1"}, "response_models": {"m.gguf": 3},
+                   "stopped": "OSError: (path removed)", "answers_with_reasoning": 3}, out
+
+
+def test_run_records_as_published():
+    """Only the fields that the runner writes go out, and nothing private in a list, a nested value or a nested host."""
+    sys.path[:0] = [REPO, os.path.join(REPO, "eval")]
+    import check_submission as C
+    from langleak_bench import cli as L
+    from langleak_bench import servers
+    assert C.HIT_MARGIN == L.BUDGET_HIT_MARGIN
+    record = {"host": servers.RENTED_HOST, "path": "/v1/chat/completions", "api_key": {"value": "plainvalue77"},
+              "argv": ["--api-key", "plainvalue77"], "john": 1,
+              "extra": {"token": ["plainvalue77"], "user": "john", "words": ["--api-key", "plainvalue77", "--host", "john-box"],
+                        "deep": {"host": "john-box", "path": "/home/john", "max_tokens": 5}},
+              "server": {"version": "10.2.3.4", "kind": "x", "owner": "john"}}
+    out, notes = C.published_runs([record])
+    text = json.dumps(out)
+    assert "plainvalue77" not in text and "john" not in text, text
+    assert out[0]["host"] == servers.RENTED_HOST and out[0]["server"] == {"version": "10.2.3.4", "kind": "x"}, out
+    assert out[0]["extra"]["deep"]["max_tokens"] == 5 and any("left out of the run record" in n for n in notes), (out, notes)
+    assert C.published_runs(json.loads(json.dumps(out)))[0] == out   # a second pass changes nothing
+
+
+def refused(r, *words):
+    """A refusal: non-zero, the words in the output, and a message instead of a traceback."""
+    text = r.out + r.err
+    assert r.returncode != 0 and all(w in text for w in words) and "Traceback" not in text, (words, text[-1500:])
+
+
+def change_json(path, change):
+    with open(path, encoding="utf8") as f:
+        value = json.load(f)
+    value = change(value) or value
+    with open(path, "w", encoding="utf8", newline="\n") as f:
+        json.dump(value, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+def test_extra_forms():
+    """--extra as JSON, @file and key=value pairs, in run and in multiturn; anything else is one line."""
+    sys.path.insert(0, REPO)
+    from langleak_bench import cli as L
+    with tempfile.TemporaryDirectory() as tmp:
+        file = os.path.join(tmp, "extra.json")
+        with open(file, "w", encoding="utf-8-sig") as f:   # Windows PowerShell writes a byte order mark
+            json.dump({"chat_template_kwargs": {"enable_thinking": True}}, f)
+        assert L.parse_extra('{"reasoning_effort": "none"}') == L.parse_extra("reasoning_effort=none") == {"reasoning_effort": "none"}
+        assert L.parse_extra("a=true,b=2,c=0.5,d=null,e=x-y") == {"a": True, "b": 2, "c": 0.5, "d": None, "e": "x-y"}
+        assert L.parse_extra("@" + file) == {"chat_template_kwargs": {"enable_thinking": True}} and L.parse_extra("") == {}
+        with Mock(mode="think", kind="llama", log=os.path.join(tmp, "log")) as m:
+            for n, extra in enumerate(('{"reasoning_effort": "low"}', "@" + file, "reasoning_effort=low,seed_offset=1")):
+                r = cli(["run", "--base-url", m.url, "--quick", "--langs", "de", "--pause", "0", "--name", f"e{n}",
+                         "--extra", extra], tmp)
+                assert r.returncode == 0, r.err[-500:]
+            sent = rows(os.path.join(tmp, "log"))
+            assert sent[-1]["reasoning_effort"] == "low" and sent[-1]["seed_offset"] == 1
+            for command in (["run", "--base-url", m.url, "--quick"], ["multiturn", "--base-url", m.url, "--name", "x"]):
+                for bad in ("{reasoning_effort: none}", "reasoning_effort", "@" + file + ".gone", "[1]"):
+                    r = cli(command + ["--extra", bad], tmp)
+                    refused(r, "--extra")
+                    assert len(r.err.strip().splitlines()) == 1, r.err
+
+
+def test_thinking_on_refusals():
+    """Limits set another way, missing and broken run records, unknown sizes, edits after check, error texts."""
+    with tempfile.TemporaryDirectory() as tmp:
+        with Mock(mode="think", kind="llama") as m:
+            for name, more in (("on", ["--thinking", "on"]), ("off", [])):
+                r = cli(["--base-url", m.url, "--pause", "0", "--name", name, "--parallel", "4"] + more, tmp)
+                assert r.returncode == 0, r.err[-800:]
+        on_dir, off_dir = (os.path.join(tmp, "langleak-results", x) for x in ("on", "off"))
+        on, off = os.path.join(on_dir, "on.jsonl"), os.path.join(off_dir, "off.jsonl")
+        command = "llama-server -m m.gguf --reasoning-budget 8192"
+        base = ["--model", "mock", "--server", "llama.cpp b0000", "--files", "m.gguf=" + "a" * 64]
+        full = base + ["--server-command", command]
+
+        def variant(folder, rows_change=None, record=None):
+            path = variant_of(on, tmp, folder, rows_change or (lambda n, x: x))
+            if record:
+                change_json(path[:-len(".jsonl")] + ".run.json", record)
+            return path
+
+        def check(path, args=full):
+            return cli(["check", path] + args, tmp)
+
+        def first(change):
+            return lambda runs: change(runs[0])
+        # limits that --extra or the request carry
+        for n, extra in enumerate(({"max_tokens": 500}, {"n_predict": 100}, {"max_completion_tokens": 9},
+                                   {"reasoning_budget": 1024}, {"thinking_budget_tokens": 5},
+                                   {"thinking": {"budget_tokens": 1024}}, {"chat_template_kwargs": {"reasoning_budget": 9}})):
+            refused(check(variant(f"x{n}", record=first(lambda run: run.update(extra=extra)))), "--extra sets")
+        refused(check(variant("ex1", record=first(lambda run: run["request_example"].update(max_tokens=500)))),
+                "the request of the run record has max_tokens 500")
+        refused(check(variant("ex2", record=first(lambda run: run["request_example"].update(reasoning_budget=1024)))),
+                "sets reasoning_budget")
+        for raw in ("basalt --reasoning-budget-tokens=4096", "strata reasoning_budget_tokens=4096",
+                    'strata -c "{\\"reasoning_budget_tokens\\": 4096}"'):
+            refused(check(on, base + ["--server-command", raw]), "reasoning limit to 4096")
+        # the run record itself
+        path = variant("norec")
+        os.remove(path[:-len(".jsonl")] + ".run.json")
+        refused(check(path), "on.run.json is needed")
+        refused(check(variant("objrec", record=lambda runs: {"runs": runs})), "is not a run record")
+        with open(path[:-len(".jsonl")] + ".run.json", "w") as f:
+            f.write("[{")
+        refused(check(path), "not JSON")
+        # sizes, controls not asked, a tag of another spelling
+
+        def unknown(count):
+            return lambda n, x: dict(x, reasoning_tokens=None, budget_hit=None) if n < count and x.get("reasoning") else x
+        refused(check(variant("nosize", unknown(999))), "the size of all", "condition 4")
+        r = check(variant("somesize", unknown(3)))
+        assert r.returncode == 0 and " of " in r.out and "are of unknown size" in r.out, r.out[-900:]
+
+        def skip(n, x):
+            if x["kind"] == "control" and x.get("tool_calls"):
+                x = dict({k: v for k, v in x.items() if k not in ("text", "tool_calls", "reasoning")}, skipped="no-tools")
+            return x
+        refused(check(variant("skipped", skip), full + ["--no-tools"]), "all 62 controls")
+        refused(check(variant("tags", lambda n, x: dict(x, text="<thinking>a</thinking>" + x["text"]) if n < 2 else x)),
+                "hold a thinking tag")
+        # marks that do not follow from the row's own numbers, sizes that cannot be those of the text, text after the closing
+        for name_, change in (("marked", lambda n, x: dict(x, budget_hit=True) if n < 9 else x),
+                              ("unmarked", lambda n, x: dict(x, reasoning_tokens=8190) if n < 9 else x),
+                              ("huge", lambda n, x: dict(x, reasoning_tokens=8190, budget_hit=True) if n < 9 else x)):
+            refused(check(variant(name_, change)), "against their own numbers")
+        sys.path[:0] = [REPO, os.path.join(REPO, "eval")]
+        from think_pairs import SERVER_CLOSE
+        refused(check(variant("closing", lambda n, x: dict(x, reasoning=x["reasoning"] + SERVER_CLOSE[0] + " .", reasoning_tokens=40)
+                              if n < 3 and x.get("reasoning") else x)), "after the server's closing sentence")
+        # a limit that check does not recognise is never called verified; another one is refused
+        words = [x for x in full]
+        words[words.index("--server-command") + 1] = "engine -rb 4096"
+        r = check(on, words)
+        assert r.returncode == 0 and "LIMIT NOT VERIFIED" in r.out, r.out[-900:]
+        assert json.load(open(os.path.join(on_dir, "on.meta.json"), encoding="utf8"))["thinking"]["server_limit"] == "not verified"
+        words[words.index("--server-command") + 1] = "engine --thinking-budget 4096"
+        refused(check(on, words), "reasoning limit to 4096")
+        blank = variant("blank", lambda n, x: x)
+        change_json(blank[:-len(".jsonl")] + ".run.json", lambda x: [{}])
+        refused(check(blank), "shows no request")
+        # a twin asked in another server mode, or with another request field
+        for folder, change, word in (("mode", lambda run: run["server"].update(mode="openai"), "server mode differs"),
+                                     ("field", lambda run: run["request_example"].update(chat_template_kwargs={"x": 1}),
+                                      "request fields sent differs")):
+            other = variant_of(off, tmp, "twin-" + folder, lambda n, x: x)
+            change_json(other[:-len(".jsonl")] + ".run.json", first(change))
+            refused(check(on, full + ["--twin", other]), word)
+
+        # submit counts again: an edited meta, an edited run record
+        assert check(on, full + ["--twin", off_dir]).returncode == 0
+        env = dict(NO_HF, LANGLEAK_HF_ENDPOINT="http://127.0.0.1:9")
+        send = ["submit", on_dir, "--twin", off_dir, "--dry-run"]
+        r = cli(send, tmp, **env)
+        assert r.returncode == 0 and "no local file was written" in r.out, r.out[-900:] + r.err[-900:]
+        meta_path = os.path.join(on_dir, "on.meta.json")
+        twin_meta = os.path.join(on_dir, "on.twin.meta.json")
+        record = os.path.join(on_dir, "on.run.json")
+        for path, change, word in (
+                (meta_path, lambda x: x["scores"].update(flagged=3), "differs from what check finds now in: scores"),
+                (meta_path, lambda x: x["scores"]["against_twin"].update(p=0.001), "scores"),
+                (meta_path, lambda x: x["thinking"].update(closed_by_server=7), "thinking"),
+                (meta_path, lambda x: x["runs"][0].update(system="a"), "runs"),
+                (meta_path, lambda x: x["run_sha256"].update({"on.run.json": "0" * 64}), "run_sha256"),
+                (meta_path, lambda x: x.pop("thinking") and None, "run check again"),
+                (twin_meta, lambda x: x.update(rows=1), "twin .meta.json differs"),
+                (record, first(lambda run: run.update(started="2000-01-01T00:00:00Z")), "runs"),
+                (record, first(lambda run: run.update(extra={"max_tokens": 5})), "--extra sets")):
+            with open(path, "rb") as f:
+                before = f.read()
+            change_json(path, change)
+            refused(cli(send, tmp, **env), word)
+            with open(path, "wb") as f:
+                f.write(before)
+        with open(meta_path, "w") as f:
+            f.write("{")
+        refused(cli(send, tmp, **env), "not a JSON object")
+
+        # an ordinary file: the error text of a request that was answered later is cleaned in what is sent
+        lines = open(off, "rb").read()
+        row = rows(off)[0]
+        error = dict({k: v for k, v in row.items() if k != "text"},
+                     error="HTTP 500 hf_FAKEfakeFAKE123456 at /home/john/x.py, host 10.1.2.3")
+        with open(off, "wb") as f:
+            f.write(json.dumps(error, ensure_ascii=False).encode("utf8") + b"\n" + lines)
+        hf = FakeHF()
+        try:
+            r = cli(["submit", off_dir] + base + ["--yes"], tmp, HF_TOKEN="secret-test-token", LANGLEAK_HF_ENDPOINT=hf.url)
+            assert r.returncode == 0 and "error texts of 1 rows are cleaned" in r.out, r.out[-900:] + r.err[-900:]
+            import base64
+            sent = {x["value"]["path"]: base64.b64decode(x["value"]["content"]) for x in
+                    map(json.loads, hf.calls[1]["body"].decode("utf8").splitlines()[1:])}
+            data, meta = sent["submissions/off/off.jsonl"], json.loads(sent["submissions/off/off.meta.json"])
+            assert b"hf_FAKE" not in data and b"john" not in data and b"10.1.2.3" not in data
+            assert meta["result_sha256"] == hashlib.sha256(data).hexdigest()
+            assert meta["cleaned"] == {"sha256_before": hashlib.sha256(open(off, "rb").read()).hexdigest(), "rows": 1}
+            assert data.split(b"\n", 1)[1] == lines   # every other line byte for byte
+            # a .meta.json that holds what the cleaner removes (one of an older version) is not sent
+            change_json(os.path.join(off_dir, "off.meta.json"),
+                        lambda x: x.update(notes="run from /home/john/llm"))
+            refused(cli(["submit", off_dir, "--dry-run"], tmp, **env), "removed before publishing", "notes")
+        finally:
+            hf.close()
 
 
 def test_english_word():

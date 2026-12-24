@@ -1,0 +1,178 @@
+{
+ "name": "Qwen4-35B-A3B-NVFP4",
+ "model": "jesdga/Qwen4-35B-A3B-Basalt, NVFP4",
+ "fix": "none",
+ "server": "Basalt 0.8.0",
+ "sampling": "t07",
+ "repeats_per_prompt": 2,
+ "rows": 242,
+ "answers": 180,
+ "controls": 62,
+ "no_tools": false,
+ "tools_unparsed": 0,
+ "files": {
+  "Qwen4-35B-A3B-NVFP4.basalt": "09bc931b1a7b8e2544fcc2b9d8c567f72e778fd4b4cbad0d7c21f7a74e3d07c0"
+ },
+ "notes": "Unmodified base pack from jesdga/Qwen4-35B-A3B-Basalt at 9d50f2fabe6d78389e9ad26c013ac9d2bb45edd0. Thinking disabled via reasoning_effort=off. RTX 5090 32 GB, MTP depth 8, INT8 KV, 3 slots, 1 request at a time. Paired with PR #5.",
+ "result_sha256": "5cec8893510011a1b8d54ceca4d7cae3894d7a56f1bba7d951b375bedbcf0d68",
+ "bench_version": "0.4.1",
+ "prompts": {
+  "prompts.json": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d"
+ },
+ "detector": {
+  "eval/detect.py": "18780d2aafb9255b94dbd1c9a617b18d9ceb660dd49b6db9ec2a35b1d9305959",
+  "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
+  "han_forms.txt": "86367b8d083cad7a596108369c7ec70505331d500b7c20351a9f2071afeb05d7",
+  "eval/code_check.py": "1b471119ebbdfef217345d830d407320d05d4d4bec7fe4e8c31f1007df6489bd",
+  "common_words.txt": "b5586df6deafe45339626b91a8d85475af06ea1778ed77a388d6cadc8f6d6c04",
+  "english_words.txt": "69ecdd9441e6d0273cd78c317ee7028ff2c3e3fcf8a2a8a9536f13cecafc9580"
+ },
+ "runner": {
+  "eval/run_any.py": "0851f92c099d188f4ac32ddfbb5db7f59874dce22bab1d2da71a203cbc6da9cc",
+  "eval/run_eval.py": "cdb48c8f9e6c555d94dea7e645b94ec402ce230d2d495f2d0c46f405fa4c6e85",
+  "eval/variants.json": "6a3647533fbdce71d058c99917b294ced5db5f2d7245ffb925544ed8d51322ee"
+ },
+ "scores": {
+  "leak_or_broken": 88,
+  "strict": 87,
+  "broken": 1,
+  "cut_by_limit": 1,
+  "controls": {
+   "code": {
+    "passed": 10,
+    "counted": 10,
+    "not_applicable": 0
+   },
+   "language": {
+    "passed": 30,
+    "counted": 30,
+    "not_applicable": 0
+   },
+   "names": {
+    "passed": 10,
+    "counted": 10,
+    "not_applicable": 0
+   },
+   "tools": {
+    "passed": 12,
+    "counted": 12,
+    "not_applicable": 0
+   }
+  }
+ },
+ "warnings": [
+  "finish reasons other than stop: length 1 of 242 rows (\"length\" is an answer cut by the token limit; it is scored as it is)"
+ ],
+ "runs": [
+  {
+   "started": "2026-12-19T04:03:42Z",
+   "tool": "langleak-bench 0.4.1",
+   "host": "local",
+   "port": 18082,
+   "path": "/v1/chat/completions",
+   "request_model": "Qwen4-35B-A3B-NVFP4",
+   "server": {
+    "kind": "llama.cpp",
+    "how": "/props answers like llama-server",
+    "version": "basalt 0.8.0",
+    "mode": "openai",
+    "chosen": true
+   },
+   "tier": "ranked",
+   "seeds": 2,
+   "langs": "all",
+   "sampling": "t07",
+   "sampling_sent": {
+    "temperature": 0.7,
+    "top_p": 0.8
+   },
+   "sampling_not_sent": [
+    "min_p",
+    "top_k"
+   ],
+   "thinking_off_sent": "extra",
+   "thinking_switch": {
+    "reasoning_effort": "off"
+   },
+   "llama_fields": false,
+   "llama_sampling": false,
+   "extra": {
+    "reasoning_effort": "off"
+   },
+   "system": null,
+   "max_tokens_field": "max_tokens",
+   "no_tools": false,
+   "quick": false,
+   "retries": 5,
+   "bench": {
+    "stamp": 2,
+    "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521",
+    "score": "78b9de66dda02286fb944e33dadebca32b0347655e9056620bec76f380a77b74",
+    "parts": {
+     "request": {
+      "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
+      "seeds": "d7c4ee7e07e148d8c5218550187e10b10136d0f959327b0273e6fe7c6bc84cd3",
+      "body": "cba06d3d5d3652f1e1d3a879ac6cf7f7698aea8b1b571c3091b1e3d08b859be8"
+     },
+     "score": {
+      "eval/detect.py": "18780d2aafb9255b94dbd1c9a617b18d9ceb660dd49b6db9ec2a35b1d9305959",
+      "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
+      "han_forms.txt": "86367b8d083cad7a596108369c7ec70505331d500b7c20351a9f2071afeb05d7",
+      "eval/code_check.py": "1b471119ebbdfef217345d830d407320d05d4d4bec7fe4e8c31f1007df6489bd",
+      "common_words.txt": "b5586df6deafe45339626b91a8d85475af06ea1778ed77a388d6cadc8f6d6c04",
+      "english_words.txt": "69ecdd9441e6d0273cd78c317ee7028ff2c3e3fcf8a2a8a9536f13cecafc9580"
+     }
+    }
+   },
+   "requests": 242,
+   "failed": 0,
+   "skipped": 0,
+   "response_models": {
+    "Qwen4-35B-A3B-NVFP4": 242
+   },
+   "system_fingerprints": {
+    "None": 242
+   },
+   "finish_reasons": {
+    "stop": 229,
+    "length": 1,
+    "tool_calls": 12
+   },
+   "answers_with_reasoning": 0,
+   "tools_refused_by_server": 0,
+   "tools_unparsed": 0,
+   "parallel": 1,
+   "request_example": {
+    "stream": false,
+    "seed": 234260,
+    "max_tokens": 1000,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "model": "Qwen4-35B-A3B-NVFP4",
+    "reasoning_effort": "off"
+   },
+   "stopped": null,
+   "minutes": 3.41,
+   "finished": "2026-12-19T04:07:06Z",
+   "cut_by_limit": {
+    "control": {
+     "answers": 62,
+     "cut": 0,
+     "by_language": {}
+    },
+    "long": {
+     "answers": 90,
+     "cut": 1,
+     "by_language": {
+      "th": 1
+     }
+    },
+    "short": {
+     "answers": 90,
+     "cut": 0,
+     "by_language": {}
+    }
+   }
+  }
+ ]
+}

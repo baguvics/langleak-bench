@@ -50,3 +50,21 @@ Amendment 4 of the tier rule with its filter, the either-row filter of two rules
 9e5457db7171c92da83442dac30f48fb782fc24e8844773b63417fd05b671a11  results/mistral-5-nano/rule.md
 fd31db0273c2f6a76005b7b1b1464bf51c093d5e02e9233078385363d5704d28  pilot/multiturn/multiturn-rule.md
 bd93f5fa041fb8504dd064b55520fcee31a487983434627f65d5f7823920e407  eval/think_pairs.py
+
+Release 0.5.0, 2026-12-23. Written AFTER the runs above were scored; no count, limit or test of a rule changes.
+Amendment 3 of the multi-turn rule (which servers were tried), the board code with the interval and the strict-rule
+rates of turns 1 and 2, and the programs that check what other people send. Hashes taken again on 2026-12-24, after
+Nemotron C3 was measured again (Amendment 5 of the tier's rule and Amendment 1 of its precision rule, written after the runs were scored). The note
+of the rerun is listed for its text only: it was not hashed or pushed before its runs:
+4b1f18092ca1092eb1c11de031363cd410176c9e1508b70562a95d8d8dd234e8  pilot/multiturn/multiturn-rule.md
+17ccfde5ef85e2e13ea75601936b659cbfe8d44c842e9322854f34d579e851b4  eval/thinking_board.py
+bad9460417129c9f0aee3767953b8228fab1707c03617503e0db21b387a1b982  eval/check_submission.py
+bf76efb2559ab3a67fb5c1f4737916cf61ce0aeca717fcec2253e0527c09c885  langleak_bench/multiturn.py
+b604c7ffc38ae6921151a68c56542ca4664cb3318a797eb2f67371df8a1b519f  langleak_bench/cli.py
+21e2ac301d5e2c8472b0ba6c19a86b1ad7e5f1e11169397d97faa9609577595d  tests/test_cli.py
+bb2a7d4c08e62f929a995c839efeb6602737946e046733713b6f647e06b5f85e  eval/mock_server.py
+e298c33171fd32a8ae60ded5f0ffca6b3bfb281aebf4b7d009eb7cbc3d605542  eval/leaderboard.py
+7a54d8d909e1db92f509cd725e2f2785eed796fc37e225f8e8cf979b90264b24  eval/thinking-tier-rule.md
+9a19d0c7880ddae0c3e10688d396d95776c30f3e3344eb9b5279683ac1942afe  langleak_bench/submit.py
+85352bd0c97f5114bcd8114da7a4702e7976b4e6e23c7c3cc0f18d7dd38e9868  results/nemotron-labs-cascade-3/precision-rule.md
+6b25b00b00db648816d229f2ef566260416b5d5debd2ad6687d9986aadaac121  results/nemotron-labs-cascade-3/bos-rerun-note-2026-12-23.md

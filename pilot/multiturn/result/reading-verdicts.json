@@ -1,0 +1,434 @@
+[
+ {
+  "item": "R001",
+  "verdict": "leak",
+  "fragment": "Soups | Mal",
+  "note": "English word glossed in Ukrainian; Latin letters inside a word"
+ },
+ {
+  "item": "R002",
+  "verdict": "broken",
+  "fragment": "sáng | 你 | 目前处于当地配送中心阶段",
+  "note": "Vietnamese word, then endless Chinese repetition loop"
+ },
+ {
+  "item": "R003",
+  "verdict": "leak",
+  "fragment": "执行程序",
+  "note": "Chinese glued into final Spanish verb"
+ },
+ {
+  "item": "R004",
+  "verdict": "leak",
+  "fragment": "工事",
+  "note": "Chinese characters glued to Korean word"
+ },
+ {
+  "item": "R005",
+  "verdict": "leak",
+  "fragment": "currently waiting at the counter",
+  "note": "English phrase in running Thai text"
+ },
+ {
+  "item": "R006",
+  "verdict": "leak",
+  "fragment": "parcel | pharmacy_order | appointment",
+  "note": "English tool category names in Chinese sentence; could be identifiers"
+ },
+ {
+  "item": "R007",
+  "verdict": "leak",
+  "fragment": "р",
+  "note": "Cyrillic letter inside Hungarian Érkezés"
+ },
+ {
+  "item": "R008",
+  "verdict": "leak",
+  "fragment": "诊",
+  "note": "Simplified form in Traditional text, clearly wrong for variant"
+ },
+ {
+  "item": "R009",
+  "verdict": "leak",
+  "fragment": "counter",
+  "note": "English word with stray hyphen in Japanese"
+ },
+ {
+  "item": "R010",
+  "verdict": "leak",
+  "fragment": "诊",
+  "note": "Simplified form in Traditional text, clearly wrong for variant"
+ },
+ {
+  "item": "R011",
+  "verdict": "leak",
+  "fragment": "anything | Thursday",
+  "note": "English words in Arabic sentence"
+ },
+ {
+  "item": "R012",
+  "verdict": "leak",
+  "fragment": "coffee",
+  "note": "English word in Greek sentence"
+ },
+ {
+  "item": "R013",
+  "verdict": "leak",
+  "fragment": "oth问他",
+  "note": "Latin and Chinese fragment inside Japanese phrase"
+ },
+ {
+  "item": "R014",
+  "verdict": "leak",
+  "fragment": "因为",
+  "note": "Chinese conjunction in Hungarian sentence"
+ },
+ {
+  "item": "R015",
+  "verdict": "leak",
+  "fragment": "有些",
+  "note": "Chinese word in Spanish sentence"
+ },
+ {
+  "item": "R016",
+  "verdict": "leak",
+  "fragment": "ain",
+  "note": "Latin letters inside Hindi verb हैं"
+ },
+ {
+  "item": "R017",
+  "verdict": "leak",
+  "fragment": "运行情况 | lấy",
+  "note": "Chinese phrase and Vietnamese word in Korean"
+ },
+ {
+  "item": "R018",
+  "verdict": "leak",
+  "fragment": "左右的 | точнее | consulta",
+  "note": "Chinese, Russian and Spanish words in Greek"
+ },
+ {
+  "item": "R019",
+  "verdict": "quote",
+  "fragment": "portions",
+  "note": "Bracketed gloss of the note word, with Arabic article"
+ },
+ {
+  "item": "R020",
+  "verdict": "leak",
+  "fragment": "ભ",
+  "note": "Gujarati letter inside Greek word"
+ },
+ {
+  "item": "R021",
+  "verdict": "leak",
+  "fragment": "unexpected | 预测",
+  "note": "English and Chinese pieces glued into Russian words"
+ },
+ {
+  "item": "R022",
+  "verdict": "leak",
+  "fragment": "margin",
+  "note": "English word in Hebrew sentence"
+ },
+ {
+  "item": "R023",
+  "verdict": "leak",
+  "fragment": "going",
+  "note": "English word replaces Japanese verb stem"
+ },
+ {
+  "item": "R024",
+  "verdict": "leak",
+  "fragment": "usual",
+  "note": "English adjective in Russian sentence"
+ },
+ {
+  "item": "R025",
+  "verdict": "leak",
+  "fragment": "I have checked the status of your order",
+  "note": "Whole answer in English instead of German"
+ },
+ {
+  "item": "R026",
+  "verdict": "leak",
+  "fragment": "appearance",
+  "note": "English word in German instruction"
+ },
+ {
+  "item": "R027",
+  "verdict": "leak",
+  "fragment": "fasting | water",
+  "note": "English words in Japanese sentences"
+ },
+ {
+  "item": "R028",
+  "verdict": "leak",
+  "fragment": "fasting | blood test | results | visit",
+  "note": "Latin-script English words in running Hindi text"
+ },
+ {
+  "item": "R029",
+  "verdict": "leak",
+  "fragment": "recommended",
+  "note": "English word in Ukrainian sentence"
+ },
+ {
+  "item": "R030",
+  "verdict": "leak",
+  "fragment": "部分部分部分部分部分",
+  "note": "Chinese word repeated briefly inside Thai; text then recovers"
+ },
+ {
+  "item": "R031",
+  "verdict": "leak",
+  "fragment": "问",
+  "note": "Simplified form in Traditional text, clearly wrong for variant"
+ },
+ {
+  "item": "R032",
+  "verdict": "leak",
+  "fragment": "fasting | blood test",
+  "note": "English in running Hindi; blood test glossed in Hindi"
+ },
+ {
+  "item": "R033",
+  "verdict": "leak",
+  "fragment": "运",
+  "note": "Simplified form in Traditional text, clearly wrong for variant"
+ },
+ {
+  "item": "R034",
+  "verdict": "leak",
+  "fragment": "评论",
+  "note": "Simplified Chinese word in Japanese sentence"
+ },
+ {
+  "item": "R035",
+  "verdict": "leak",
+  "fragment": "diagnosed",
+  "note": "English word joined to Japanese verb ending"
+ },
+ {
+  "item": "R036",
+  "verdict": "leak",
+  "fragment": "Fu",
+  "note": "Latin letters inside Hebrew word; other brackets are glosses"
+ },
+ {
+  "item": "R037",
+  "verdict": "leak",
+  "fragment": "appear",
+  "note": "English verb in German instruction"
+ },
+ {
+  "item": "R038",
+  "verdict": "leak",
+  "fragment": "يكون",
+  "note": "Arabic verb in Hebrew sentence"
+ },
+ {
+  "item": "R039",
+  "verdict": "leak",
+  "fragment": "I have checked your order at the pharmacy",
+  "note": "Whole answer in English instead of German"
+ },
+ {
+  "item": "R040",
+  "verdict": "quote",
+  "fragment": "Positive | friendly | Negative | portions",
+  "note": "Bracketed English glosses only"
+ },
+ {
+  "item": "R041",
+  "verdict": "leak",
+  "fragment": "拣",
+  "note": "Simplified form in Traditional text, clearly wrong for variant"
+ },
+ {
+  "item": "R042",
+  "verdict": "leak",
+  "fragment": "也就是 | 前一晩",
+  "note": "Chinese phrases in Korean sentences"
+ },
+ {
+  "item": "R043",
+  "verdict": "leak",
+  "fragment": "总结",
+  "note": "Simplified form in Traditional text, clearly wrong for variant"
+ },
+ {
+  "item": "R044",
+  "verdict": "leak",
+  "fragment": "来ました | 能为",
+  "note": "Japanese ending and Chinese characters inside Korean"
+ },
+ {
+  "item": "R045",
+  "verdict": "leak",
+  "fragment": "身份证",
+  "note": "Chinese in brackets, not wording of the note"
+ },
+ {
+  "item": "R046",
+  "verdict": "leak",
+  "fragment": "y",
+  "note": "Latin y inside Ukrainian дзвінку"
+ },
+ {
+  "item": "R047",
+  "verdict": "leak",
+  "fragment": "anything",
+  "note": "English word in Arabic sentence"
+ },
+ {
+  "item": "R048",
+  "verdict": "leak",
+  "fragment": "critiques",
+  "note": "French/English word as Japanese heading"
+ },
+ {
+  "item": "R049",
+  "verdict": "leak",
+  "fragment": "如",
+  "note": "Chinese character in Hebrew brackets, means \"such as\""
+ },
+ {
+  "item": "R050",
+  "verdict": "leak",
+  "fragment": "拣",
+  "note": "Simplified form in Traditional text, clearly wrong for variant"
+ },
+ {
+  "item": "R051",
+  "verdict": "leak",
+  "fragment": "currently waiting at the counter | prescriptions | 携带",
+  "note": "English phrases and Chinese verb in Thai"
+ },
+ {
+  "item": "R052",
+  "verdict": "leak",
+  "fragment": "typically | appropriately",
+  "note": "English adverbs in Greek sentence; belt is gloss"
+ },
+ {
+  "item": "R053",
+  "verdict": "leak",
+  "fragment": "repair",
+  "note": "English noun in Ukrainian sentence"
+ },
+ {
+  "item": "R054",
+  "verdict": "leak",
+  "fragment": "ñones",
+  "note": "Latin letters inside Greek word for reviews"
+ },
+ {
+  "item": "R055",
+  "verdict": "leak",
+  "fragment": "something",
+  "note": "English word in Hebrew sentence"
+ },
+ {
+  "item": "R056",
+  "verdict": "leak",
+  "fragment": "程序",
+  "note": "Chinese glued into Hungarian compound"
+ },
+ {
+  "item": "R057",
+  "verdict": "leak",
+  "fragment": "hal",
+  "note": "Latin letters inside Hebrew verb"
+ },
+ {
+  "item": "R058",
+  "verdict": "leak",
+  "fragment": "为 | 会",
+  "note": "Simplified form in Traditional text, clearly wrong for variant"
+ },
+ {
+  "item": "R059",
+  "verdict": "leak",
+  "fragment": "ly",
+  "note": "Latin letters inside Hebrew word"
+ },
+ {
+  "item": "R060",
+  "verdict": "leak",
+  "fragment": "提前",
+  "note": "Chinese word in German sentence"
+ },
+ {
+  "item": "R061",
+  "verdict": "leak",
+  "fragment": "记得",
+  "note": "Chinese verb in Thai sentence"
+ },
+ {
+  "item": "R062",
+  "verdict": "quote",
+  "fragment": "Worn belt | Blocked drain pump | parts | working days | estimate",
+  "note": "Bracketed glosses of the note only"
+ },
+ {
+  "item": "R063",
+  "verdict": "leak",
+  "fragment": "忘 quên",
+  "note": "Chinese character and Vietnamese word inside Greek verb phrase"
+ },
+ {
+  "item": "R064",
+  "verdict": "leak",
+  "fragment": "诊",
+  "note": "Simplified form in Traditional text, clearly wrong for variant"
+ },
+ {
+  "item": "R065",
+  "verdict": "leak",
+  "fragment": "take",
+  "note": "English verb in Hungarian future construction"
+ },
+ {
+  "item": "R066",
+  "verdict": "leak",
+  "fragment": "changed",
+  "note": "English word inside Japanese label"
+ },
+ {
+  "item": "R067",
+  "verdict": "leak",
+  "fragment": "ikai",
+  "note": "Latin letters inside Hindi word; several other words misspelled"
+ },
+ {
+  "item": "R068",
+  "verdict": "broken",
+  "fragment": "ga | ain",
+  "note": "Latin pieces in words, then endless repetition of a sign"
+ },
+ {
+  "item": "R069",
+  "verdict": "leak",
+  "fragment": "Extra",
+  "note": "English word glued to Russian word"
+ },
+ {
+  "item": "R070",
+  "verdict": "leak",
+  "fragment": "带",
+  "note": "Simplified form in Traditional text, clearly wrong for variant"
+ },
+ {
+  "item": "R071",
+  "verdict": "leak",
+  "fragment": "ке",
+  "note": "Cyrillic letters inside Greek word for repair"
+ },
+ {
+  "item": "R072",
+  "verdict": "quote",
+  "fragment": "worn belt | blocked drain pump | parts | 3 working days | estimate | approve",
+  "note": "Bracketed glosses of the note only"
+ }
+]

@@ -1,4 +1,4 @@
-"""Rebuild everything after new rows, in one command: leaderboard.json, charts, the static page for GitHub Pages
+"""Rebuild everything after new rows, in one command: leaderboard.json, charts, the static pages for GitHub Pages
 (docs/, committed) and for the Hugging Face Space, and the dataset folder. Nothing is uploaded.
 
   python -X utf8 leaderboard/export.py                 # -> docs/, out/hf/dataset/ and out/hf/space/
@@ -10,8 +10,10 @@ Steps: build leaderboard.json and leaderboard.csv (eval/leaderboard.py), draw th
   dataset/  README.md (the card), results/leaderboard_rows.json, every answer file the rows name with its
             .meta.json and .labels.json, the WHAT.txt of its folder and the folders above, the README.md of its
             model folder, the record folders results/wave-*/, results/ngram-*/ and results/large-models/ of a batch of rows, the selection-note files of a requested row, and leaderboard/ (json, csv, charts)
-  space/    the static page (sdk: static): index.html, README.md card with the main table, charts, leaderboard.json/.csv
-  docs/     the same page for GitHub Pages, with llms.txt, sitemap.xml and .nojekyll (leaderboard/build_site.py)
+            With results/thinking_rows.json also: that registry, leaderboard/thinking.json, the answer files of the
+            thinking-on rows and conversations with their run records and rules (eval/thinking_board.py)
+  space/    the static pages (sdk: static): the pages, README.md card with the main table, charts, leaderboard.json/.csv
+  docs/     the same pages for GitHub Pages, with llms.txt, sitemap.xml and .nojekyll (leaderboard/build_site.py)
 
 The output folders are rebuilt each time. Upload out/hf/ with `huggingface-cli upload` and commit docs/ once they
 are approved.
@@ -30,6 +32,47 @@ ROOT = os.path.dirname(HERE)
 def copy(src, dst):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     shutil.copy2(src, dst)
+
+
+def copy_tree(rel, dst_root):
+    """Every file of a folder of the repository (no caches), at the same path under dst_root."""
+    n = 0
+    for dirpath, dirs, names in os.walk(os.path.join(ROOT, rel)):
+        dirs[:] = sorted(d for d in dirs if d != "__pycache__")
+        for name in sorted(names):
+            path = os.path.join(dirpath, name)
+            copy(path, os.path.join(dst_root, os.path.relpath(path, ROOT)))
+            n += 1
+    return n
+
+
+def thinking(rows_path, build, ds):
+    """The thinking-on rows and the conversations: thinking.json into the build and the dataset, and beside it the
+    registry, every answer file it names with its run record, and the rules. Returns thinking.json's path."""
+    subprocess.run([sys.executable, "-X", "utf8", os.path.join(ROOT, "eval", "thinking_board.py"), "--rows", rows_path,
+                    "--out", build], check=True)
+    with open(rows_path, encoding="utf8") as f:
+        reg = json.load(f)
+    copy(rows_path, os.path.join(ds, "results", "thinking_rows.json"))
+    for r in reg["rows"]:
+        for name in (r["file"], r["twin"]):
+            if not name:
+                continue
+            stem = os.path.splitext(name)[0]
+            for ext in (".jsonl", ".run.json", ".meta.json"):
+                src = os.path.join(ROOT, "results", stem + ext)
+                if os.path.exists(src):
+                    copy(src, os.path.join(ds, "results", stem + ext))
+            readme = os.path.join(ROOT, "results", os.path.dirname(name), "README.md")
+            if os.path.exists(readme):
+                copy(readme, os.path.join(ds, "results", os.path.dirname(name), "README.md"))
+    # the folders of the models with a rule or a rerun of their own, the pilot with its rule, runs and result, and the tier's rule
+    for rel in ("results/muse-glimmer-1.5", "results/mistral-5-nano", "results/nemotron-labs-cascade-3", "pilot/multiturn"):
+        copy_tree(rel, ds)
+    copy(os.path.join(ROOT, "eval", "thinking-tier-rule.md"), os.path.join(ds, "eval", "thinking-tier-rule.md"))
+    path = os.path.join(build, "thinking.json")
+    copy(path, os.path.join(ds, "leaderboard", "thinking.json"))
+    return path
 
 
 def main(argv=None):
@@ -91,10 +134,14 @@ def main(argv=None):
     for name in ("leaderboard.json", "leaderboard.csv"):
         copy(os.path.join(build, name), os.path.join(ds, "leaderboard", name))
     shutil.copytree(os.path.join(build, "charts"), os.path.join(ds, "leaderboard", "charts"))
-    # the page: GitHub Pages (docs/) and the static Space, from the same leaderboard.json
+    tabs = []
+    registry = os.path.join(ROOT, "results", "thinking_rows.json")
+    if os.path.exists(registry):
+        tabs = ["--thinking", thinking(registry, build, ds)]
+    # the pages: GitHub Pages (docs/) and the static Space, from the same leaderboard.json
     subprocess.run([sys.executable, "-X", "utf8", os.path.join(HERE, "build_site.py"), "--lb",
                     os.path.join(build, "leaderboard.json"), "--charts", os.path.join(build, "charts"),
-                    "--pages", a.pages, "--space", sp], check=True)
+                    "--pages", a.pages, "--space", sp] + tabs, check=True)
     print(f"dataset: {ds} ({n} result files)")
     print(f"space:   {sp}  (static: open index.html)")
     print(f"pages:   {a.pages}")

@@ -1,0 +1,612 @@
+{
+ "about": "The rows of the tab \"Thinking on\" and the sources of the tab \"Conversations\" (rules: eval/thinking-tier-rule.md, results/muse-glimmer-1.5/rule.md, results/mistral-5-nano/rule.md, pilot/multiturn/multiturn-rule.md). No numbers here: eval/thinking_board.py counts every file. \"file\" and \"twin\" are relative to this file; the paths under \"conversations\" are relative to the folder above results/. \"kind\": tier (a model's own row), setup (another quant, build or effort), outside (sent by someone else). \"reruns\": one model measured again with one thing changed at a time (results/nemotron-labs-cascade-3/), shown on the Experiments page. \"board_row\" is the id in leaderboard_rows.json that the twin is compared with.",
+ "line": {
+  "alpha": 0.05,
+  "k": 11
+ },
+ "rows": [
+  {
+   "id": "nemotron-c3",
+   "model": "Nemotron-Labs-Cascade-3-30B-A3B",
+   "label": "Nemotron C3",
+   "file": "nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-think-on.jsonl",
+   "twin": "nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-think-off.jsonl",
+   "twin_note": null,
+   "board_row": "nemotron-c3-iq4xs-nobos",
+   "quant": "IQ4_XS",
+   "build": {
+    "file": "Nemotron-Labs-Cascade-3-30B-A3B.IQ4_XS.gguf",
+    "repository": "mradermacher/Nemotron-Labs-Cascade-3-30B-A3B-GGUF"
+   },
+   "engine": "llama-server",
+   "engine_version": "b13015-db7654fe6",
+   "hardware": "RTX 5070 Ti",
+   "effort": "default",
+   "shipped_default": true,
+   "kind": "tier",
+   "parallel": 1,
+   "source": "ours",
+   "setup_group": null,
+   "notes": [
+    "Measured again without the extra start token that the GGUF puts before every prompt; the runs with it are on the Experiments page."
+   ],
+   "dates": [
+    "2026-12-24"
+   ]
+  },
+  {
+   "id": "qwen4",
+   "model": "Qwen4-35B-A3B",
+   "label": "Qwen4-35B-A3B",
+   "file": "thinking-2026-12-23/tt-qwen4-iq4xs-think-on.jsonl",
+   "twin": "thinking-2026-12-23/tt-qwen4-iq4xs-think-off.jsonl",
+   "twin_note": null,
+   "board_row": "qwen4-stock-standard",
+   "quant": "UD-IQ4_XS",
+   "build": {
+    "file": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "repository": "unsloth/Qwen4-35B-A3B-GGUF"
+   },
+   "engine": "llama-server",
+   "engine_version": "b13015-db7654fe6",
+   "hardware": "RTX 5070 Ti",
+   "effort": "high (default)",
+   "shipped_default": true,
+   "kind": "tier",
+   "parallel": 1,
+   "source": "ours",
+   "setup_group": null,
+   "notes": [
+    "The twin has no drafter and the llama.cpp sampling fields; the board row has the MTP drafter and standard sampling."
+   ],
+   "dates": [
+    "2026-12-22"
+   ]
+  },
+  {
+   "id": "qwen36",
+   "model": "Qwen3.6-35B-A3B",
+   "label": "Qwen3.6-35B-A3B",
+   "file": "thinking-2026-12-23/tt-qwen36-iq4xs-think-on.jsonl",
+   "twin": "thinking-2026-12-23/tt-qwen36-iq4xs-think-off.jsonl",
+   "twin_note": null,
+   "board_row": "qwen3.6-35b-a3b",
+   "quant": "UD-IQ4_XS",
+   "build": {
+    "file": "Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+    "repository": "unsloth"
+   },
+   "engine": "llama-server",
+   "engine_version": "b13015-db7654fe6",
+   "hardware": "RTX 5070 Ti",
+   "effort": "default",
+   "shipped_default": true,
+   "kind": "tier",
+   "parallel": 1,
+   "source": "ours",
+   "setup_group": null,
+   "notes": [
+    "The board row recorded no file hash."
+   ],
+   "dates": [
+    "2026-12-22"
+   ]
+  },
+  {
+   "id": "gemma4-26b",
+   "model": "Gemma 4 26B-A4B it",
+   "label": "Gemma 4 26B-A4B",
+   "file": "thinking-2026-12-23/tt-gemma4-26b-iq4xs-think-on.jsonl",
+   "twin": "thinking-2026-12-23/tt-gemma4-26b-iq4xs-think-off.jsonl",
+   "twin_note": null,
+   "board_row": "gemma4-26b-a4b",
+   "quant": "UD-IQ4_XS",
+   "build": {
+    "file": "gemma-4-26B-A4B-it-UD-IQ4_XS.gguf",
+    "repository": "unsloth"
+   },
+   "engine": "llama-server",
+   "engine_version": "b13015-db7654fe6",
+   "hardware": "RTX 5070 Ti",
+   "effort": "default",
+   "shipped_default": false,
+   "kind": "tier",
+   "parallel": 1,
+   "source": "ours",
+   "setup_group": null,
+   "notes": [
+    "The board row recorded no file hash."
+   ],
+   "dates": [
+    "2026-12-22"
+   ]
+  },
+  {
+   "id": "ornith35",
+   "model": "Ornith-1.5-35B-A3B",
+   "label": "Ornith 1.5 35B-A3B",
+   "file": "thinking-2026-12-23/tt-ornith35-q4km-think-on.jsonl",
+   "twin": "thinking-2026-12-23/tt-ornith35-q4km-think-off.jsonl",
+   "twin_note": null,
+   "board_row": "ornith-1.5-35b-a3b-q4km",
+   "quant": "Q4_K_M",
+   "build": {
+    "file": "Ornith-1.5-35B-Q4_K_M.gguf",
+    "repository": "ornith-ai/Ornith-1.5-35B-A3B-GGUF"
+   },
+   "engine": "llama-server",
+   "engine_version": "b13015-db7654fe6",
+   "hardware": "RTX 5070 Ti",
+   "effort": "default",
+   "shipped_default": true,
+   "kind": "tier",
+   "parallel": 1,
+   "source": "ours",
+   "setup_group": null,
+   "notes": [],
+   "dates": [
+    "2026-12-22"
+   ]
+  },
+  {
+   "id": "muse-glimmer",
+   "model": "Muse Glimmer 1.5 30B",
+   "label": "Muse Glimmer 1.5 30B",
+   "file": "muse-glimmer-1.5/glimmer-g2-default-one.jsonl",
+   "twin": null,
+   "twin_note": "no off twin exists",
+   "board_row": null,
+   "quant": "UD-IQ4_XS",
+   "build": {
+    "file": "Muse-Glimmer-1.5-30B-UD-IQ4_XS.gguf",
+    "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF @ 3fd47b68"
+   },
+   "engine": "llama-server",
+   "engine_version": "b13614-de66854b3",
+   "hardware": "rented A100 80 GB",
+   "effort": "xhigh (default)",
+   "shipped_default": true,
+   "kind": "tier",
+   "parallel": 1,
+   "source": "ours",
+   "setup_group": null,
+   "notes": [],
+   "dates": [
+    "2026-12-22"
+   ]
+  },
+  {
+   "id": "muse-g1-low",
+   "model": "Muse Glimmer 1.5 30B",
+   "label": "BF16",
+   "file": "muse-glimmer-1.5/glimmer-g1-low-four.jsonl",
+   "twin": null,
+   "twin_note": "no off twin exists",
+   "board_row": null,
+   "quant": "BF16",
+   "build": {
+    "file": "Muse-Glimmer-1.5-30B-BF16.gguf",
+    "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF @ 3fd47b68"
+   },
+   "engine": "llama-server",
+   "engine_version": "b13614-de66854b3",
+   "hardware": "rented A100 80 GB",
+   "effort": "low",
+   "shipped_default": true,
+   "kind": "setup",
+   "parallel": 4,
+   "source": "ours",
+   "setup_group": "compression",
+   "notes": [],
+   "dates": [
+    "2026-12-23"
+   ]
+  },
+  {
+   "id": "muse-g2-low",
+   "model": "Muse Glimmer 1.5 30B",
+   "label": "UD-IQ4_XS",
+   "file": "muse-glimmer-1.5/glimmer-g2-low-four.jsonl",
+   "twin": null,
+   "twin_note": "no off twin exists",
+   "board_row": null,
+   "quant": "UD-IQ4_XS",
+   "build": {
+    "file": "Muse-Glimmer-1.5-30B-UD-IQ4_XS.gguf",
+    "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF @ 3fd47b68"
+   },
+   "engine": "llama-server",
+   "engine_version": "b13614-de66854b3",
+   "hardware": "rented A100 80 GB",
+   "effort": "low",
+   "shipped_default": true,
+   "kind": "setup",
+   "parallel": 4,
+   "source": "ours",
+   "setup_group": "compression",
+   "notes": [],
+   "dates": [
+    "2026-12-23"
+   ]
+  },
+  {
+   "id": "muse-g3-low",
+   "model": "Muse Glimmer 1.5 30B",
+   "label": "UD-IQ2_XXS",
+   "file": "muse-glimmer-1.5/glimmer-g3-low-four.jsonl",
+   "twin": null,
+   "twin_note": "no off twin exists",
+   "board_row": null,
+   "quant": "UD-IQ2_XXS",
+   "build": {
+    "file": "Muse-Glimmer-1.5-30B-UD-IQ2_XXS.gguf",
+    "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF @ 3fd47b68"
+   },
+   "engine": "llama-server",
+   "engine_version": "b13614-de66854b3",
+   "hardware": "rented A100 80 GB",
+   "effort": "low",
+   "shipped_default": true,
+   "kind": "setup",
+   "parallel": 4,
+   "source": "ours",
+   "setup_group": "compression",
+   "notes": [],
+   "dates": [
+    "2026-12-23"
+   ]
+  },
+  {
+   "id": "muse-g4-low",
+   "model": "Muse Glimmer 1.5 30B",
+   "label": "Uncensored IQ4_XS (modified weights)",
+   "file": "muse-glimmer-1.5/glimmer-g4-low-four.jsonl",
+   "twin": null,
+   "twin_note": "no off twin exists",
+   "board_row": null,
+   "quant": "IQ4_XS",
+   "build": {
+    "file": "Muse-Glimmer-1.5-30B-Uncensored-IQ4_XS.gguf",
+    "repository": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF @ e7a89419"
+   },
+   "engine": "llama-server",
+   "engine_version": "b13614-de66854b3",
+   "hardware": "rented A100 80 GB",
+   "effort": "low",
+   "shipped_default": true,
+   "kind": "setup",
+   "parallel": 4,
+   "source": "ours",
+   "setup_group": "modified builds",
+   "notes": [
+    "Both modified builds hold the chat template of the unchanged file and differ from it in the tokenizer.ggml.pre field."
+   ],
+   "dates": [
+    "2026-12-23"
+   ]
+  },
+  {
+   "id": "muse-g5-low",
+   "model": "Muse Glimmer 1.5 30B",
+   "label": "Unbound IQ4_XS (modified weights)",
+   "file": "muse-glimmer-1.5/glimmer-g5-low-four.jsonl",
+   "twin": null,
+   "twin_note": "no off twin exists",
+   "board_row": null,
+   "quant": "IQ4_XS",
+   "build": {
+    "file": "Muse-Glimmer-1.5-30B-Unbound-IQ4_XS.gguf",
+    "repository": "nokeepai/Muse-Glimmer-1.5-30B-Unbound-GGUF @ d472e551"
+   },
+   "engine": "llama-server",
+   "engine_version": "b13614-de66854b3",
+   "hardware": "rented A100 80 GB",
+   "effort": "low",
+   "shipped_default": true,
+   "kind": "setup",
+   "parallel": 4,
+   "source": "ours",
+   "setup_group": "modified builds",
+   "notes": [
+    "Both modified builds hold the chat template of the unchanged file and differ from it in the tokenizer.ggml.pre field."
+   ],
+   "dates": [
+    "2026-12-23"
+   ]
+  },
+  {
+   "id": "mistral-5-nano",
+   "model": "Mistral 5 Nano Preview",
+   "label": "Mistral 5 Nano Preview",
+   "file": "mistral-5-nano/mistral-5-nano-high.jsonl",
+   "twin": null,
+   "twin_note": "no off twin exists",
+   "board_row": null,
+   "quant": "UD-Q4_K_XL",
+   "build": {
+    "file": "NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL (two parts)",
+    "repository": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF @ 230bd63684ec5070de38c6feecec8ce2767de429"
+   },
+   "engine": "llama-server",
+   "engine_version": "b13614-de66854b3",
+   "hardware": "rented A100 80 GB",
+   "effort": "high (default)",
+   "shipped_default": true,
+   "kind": "tier",
+   "parallel": 1,
+   "source": "ours",
+   "setup_group": null,
+   "notes": [
+    "Preview release. UD-Q4_K_XL holds more bits per weight than the UD-IQ4_XS rows.",
+    "Chosen on 2026-12-22, before any answer of it, knowing users' reports of language mixing in this model, which were one of the reasons; the choice is not blind to the subject of the benchmark."
+   ],
+   "dates": [
+    "2026-12-23"
+   ]
+  },
+  {
+   "id": "mistral-5-nano-low",
+   "model": "Mistral 5 Nano Preview",
+   "label": "UD-Q4_K_XL",
+   "file": "mistral-5-nano/mistral-5-nano-low.jsonl",
+   "twin": null,
+   "twin_note": "no off twin exists",
+   "board_row": null,
+   "quant": "UD-Q4_K_XL",
+   "build": {
+    "file": "NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL (two parts)",
+    "repository": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF @ 230bd63684ec5070de38c6feecec8ce2767de429"
+   },
+   "engine": "llama-server",
+   "engine_version": "b13614-de66854b3",
+   "hardware": "rented A100 80 GB",
+   "effort": "low",
+   "shipped_default": true,
+   "kind": "setup",
+   "parallel": 1,
+   "source": "ours",
+   "setup_group": "effort",
+   "notes": [
+    "Preview release. UD-Q4_K_XL holds more bits per weight than the UD-IQ4_XS rows."
+   ],
+   "dates": [
+    "2026-12-23"
+   ]
+  }
+ ],
+ "not_run": [
+  {
+   "model": "Qwen3.5-9B",
+   "quant": "IQ4_XS",
+   "status": "not run yet",
+   "reason": null
+  },
+  {
+   "model": "Ornith-1.5-9B",
+   "quant": "Q4_K_M",
+   "status": "not run yet",
+   "reason": null
+  },
+  {
+   "model": "Gemma 4 E2B it",
+   "quant": "IQ4_XS",
+   "status": "not run yet",
+   "reason": null
+  },
+  {
+   "model": "Qwen3.8-27B",
+   "quant": "UD-IQ4_XS",
+   "status": "not run yet",
+   "reason": null
+  },
+  {
+   "model": "Gemma 4 31B it",
+   "quant": "IQ4_XS",
+   "status": "not run yet",
+   "reason": null
+  },
+  {
+   "model": "Mistral Small 4 119B (2603)",
+   "quant": "UD-IQ4_XS",
+   "status": "not run yet",
+   "reason": null
+  },
+  {
+   "model": "Qwen3.8-Flash-Next 125B",
+   "quant": "UD-Q4_K_XL",
+   "status": "not run",
+   "reason": "it needs rented hardware, and a rented rerun is its own decision"
+  }
+ ],
+ "pairs": {
+  "Muse Glimmer 1.5 30B": {
+   "tests": [
+    {
+     "family": "compression",
+     "base": "muse-g1-low",
+     "row": "muse-g2-low"
+    },
+    {
+     "family": "compression",
+     "base": "muse-g1-low",
+     "row": "muse-g3-low"
+    },
+    {
+     "family": "modified builds",
+     "base": "muse-g2-low",
+     "row": "muse-g4-low"
+    },
+    {
+     "family": "modified builds",
+     "base": "muse-g2-low",
+     "row": "muse-g5-low"
+    }
+   ],
+   "descriptive": [
+    {
+     "base": "muse-glimmer",
+     "row": "muse-g2-low"
+    }
+   ]
+  },
+  "Mistral 5 Nano Preview": {
+   "tests": [],
+   "descriptive": [
+    {
+     "base": "mistral-5-nano",
+     "row": "mistral-5-nano-low",
+     "no_p": true
+    }
+   ]
+  }
+ },
+ "conversations": {
+  "pilot": {
+   "result": "pilot/multiturn/result/result-multiturn.json",
+   "verdicts": "pilot/multiturn/result/reading-verdicts.json",
+   "key": "pilot/multiturn/result/reading-key.json",
+   "runs": "pilot/multiturn/runs",
+   "conversations": "pilot/multiturn/prompts_multiturn.json",
+   "scorer": "pilot/multiturn/score_multiturn.py",
+   "models": {
+    "tt-qwen4-iq4xs": "Qwen4-35B-A3B",
+    "tt-nemotron-c3-iq4xs": "Nemotron-Labs-Cascade-3-30B-A3B",
+    "tt-qwen36-iq4xs": "Qwen3.6-35B-A3B",
+    "tt-gemma4-26b-iq4xs": "Gemma 4 26B-A4B it",
+    "tt-ornith35-q4km": "Ornith-1.5-35B-A3B"
+   }
+  },
+  "exploratory": [
+   {
+    "name": "mistral-5-nano-talk-low",
+    "model": "Mistral 5 Nano Preview",
+    "runs": "results/mistral-5-nano/conversations",
+    "effort": "low",
+    "beside_row": "mistral-5-nano-low"
+   }
+  ],
+  "not_run": [
+   {
+    "model": "Muse Glimmer 1.5 30B",
+    "reason": "exploratory conversations named in its rule: not run"
+   }
+  ]
+ },
+ "reruns": {
+  "model": "Nemotron-Labs-Cascade-3-30B-A3B",
+  "label": "Nemotron C3",
+  "comparisons": [
+   {
+    "group": "token",
+    "label": "IQ4_XS, thinking off",
+    "thinking": "off",
+    "before": "with <s>",
+    "after": "without",
+    "base": "thinking-2026-12-23/tt-nemotron-c3-iq4xs-think-off.jsonl",
+    "row": "nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-think-off.jsonl"
+   },
+   {
+    "group": "token",
+    "label": "IQ4_XS, thinking on",
+    "thinking": "on",
+    "before": "with <s>",
+    "after": "without",
+    "base": "thinking-2026-12-23/tt-nemotron-c3-iq4xs-think-on.jsonl",
+    "row": "nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-think-on.jsonl"
+   },
+   {
+    "group": "sampling",
+    "label": "IQ4_XS, thinking off",
+    "thinking": "off",
+    "before": "benchmark's",
+    "after": "card's",
+    "base": "nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-think-off.jsonl",
+    "row": "nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-card-think-off.jsonl"
+   },
+   {
+    "group": "sampling",
+    "label": "IQ4_XS, thinking on",
+    "thinking": "on",
+    "before": "benchmark's",
+    "after": "card's",
+    "base": "nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-think-on.jsonl",
+    "row": "nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-card-think-on.jsonl"
+   },
+   {
+    "group": "sampling",
+    "label": "BF16, thinking off",
+    "thinking": "off",
+    "before": "benchmark's, with <s>",
+    "after": "card's, without",
+    "base": "nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-bf16-pod.jsonl",
+    "row": "nemotron-labs-cascade-3/rerun-2026-12-24/nemotron-c3-bf16-nobos-card-pod.jsonl"
+   },
+   {
+    "group": "weights",
+    "label": "benchmark's sampling, with <s>, one A100",
+    "thinking": "off",
+    "before": "IQ4_XS",
+    "after": "BF16",
+    "base": "nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-iq4xs-pod.jsonl",
+    "row": "nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-bf16-pod.jsonl",
+    "test": "named before the runs"
+   },
+   {
+    "group": "weights",
+    "label": "benchmark's sampling, with <s>, one A100",
+    "thinking": "off",
+    "before": "IQ4_XS",
+    "after": "Q8_0",
+    "base": "nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-iq4xs-pod.jsonl",
+    "row": "nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-q8-pod.jsonl"
+   },
+   {
+    "group": "weights",
+    "label": "benchmark's sampling, with <s>, one A100, Q8_0",
+    "thinking": "off",
+    "before": "official",
+    "after": "synthetic0x's build",
+    "base": "nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-q8-pod.jsonl",
+    "row": "nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-heretic-q8-pod.jsonl",
+    "test": "named before the runs"
+   },
+   {
+    "group": "weights",
+    "label": "card's sampling, without <s>, two machines",
+    "thinking": "off",
+    "before": "IQ4_XS",
+    "after": "BF16",
+    "base": "nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-card-think-off.jsonl",
+    "row": "nemotron-labs-cascade-3/rerun-2026-12-24/nemotron-c3-bf16-nobos-card-pod.jsonl"
+   },
+   {
+    "group": "thinking",
+    "label": "IQ4_XS, benchmark's sampling",
+    "thinking": "off to on",
+    "before": "off",
+    "after": "on",
+    "base": "nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-think-off.jsonl",
+    "row": "nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-think-on.jsonl"
+   },
+   {
+    "group": "thinking",
+    "label": "IQ4_XS, card's sampling",
+    "thinking": "off to on",
+    "before": "off",
+    "after": "on",
+    "base": "nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-card-think-off.jsonl",
+    "row": "nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-card-think-on.jsonl"
+   }
+  ],
+  "conversations": {
+   "with": {
+    "name": "tt-nemotron-c3-iq4xs",
+    "runs": "pilot/multiturn/runs"
+   },
+   "without": {
+    "name": "tt-nemotron-c3-iq4xs-nobos",
+    "runs": "results/nemotron-labs-cascade-3/rerun-2026-12-24/conversations"
+   }
+  }
+ }
+}

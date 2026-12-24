@@ -226,3 +226,10 @@ conversation of the full runs had been counted (the four of the probe are named 
 - No one has checked the conversations as a native speaker. The page says so, and corrections are welcome; a changed text is a new version of
   the file, never compared with the old one.
 - Whether conversations get a ranked tab is decided after the pilot's result, by a rule of its own.
+
+## Amendment 3, 2026-12-23 (after the pilot was scored; no count, limit or test changes): which servers can run them
+- Amendment 2 says a covered server answers `/tokenize`. The hashed runner also takes the size of the reasoning from
+  `usage.completion_tokens_details.reasoning_tokens` when `/tokenize` is missing, so either is enough.
+- Tried with the probe (three conversations, 2 repeats, thinking on and off, in the conversation and alone): llama-server
+  b13015, Basalt 0.7.3 and Strata (engine 0.1.75.1) pass. LM Studio and Ollama do not answer `/props`, so the command stops
+  before the first request. No conversation of these probes was scored.

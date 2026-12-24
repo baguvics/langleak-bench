@@ -7,6 +7,8 @@
   langleak-bench check langleak-results/my-model/my-model.jsonl --model "..." --server "..."   # before submitting
   langleak-bench submit langleak-results/my-model --model "..." --server "..."  # check, then a pull request on the
                                                                    # results dataset (asks before it sends)
+  langleak-bench multiturn --base-url URL --name my-model          # conversations of three turns (multiturn --help;
+                                                                   # then multiturn check and multiturn submit)
 
 Tiers are seeds over all 90 prompts of the main set, and they nest: quick = seed 1 (90 answers and 31 controls),
 ranked = seeds 1 and 2 (242 requests), full = six seeds (726). A bigger tier after a smaller one in the same
@@ -34,6 +36,7 @@ import concurrent.futures
 import datetime
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -53,10 +56,10 @@ LLAMA_FIELDS = {"cache_prompt": False, "chat_template_kwargs": {"enable_thinking
 # with the same budget (llama-server --reasoning-budget). A reply whose reasoning reaches the budget is a budget hit.
 REASONING_BUDGET = 8192
 BUDGET_HIT_MARGIN = 6    # reasoning tokens >= budget - 6 is a budget hit (as in pilot/thinking)
-THINKING_NOT_SCORED = ("thinking-on file: not scored here. The thinking-on tier leaves out budget hits and replies "
-                       "that end inside the reasoning, pairs each row with its thinking-off twin and counts on its own "
-                       "tab (eval/thinking-tier-rule.md); the block of an ordinary run would count every reply. Such "
-                       "files are not accepted from senders yet.")
+THINKING_NOT_SCORED = "thinking-on file: not scored here"   # followed by the reason; see thinking_on_text()
+# the switch that these servers take in the request (tried on LM Studio with a reasoning model, 2026-12-23; Ollama takes
+# the same value; both refuse "off")
+OFF_SWITCH = {k: "--extra reasoning_effort=none" for k in ("lm-studio", "ollama")}   # this form passes every shell
 LLAMA_KINDS = ("llama.cpp", "strata")   # servers that take the llama.cpp fields; mode "llama" for them
 # The sampling policy of ranked rows (decided 2026-12-09): standard fields only (temperature, top_p), thinking off.
 # Until the comparison run of the unchanged Qwen4 model under that policy is done, mode "llama" still sends top_k
@@ -189,6 +192,33 @@ def ask_yes(question):
         return True
 
 
+def parse_extra(text):
+    """--extra as a dictionary: JSON, @file.json, or key=value pairs with commas for simple values (the form that
+    every shell passes as it is; Windows PowerShell 5.1 takes the quotes out of JSON)."""
+    text = (text or "").strip()
+    hint = "--extra takes key=value pairs (reasoning_effort=none), @file.json, or a JSON object"
+    try:
+        if text.startswith("@"):
+            with open(text[1:], encoding="utf-8-sig") as f:
+                value = json.load(f)
+        elif not text or text.startswith("{"):
+            value = json.loads(text or "{}")
+        else:
+            value = {}
+            for pair in text.split(","):
+                key, eq, v = (x.strip() for x in pair.partition("="))
+                if not eq or not re.match(r"^[A-Za-z_][\w.-]*$", key):
+                    raise ValueError(pair)
+                value[key] = json.loads(v) if re.match(r"^(true|false|null|-?\d+(\.\d+)?)$", v) else v
+    except OSError as e:
+        sys.exit(f"--extra: cannot read {text[1:]!r} ({e.strerror}); {hint}")
+    except ValueError:
+        sys.exit(f"--extra: not understood: {text[:80]!r}; {hint}")
+    if not isinstance(value, dict):
+        sys.exit(f"--extra: not an object: {text[:80]!r}; {hint}")
+    return value
+
+
 def run_args(ap):
     ap.add_argument("--base-url", default="http://127.0.0.1:8080",
                     help="the server (default http://127.0.0.1:8080, llama-server's address); a trailing /v1 is removed")
@@ -210,7 +240,8 @@ def run_args(ap):
                    help="in mode llama send temperature and top_p only: the sampling policy for ranked rows"
                         + ("" if LLAMA_SAMPLING_DEFAULT else " (the default)"))
     ap.add_argument("--sampling", default="t07", help="a preset of eval/variants.json (default t07)")
-    ap.add_argument("--extra", default="{}", help="JSON merged into every request; recorded in the run file, so no secrets")
+    ap.add_argument("--extra", default="{}", help="fields merged into every request: key=value pairs with commas, "
+                    "@file.json or a JSON object; recorded in the run file, so no secrets")
     ap.add_argument("--max-tokens-field", default="max_tokens", help="for example max_completion_tokens")
     ap.add_argument("--path", default="/v1/chat/completions", help="path of the endpoint under --base-url")
     ap.add_argument("--retries", type=int, default=5, help="repeats of a request answered with HTTP 429 or 5xx")
@@ -226,11 +257,11 @@ def run_args(ap):
                          "the context of one request); vLLM batches by itself")
     ap.add_argument("--yes", action="store_true", help="do not ask before a run expected to take more than 20 minutes")
     ap.add_argument("--thinking", choices=["off", "on"], default="off",
-                    help="on: the thinking-on tier (not yet accepted from senders: check refuses such files). "
-                         "Thinking is not switched off (send a model's documented switch "
+                    help="on: the thinking-on tier. Thinking is not switched off (send a model's documented switch "
                          "with --extra when its template does not reason by default), every token limit grows by "
                          "--reasoning-budget, and the rows get their own request hash. Start the server with the same "
-                         "budget (llama-server --reasoning-budget N)")
+                         f"budget (llama-server --reasoning-budget {REASONING_BUDGET}). check and submit take the "
+                         f"full ranked set at {REASONING_BUDGET} only; see SUBMITTING.md")
     ap.add_argument("--reasoning-budget", type=int, default=REASONING_BUDGET, metavar="N",
                     help=f"with --thinking on: reasoning tokens added to every token limit (default {REASONING_BUDGET})")
 
@@ -263,7 +294,7 @@ def run(a):
         P = json.load(f)
     with open(os.path.join(EVAL, "variants.json"), encoding="utf8") as f:
         preset = json.load(f)["sampling"][a.sampling]
-    extra = json.loads(a.extra)
+    extra = parse_extra(a.extra)
     langs = [x for x in a.langs.split(",") if x]
     all_langs = list(dict.fromkeys(list(P["languages"]) + ["en"] + [c["lang"] for c in P["controls"]]))
     bad = [x for x in langs if x not in all_langs]
@@ -331,7 +362,8 @@ def run(a):
         print(f"   thinking ON: every token limit + {budget} for reasoning; start the server with the same budget "
               f"(llama-server --reasoning-budget {budget})")
     elif not thinking_off:
-        print("   thinking is not switched off for this server; a reasoning model may spend the token limit on it")
+        print("   thinking is not switched off for this server; a reasoning model may spend the token limit on it"
+              + (f". To switch it off: {OFF_SWITCH[srv['kind']]}" if srv["kind"] in OFF_SWITCH else ""))
     elif thinking_off == "extra":
         print("   a thinking field is sent with --extra; whether it switches thinking off is seen only in the answers")
     url = base + "/" + a.path.lstrip("/")
@@ -439,7 +471,8 @@ def run(a):
                     clear_line()
                     print("   NOTE: this answer came back with reasoning: thinking is on. The token limits leave "
                           "no room for it and the score is of the answer text only; switch thinking off "
-                          "(--server llama for llama.cpp, or the server's own switch through --extra).")
+                          + (f"with {OFF_SWITCH[srv['kind']]}." if srv["kind"] in OFF_SWITCH else
+                             "(--server llama for llama.cpp, or the server's own switch through --extra)."))
         progress(f"   {n}/{len(todo)} {it['id']} {res.get('error') or str(res.get('n_tokens')) + ' tok'}",
                  n == len(todo) or n % 20 == 0)
         if st["errors"] >= 5 and st["errors"] == n:
@@ -519,6 +552,9 @@ def run(a):
               f"{st['budget_hits']} budget hits (reasoning >= {budget} - {BUDGET_HIT_MARGIN} tokens)"
               + (f", {st['hits_unknown']} with reasoning of unknown size" if st["hits_unknown"] else "")
               + (f", {st['tags_in_text']} with a thinking tag in the answer text" if st["tags_in_text"] else ""))
+        if st["no_reasoning"] and not st["reasoning"]:
+            print("   NOTE: no answer came back with reasoning: the model does not think, needs its documented switch through "
+                  "--extra, or the server does not return the reasoning apart from the answer. Such a file is not accepted")
     if stopped:
         print(f"   {stopped}: the same command continues where this run stopped")
     return out_path, stopped
@@ -550,8 +586,7 @@ def mixed_settings(out_path, sent, body, a, model):
     run_path = os.path.splitext(out_path)[0] + ".run.json"
     if not os.path.exists(run_path):
         return ""
-    with open(run_path, encoding="utf8") as f:
-        runs = json.load(f)
+    runs = run_records(run_path)
     last = next((r for r in reversed(runs) if r.get("request_example")), None)
     if last is None:
         return ""
@@ -564,6 +599,15 @@ def mixed_settings(out_path, sent, body, a, model):
     if last.get("max_tokens_field", "max_tokens") != a.max_tokens_field:
         return "the token-limit field differs"
     return ""
+
+
+def run_records(path):
+    """The run record next to a result file; a plain message when it is not one."""
+    import check_submission as C
+    try:
+        return C.load_records(path)
+    except ValueError as e:
+        sys.exit(f"{e}: move it aside, or use another --out")
 
 
 def find_result(path):
@@ -586,6 +630,39 @@ def report_with_parse_check(rows):
     return report.report(rows, check=tables.check_control)
 
 
+def thinking_on_text(path):
+    """(text, counted) for a thinking-on result file: the tier's block from eval/think_pairs.py own_count(), or why
+    there is none. The ordinary block is not shown: it counts every reply, the left out ones included."""
+    import check_submission as C
+    import think_pairs
+    with open(path, encoding="utf8") as f:
+        rows = [json.loads(x) for x in f if x.strip()]
+    budgets = sorted({r["reasoning_budget"] for r in rows if r.get("reasoning_budget")})
+    if budgets and budgets != [REASONING_BUDGET]:
+        return (f"{THINKING_NOT_SCORED}: the tier's count is for a reasoning budget of {REASONING_BUDGET}, this file "
+                f"has {', '.join(map(str, budgets))}"), False
+    needs = f"{THINKING_NOT_SCORED}: the tier's count needs the full ranked set (180 answers, 62 controls, 2 repeats)"
+    answered = {(r.get("id"), r.get("seed")) for r in rows if "skipped" not in r and "error" not in r}
+    skipped = sum("skipped" in r and (r.get("id"), r.get("seed")) not in answered for r in rows)
+    if skipped:
+        return (f"{needs}; {skipped} controls were not asked or were refused by the server (all 62 controls are needed: a "
+                "model that cannot call tools cannot send a thinking-on file)"), False
+    try:
+        count = think_pairs.own_count(path)
+    except (ValueError, KeyError, TypeError) as e:
+        return f"{needs}; {str(e).replace(path, os.path.basename(path))}", False
+    return C.thinking_block(count) + "; compared with its thinking-off twin on the tab", True
+
+
+def on_submit_hint(path):
+    folder = shown_folder(path)
+    return ("to send this run (it checks the file, shows what goes out and asks before it sends):\n"
+            f'  langleak-bench submit {folder} --model "Model, quant" --server "server and version" '
+            '--files "model.gguf=<sha256>" --server-command "llama-server ... --reasoning-budget 8192"\n'
+            "  and, for the thinking-off twin, one of: --twin FOLDER, --twin-published NAME, --no-off-mode "
+            "(the model cannot switch thinking off)")
+
+
 def score(path, tier=None, no_tools=False, quiet=False):
     from langleak_bench import summary as S
     import detect
@@ -594,8 +671,7 @@ def score(path, tier=None, no_tools=False, quiet=False):
     stem = os.path.splitext(path)[0]
     runs = None
     if os.path.exists(stem + ".run.json"):
-        with open(stem + ".run.json", encoding="utf8") as f:
-            runs = json.load(f)
+        runs = run_records(stem + ".run.json")
     prompts_path = os.path.join(EVAL, "prompts.json")
     with open(prompts_path, encoding="utf8") as f:
         P = json.load(f)
@@ -607,15 +683,20 @@ def score(path, tier=None, no_tools=False, quiet=False):
                  **({"tools_unparsed": True} if S.unparsed_tools(r) else {}))
             if "error" in r and S.refused_tools(r) else r for r in detect.load([path], summ["seeds"])]
     rep = report_with_parse_check(rows)   # a tool request the server refused is n/a there too, as in summary.json
+    with open(path, encoding="utf8") as f:   # by the stamp, or by the row field of another runner
+        asked_on = summ.get("thinking_budget") or any(json.loads(x).get("thinking") == "on" for x in f if x.strip())
     with open(os.path.join(out_dir, "REPORT.md"), "w", encoding="utf8", newline="\n") as f:
+        if asked_on:
+            f.write("THINKING ON: this report takes every reply as it is, budget hits included; it is not the tier's "
+                    "number.\n")
         f.write(f"Report of the detector for {os.path.basename(path)}, {summ['tier']} tier ({summ['seeds']} seed(s)). "
                 "A control that asks for code passes only when its Python also parses (eval/code_check.py), as in the "
                 "tables and summary.json.\n" + rep + "\n")
-    text = S.block(summ)
-    with open(path, encoding="utf8") as f:   # by the stamp, or by the row field of another runner
-        asked_on = summ.get("thinking_budget") or any(json.loads(x).get("thinking") == "on" for x in f if x.strip())
     if asked_on:   # a thinking-on file: its ordinary block is not the tier's number
-        text = THINKING_NOT_SCORED + "\n(the counts below take every reply as it is)\n\n" + text
+        text = (thinking_on_text(path)[0]
+                + "\n(summary.json and REPORT.md take every reply as it is; they are not the tier's number)")
+    else:
+        text = S.block(summ)
     if not quiet:
         print()
         print(text)
@@ -628,9 +709,12 @@ def main(argv=None):
     utf8_console()
     servers.user_agent(__version__)
     argv = list(sys.argv[1:] if argv is None else argv)
-    sub = argv[0] if argv and argv[0] in ("run", "score", "check", "submit") else None
+    sub = argv[0] if argv and argv[0] in ("run", "score", "check", "submit", "multiturn") else None
     if sub:
         argv = argv[1:]
+    if sub == "multiturn":
+        from langleak_bench import multiturn
+        return multiturn.main(argv)
     if sub == "check":
         import check_submission
         sys.argv = ["langleak-bench check"] + argv
@@ -659,23 +743,32 @@ def main(argv=None):
         return 0
     if stopped:
         return 1
-    if getattr(a, "thinking", "off") == "on":   # no block and no hint to submit: see THINKING_NOT_SCORED
-        print(THINKING_NOT_SCORED)
+    if getattr(a, "thinking", "off") == "on":   # no ordinary block and no summary.json: see thinking_on_text()
+        import detect
+        detect.NO_TOOLS = a.no_tools
+        text, counted = thinking_on_text(path)
+        print(text)
+        if counted:
+            print(on_submit_hint(path))
         return 0
     summ, _ = score(path, a.tier, a.no_tools)
     print(next_step(path, summ))
     return 0
 
 
-def next_step(path, summ):
-    """The line after the block: how this run becomes a leaderboard row."""
+def shown_folder(path):
+    """The folder of a result file as a command takes it."""
     folder = os.path.dirname(path)
     try:
         folder = os.path.relpath(folder)
     except ValueError:   # Windows: another drive than the current folder
         pass
-    if " " in folder:
-        folder = f'"{folder}"'
+    return f'"{folder}"' if " " in folder else folder
+
+
+def next_step(path, summ):
+    """The line after the block: how this run becomes a leaderboard row."""
+    folder = shown_folder(path)
     line = f'  langleak-bench submit {folder} --model "Model, quant" --server "server and version"'
     if summ.get("seeds", 0) < TIER_SEEDS["ranked"]:
         return "for the leaderboard: the same command with --tier ranked (asks only what is missing), then\n" + line

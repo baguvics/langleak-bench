@@ -1,0 +1,25 @@
+[
+ {
+  "arm": "C",
+  "name": "tt-qwen36-iq4xs",
+  "started": "2026-12-22T14:00:02Z",
+  "finished": "2026-12-22T16:39:35Z",
+  "server": {
+   "n_ctx": 32768,
+   "build": "b13015-db7654fe6"
+  },
+  "conversations_sha256": "b42a5ab48f7d492728273a0d082b5b136fa672eca5446cf0b74c369099127837",
+  "reps": 2,
+  "limit": 0,
+  "budget": 8192,
+  "extra": {},
+  "paste": false,
+  "sampling": "t07",
+  "written": 180,
+  "server_errors": 0,
+  "lost_to_repeated_errors": 0,
+  "done_before": 0,
+  "reasoning_in_off_arm": 0,
+  "stopped": null
+ }
+]

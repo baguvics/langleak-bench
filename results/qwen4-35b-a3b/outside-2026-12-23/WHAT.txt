@@ -1,0 +1,7 @@
+A row sent by someone else (dataset pull request 8, merged 2026-12-23), scored again here from its answers.
+
+Qwen4-35B-A3B-NVFP4.jsonl   the unchanged NVFP4 pack jesdga/Qwen4-35B-A3B-Basalt @ 9d50f2fa on Basalt 0.8.0, one RTX 5090,
+                            thinking off (reasoning_effort off), run and sent by serega404. It is the base of the group
+                            "Basalt 0.8.0" on the Fixes page: the row of LPFchan's v3.2 in ../outside-2026-12-21/ is
+                            compared with it. 88 of 180 answers flagged by the thread rule, controls 62 of 62.
+The thinking-on file of the same sender (pull request 9) is on no page: reasoning and answer shared one token limit.

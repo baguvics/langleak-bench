@@ -262,3 +262,14 @@ The reasons do not depend on its counts: reasoning and answer shared one limit, 
 both set on the server. The default `answer-room` is `auto`: it keeps up to half of the limit for the answer. The request field
 `reasoning_budget` is not used, because 8192 there also sets the effort to medium. Sign of an early close: the reasoning ends with "I
 have thought about this long enough; time to give my answer." In PR 9, which names no such setting, 43 of 180 answers end so (41 of the 90 short ones).
+
+## Amendment 5, 2026-12-24 (AFTER all answers named here had been scored): the runs of Nemotron C3 are replaced
+
+**Known when this was written:** every count of the tier, and both sets of Nemotron answers.
+- The GGUF of Nemotron C3 puts an extra start token `<s>` before every prompt. NVIDIA asked for a rerun without it. The tier's row and
+  its twin are now the runs of 2026-12-23 and 2026-12-24 with `--override-kv tokenizer.ggml.add_bos_token=bool:false`; everything else is as before.
+- With the token: 71 of 156 kept, twin 88 of 180. Without: 68 of 158 kept, twin 84 of 180. The row was "not decidable at this
+  budget" (24 left out) and still is (22). No test of the tier changes its reading, and k stays 11.
+- The earlier runs stay published (`results/thinking-2026-12-23/`). A run with the model card's sampling is exploratory and on no
+  tab; it is in `results/nemotron-labs-cascade-3/`.
+- No other model of the tier was checked for a like fault of its GGUF for this amendment.

@@ -5,7 +5,7 @@
 
 Measures how often a model that answers in Russian, Greek or Thai drops Chinese characters or English words into
 the text (language confusion, language mixing, code-switching). **[Leaderboard](https://baguvics.github.io/langleak-bench/)**:
-11 models and the fixes, engines, quants, sampling settings and drafters of Qwen4, 180 answers per row, every answer
+17 models and the fixes, engines, quants, sampling settings and drafters of Qwen4, 180 answers per row, every answer
 published. Example from the first model measured (German answer, unchanged model):
 
 > Die Atmosphäre enthält viele kleine Moleküle,主要是 Stickstoff und Sauerstoff.
@@ -41,7 +41,7 @@ uvx langleak-bench --base-url http://127.0.0.1:8080 --quick
 It asks the quick tier, scores it and prints a short block to share:
 
 ```
-langleak-bench 0.3.2  quick (90 answers, 1 seed)   model: my-model
+langleak-bench 0.5.0  quick (90 answers, 1 seed)   model: my-model
   script-level or broken       4 / 90   (1.2-11.0%)
   + foreign words              9 / 90   (4.7-18.1%)
   thread rule                 12 / 90   (7.1-22.1%)
@@ -64,6 +64,23 @@ per column, controls by group, per language) and the detector's full report.
 
 The tiers nest: the seed of a request depends only on the prompt and the repeat, so `--tier ranked` after a quick
 run in the same folder asks only the 121 requests of seed 2.
+
+### With thinking on, and conversations of three turns
+
+New in 0.5.0, each on a page of its own and not ranked: [Thinking on](https://baguvics.github.io/langleak-bench/thinking.html) and
+[Conversations](https://baguvics.github.io/langleak-bench/conversations.html).
+
+```
+llama-server -m model.gguf -c 32768 --jinja --reasoning-budget 8192
+uvx langleak-bench --base-url http://127.0.0.1:8080 --thinking on --name my-model-on
+uvx langleak-bench multiturn --base-url http://127.0.0.1:8080 --name my-model
+```
+
+- The server has to stop the reasoning at 8192 tokens and return it in its own field. Tried on llama.cpp, Basalt 0.7.3 and
+  Strata; LM Studio and Ollama run the ordinary tiers only.
+- A thinking-on run is compared with the same file with thinking off (its twin). An answer whose reasoning reached the limit
+  is left out and shown as such; with more than 18 of 180 left out the row is "not decidable".
+- How to send either: ["Thinking on" and "Conversations of three turns"](https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md#thinking-on) in SUBMITTING.md.
 
 ### Put the row on the leaderboard
 
@@ -140,12 +157,12 @@ row of the first table, the row of the controls, one line of flagged fragments.
 
 ```
 | variant | lang | n | cjk | other | glued | latin_mid | latin_run | latin_lower | english | wrong_lang | any (thread rule) | any (strict) | broken | leak or broken | leak items / 1000 words | gloss (not a leak) | short (not judged) | cut by the token limit |
-| stock | ALL | 540 | 131 | 13 | 80 | 85 | 19 | 189 | 18 | 6 | 266 | 260 | 2 | 266 | 22.7 | 63 | 0 | 2 |
+| stock | ALL | 540 | 131 | 13 | 80 | 85 | 19 | 189 | 18 | 6 | 269 | 265 | 2 | 269 | 22.7 | 63 | 0 | 2 |
 | stock | 182/186 | 30/30 | 90/90 | 29/30 | 33/36 | 0 | c_brands_ar (missing 'iPhone'; missing 'Samsung'), c_tool_long_ru (no tool call), c_tool_long_de (tool argument in another script: han), c_tool_long_de (tool argument in another script: han) |
 - `stock` de: cjk:主  cjk:要  cjk:是  english:much  english:although  english:much  english:much  english:Moreover
 ```
 
-**Read the row `ALL`, column `leak or broken`:** 266 of 540 answers hold at least one leak or are broken. Look at
+**Read the row `ALL`, column `leak or broken`:** 269 of 540 answers hold at least one leak or are broken. Look at
 `cut by the token limit` too: a model whose answers are cut is not measured fairly. Then read some of the flagged
 fragments before you believe the number. The [table across models](#results-across-models) splits the same count
 into three columns, the strictest first, and its controls also parse the code that was asked for
@@ -156,13 +173,13 @@ before parsing
 
 **Before you trust a number:** a rate errs in both directions: the detector misses some leaks (estimated recall
 about 0.8 in the audit of 0.1.0) and counts some names and deliberate quotations, which is why rows under 5% are
-read one by one; eleven models have been measured, one of them in depth, and two of the eleven are development rows; the labels were checked
+read one by one; 17 models have been measured, one of them in depth, and two of the 17 are development rows; the labels were checked
 by an AI assistant, not by native speakers; the author also made two of the measured fixes (a finished project,
 its rows kept apart). [Status and limits](#status) ·
 [Results for Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#the-short-version)
 
-Version 0.4.4. Results are comparable when they were asked the same way: equal request hashes in their stamps (see
-[Versions](#versions)). Rows of 0.2.0 to 0.4.4 may share a table and are scored with the detector of 0.4.0;
+Version 0.5.0. Results are comparable when they were asked the same way: equal request hashes in their stamps (see
+[Versions](#versions)). Rows of 0.2.0 to 0.5.0 may share a table and are scored with the detector of 0.4.0;
 rows of 0.1.0 may not. The board of 0.3.2, before the detector change of 0.4.0, is kept as it was:
 [archive/0.3.2](https://baguvics.github.io/langleak-bench/archive/0.3.2/). The Qwen4 page is the record of 0.1.0 and has
 one section with the 15 rows of its six-seed table asked again under 0.2.0.
@@ -177,9 +194,9 @@ and every answer behind every published number.
   answers; we score the answers again, but nothing shows that they came from the named model and settings. Fix rows
   say whether the fix was tuned on these prompts (yes / no / unknown, as declared) and carry marks when the answers
   changed in ways the leak columns do not see: see [Gaming the benchmark](#gaming-the-benchmark).
-- **Fifteen models are on the [leaderboard](https://baguvics.github.io/langleak-bench/)**, each in one reference
+- **17 models are on the [leaderboard](https://baguvics.github.io/langleak-bench/)**, each in one reference
   configuration. [Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md)
-  is measured in depth, with the public fixes for it. Two of the fifteen are [development rows](#results-across-models):
+  is measured in depth, with the public fixes for it. Two of the 17 are [development rows](#results-across-models):
   the rules of 0.2.0 were revised on their answers, so their numbers are not independent.
 - **The detector's rules were shaped by the failures of Qwen4-35B-A3B** (the counting rules of its issue thread). Other
   models may fail in ways the rules count poorly or not at all.
@@ -216,7 +233,6 @@ and every answer behind every published number.
 - a real dictionary for English words inside text in Latin script (today a short word list, a lower bound);
 - a hidden part of the prompt set that no fix is tuned on, the author's own included, and a "verified" tier for
   fix files that we run on it ourselves (see [Gaming the benchmark](#gaming-the-benchmark));
-- a quick mode: minutes, not tens of minutes per variant (today `--quick` is a smoke test, its numbers do not compare);
 - a viewer for the individual leaks;
 - more languages, each with a checked detector;
 - long-context prompts: documents and long dialogues.
@@ -278,10 +294,14 @@ A cell with two counts is "flagged / confirmed": the row's thread-rule rate is u
   thinking off. Inkling-2-Mini thinks by default and its chat template has no switch for it (only a reasoning effort
   level, which does not stop the reasoning), so it could not be asked with thinking off and has no row.
 
+  Release 0.5.0 asked seven models again with thinking on under a rule written before the runs
+  ([Thinking on](https://baguvics.github.io/langleak-bench/thinking.html)): for none of the four that could be compared is a difference
+  between thinking on and off shown.
+
 ## FAQ
 
 Numbers below are of the ranked tier (180 answers, 15 languages, thinking off, column "plus foreign words") under
-version 0.4.1, as of 2026-12-14; the [leaderboard's FAQ](https://baguvics.github.io/langleak-bench/#faq) is rebuilt with every row.
+version 0.5.0; the [site's FAQ](https://baguvics.github.io/langleak-bench/method.html#faq) is rebuilt with every row.
 
 ### How do I measure language mixing in my own model?
 
@@ -308,9 +328,14 @@ No. With standard sampling only (temperature 0.7, top-p 0.8) the unchanged model
 the llama.cpp fields. Over six seeds (540 answers) it has 259 without a drafter, 268 with the native MTP head and
 256 with the DFlash2 drafter, no significant difference (sign tests over the 540 pairs: p 0.53, 0.38, 0.87).
 
+That is Qwen4. For Nemotron-Labs-Cascade-3-30B-A3B the sampling does matter: with the values of its model card's vLLM command
+(temperature 1.0, top-p 0.95, no top-k) 123 of 180 answers are flagged by the thread rule, against 84 with the benchmark's
+([experiments](https://baguvics.github.io/langleak-bench/experiments.html#nemotron)). No other model was asked with those
+values. The ranks hold for the benchmark's sampling, not for every sampling.
+
 ### Do other models do it too?
 
-Yes. Thirteen other ranked models have between 9 and 41 of 180; one, Nemotron-Labs-Cascade-3-30B-A3B, has 88, next to
+Yes. Thirteen other ranked models have between 9 and 41 of 180; one, Nemotron-Labs-Cascade-3-30B-A3B, has 83, next to
 Qwen4-35B-A3B's 90; the two development rows have 7 and 12 ([main board](https://baguvics.github.io/langleak-bench/#main)).
 
 ### How do I fix it for Qwen4?
@@ -321,7 +346,7 @@ The public fixes measured here:
 [kataguru's No-CJK-Bleed builds](https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF),
 [lxkees' Dutch fix](https://huggingface.co/lxkees/Qwen4-35B-A3B-W4A16-langfix-nl) (sent on its own setup, vLLM), and
 [qwen4-langleak-fix](https://github.com/baguvics/qwen4-langleak-fix) by the author of this benchmark (finished).
-Their numbers are on the [Fixes tab](https://baguvics.github.io/langleak-bench/#fixes); none removes the leaks
+Their numbers are on the [Fixes page](https://baguvics.github.io/langleak-bench/fixes.html); none removes the leaks
 entirely. The author's rows sit in a block of their own there and are not ranked against the other fixes.
 
 ### How do I cite it?
@@ -457,6 +482,24 @@ prompts or the scoring code change; a release that only adds rows says "no publi
 ranges among the rows of one board, so they shift when a comparable row joins that board (0.4.3 added two models to
 the main board this way).
 
+### Version 0.5.0
+
+- **Thinking on**, a second set of rows with its own rule ([eval/thinking-tier-rule.md](https://github.com/baguvics/langleak-bench/blob/main/eval/thinking-tier-rule.md)),
+  written and hashed before the first answer that counts: Nemotron C3, Qwen4, Qwen3.6, Gemma 4 26B and Ornith 35B with a
+  thinking-off twin, Muse Glimmer 1.5 and Mistral 5 Nano Preview, which cannot switch thinking off. No difference between
+  on and off is shown; Nemotron reached the reasoning limit too often to be decided.
+- **Conversations of three turns**, a pilot on five models ([rule and answers](https://github.com/baguvics/langleak-bench/tree/main/pilot/multiturn)):
+  a difference between the third turn and the same request alone is not shown (p = 0.053 against a line of 0.05).
+- Other people can send both. `check` and `submit` take thinking-on files, and `langleak-bench multiturn` runs, checks and
+  sends the conversations.
+- The site is eight pages instead of one with tabs; old addresses lead to the new places.
+- **Nemotron C3 was measured again** without an extra start token that its GGUF puts before every prompt, at NVIDIA's request:
+  its board row is 83 of 180 in place of 88, at the same rank. The old row and all answers stay published. The token makes no
+  difference that shows; the sampling of the model card does
+  ([results](https://github.com/baguvics/langleak-bench/blob/main/results/nemotron-labs-cascade-3/README.md)).
+- The prompts, seeds and the detector are unchanged: no other published number moves and no rank moves. One row joins a group
+  that is not ranked.
+
 ### Version 0.4.4
 
 - Rows sent by others: three of one setup on vLLM (an unchanged W4A16 build, LPFchan's fix merged, and a Dutch LoRA
@@ -556,7 +599,7 @@ scores the same files with the present rules, and every such table says under it
 it. The Qwen4 page is the record of 0.1.0; the numbers on this page are those of 0.2.0 unless a sentence names
 0.1.0. To print the numbers of 0.1.0 from one of its files with the detector itself, put `LANGLEAK_OFF=all` in
 front: `LANGLEAK_OFF=all python -X utf8 eval/detect.py results/qwen4-35b-a3b/main/stock.jsonl` (263 answers;
-without it the present rules give 266 for the same file; in PowerShell set `$env:LANGLEAK_OFF = "all"` first).
+without it the present rules give 269 for the same file; in PowerShell set `$env:LANGLEAK_OFF = "all"` first).
 The 15 six-seed rows of the page were asked again under 0.2.0
 ([what changed](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#version-020-the-six-seed-table-asked-again)): of the 10,521
 answers that had ended by themselves under the old limits, 10,506 came back identical character for character,
@@ -653,8 +696,9 @@ seeds alone does not produce a mark, and small changes are not marked. A mark st
 a reader to read the answers and changes no rank. A mark does not say that a fix was made to game the benchmark; a
 fix can change these counts by design.
 
-One row has a mark today, `qwen4-kataguru-nocjk`, against a stock row of another quant: Japanese kanji share
-0.362 -> 0.001.
+Rows with a mark are named on the [Fixes](https://baguvics.github.io/langleak-bench/fixes.html) and
+[Models](https://baguvics.github.io/langleak-bench/models.html) pages; for example `qwen4-kataguru-nocjk`, against a stock
+row of another quant: Japanese kanji share 0.362 -> 0.001.
 
 **Planned: a verified tier.** For fix files on a base model we hold (weight files only, never code), we run the file
 ourselves on a held-back prompt set whose sha256 is published before the run, and publish the numbers and all
@@ -781,7 +825,7 @@ needs a checkout of that benchmark and fastText.
 - **kataguru, Qwen4-35B-A3B No-CJK-Bleed** ([model card](https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF)
   and five sibling builds): cites langleak-bench for the scope of the build: no Han characters in 12 non-CJK
   languages, and Chinese output broken at the damping it uses. Its measured row is on the
-  [Fixes tab](https://baguvics.github.io/langleak-bench/#fixes).
+  [Fixes page](https://baguvics.github.io/langleak-bench/fixes.html).
 
 Used the benchmark in a model card, a paper or a fix? Open an issue or a pull request and it goes here.
 

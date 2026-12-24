@@ -3,6 +3,53 @@
 The version in `VERSION` is the version of the benchmark and of the package. The section "Versions" of the README
 says what a version change means for the comparability of results.
 
+## 0.5.0
+
+Thinking on, conversations of three turns, and a new site. The prompts, seeds, default requests and the detector are those of
+0.4.0 (stamp 2: request 05b2915b, score 78b9de66). One board row is replaced: Nemotron C3 was measured again without an extra
+start token of its GGUF, 83 of 180 for 88, the same rank (decided when both counts were known; the old row stays published). No other published number and no rank moves.
+
+Added
+- **Rows with thinking on** under `eval/thinking-tier-rule.md` (Amendments 1 to 4; hashes in `pilot/multiturn-sha256.txt`).
+  Reasoning has a limit of 8192 tokens and the answer keeps its own room; answers whose reasoning reached the limit are left
+  out and shown. Flagged of the answers kept, thread rule: Mistral 5 Nano Preview 2 of 180, Muse Glimmer 1.5 3 of 178,
+  Gemma 4 26B 9 of 178 (its twin with thinking off 23 of 180), Qwen3.6 10 of 163 (18), Ornith 35B 30 of 179 (32), Qwen4 69
+  of 180 (84), Nemotron C3 68 of 158 (84; not decidable, 22 left out). No test passes the line of 0.05 / 11. No ranks until
+  the other models of the rule have been run.
+- **Muse Glimmer 1.5 in five builds at effort low** (3, 3, 3, 3 and 4 of 180): neither compression nor the two modified
+  builds show a difference.
+- **A pilot of three-turn conversations** (`pilot/multiturn/`): Gemma 4 26B, Ornith 35B, Qwen3.6 and Qwen4 in the test, 26
+  conversations with more flagged answers in the third turn than alone and 13 with fewer, p = 0.053: not shown. Nemotron C3
+  loses 168 of 180 conversations when its earlier reasoning is not sent back, and 22 when it is (167 and 26 without the extra
+  start token).
+- **Nemotron C3 measured again** ([results/nemotron-labs-cascade-3](results/nemotron-labs-cascade-3/README.md); a section on the
+  Experiments page). NVIDIA wrote that GGUF conversions put an unintended `<s>` before every prompt and asked for a rerun. The
+  token makes no difference that shows (-0.6 points, -9.9 to 9.3). The sampling of the model card does (temperature 1.0,
+  top-p 0.95, no top-k): 123 of 180 for 84 with thinking off, 96 of 163 for 68 of 158 with thinking on, and BF16 has 123 as
+  well. No other model was asked with those values; the ranks hold for the benchmark's sampling. Under a rule hashed before the
+  runs, no difference is shown between IQ4_XS and BF16 (p = 0.243) or between the official Q8_0 and a third-party build (p = 0.736).
+- **Both can be sent by others**: `check` and `submit` take files of `--thinking on` (with `--twin`), and
+  `langleak-bench multiturn` with `check` and `submit` handles the conversations. See SUBMITTING.md.
+- `--extra` also takes `key=value` and `@file.json`; hints for LM Studio and Ollama on how thinking is switched off.
+- **serega404's unchanged NVFP4 pack on Basalt 0.8.0** (dataset PR #8): 88 of 180. LPFchan's v3.2 on the same setup is now
+  shown against it: -21.8 points (-30.9 to -13.3; 38 prompts fewer, 8 more).
+
+Changed
+- **The site is eight pages** (Leaderboard, Models, Fixes, Languages, Thinking on, Conversations, Experiments, Method) with
+  the 95% range drawn in every row, a map of models by language, and a dark mode. Old `#` addresses lead to the new places.
+- CI runs more of the tests, builds the site and checks it; publishing runs them as well.
+
+Fixed
+- `check` refuses a file that was asked with other sampling values than its preset names (for example `--extra` with
+  temperature 1.0). Until now such a file passed as a normal row. No published row is affected.
+- `submit` runs `check` once more on every file, not only on those with thinking on. `check` takes the kind, the language and the
+  check of a row from the prompt file, and refuses fields the runner does not write and marks that contradict the row's numbers.
+- The cleaner of published records no longer removes settings such as `add_bos_token`, versions and model names; only the fields the
+  runner writes are published from a run record.
+- **`leaderboard.csv`, 0.3.2 to 0.4.4: the column `words_hi` held the count for Hindi** instead of the upper end of the
+  range. The per-language columns are now `words_lang_<code>`, and `words_hi` is the upper end again. `leaderboard.json` was right.
+- README: the example output and three counts were those of the detector before 0.4.0 (266 for 269), and the number of models.
+
 ## 0.4.4
 
 Rows sent by others, and a block for fixes run on another setup. The prompts, seeds, runner and detector are those of

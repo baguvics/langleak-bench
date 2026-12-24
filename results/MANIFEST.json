@@ -1,5 +1,5 @@
 {
- "bench_version": "0.4.4",
+ "bench_version": "0.5.0",
  "stamp2": {
   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521",
   "score": "78b9de66dda02286fb944e33dadebca32b0347655e9056620bec76f380a77b74"
@@ -21,7 +21,7 @@
    "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
    "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
-  "0.4.4": {
+  "0.5.0": {
    "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
    "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   }
@@ -37,6 +37,7 @@
  "prompts": {
   "prompts.json": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
   "prompts_code.json": "c76c9cdb97f314f0e1d9d40462460910e0e00b6632e2742960d9952b995a0a10",
+  "prompts_focus_ru.json": "9299325e6a6884e1f900e47775b6ccb77dd8bf76fc4f6bb66ecd73f474df0f41",
   "prompts_hard.json": "52a76d4752c5ec6e53e9eb43a9f130c356cd4b0dd2583ec17de4bb7afa44efc7",
   "prompts_sealed.json": "f00ca4300ed225ca6387ecdf50a068881c9c94c4f78cd4a629025ef91b1c95f8",
   "prompts_sealed2.json": "539c80ee007850d05bbb135be0d107b9f723ac0414c87da704f69b89bcefdc5b",
@@ -414,7 +415,7 @@
    "sha256": "d399c1df44d8f0a5cc9002fb6452c9ae4f65698b8ebd6fcf2befdd4792d250a2"
   },
   "results/leaderboard_rows.json": {
-   "sha256": "2d4c5298e64ca706e998929472eb11702064ccd43fc425f0f71be733b57f2e9d"
+   "sha256": "8f5b8a5dddedf94d901148d5a5b95dea33b46749e07abfef1b1d7ef006fbe76c"
   },
   "results/llama-4-scout-17b-16e/WHAT.txt": {
    "sha256": "3b204e9f294ffa332722b63540455f9608a2601fbfc43e73ade8d9ff48ea67cd"
@@ -458,6 +459,65 @@
   "results/ministral-3-14b/ministral-3-14b-iq4xs.meta.json": {
    "sha256": "1fa3c04436c54af3fd8e4b4e7b4ee4ce5f9cb5ac7251d697ffc8d75963910dcb"
   },
+  "results/mistral-5-nano/conversations/mistral-5-nano-talk-low.B.jsonl": {
+   "sha256": "c5aead5437eaf40a8d747ac0e774c1d020227c3d5d6e8761f4105eef84882f00",
+   "rows": 540,
+   "bench_version": [
+    "0.1.0"
+   ]
+  },
+  "results/mistral-5-nano/conversations/mistral-5-nano-talk-low.B.run.json": {
+   "sha256": "8f1a47b741c40a69199228b83d64d11c67516090c76bb02edd324bf4d1c9f4c9"
+  },
+  "results/mistral-5-nano/conversations/mistral-5-nano-talk-low.S-on.jsonl": {
+   "sha256": "6113086066f0dd5c089d9ce80173fb8b0330c41935346efc57ee6b9758684856",
+   "rows": 180,
+   "bench_version": [
+    "0.1.0"
+   ]
+  },
+  "results/mistral-5-nano/conversations/mistral-5-nano-talk-low.S-on.run.json": {
+   "sha256": "e36dd9197b3bfe07593106a21d748a97260141b7f25a6ef88c011c5fded44fee"
+  },
+  "results/mistral-5-nano/hf-gguf-downloads-2026-12-22.json": {
+   "sha256": "d650b2728a14de2aff59f5d2c5e547d69e29697e09ec466fa1d541d6be388fe3"
+  },
+  "results/mistral-5-nano/mistral-5-nano-high.jsonl": {
+   "sha256": "10e567835261f20f4d85b08c6ac750a95635e57a1f6ad6a4c65fe506fcdf3ce6",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "mistral-5-nano-high"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "55f20d8f5088eea79f386625efe3e102d91a217faf89ac22ea8190b65f0fb224"
+  },
+  "results/mistral-5-nano/mistral-5-nano-high.run.json": {
+   "sha256": "aa8ad1a1828e8f5b633fc673e8d67346d2d1e444a731696b28924359e5c90337"
+  },
+  "results/mistral-5-nano/mistral-5-nano-low.jsonl": {
+   "sha256": "bc9cf48c6e15a0331d4d997a1e3ec1cd473a5c1d8a78f8ba30b8e8849ce620f4",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "mistral-5-nano-low"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "55f20d8f5088eea79f386625efe3e102d91a217faf89ac22ea8190b65f0fb224"
+  },
+  "results/mistral-5-nano/mistral-5-nano-low.run.json": {
+   "sha256": "2b76d4d3e57b4b41c70d4c843e9072c88c7cc7fca10966ca9c8622700b8969c5"
+  },
   "results/mistral-small-3.2-24b/WHAT.txt": {
    "sha256": "b339c244e7a45952da30c511538ec0b7f17e52a1bd60b714d2acd91d059d4d21"
   },
@@ -500,6 +560,114 @@
   "results/mistral-small-4-119b/mistral-small-4-119b-iq4xs-h200-par4.meta.json": {
    "sha256": "0a369d3dea5a0175f900e27cf0604f9a43d69e80bf71438854e3be8fdabd23dd"
   },
+  "results/muse-glimmer-1.5/glimmer-g1-low-four.jsonl": {
+   "sha256": "599096b25b50c1c40e3bd5a193ce64f4e044835be95c63f4f0c5fdbe003a8120",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "glimmer-g1-low-four"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "55f20d8f5088eea79f386625efe3e102d91a217faf89ac22ea8190b65f0fb224"
+  },
+  "results/muse-glimmer-1.5/glimmer-g1-low-four.run.json": {
+   "sha256": "4679797261bea2c0e4fcf78920c0544e25fb23d57ca4004e9e8525c7885d0d0c"
+  },
+  "results/muse-glimmer-1.5/glimmer-g2-default-one.jsonl": {
+   "sha256": "bd4fb9eda8888e5bf41ce34e096353f03b1aabe86e16390435fe8103a9239b1c",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "glimmer-g2-default-one"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "55f20d8f5088eea79f386625efe3e102d91a217faf89ac22ea8190b65f0fb224"
+  },
+  "results/muse-glimmer-1.5/glimmer-g2-default-one.run.json": {
+   "sha256": "65bc96a9c91c1705ec4adc6d43775b5ecef902540f393682251589b65399efd1"
+  },
+  "results/muse-glimmer-1.5/glimmer-g2-low-four.jsonl": {
+   "sha256": "09754d90c0ff41c0cfb6305113081d18c5b4ee95cd897977601365b6838b4d0d",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "glimmer-g2-low-four"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "55f20d8f5088eea79f386625efe3e102d91a217faf89ac22ea8190b65f0fb224"
+  },
+  "results/muse-glimmer-1.5/glimmer-g2-low-four.run.json": {
+   "sha256": "2a52c7c30807c27481d9f5d893546689d298ba81a46aa407568e2aa9ff2364ec"
+  },
+  "results/muse-glimmer-1.5/glimmer-g3-low-four.jsonl": {
+   "sha256": "d12a2f25ef47ed6515a20fcb8a31155ecba132240d750201769ac2a3cb19e2bd",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "glimmer-g3-low-four"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "55f20d8f5088eea79f386625efe3e102d91a217faf89ac22ea8190b65f0fb224"
+  },
+  "results/muse-glimmer-1.5/glimmer-g3-low-four.run.json": {
+   "sha256": "3004efee84e1c695a173959b36184532f1f6e6cae9734a11faa58d7cf4b43d71"
+  },
+  "results/muse-glimmer-1.5/glimmer-g4-low-four.jsonl": {
+   "sha256": "5ecd92af2f7ad5b88d099b4d7cb76ff7e4fd15a57035ad023a07cee7079b5b56",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "glimmer-g4-low-four"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "55f20d8f5088eea79f386625efe3e102d91a217faf89ac22ea8190b65f0fb224"
+  },
+  "results/muse-glimmer-1.5/glimmer-g4-low-four.run.json": {
+   "sha256": "23a063fa643fa69f399eeca2b459e0971fb7e160055f74b94c8140e86f055b3c"
+  },
+  "results/muse-glimmer-1.5/glimmer-g5-low-four.jsonl": {
+   "sha256": "b707bdd2d1a6f2bddeda0a04672d78ed2ba20f75bf09b50204a51a1eb748d833",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "glimmer-g5-low-four"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "55f20d8f5088eea79f386625efe3e102d91a217faf89ac22ea8190b65f0fb224"
+  },
+  "results/muse-glimmer-1.5/glimmer-g5-low-four.run.json": {
+   "sha256": "376ccbffe791e84a0074a4fad7e22ce37e3cc89818dfb493c84756aa4bf1d4f4"
+  },
   "results/nemotron-labs-cascade-3/nemotron-c3-30b-a3b-mr-iq4xs.jsonl": {
    "sha256": "090e1f97a4f8ad4ba1a2eaff011df8b22da47df94b55b06636fa4e449dcc9569",
    "rows": 242,
@@ -535,6 +703,233 @@
   },
   "results/nemotron-labs-cascade-3/nemotron-c3-30b-a3b-q4km.meta.json": {
    "sha256": "19499d72406c38a6f4ebc0c9e7d6e96af17b90d3780730cc6d5a89237f3adfec"
+  },
+  "results/nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-bf16-pod.jsonl": {
+   "sha256": "150d4f5abde11c0311d56252f790da199bb0834bf8ea2e9a7158020f2e2c87aa",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "nemotron-c3-bf16-pod"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-bf16-pod.meta.json": {
+   "sha256": "c723d2de628dee934282b3b9052af2db12d76eae11b1d5088df5d34d4f5ed836"
+  },
+  "results/nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-bf16-pod.run.json": {
+   "sha256": "9f5c3b5779f0c8bff9fa75f59e8c41b06ea9a7c1c7a8ddf2f6ebc9b7490be4d8"
+  },
+  "results/nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-heretic-q8-pod.jsonl": {
+   "sha256": "1b647379569e925c4cdbe8108e791e746bc3a05ddfe0c16ccf8d6826d8b32098",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "nemotron-c3-heretic-q8-pod"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-heretic-q8-pod.meta.json": {
+   "sha256": "bd5af99b48c5d800c9886a7d101d472697f4ba944e4eeabc03a7daf9e63cbb8b"
+  },
+  "results/nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-heretic-q8-pod.run.json": {
+   "sha256": "3baf7647c0837d0bac06e427e73e9173f49f5e6e630e8bec1791184fa04113fd"
+  },
+  "results/nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-iq4xs-pod.jsonl": {
+   "sha256": "6aa7500012f595cb05f5ad3d12454befa7d60365af8b51636215f71893f350fa",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "nemotron-c3-iq4xs-pod"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-iq4xs-pod.meta.json": {
+   "sha256": "2182bc59c7659c7aed285233ce9a4b5fd4aa1979794b82496375f9614cc57014"
+  },
+  "results/nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-iq4xs-pod.run.json": {
+   "sha256": "52b3f91c70fb2dcafb270e1861f80ea7bf3adb4c55805b8e4157ca3ea50c12bc"
+  },
+  "results/nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-q8-pod.jsonl": {
+   "sha256": "1d451460b37bf8b39b9a812405fae4f5281156bb29df4fdae6e892d907eac24f",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "nemotron-c3-q8-pod"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-q8-pod.meta.json": {
+   "sha256": "1725ee5fb16a3ddcf4f92049371f384a17334f55b18b66d6f61ec8949581c957"
+  },
+  "results/nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-q8-pod.run.json": {
+   "sha256": "ff1d15523f416eb8c9d4d52e9e71116eb0b9ea7c3e8b87feaaaacd714a21e58c"
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/conversations/tt-nemotron-c3-iq4xs-nobos.B.jsonl": {
+   "sha256": "219d5852b4792eda18acdbd17a9b66b31809789e4177261d49b89c7aaa9caec1",
+   "rows": 540,
+   "bench_version": [
+    "0.1.0"
+   ]
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/conversations/tt-nemotron-c3-iq4xs-nobos.B.run.json": {
+   "sha256": "9e53b70d95e36c156f8d99ad6ced84be34c9d11dc4f7acf8d4b79b0890180cca"
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/conversations/tt-nemotron-c3-iq4xs-nobos.C.jsonl": {
+   "sha256": "76124e5f429edb18b51806c702635a1299a4a42028300501ed6dc9e21af1552b",
+   "rows": 540,
+   "bench_version": [
+    "0.1.0"
+   ]
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/conversations/tt-nemotron-c3-iq4xs-nobos.C.run.json": {
+   "sha256": "63c0fd45449ca07d2b93858a65fedd5ea5bdded1b286e84ba716fbbd2a89cb24"
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/conversations/tt-nemotron-c3-iq4xs-nobos.D.jsonl": {
+   "sha256": "953b783c6be18113dcd4cfe6eb1b1cc9320176983770bba5a094fe86f6c12177",
+   "rows": 540,
+   "bench_version": [
+    "0.1.0"
+   ]
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/conversations/tt-nemotron-c3-iq4xs-nobos.D.run.json": {
+   "sha256": "de9d2fe0161b937915c20b607074c7768d599f2f48d73f388fd6b290914aab85"
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/conversations/tt-nemotron-c3-iq4xs-nobos.S-off.jsonl": {
+   "sha256": "82d797c5443ad9450bac07e936be10d9b24c3478db4b3f40881b41956642a582",
+   "rows": 180,
+   "bench_version": [
+    "0.1.0"
+   ]
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/conversations/tt-nemotron-c3-iq4xs-nobos.S-off.run.json": {
+   "sha256": "3de5f884c374580d0f3de1155bef253e1fc7d75fdb6edd378fcd816d7e78e6d2"
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/conversations/tt-nemotron-c3-iq4xs-nobos.S-on.jsonl": {
+   "sha256": "264a3bcf7684467c3a863dd7efbe29bdd39a911ad7489099dc0fd4215e5c3fd5",
+   "rows": 180,
+   "bench_version": [
+    "0.1.0"
+   ]
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/conversations/tt-nemotron-c3-iq4xs-nobos.S-on.run.json": {
+   "sha256": "82568ab35f934c631d230f01d0ff5d4d808b9745d8cf0c1a5d55d156e7dbc5fe"
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/nemotron-c3-bf16-nobos-card-pod.jsonl": {
+   "sha256": "469d9a5028727bb41222ba82d49d45b27214dc34f9cb95f047e7db81fe71ef15",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "nemotron-c3-bf16-nobos-card-pod"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/nemotron-c3-bf16-nobos-card-pod.run.json": {
+   "sha256": "c75451a6c15e540cefe13c716f48ae245f73cdfca89bb348b34aafe47bde36fc"
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-card-think-off.jsonl": {
+   "sha256": "cd94edd329205d92b70227103dd8dc3a21994b198807fd5876aa46d95cba5697",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "tt-nemotron-c3-iq4xs-nobos-card-think-off"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-card-think-off.run.json": {
+   "sha256": "e1b27d6b2d0be90378119e4c69a03fe5564b77e88175ad9c161eb0a2d36804da"
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-card-think-on.jsonl": {
+   "sha256": "c800afdb08ee4c32d09991f92f984384d75ae455a185d7bba44aeb7bbc1cbeef",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "tt-nemotron-c3-iq4xs-nobos-card-think-on"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "55f20d8f5088eea79f386625efe3e102d91a217faf89ac22ea8190b65f0fb224"
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-card-think-on.run.json": {
+   "sha256": "4b38402694a2f814444f9b9a0f625927f9e2499f378174cce3bdeb7cbe061cf3"
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-think-off.jsonl": {
+   "sha256": "80b364f1b50c7e9da964ebabf770e19d830f99564dc1772dc774dffa89d86961",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "tt-nemotron-c3-iq4xs-nobos-think-off"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-think-off.meta.json": {
+   "sha256": "42885160e98abc8cfbab0eef7f767b2e283a9b40dda48d01c9df7e2d0a96e0b9"
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-think-off.run.json": {
+   "sha256": "6c9bfcc1d6d35a5abf1097104ba222d2067652bcce05ff89b31e32a67242bf29"
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-think-on.jsonl": {
+   "sha256": "39a4dd4d771413fc24a62de86b33c4e2462a35c15e667f73920323d45e7fe809",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "tt-nemotron-c3-iq4xs-nobos-think-on"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "55f20d8f5088eea79f386625efe3e102d91a217faf89ac22ea8190b65f0fb224"
+  },
+  "results/nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-think-on.run.json": {
+   "sha256": "6736944d0b12f2aa10e339155cf1e8116a1c75f47e49a0b53c65f177627f8065"
   },
   "results/nemotron-labs-cascade-3/selection-note.sha256": {
    "sha256": "de952710399fbc8dd83a03f459f716833e70663a071d2f45fcfccca4691960fb"
@@ -2476,7 +2871,7 @@
    "sha256": "55a6cd41245888dbc7b27b0bb7a87cb23546e652a68da784fb7024812a9b56ac"
   },
   "results/qwen4-35b-a3b/outside-2026-12-21/WHAT.txt": {
-   "sha256": "991e15c425d5fea77fee952d79733a7c1b5a396e721149c1a822ef3a1ed19ecf"
+   "sha256": "7753ccfb3ab68d661f5f481311d85916c9547b4a2b42252290ab4ceb923ea7dc"
   },
   "results/qwen4-35b-a3b/outside-2026-12-21/langfix-nl.jsonl": {
    "sha256": "cda1af2e64376610d950ea026bd9efc28daca996da3863b129e0b8b0b9adb656",
@@ -2549,6 +2944,27 @@
   },
   "results/qwen4-35b-a3b/outside-2026-12-21/w4a16-lpfchan.meta.json": {
    "sha256": "c94a9a2326a62af562948a4f041f13d2f5c977f319ae360da17dd21939236ea5"
+  },
+  "results/qwen4-35b-a3b/outside-2026-12-23/Qwen4-35B-A3B-NVFP4.jsonl": {
+   "sha256": "5cec8893510011a1b8d54ceca4d7cae3894d7a56f1bba7d951b375bedbcf0d68",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "Qwen4-35B-A3B-NVFP4"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/qwen4-35b-a3b/outside-2026-12-23/Qwen4-35B-A3B-NVFP4.meta.json": {
+   "sha256": "919d6f86f2c635c7a12cadaea4aca2ed7f2d238855fa622f5ffa5ee04df1106f"
+  },
+  "results/qwen4-35b-a3b/outside-2026-12-23/WHAT.txt": {
+   "sha256": "96beea7e28553467cd51a7b34fe78f3012e1ff7569277c75e153aab88f82baa6"
   },
   "results/qwen4-35b-a3b/reading_ru/verdicts.json": {
    "sha256": "2ed3b2b318b16e3efa4d5d821ce2959d7782567d3b13d9cc4741224dcf06d1f0"
@@ -2702,6 +3118,9 @@
     "t07"
    ],
    "request": "other (not comparable with this version's requests)"
+  },
+  "results/qwen4-35b-a3b/sealed3/__pycache__/score_sealed3.cpython-39.pyc": {
+   "sha256": "432402a705b1a93712193759660a36f89c13a26b9f0c65ce911109ebdfa858e6"
   },
   "results/qwen4-35b-a3b/sealed3/adapter.jsonl": {
    "sha256": "b78b35b3d25c40c9bed83d094cceb27e83cb4ec0fc1d0b78330bd3545f0dfd1e",
@@ -3970,6 +4389,189 @@
    "sampling": [
     "none"
    ]
+  },
+  "results/thinking-2026-12-23/tt-gemma4-26b-iq4xs-think-off.jsonl": {
+   "sha256": "ac5404e4dd8c80e5638b437c282fbeb465681d556467ad756eb06a6221631079",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "tt-gemma4-26b-iq4xs-think-off"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/thinking-2026-12-23/tt-gemma4-26b-iq4xs-think-off.run.json": {
+   "sha256": "a683bffdad98c6c20bc3647aae8eb998bd90dbd0fcf600c57b65069c19c7f174"
+  },
+  "results/thinking-2026-12-23/tt-gemma4-26b-iq4xs-think-on.jsonl": {
+   "sha256": "337180f03d8e55dcdfa0baa3a15e78fa8e050c2c77535d7ac14623b6e9d94896",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "tt-gemma4-26b-iq4xs-think-on"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "55f20d8f5088eea79f386625efe3e102d91a217faf89ac22ea8190b65f0fb224"
+  },
+  "results/thinking-2026-12-23/tt-gemma4-26b-iq4xs-think-on.run.json": {
+   "sha256": "b6494daeaf481fd6354709ab32aadb0be7f985b8ba9c0b04d19565d407d88331"
+  },
+  "results/thinking-2026-12-23/tt-nemotron-c3-iq4xs-think-off.jsonl": {
+   "sha256": "4caf10a303b32a6bc918105180e57c164cfbd05dbc81b0674b8a99aa078a47dd",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "tt-nemotron-c3-iq4xs-think-off"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/thinking-2026-12-23/tt-nemotron-c3-iq4xs-think-off.run.json": {
+   "sha256": "e3052b8d834ab3edac8c3db39d12967ec02d173f7a747040d3f719b05b6a1419"
+  },
+  "results/thinking-2026-12-23/tt-nemotron-c3-iq4xs-think-on.jsonl": {
+   "sha256": "8911c709f90367613e8d7de61292adbfe9e1ae0657017968857d1b2b27b75c75",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "tt-nemotron-c3-iq4xs-think-on"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "55f20d8f5088eea79f386625efe3e102d91a217faf89ac22ea8190b65f0fb224"
+  },
+  "results/thinking-2026-12-23/tt-nemotron-c3-iq4xs-think-on.run.json": {
+   "sha256": "5dd0f7346ff206a21c14f504131732ed892a271f4ff13c77b889e4bc33ebb988"
+  },
+  "results/thinking-2026-12-23/tt-ornith35-q4km-think-off.jsonl": {
+   "sha256": "b58a967c483f2b43a4d39d01524671db4b8ade8330342883a806e707876a92a6",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "tt-ornith35-q4km-think-off"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/thinking-2026-12-23/tt-ornith35-q4km-think-off.run.json": {
+   "sha256": "bf9889753583fde342c2a82c6f837e5144d8a9a916fc288bb481bc6bff043366"
+  },
+  "results/thinking-2026-12-23/tt-ornith35-q4km-think-on.jsonl": {
+   "sha256": "b63aebd6b0727838c2c3a04154c637435afd58c480fc685632f8ef8e22553346",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "tt-ornith35-q4km-think-on"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "55f20d8f5088eea79f386625efe3e102d91a217faf89ac22ea8190b65f0fb224"
+  },
+  "results/thinking-2026-12-23/tt-ornith35-q4km-think-on.run.json": {
+   "sha256": "40878aed47a57bf1cd6a9855110e0f69f3dcee8a404af7b01030eb0c6f78f9ec"
+  },
+  "results/thinking-2026-12-23/tt-qwen36-iq4xs-think-off.jsonl": {
+   "sha256": "10c80ecbada9111ea72ad635fe5b8b838873b6d0b504e06c70cf392be45a4774",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "tt-qwen36-iq4xs-think-off"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/thinking-2026-12-23/tt-qwen36-iq4xs-think-off.run.json": {
+   "sha256": "31bb3271451b4f15d2517764cf3089fa049b7ea76c8d479dff1634dfc81c38a1"
+  },
+  "results/thinking-2026-12-23/tt-qwen36-iq4xs-think-on.jsonl": {
+   "sha256": "b71c5696e404fec2b50b61e0bac09b153ce87968e3466cd277b8d89b5c74f717",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "tt-qwen36-iq4xs-think-on"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "55f20d8f5088eea79f386625efe3e102d91a217faf89ac22ea8190b65f0fb224"
+  },
+  "results/thinking-2026-12-23/tt-qwen36-iq4xs-think-on.run.json": {
+   "sha256": "b642a32e65360afd1ed6d69997f3352abb4fec40257fe8ca5794f6ad6f34ff5a"
+  },
+  "results/thinking-2026-12-23/tt-qwen4-iq4xs-think-off.jsonl": {
+   "sha256": "a01031efbb1b829a0a8d7edb70b8f17af94745cc24ea56b2ddb5bf5e348a4449",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "tt-qwen4-iq4xs-think-off"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
+  },
+  "results/thinking-2026-12-23/tt-qwen4-iq4xs-think-off.run.json": {
+   "sha256": "c09082deaf9533eb5fd971511c3c11bc4b5991b4e8dd9522c28c12ba0e97e4e1"
+  },
+  "results/thinking-2026-12-23/tt-qwen4-iq4xs-think-on.jsonl": {
+   "sha256": "59db2c51f9157410a4303faa7e929d71a89d6e3a0461d9e7fd9d210f77520027",
+   "rows": 242,
+   "rows_with_bench_stamp": 242,
+   "bench_version": [
+    "?"
+   ],
+   "variants": [
+    "tt-qwen4-iq4xs-think-on"
+   ],
+   "sampling": [
+    "t07"
+   ],
+   "request": "55f20d8f5088eea79f386625efe3e102d91a217faf89ac22ea8190b65f0fb224"
+  },
+  "results/thinking-2026-12-23/tt-qwen4-iq4xs-think-on.run.json": {
+   "sha256": "485be6014a12da387d51ee4346250835e2d0c2f0c7999270aa45e2bd2c939d2b"
+  },
+  "results/thinking_rows.json": {
+   "sha256": "9fc48cfa009d90379a2c32bfe0f52481f1eb04bf6d6a1cc6b73ce0ef5590ce99"
   },
   "results/wave-2026-12-14/base-walk.txt": {
    "sha256": "c60e89356cb23fd1dc04694aa89e3fde7706db3c265f39fc496a8e265a44f62b"

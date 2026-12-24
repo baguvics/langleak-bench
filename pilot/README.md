@@ -90,3 +90,18 @@ sha256 are in `run-log.md` and `result-thinking.md`). `score` writes `result.sco
 Kind pilot: six local models from three makers. Thinking pilot: four local models from two makers, one reasoning
 budget, sampling not tuned for thinking, and nothing is concluded for Qwen3.8-27B (dropped). Both: one engine and
 quant level, one sampling preset, two seeds; German and Japanese read by AI only.
+
+## Conversations of three turns (`multiturn/`), 0.5.0: a difference is not shown
+
+**Question.** With thinking on, does an answer leak more as the third turn of a conversation than when the same request is
+asked alone? 90 conversations in 15 languages, 2 repeats, five models; the rule, the conversations, the runner and the scorer
+were hashed before the first scored answer (`multiturn-sha256.txt`).
+
+**Result.** Over the four models that could be tested, 26 conversations have more flagged answers in the third turn and 13
+fewer, p = 0.053 against a line of 0.05: not shown. Without Qwen4 11 and 13. Nemotron C3 loses 168 of 180 conversations when
+its earlier reasoning is not sent back (167 when asked again without an extra start token of its GGUF; those answers are in
+`results/nemotron-labs-cascade-3/rerun-2026-12-24/conversations/`). An AI model read the 72 differing flagged answers without knowing how they were
+asked: 66 leaks, 4 quotes, 2 broken. The page: https://baguvics.github.io/langleak-bench/conversations.html
+
+- `multiturn/multiturn-rule.md`, `prompts_multiturn.json`, `run_multiturn.py`, `score_multiturn.py`: the hashed files.
+- `multiturn/runs/`: all answers; `multiturn/result/`: the scorer's output, the reading list, its key and the verdicts.
