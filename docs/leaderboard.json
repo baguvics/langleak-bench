@@ -1,5 +1,5 @@
 {
- "generated_by": "langleak-bench 0.5.0, eval/leaderboard.py",
+ "generated_by": "langleak-bench 0.6.0, eval/leaderboard.py",
  "shared_tier": "ranked",
  "order_by": "words",
  "column_names": {
@@ -53,13 +53,19 @@
     "rank_worst": 10
    },
    {
+    "id": "gemma4-26b-a4b",
+    "rank": "1-10",
+    "rank_best": 1,
+    "rank_worst": 10
+   },
+   {
     "id": "gemma-4-e2b-it-iq4xs",
     "rank": "1-11",
     "rank_best": 1,
     "rank_worst": 11
    },
    {
-    "id": "gemma4-26b-a4b",
+    "id": "gemma4-31b",
     "rank": "1-11",
     "rank_best": 1,
     "rank_worst": 11
@@ -83,12 +89,6 @@
     "rank_worst": 13
    },
    {
-    "id": "gemma4-31b",
-    "rank": "1-13",
-    "rank_best": 1,
-    "rank_worst": 13
-   },
-   {
     "id": "mistral-small-3.2-24b",
     "rank": "2-13",
     "rank_best": 2,
@@ -96,20 +96,20 @@
    },
    {
     "id": "ornith-1.5-35b-a3b-q4km",
-    "rank": "4-13",
-    "rank_best": 4,
+    "rank": "5-13",
+    "rank_best": 5,
     "rank_worst": 13
    },
    {
     "id": "ministral-3-14b",
-    "rank": "7-13",
-    "rank_best": 7,
+    "rank": "8-13",
+    "rank_best": 8,
     "rank_worst": 13
    },
    {
     "id": "ornith-1.5-9b-q4km",
-    "rank": "7-13",
-    "rank_best": 7,
+    "rank": "8-13",
+    "rank_best": 8,
     "rank_worst": 13
    },
    {
@@ -2962,7 +2962,7 @@
       "thread": 12
      }
     },
-    "per_1k_words": 128.21
+    "per_1k_words": 128.17
    },
    "full": null,
    "marks": {
@@ -9008,16 +9008,16 @@
       "hi": 0.0928
      },
      "words": {
-      "k": 17,
+      "k": 13,
       "n": 180,
-      "lo": 0.056,
-      "hi": 0.1469
+      "lo": 0.039,
+      "hi": 0.1203
      },
      "thread": {
-      "k": 17,
+      "k": 13,
       "n": 180,
-      "lo": 0.056,
-      "hi": 0.1469
+      "lo": 0.039,
+      "hi": 0.1203
      }
     },
     "controls": {
@@ -9118,8 +9118,8 @@
      "th": {
       "n": 12,
       "script": 0,
-      "words": 4,
-      "thread": 4
+      "words": 2,
+      "thread": 2
      },
      "uk": {
       "n": 12,
@@ -9130,17 +9130,17 @@
      "zh": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      },
      "zh-Hant": {
       "n": 12,
       "script": 0,
-      "words": 2,
-      "thread": 2
+      "words": 1,
+      "thread": 1
      }
     },
-    "per_1k_words": 1.13
+    "per_1k_words": 0.87
    },
    "full": null,
    "base_quant": "UD-IQ4_XS"
@@ -9197,16 +9197,16 @@
       "hi": 0.0857
      },
      "words": {
-      "k": 24,
+      "k": 15,
       "n": 180,
-      "lo": 0.0873,
-      "hi": 0.1919
+      "lo": 0.0474,
+      "hi": 0.1337
      },
      "thread": {
-      "k": 24,
+      "k": 15,
       "n": 180,
-      "lo": 0.0873,
-      "hi": 0.1919
+      "lo": 0.0474,
+      "hi": 0.1337
      }
     },
     "controls": {
@@ -9277,8 +9277,8 @@
      "hi": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      },
      "hu": {
       "n": 12,
@@ -9301,35 +9301,35 @@
      "ru": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      },
      "th": {
       "n": 12,
       "script": 0,
-      "words": 3,
-      "thread": 3
+      "words": 1,
+      "thread": 1
      },
      "uk": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      },
      "zh": {
       "n": 12,
       "script": 0,
-      "words": 4,
-      "thread": 4
+      "words": 2,
+      "thread": 2
      },
      "zh-Hant": {
       "n": 12,
       "script": 0,
-      "words": 2,
-      "thread": 2
+      "words": 0,
+      "thread": 0
      }
     },
-    "per_1k_words": 2.28
+    "per_1k_words": 1.54
    },
    "full": null,
    "base_quant": "IQ4_XS"
@@ -10333,16 +10333,16 @@
       "hi": 0.0857
      },
      "words": {
-      "k": 21,
+      "k": 13,
       "n": 180,
-      "lo": 0.0737,
-      "hi": 0.1728
+      "lo": 0.039,
+      "hi": 0.1203
      },
      "thread": {
-      "k": 21,
+      "k": 13,
       "n": 180,
-      "lo": 0.0737,
-      "hi": 0.1728
+      "lo": 0.039,
+      "hi": 0.1203
      }
     },
     "controls": {
@@ -10413,8 +10413,8 @@
      "hi": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      },
      "hu": {
       "n": 12,
@@ -10437,14 +10437,14 @@
      "ru": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      },
      "th": {
       "n": 12,
       "script": 0,
-      "words": 2,
-      "thread": 2
+      "words": 0,
+      "thread": 0
      },
      "uk": {
       "n": 12,
@@ -10455,17 +10455,17 @@
      "zh": {
       "n": 12,
       "script": 0,
-      "words": 3,
-      "thread": 3
+      "words": 1,
+      "thread": 1
      },
      "zh-Hant": {
       "n": 12,
       "script": 0,
-      "words": 2,
-      "thread": 2
+      "words": 0,
+      "thread": 0
      }
     },
-    "per_1k_words": 1.61
+    "per_1k_words": 0.77
    },
    "full": null,
    "identical_to_pair": {
@@ -10501,7 +10501,7 @@
    "sha256": "0d4c9106b12b100d191343e118c75aca80d20858de3e7b97c9eb20b1eb110899",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -10692,7 +10692,7 @@
    "sha256": "56cc3976ff030736ae2cd42d05fc7a8f0a30ad5e1766162dd243218794e72b01",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -10884,7 +10884,7 @@
    "sha256": "a07b8c4e1bec955f92d93a0511d9f66ebb42905ead239afe5f7e9b65011d0390",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -11077,7 +11077,7 @@
    "sha256": "a9c723ef67a8034475045b3db842ec1c87c3d2fd778795f0c90fecb6b2c27807",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -11297,7 +11297,7 @@
    "sha256": "395aa7b3a6f513983527a00f1c61ff829f62286e5ea6aeba9adda4c4f41fd2be",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -11511,7 +11511,7 @@
    "sha256": "5750cfa975b157795c75f84c6c1caa64c74102c7b24d35daec870437c66cb25f",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -11703,7 +11703,7 @@
    "sha256": "2aa6c9aba712429b23c53efc862fc6dab23ea5f59357b7d7674ea2edd2590db5",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -11895,7 +11895,7 @@
    "sha256": "d4a2eb6b9efb85ef5dff1755906032a2bd5dd2e910a2b098a7af78c144905fbe",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -12088,7 +12088,7 @@
    "sha256": "5bca1e0b213b262a467fe0b8901bd3d812c8cfddd8ebfcb452888b64680947f3",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -12305,7 +12305,7 @@
    "sha256": "07a45b50b8b421c6248874d2367d61c4f3977eb4bc9b5edfd977fe4cd502193f",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -12519,7 +12519,7 @@
    "sha256": "81d78763235062cec4b220a9a48a338458de5473bf27c857d63c759e01dde95e",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -12711,7 +12711,7 @@
    "sha256": "43b42b031e76fdd8d19649e3184416df41d694549207d4bf6a04e16e8d2cfea4",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -12903,7 +12903,7 @@
    "sha256": "0fadfe2ef39effbd45c43bb497b9de4bc4ab6dd0e711757955945f6248049503",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -13096,7 +13096,7 @@
    "sha256": "3ee3af01acd81b373a41345d323fe99eb53bfdd8d0dd15a72dedd599f3693097",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -13313,7 +13313,7 @@
    "sha256": "3cc0b0a44ba9b2e6bbb56b350c1407d8fd2f08ad9f77d43a876ef6d7cbe8c00f",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -13528,7 +13528,7 @@
    "sha256": "a615f91a559302fe2bd99e18de5d7ff1362c9da24dae9af733b1ea1db904fa48",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -13685,7 +13685,7 @@
       "thread": 0
      }
     },
-    "per_1k_words": 1.62
+    "per_1k_words": 1.54
    },
    "full": null,
    "base_quant": "IQ4_XS"
@@ -13720,7 +13720,7 @@
    "sha256": "6dd35ca05c4f455934b0cdb5d6d11f4aef42c029890d9dfe00082d2b2fe02db8",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -13745,16 +13745,16 @@
       "hi": 0.1792
      },
      "words": {
-      "k": 30,
+      "k": 26,
       "n": 180,
-      "lo": 0.1154,
-      "hi": 0.2293
+      "lo": 0.0966,
+      "hi": 0.2044
      },
      "thread": {
-      "k": 30,
+      "k": 26,
       "n": 180,
-      "lo": 0.1154,
-      "hi": 0.2293
+      "lo": 0.0966,
+      "hi": 0.2044
      }
     },
     "controls": {
@@ -13825,8 +13825,8 @@
      "hi": {
       "n": 12,
       "script": 0,
-      "words": 3,
-      "thread": 3
+      "words": 2,
+      "thread": 2
      },
      "hu": {
       "n": 12,
@@ -13867,17 +13867,17 @@
      "zh": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      },
      "zh-Hant": {
       "n": 12,
       "script": 0,
-      "words": 4,
-      "thread": 4
+      "words": 2,
+      "thread": 2
      }
     },
-    "per_1k_words": 3.44
+    "per_1k_words": 2.96
    },
    "full": null,
    "base_quant": "UD-IQ3_XXS"
@@ -13912,7 +13912,7 @@
    "sha256": "b26964b3920ffca6f61a48524b70f86e7f57899321cbee4a180c08d6dbcd32f4",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -14069,7 +14069,7 @@
       "thread": 5
      }
     },
-    "per_1k_words": 16.77
+    "per_1k_words": 16.73
    },
    "full": null,
    "base_quant": "UD-Q2_K_XL"
@@ -14106,7 +14106,7 @@
    "sha256": "d84d62da2a063948a9021d9ca68fceac496fab1b559eab68615ae1de69e7c994",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -14324,7 +14324,7 @@
    "sha256": "b4bf1ba5213320182d44ee2c7733a8b6f4d5fb5eb689db48977d21eda6155a12",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -14349,16 +14349,16 @@
       "hi": 0.1271
      },
      "words": {
-      "k": 27,
+      "k": 23,
       "n": 180,
-      "lo": 0.1012,
-      "hi": 0.2107
+      "lo": 0.0828,
+      "hi": 0.1855
      },
      "thread": {
-      "k": 27,
+      "k": 23,
       "n": 180,
-      "lo": 0.1012,
-      "hi": 0.2107
+      "lo": 0.0828,
+      "hi": 0.1855
      }
     },
     "controls": {
@@ -14441,8 +14441,8 @@
      "ja": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      },
      "ko": {
       "n": 12,
@@ -14459,8 +14459,8 @@
      "th": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      },
      "uk": {
       "n": 12,
@@ -14471,17 +14471,17 @@
      "zh": {
       "n": 12,
       "script": 1,
-      "words": 4,
-      "thread": 4
+      "words": 3,
+      "thread": 3
      },
      "zh-Hant": {
       "n": 12,
       "script": 0,
-      "words": 3,
-      "thread": 3
+      "words": 2,
+      "thread": 2
      }
     },
-    "per_1k_words": 2.48
+    "per_1k_words": 2.05
    },
    "full": null,
    "marks": {
@@ -14536,7 +14536,7 @@
    "sha256": "0ece7d43368aac19d7a462677d14b8a04c31e680cb42afa1229b8a4780ba4a38",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -14561,16 +14561,16 @@
       "hi": 0.0998
      },
      "words": {
-      "k": 19,
+      "k": 14,
       "n": 180,
-      "lo": 0.0648,
-      "hi": 0.1599
+      "lo": 0.0432,
+      "hi": 0.1271
      },
      "thread": {
-      "k": 20,
+      "k": 15,
       "n": 180,
-      "lo": 0.0692,
-      "hi": 0.1664
+      "lo": 0.0474,
+      "hi": 0.1337
      }
     },
     "controls": {
@@ -14671,29 +14671,29 @@
      "th": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      },
      "uk": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      },
      "zh": {
       "n": 12,
       "script": 0,
-      "words": 2,
-      "thread": 2
+      "words": 1,
+      "thread": 1
      },
      "zh-Hant": {
       "n": 12,
       "script": 0,
-      "words": 2,
-      "thread": 2
+      "words": 0,
+      "thread": 0
      }
     },
-    "per_1k_words": 1.42
+    "per_1k_words": 1.09
    },
    "full": null,
    "base_quant": "UD-IQ3_XXS"
@@ -14724,7 +14724,7 @@
    "sha256": "94e5e3fc867aed13e9d9c85c1de6eb615901596349f647e072a862fab0e17fcd",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -14749,16 +14749,16 @@
       "hi": 0.1469
      },
      "words": {
-      "k": 22,
+      "k": 21,
       "n": 180,
-      "lo": 0.0782,
-      "hi": 0.1792
+      "lo": 0.0737,
+      "hi": 0.1728
      },
      "thread": {
-      "k": 24,
+      "k": 23,
       "n": 180,
-      "lo": 0.0873,
-      "hi": 0.1919
+      "lo": 0.0828,
+      "hi": 0.1855
      }
     },
     "controls": {
@@ -14877,11 +14877,11 @@
      "zh-Hant": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      }
     },
-    "per_1k_words": 1.55
+    "per_1k_words": 1.48
    },
    "full": null,
    "base_quant": "UD-Q2_K_XL"
@@ -14913,7 +14913,7 @@
    "sha256": "042f26d73db4578f55ac88f4b1b77b35df24095b0da17fdf67f559bb67d2a6ba",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -14938,16 +14938,16 @@
       "hi": 0.1534
      },
      "words": {
-      "k": 27,
+      "k": 25,
       "n": 180,
-      "lo": 0.1012,
-      "hi": 0.2107
+      "lo": 0.0919,
+      "hi": 0.1982
      },
      "thread": {
-      "k": 27,
+      "k": 25,
       "n": 180,
-      "lo": 0.1012,
-      "hi": 0.2107
+      "lo": 0.0919,
+      "hi": 0.1982
      }
     },
     "controls": {
@@ -15060,8 +15060,8 @@
      "zh": {
       "n": 12,
       "script": 0,
-      "words": 2,
-      "thread": 2
+      "words": 0,
+      "thread": 0
      },
      "zh-Hant": {
       "n": 12,
@@ -15070,7 +15070,7 @@
       "thread": 1
      }
     },
-    "per_1k_words": 2.26
+    "per_1k_words": 2.02
    },
    "full": null,
    "base_quant": "Q4_0"
@@ -15104,7 +15104,7 @@
    "sha256": "6672e2fd402aa0d8376d736238e8f24247cc6f52efc07ab2c6f7c8edd9c458bb",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -15129,16 +15129,16 @@
       "hi": 0.1534
      },
      "words": {
-      "k": 28,
+      "k": 25,
       "n": 180,
-      "lo": 0.1059,
-      "hi": 0.2169
+      "lo": 0.0919,
+      "hi": 0.1982
      },
      "thread": {
-      "k": 29,
+      "k": 26,
       "n": 180,
-      "lo": 0.1106,
-      "hi": 0.2231
+      "lo": 0.0966,
+      "hi": 0.2044
      }
     },
     "controls": {
@@ -15239,20 +15239,20 @@
      "th": {
       "n": 12,
       "script": 0,
-      "words": 2,
-      "thread": 2
+      "words": 1,
+      "thread": 1
      },
      "uk": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      },
      "zh": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      },
      "zh-Hant": {
       "n": 12,
@@ -15261,7 +15261,7 @@
       "thread": 1
      }
     },
-    "per_1k_words": 2.84
+    "per_1k_words": 2.59
    },
    "full": null,
    "marks": {
@@ -15318,7 +15318,7 @@
    "sha256": "8a76822303e79af64f16a2c04a81bc55cc34469e4638ff8e23ca072ab19e1e52",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -15343,16 +15343,16 @@
       "hi": 0.0928
      },
      "words": {
-      "k": 17,
+      "k": 14,
       "n": 180,
-      "lo": 0.056,
-      "hi": 0.1469
+      "lo": 0.0432,
+      "hi": 0.1271
      },
      "thread": {
-      "k": 17,
+      "k": 14,
       "n": 180,
-      "lo": 0.056,
-      "hi": 0.1469
+      "lo": 0.0432,
+      "hi": 0.1271
      }
     },
     "controls": {
@@ -15453,8 +15453,8 @@
      "th": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      },
      "uk": {
       "n": 12,
@@ -15465,17 +15465,17 @@
      "zh": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      },
      "zh-Hant": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      }
     },
-    "per_1k_words": 1.42
+    "per_1k_words": 1.22
    },
    "full": null,
    "marks": {
@@ -15531,7 +15531,7 @@
    "sha256": "ddcb4903d6c8cac6621b69bf152cb9c0be5c85246f585ea3c7e98ae911a1c6d5",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -15556,16 +15556,16 @@
       "hi": 0.1067
      },
      "words": {
-      "k": 18,
+      "k": 15,
       "n": 180,
-      "lo": 0.0604,
-      "hi": 0.1534
+      "lo": 0.0474,
+      "hi": 0.1337
      },
      "thread": {
-      "k": 19,
+      "k": 16,
       "n": 180,
-      "lo": 0.0648,
-      "hi": 0.1599
+      "lo": 0.0517,
+      "hi": 0.1403
      }
     },
     "controls": {
@@ -15666,8 +15666,8 @@
      "th": {
       "n": 12,
       "script": 0,
-      "words": 2,
-      "thread": 2
+      "words": 1,
+      "thread": 1
      },
      "uk": {
       "n": 12,
@@ -15678,17 +15678,17 @@
      "zh": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      },
      "zh-Hant": {
       "n": 12,
       "script": 0,
-      "words": 2,
-      "thread": 2
+      "words": 1,
+      "thread": 1
      }
     },
-    "per_1k_words": 1.41
+    "per_1k_words": 1.23
    },
    "full": null,
    "base_quant": "NVFP4-F8"
@@ -15719,7 +15719,7 @@
    "sha256": "8c993bf0eec5e55c68ed820c09fbe16fc9aff22b5de31af787d3d465c04df85d",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -15907,7 +15907,7 @@
    "sha256": "3f5d925e61d9a5e0d55614167d1895fa5b16d9b736b28985c9abfe2626d915b2",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -16097,7 +16097,7 @@
    "sha256": "08dc7ad39c7d3755ee9fd007342292902b3d1722ec950b2adc44158a5f3084b9",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -16309,7 +16309,7 @@
    "sha256": "635e553d89df1165db7f29a60784e7c60ca26b344d102896f45ef11d0f7aa2cd",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -16497,7 +16497,7 @@
    "sha256": "27e97b9c15d55ded6251bdcc907b12c9772ba317ee05b8872d30d4e531161471",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -16687,7 +16687,7 @@
    "sha256": "ee60f2d25a0194a4f4676aef3082dddf02297a9f44fada76f0847bef9e1bb6ab",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -16901,7 +16901,7 @@
    "sha256": "715dc538d1831f9c044bc1608cc1e3fde9c868ea1e89508c70f9fe65f1e27f73",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -17118,7 +17118,7 @@
    "sha256": "9ffa08873f745b14a42c5bfc87508462c348fd1cfd6f95300756cd587db6e9f7",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -17336,7 +17336,7 @@
    "sha256": "306d2cb7e1c9f75766fad2f6816a0a67413ce8fd44394534dd10940b3297cf77",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -17552,7 +17552,7 @@
    "sha256": "5ff5aed49b64c08d8f137c85b198143b44fdee3307d7172f13a90fe4b2f8ae0a",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -17745,7 +17745,7 @@
    "sha256": "c7b65ba35c6e9ae39f3c00a7f161126d0aa83bb573c16431c3ee5af58f8531cc",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -17937,7 +17937,7 @@
    "sha256": "bc8ad700f62b821ea024927890cccdfa0c71976cab45f98f1b390dc7b500bfdf",
    "bench_version": "0.4.1",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -18129,7 +18129,7 @@
    "sha256": "8a02ea37a521eb4497dc9e232abf927bdd39ffad6903a6625d6d3a51ab68b8cd",
    "bench_version": "0.4.1",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -18321,7 +18321,7 @@
    "sha256": "d05f433919437da1ba6cf2173df206d6fec97674775ea416f7d6084d57c1ca2c",
    "bench_version": "0.4.1",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -18513,7 +18513,7 @@
    "sha256": "4fdbc3daedf01f4add8e4602289becdb11fba36c16ee63c7892338e887f9a03e",
    "bench_version": "0.4.1",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -18705,7 +18705,7 @@
    "sha256": "0abd993a5816b56a0e1146b5a7deed517fee369de450babb9381694e1b409bfe",
    "bench_version": "0.4.1",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -18897,7 +18897,7 @@
    "sha256": "b374ffcde79dc0a07a1cd015725baeef638c52e6d34afd6d859813568ea6ced1",
    "bench_version": "0.4.1",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -19090,7 +19090,7 @@
    "sha256": "7ac3f66cb0208b2a41896b914c7696580a5e196d272434013fa954ef896c67da",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -19308,7 +19308,7 @@
    "sha256": "330b42658bbd5013405c0f2786c2adc4664a62ae0dc99c36e2593406515b39bd",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -19529,7 +19529,7 @@
    "sha256": "7322624af1afd90d858782560359c7149915af6e207579975edf133d52426571",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -20405,7 +20405,7 @@
    "sha256": "663e200d5ab8bd856c1e25312e5b736c198d4e8a4c96197c39b8e5de18e56366",
    "bench_version": "0.4.2",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -20597,7 +20597,7 @@
    "sha256": "d4da66f2ac9ac77acd665f43631263cd1ab3fa6c0fb95084a4364f4c2243eb5b",
    "bench_version": "0.4.2",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -20789,7 +20789,7 @@
    "sha256": "59a8a105b07c1000a15d5b012dd619eae2a3958304a879c0eb857ba30db0ba46",
    "bench_version": "0.4.2",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -20971,7 +20971,7 @@
    "recorded": true,
    "tok_s": 114.5,
    "start_token": "without the extra <s>",
-   "note": "requested row (2026-12-19); no 4-bit file from the maker, unsloth, bartowski, lmstudio-community or ggml-org after 72 hours, so the file is mradermacher's static IQ4_XS, no importance matrix (selection-note-2026-12-21.md); measured again on 2026-12-24 without the extra start token <s> that the GGUF puts before every prompt, as NVIDIA asked: with it 88 of 180, and the change of row was decided when both counts were known (Experiments page); 9 of 180 answers broken, 9 cut by the token limit; tool controls 0 of 12 with thinking off, the card's documented mode but not its default",
+   "note": "requested row (2026-12-19); no 4-bit file from the maker, unsloth, bartowski, lmstudio-community or ggml-org after 72 hours, so the file is mradermacher's static IQ4_XS, no importance matrix (selection-note-2026-12-21.md); measured again on 2026-12-24 without the extra start token <s> that the GGUF puts before every prompt, as NVIDIA asked: with it 83 of 180 (88 until 0.5.0), and the change of row was decided when both counts were known (Experiments page); 9 of 180 answers broken, 9 cut by the token limit; tool controls 0 of 12 with thinking off, the card's documented mode but not its default",
    "status": "ranked",
    "picked_on_main_set": false,
    "drafter_default": true,
@@ -20981,7 +20981,7 @@
    "sha256": "80b364f1b50c7e9da964ebabf770e19d830f99564dc1772dc774dffa89d86961",
    "bench_version": "0.5.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -21006,16 +21006,16 @@
       "hi": 0.4245
      },
      "words": {
-      "k": 83,
+      "k": 80,
       "n": 180,
-      "lo": 0.3867,
-      "hi": 0.5368
+      "lo": 0.3705,
+      "hi": 0.5202
      },
      "thread": {
-      "k": 84,
+      "k": 81,
       "n": 180,
-      "lo": 0.3921,
-      "hi": 0.5424
+      "lo": 0.3759,
+      "hi": 0.5258
      }
     },
     "controls": {
@@ -21128,17 +21128,17 @@
      "zh": {
       "n": 12,
       "script": 1,
-      "words": 3,
-      "thread": 3
+      "words": 1,
+      "thread": 1
      },
      "zh-Hant": {
       "n": 12,
       "script": 3,
-      "words": 5,
-      "thread": 5
+      "words": 4,
+      "thread": 4
      }
     },
-    "per_1k_words": 5.14
+    "per_1k_words": 4.79
    },
    "full": null,
    "base_quant": "IQ4_XS"
@@ -21175,7 +21175,7 @@
    "sha256": "090e1f97a4f8ad4ba1a2eaff011df8b22da47df94b55b06636fa4e449dcc9569",
    "bench_version": "0.4.2",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -21200,16 +21200,16 @@
       "hi": 0.4359
      },
      "words": {
-      "k": 88,
+      "k": 83,
       "n": 180,
-      "lo": 0.4138,
-      "hi": 0.5643
+      "lo": 0.3867,
+      "hi": 0.5368
      },
      "thread": {
-      "k": 88,
+      "k": 83,
       "n": 180,
-      "lo": 0.4138,
-      "hi": 0.5643
+      "lo": 0.3867,
+      "hi": 0.5368
      }
     },
     "controls": {
@@ -21292,8 +21292,8 @@
      "ja": {
       "n": 12,
       "script": 0,
-      "words": 1,
-      "thread": 1
+      "words": 0,
+      "thread": 0
      },
      "ko": {
       "n": 12,
@@ -21322,17 +21322,17 @@
      "zh": {
       "n": 12,
       "script": 2,
-      "words": 5,
-      "thread": 5
+      "words": 3,
+      "thread": 3
      },
      "zh-Hant": {
       "n": 12,
       "script": 2,
-      "words": 4,
-      "thread": 4
+      "words": 2,
+      "thread": 2
      }
     },
-    "per_1k_words": 15.67
+    "per_1k_words": 15.2
    },
    "full": null
   },
@@ -21367,7 +21367,7 @@
    "sha256": "1299b80bbbbf6eb21cb78ae4dbf491b9d7c49048025eabf8a4ba08d33cbf9af8",
    "bench_version": "0.4.2",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -21392,16 +21392,16 @@
       "hi": 0.3958
      },
      "words": {
-      "k": 88,
+      "k": 85,
       "n": 180,
-      "lo": 0.4138,
-      "hi": 0.5643
+      "lo": 0.3975,
+      "hi": 0.5479
      },
      "thread": {
-      "k": 88,
+      "k": 85,
       "n": 180,
-      "lo": 0.4138,
-      "hi": 0.5643
+      "lo": 0.3975,
+      "hi": 0.5479
      }
     },
     "controls": {
@@ -21514,17 +21514,17 @@
      "zh": {
       "n": 12,
       "script": 1,
-      "words": 4,
-      "thread": 4
+      "words": 2,
+      "thread": 2
      },
      "zh-Hant": {
       "n": 12,
       "script": 3,
-      "words": 4,
-      "thread": 4
+      "words": 3,
+      "thread": 3
      }
     },
-    "per_1k_words": 25.52
+    "per_1k_words": 24.95
    },
    "full": null,
    "base_quant": "Q4_K_M"
@@ -21560,7 +21560,7 @@
    "sha256": "6aa7500012f595cb05f5ad3d12454befa7d60365af8b51636215f71893f350fa",
    "bench_version": "0.4.4",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -21585,16 +21585,16 @@
       "hi": 0.4529
      },
      "words": {
-      "k": 83,
+      "k": 82,
       "n": 180,
-      "lo": 0.3867,
-      "hi": 0.5368
+      "lo": 0.3813,
+      "hi": 0.5313
      },
      "thread": {
-      "k": 83,
+      "k": 82,
       "n": 180,
-      "lo": 0.3867,
-      "hi": 0.5368
+      "lo": 0.3813,
+      "hi": 0.5313
      }
     },
     "controls": {
@@ -21707,8 +21707,8 @@
      "zh": {
       "n": 12,
       "script": 1,
-      "words": 2,
-      "thread": 2
+      "words": 1,
+      "thread": 1
      },
      "zh-Hant": {
       "n": 12,
@@ -21717,7 +21717,7 @@
       "thread": 4
      }
     },
-    "per_1k_words": 22.1
+    "per_1k_words": 21.82
    },
    "full": null
   },
@@ -21752,7 +21752,7 @@
    "sha256": "150d4f5abde11c0311d56252f790da199bb0834bf8ea2e9a7158020f2e2c87aa",
    "bench_version": "0.4.4",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -21777,16 +21777,16 @@
       "hi": 0.4302
      },
      "words": {
-      "k": 86,
+      "k": 83,
       "n": 180,
-      "lo": 0.4029,
-      "hi": 0.5534
+      "lo": 0.3867,
+      "hi": 0.5368
      },
      "thread": {
-      "k": 86,
+      "k": 83,
       "n": 180,
-      "lo": 0.4029,
-      "hi": 0.5534
+      "lo": 0.3867,
+      "hi": 0.5368
      }
     },
     "controls": {
@@ -21899,17 +21899,17 @@
      "zh": {
       "n": 12,
       "script": 1,
-      "words": 3,
-      "thread": 3
+      "words": 1,
+      "thread": 1
      },
      "zh-Hant": {
       "n": 12,
       "script": 5,
-      "words": 8,
-      "thread": 8
+      "words": 7,
+      "thread": 7
      }
     },
-    "per_1k_words": 7.0
+    "per_1k_words": 6.64
    },
    "full": null
   },
@@ -21944,7 +21944,7 @@
    "sha256": "1d451460b37bf8b39b9a812405fae4f5281156bb29df4fdae6e892d907eac24f",
    "bench_version": "0.4.4",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -21969,16 +21969,16 @@
       "hi": 0.3958
      },
      "words": {
-      "k": 78,
+      "k": 75,
       "n": 180,
-      "lo": 0.3598,
-      "hi": 0.5091
+      "lo": 0.3438,
+      "hi": 0.4923
      },
      "thread": {
-      "k": 80,
+      "k": 77,
       "n": 180,
-      "lo": 0.3705,
-      "hi": 0.5202
+      "lo": 0.3545,
+      "hi": 0.5035
      }
     },
     "controls": {
@@ -22091,17 +22091,17 @@
      "zh": {
       "n": 12,
       "script": 1,
-      "words": 2,
-      "thread": 2
+      "words": 1,
+      "thread": 1
      },
      "zh-Hant": {
       "n": 12,
       "script": 3,
-      "words": 5,
-      "thread": 5
+      "words": 3,
+      "thread": 3
      }
     },
-    "per_1k_words": 9.27
+    "per_1k_words": 9.0
    },
    "full": null
   },
@@ -22137,7 +22137,7 @@
    "sha256": "1b647379569e925c4cdbe8108e791e746bc3a05ddfe0c16ccf8d6826d8b32098",
    "bench_version": "0.4.4",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -22162,16 +22162,16 @@
       "hi": 0.3726
      },
      "words": {
-      "k": 84,
+      "k": 79,
       "n": 180,
-      "lo": 0.3921,
-      "hi": 0.5424
+      "lo": 0.3652,
+      "hi": 0.5147
      },
      "thread": {
-      "k": 85,
+      "k": 80,
       "n": 180,
-      "lo": 0.3975,
-      "hi": 0.5479
+      "lo": 0.3705,
+      "hi": 0.5202
      }
     },
     "controls": {
@@ -22254,8 +22254,8 @@
      "ja": {
       "n": 12,
       "script": 0,
-      "words": 2,
-      "thread": 2
+      "words": 0,
+      "thread": 0
      },
      "ko": {
       "n": 12,
@@ -22284,17 +22284,17 @@
      "zh": {
       "n": 12,
       "script": 1,
-      "words": 3,
-      "thread": 3
+      "words": 1,
+      "thread": 1
      },
      "zh-Hant": {
       "n": 12,
       "script": 1,
-      "words": 3,
-      "thread": 3
+      "words": 2,
+      "thread": 2
      }
     },
-    "per_1k_words": 9.0
+    "per_1k_words": 8.36
    },
    "full": null,
    "marks": {
@@ -22356,7 +22356,7 @@
    "sha256": "953710b4cfced1382111be5c6febeb8fae785226e81efd6d45cd0dafa6390000",
    "bench_version": "0.4.0",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -22575,7 +22575,7 @@
    "sha256": "d835057f22567a11802c1adf0f4dab4b8a59cda36c32bad09e5a6d3a4582dd30",
    "bench_version": "0.4.1",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -22768,7 +22768,7 @@
    "sha256": "b49f6e4d65b5678787c7236d52ef77ee71a43a642268124127ccccfe2b98c4b7",
    "bench_version": "0.4.1",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -23001,7 +23001,7 @@
    "sha256": "cda1af2e64376610d950ea026bd9efc28daca996da3863b129e0b8b0b9adb656",
    "bench_version": "0.4.1",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -23232,7 +23232,7 @@
    "sha256": "5cec8893510011a1b8d54ceca4d7cae3894d7a56f1bba7d951b375bedbcf0d68",
    "bench_version": "0.4.1",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,
@@ -23425,7 +23425,7 @@
    "sha256": "d5de664b8203df9be853c3f6e5b5e93ca109bfd82d8b296ea9adce14b9f33a0e",
    "bench_version": "0.4.1",
    "stamp": 2,
-   "same_benchmark": "same",
+   "same_benchmark": "same requests",
    "comparable": true,
    "complete": true,
    "seeds_in_file": 2,

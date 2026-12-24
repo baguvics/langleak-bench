@@ -233,3 +233,11 @@ conversation of the full runs had been counted (the four of the probe are named 
 - Tried with the probe (three conversations, 2 repeats, thinking on and off, in the conversation and alone): llama-server
   b13015, Basalt 0.7.3 and Strata (engine 0.1.75.1) pass. LM Studio and Ollama do not answer `/props`, so the command stops
   before the first request. No conversation of these probes was scored.
+
+## Amendment 4, 2026-12-24 (AFTER the pilot was scored; no limit or test of this rule changes, some counts do): the detector of 0.6.0
+- The detector counted the names of LaTeX commands inside formulas (`$\rightarrow$`) as foreign words; the rule `latex` of 0.6.0 ends that.
+- The primary test is the same with it: 26 conversations more, 13 fewer, p = 0.053. So are the test without Qwen4 (11 and 13,
+  p = 0.84) and the one over the read answers (25 and 13, p = 0.073).
+- What moves are the counts of turns 1 and 2, by one to four, in Nemotron C3 and Gemma 4 26B. They are in no test of this rule but one
+  secondary, descriptive comparison (B against D on turn 2: 28 conversations with fewer before, 27 now).
+- The result with this detector is `result-0.6.0/result-multiturn.json`; `result/` stays as it was scored for 0.5.0.

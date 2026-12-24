@@ -18,7 +18,7 @@ modes; the stamp does not hold that file, so every row of 0.4.0 stays comparable
 | `reserve-gemma-4-e2b-it.md` | the rows of the reserve model that took Inkling-2-Mini's place |
 | `ROWS.md`, `rows.json` | every row of the queue: repository, revision, files with sha256, licence field, engine, arguments, speed, result file or reason |
 | `pairs-list.json` | the list of pairs as written, with k = 29, before the first p-value |
-| `pairs-result.json`, `pairs-result-first-run.json` | the tests, as the tables print them (`python -X utf8 eval/tables.py --wave-json results/wave-2026-12-14/pairs-result.json`), and the first run of the pair list |
+| `pairs-result.json`, `pairs-result-first-run.json` | the tests, as the tables print them (`python -X utf8 eval/tables.py --wave-json results/wave-2026-12-14/pairs-result.json`), and the first run of the pair list. Since 0.6.0 the first file is scored with the detector's rule `latex`; the first run is kept as it was made. Six of the 33 pairs have other numbers, no verdict changes |
 
 ## The rules
 
@@ -89,7 +89,7 @@ arguments and speed are in its notes and its file list. The wave runner's copies
 The four models that already had a row on the board (Qwen4-35B-A3B, Qwen3.8-27B, Qwen3.6-35B-A3B, Gemma 4 26B-A4B) are
 compared with that row. It was asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests
 the same as those of 0.4.0), in another session (their run records name the same llama.cpp build as this wave), no speculative decoding
-(the Qwen4 UD-IQ3_S and UD-IQ2_M board rows had the native MTP head), and it is scored again with the detector of 0.4.0.
+(the Qwen4 UD-IQ3_S and UD-IQ2_M board rows had the native MTP head), and it is scored again with the detector of 0.6.0.
 Each table says this.
 
 ## The paired tests

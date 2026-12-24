@@ -24,7 +24,7 @@ Paired tests (rule edit 4): the answers to prompts answered in both rows; an ans
 | a: UD-IQ4_XS (unsloth), board row | d1: HauhauCS Aggressive IQ4_XS (modified weights, third party) | 180 | 0 | 13 | 11 | 7 / 7 | 1 | -1.1 (-6.1 to +3.9) | no difference found |
 | a: UD-IQ4_XS (unsloth), board row | d2: mudler APEX I-Compact (modified weights, third party) | 180 | 0 | 13 | 23 | 3 / 13 | 0.021 | +5.6 (+0.6 to +10.6) | no difference found |
 
-Rows marked "board row" or "row of 2026-12-10" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.4.0.
+Rows marked "board row" or "row of 2026-12-10" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.6.0.
 <!-- /table:wave_qwen3_6_35b_a3b -->
 
 ## What the table shows

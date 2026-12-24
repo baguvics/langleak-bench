@@ -7,13 +7,13 @@ Rows of one model from the wave of 2026-12-14, asked under the selection rule of
 <!-- table:wave_gemma4_26b_a4b -->
 | Row | Build | Answers | Script-level, wrong language or broken | 95% by prompt | Plus foreign words | Thread rule | Per 1k words | Broken | Flagged, not broken | Cut by the limit | Controls | Failed controls |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| a: UD-IQ4_XS (unsloth), board row | unsloth/gemma-4-26B-A4B-it-GGUF, gemma-4-26B-A4B-it-UD-IQ4_XS.gguf; asked 2026-12-10, benchmark 0.3.0, llama.cpp b13015, no speculative decoding | 180 | 9 (5.0%) | 1.7–9.4% | 17 (9.4%) | 17 (9.4%) | 1.13 | 0 | 17 of 180 | 0 (0.0%) | 62/62 | – |
-| b: UD-IQ3_XXS (unsloth) | unsloth/gemma-4-26B-A4B-it-GGUF, gemma-4-26B-A4B-it-UD-IQ3_XXS.gguf | 180 | 10 (5.6%) | 1.7–10.0% | 19 (10.6%) | 20 (11.1%) | 1.42 | 0 | 20 of 180 | 0 (0.0%) | 62/62 | – |
-| c: UD-Q2_K_XL (unsloth) | unsloth/gemma-4-26B-A4B-it-GGUF, gemma-4-26B-A4B-it-UD-Q2_K_XL.gguf | 180 | 17 (9.4%) | 4.4–15.0% | 22 (12.2%) | 24 (13.3%) | 1.55 | 1 | 23 of 179 | 1 (0.6%) | 61/62 | c_code_de |
-| pair of d1: QAT Q4_0 (google) | google/gemma-4-26B-A4B-it-qat-q4_0-gguf, gemma-4-26B_q4_0-it.gguf | 180 | 18 (10.0%) | 4.4–16.7% | 27 (15.0%) | 27 (15.0%) | 2.26 | 1 | 26 of 179 | 1 (0.6%) | 61/62 | c_brands_el |
-| d1: HauhauCS QAT Balanced MTP Q4_K_M (modified weights, third party) | HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP, Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf | 180 | 18 (10.0%) | 5.0–16.1% | 28 (15.6%) | 29 (16.1%) | 2.84 | 0 | 29 of 180 | 0 (0.0%) | 62/62 | – |
-| d2: mudler APEX I-Compact (modified weights, third party) | mudler/gemma-4-26B-A4B-it-APEX-GGUF, gemma-4-26B-A4B-APEX-I-Compact.gguf | 180 | 9 (5.0%) | 1.7–9.4% | 17 (9.4%) | 17 (9.4%) | 1.42 | 0 | 17 of 180 | 0 (0.0%) | 62/62 | – |
-| e: NVFP4-F8 Basalt pack (jesdga) | Basalt 0.7.3, NVFP4 pack; jesdga/Gemma-4-Basalt, Gemma-4-26B-A4B-it-NVFP4-F8.basalt | 180 | 11 (6.1%) | 2.2–10.6% | 18 (10.0%) | 19 (10.6%) | 1.41 | 1 | 18 of 179 | 1 (0.6%) | 62/62 | – |
+| a: UD-IQ4_XS (unsloth), board row | unsloth/gemma-4-26B-A4B-it-GGUF, gemma-4-26B-A4B-it-UD-IQ4_XS.gguf; asked 2026-12-10, benchmark 0.3.0, llama.cpp b13015, no speculative decoding | 180 | 9 (5.0%) | 1.7–9.4% | 13 (7.2%) | 13 (7.2%) | 0.87 | 0 | 13 of 180 | 0 (0.0%) | 62/62 | – |
+| b: UD-IQ3_XXS (unsloth) | unsloth/gemma-4-26B-A4B-it-GGUF, gemma-4-26B-A4B-it-UD-IQ3_XXS.gguf | 180 | 10 (5.6%) | 1.7–10.0% | 14 (7.8%) | 15 (8.3%) | 1.09 | 0 | 15 of 180 | 0 (0.0%) | 62/62 | – |
+| c: UD-Q2_K_XL (unsloth) | unsloth/gemma-4-26B-A4B-it-GGUF, gemma-4-26B-A4B-it-UD-Q2_K_XL.gguf | 180 | 17 (9.4%) | 4.4–15.0% | 21 (11.7%) | 23 (12.8%) | 1.48 | 1 | 22 of 179 | 1 (0.6%) | 61/62 | c_code_de |
+| pair of d1: QAT Q4_0 (google) | google/gemma-4-26B-A4B-it-qat-q4_0-gguf, gemma-4-26B_q4_0-it.gguf | 180 | 18 (10.0%) | 4.4–16.7% | 25 (13.9%) | 25 (13.9%) | 2.02 | 1 | 24 of 179 | 1 (0.6%) | 61/62 | c_brands_el |
+| d1: HauhauCS QAT Balanced MTP Q4_K_M (modified weights, third party) | HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP, Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf | 180 | 18 (10.0%) | 5.0–16.1% | 25 (13.9%) | 26 (14.4%) | 2.59 | 0 | 26 of 180 | 0 (0.0%) | 62/62 | – |
+| d2: mudler APEX I-Compact (modified weights, third party) | mudler/gemma-4-26B-A4B-it-APEX-GGUF, gemma-4-26B-A4B-APEX-I-Compact.gguf | 180 | 9 (5.0%) | 1.7–9.4% | 14 (7.8%) | 14 (7.8%) | 1.22 | 0 | 14 of 180 | 0 (0.0%) | 62/62 | – |
+| e: NVFP4-F8 Basalt pack (jesdga) | Basalt 0.7.3, NVFP4 pack; jesdga/Gemma-4-Basalt, Gemma-4-26B-A4B-it-NVFP4-F8.basalt | 180 | 11 (6.1%) | 2.2–10.6% | 15 (8.3%) | 16 (8.9%) | 1.23 | 1 | 15 of 179 | 1 (0.6%) | 62/62 | – |
 
 The rows are in the order of the rule, not ranked. "Thread rule" counts a broken answer as flagged; "Broken" and "Flagged, not broken" (of the answers that are not broken) print the two apart. All numbers are counts of the detector on two seeds of 90 prompts. "Failed controls" names the control requests that failed (c_tool_*: tool calls, c_code_*: code, c_brands_*: names, the others: language); a tool control that a small model fails is not a language finding.
 
@@ -21,12 +21,12 @@ Paired tests (rule edit 4): the answers to prompts answered in both rows; an ans
 
 | Base | Row | Answers kept | Left out, broken | Flagged, base | Flagged, row | Prompts fewer / more | p by prompt | Change, points (95% by prompt) | Result |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| a: UD-IQ4_XS (unsloth), board row | b: UD-IQ3_XXS (unsloth) | 180 | 0 | 17 | 20 | 5 / 8 | 0.58 | +1.7 (-3.3 to +7.2) | no difference found |
-| a: UD-IQ4_XS (unsloth), board row | c: UD-Q2_K_XL (unsloth) | 179 | 1 | 16 | 23 | 5 / 11 | 0.21 | +3.9 (-2.2 to +10.1) | no difference found |
-| pair of d1: QAT Q4_0 (google) | d1: HauhauCS QAT Balanced MTP Q4_K_M (modified weights, third party) (QAT-based build against the maker's plain QAT row) | 179 | 1 | 26 | 28 | 8 / 11 | 0.65 | +1.1 (-5.0 to +7.3) | no difference found |
-| a: UD-IQ4_XS (unsloth), board row | d2: mudler APEX I-Compact (modified weights, third party) | 180 | 0 | 17 | 17 | 7 / 6 | 1 | +0.0 (-5.0 to +5.0) | no difference found |
+| a: UD-IQ4_XS (unsloth), board row | b: UD-IQ3_XXS (unsloth) | 180 | 0 | 13 | 15 | 5 / 7 | 0.77 | +1.1 (-3.9 to +6.7) | no difference found |
+| a: UD-IQ4_XS (unsloth), board row | c: UD-Q2_K_XL (unsloth) | 179 | 1 | 12 | 22 | 3 / 11 | 0.057 | +5.6 (+0.0 to +11.7) | no difference found |
+| pair of d1: QAT Q4_0 (google) | d1: HauhauCS QAT Balanced MTP Q4_K_M (modified weights, third party) (QAT-based build against the maker's plain QAT row) | 179 | 1 | 24 | 25 | 7 / 9 | 0.8 | +0.6 (-5.6 to +6.7) | no difference found |
+| a: UD-IQ4_XS (unsloth), board row | d2: mudler APEX I-Compact (modified weights, third party) | 180 | 0 | 13 | 14 | 6 / 6 | 1 | +0.6 (-3.9 to +5.6) | no difference found |
 
-Rows marked "board row" or "row of 2026-12-10" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.4.0. Row d1 is built on QAT weights: its pair is the maker's plain QAT Q4_0 row, not row a. Row e ran on Basalt with --kv fp8 (the pack refuses int8; the other Basalt rows ran with int8); no test is made against a llama.cpp row and no sentence attributes a difference to the engine.
+Rows marked "board row" or "row of 2026-12-10" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.6.0. Row d1 is built on QAT weights: its pair is the maker's plain QAT Q4_0 row, not row a. Row e ran on Basalt with --kv fp8 (the pack refuses int8; the other Basalt rows ran with int8); no test is made against a llama.cpp row and no sentence attributes a difference to the engine.
 <!-- /table:wave_gemma4_26b_a4b -->
 
 ## What the table shows

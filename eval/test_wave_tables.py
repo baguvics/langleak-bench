@@ -6,7 +6,8 @@ eval/tables.py computes every test from the answer files; this checks that
   - the pair list of eval/tables.json has k = 29 counted pairs and the stored results/wave-2026-12-14/pairs-result.json
     is what the code gives now;
   - every pair of the first run of the pair list (pairs-result-first-run.json, made before the fresh Qwen4 reference
-    row existed) is reproduced number for number, the Qwen4 ISTA pair with its older reference row included;
+    row existed) is reproduced number for number without the rule "latex" of 0.6.0, the Qwen4 ISTA pair with its older
+    reference row included, and that rule changes no verdict;
   - the sentences the release record states are the numbers of those tests, and exactly the three pairs under the line
     p < 0.05 / 29 show a difference;
   - the tables never print a verdict for a descriptive pair and carry the exact footnote of the rows outside the rule.
@@ -18,6 +19,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import detect  # noqa: E402
 import tables  # noqa: E402
 
 K = 29
@@ -41,15 +43,24 @@ def main():
     with open(os.path.join(ROOT, "results", "wave-2026-12-14", "pairs-result.json"), encoding="utf8") as f:
         stored = json.load(f)
     assert json.loads(json.dumps(now)) == stored, "results/wave-2026-12-14/pairs-result.json is out of date: eval/tables.py --wave-json"
-    # the first run of the pair list is reproduced
+    # the first run of the pair list is reproduced, under the detector it was made with (before the rule "latex" of 0.6.0)
     with open(os.path.join(ROOT, "results", "wave-2026-12-14", "pairs-result-first-run.json"), encoding="utf8") as f:
         first = json.load(f)
     assert first["k"] == K
     every = [r for res in now.values() for r in res["rule"]]
-    have = [key(r) for r in every]
+    saved = detect.OFF
+    tables._PAIR_CACHE.clear()
+    detect.OFF = set(saved) | {"latex"}
+    try:
+        then = {n: tables.wave_pairs(s, root) for n, s in sets.items()}
+    finally:
+        detect.OFF = saved
+        tables._PAIR_CACHE.clear()
+    have = [key(r) for res in then.values() for r in res["rule"]]
     for r in first["rule"]:
         assert key(r) in have, ("not reproduced", r["base"], r["row"])
-    assert [key(r) for r in first["descriptive"]] == [key(r) for res in now.values() for r in res["descriptive"]]
+    assert [key(r) for r in first["descriptive"]] == [key(r) for res in then.values() for r in res["descriptive"]]
+    assert [r["difference"] for res in then.values() for r in res["rule"]] == [r["difference"] for r in every], "a verdict moved"
     # exactly three pairs of the count are under the line, and they are the ones the release record states
     diff = sorted((r["base"][:2], r["row"][:2], r["n"], r["base_leaks"], r["row_leaks"]) for r in counted if r["difference"])
     assert len(diff) == 3, diff

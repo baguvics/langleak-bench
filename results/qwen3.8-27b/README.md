@@ -22,7 +22,7 @@ Paired tests (rule edit 4): the answers to prompts answered in both rows; an ans
 | a: UD-IQ4_XS (unsloth), board row | c: UD-Q2_K_XL (unsloth) | 180 | 0 | 12 | 23 | 6 / 15 | 0.078 | +6.1 (+0.6 to +11.7) | no difference found |
 | a: UD-IQ4_XS (unsloth), board row | d2: byteshape IQ4_XS-3.84bpw (modified weights, third party) | 180 | 0 | 12 | 14 | 5 / 7 | 0.77 | +1.1 (-2.8 to +5.0) | no difference found |
 
-Rows marked "board row" or "row of 2026-12-10" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.4.0. Rows d1 (23.9 tokens/s, under the floor of 25) and e (the Basalt pack needs 16 GiB of weights on a 16 GB GPU) were not run.
+Rows marked "board row" or "row of 2026-12-10" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.6.0. Rows d1 (23.9 tokens/s, under the floor of 25) and e (the Basalt pack needs 16 GiB of weights on a 16 GB GPU) were not run.
 <!-- /table:wave_qwen3_8_27b -->
 
 ## What the table shows

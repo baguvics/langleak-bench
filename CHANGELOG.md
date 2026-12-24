@@ -3,6 +3,23 @@
 The version in `VERSION` is the version of the benchmark and of the package. The section "Versions" of the README
 says what a version change means for the comparability of results.
 
+## 0.6.0
+
+Two corrections. The prompts, seeds and requests are those of 0.4.0; the detector changes, so every row is scored again from its
+stored answers and some published numbers move.
+
+Fixed
+- **LaTeX commands are no longer counted as foreign words** (rule `latex`; `LANGLEAK_OFF=latex` switches it off). `$\rightarrow$`
+  between two words was read as a Latin word. Only the names of known LaTeX commands inside a one-line formula are left out; what stands in
+  their braces, any other word behind a backslash and a command outside of a formula are read as before. The error was named in the labels of 2026-12-11 and stayed in five releases. 18 of 102 rows have lower counts, none a
+  higher one: Gemma 4 31B 15 of 180 (24 before), Gemma 4 26B 13 (17), Nemotron C3 80 (83); Qwen4 is unchanged. Rank ranges of five models
+  move by one or two places. No paired test changes its verdict, and the conversation pilot's test is the same.
+  The conversation pilot is stored scored again (`pilot/multiturn/result-0.6.0/`). The two pilots before it were not scored again; in the
+  thinking pilot two answers of Gemma 4 26B would no longer be flagged, and the reader had marked both as no leak.
+- **"Is it the sampling?" was answered with "No", which was too strong.** The temperature moves the count of Qwen4 (71, 91 and 119 of 180 at
+  0.3, 0.7 and 1.0) as it does that of Nemotron C3. 0.5.0 also said that no other model had been asked with the values of Nemotron's
+  card; Qwen4 had been asked with nearly the same ones (top-k 20 in place of none).
+
 ## 0.5.0
 
 Thinking on, conversations of three turns, and a new site. The prompts, seeds, default requests and the detector are those of

@@ -41,8 +41,8 @@ def faq(d):
                   ' (<a href="experiments.html#quants">quant ladder</a>, <a href="experiments.html#engines">engines</a>).'))
     if d.have("qwen4-stock-standard", "qwen4-stock-llama-6s"):
         q.append(("Is it the sampling settings?",
-                  f"Not for Qwen4 in these two rows. With standard sampling only (temperature 0.7, top-p 0.8, no top-k or min-p) the unchanged model "
-                  f"has {d.k('qwen4-stock-standard')} of 180, against {d.k('qwen4-stock-llama-6s')} with the llama.cpp "
+                  f"No setting tried here removes the leaks, but the temperature matters. top_k and min_p do not show a difference: "
+                  f"at temperature 0.7 the unchanged Qwen4 without them has {d.k('qwen4-stock-standard')} of 180 in the leading column, against {d.k('qwen4-stock-llama-6s')} with the llama.cpp "
                   f'fields (<a href="experiments.html#sampling">sampling</a>).' + sampling_moves(d)))
     if d.have("qwen4-stock-nospec", "qwen4-stock-llama-6s", "qwen4-stock-dflash3", tier="full"):
         q.append(("Is it the speculative drafter (MTP or DFlash)?",
@@ -101,13 +101,14 @@ def rerun(d, group, thinking="off", quant="IQ4_XS"):
 
 
 def sampling_moves(d):
-    """The one model whose count does move with the sampling, for the FAQ and the lead of the Experiments page."""
-    c = rerun(d, "sampling")
-    if not c or c["pair"]["ci"][0] <= 0:
+    """What the temperature does, for the FAQ and the lead of the Experiments page."""
+    c, qs = rerun(d, "sampling"), [x for x in (d.reruns or {}).get("comparisons", []) if x["group"] == "temperature"]
+    if not c or len(qs) != 2:
         return ""
-    return (f" {d.reruns['label']} does move: with the sampling of its model card's vLLM command (temperature 1.0, top-p 0.95, "
-            f"no top-k) {of(c['row_count'])} answers are flagged by the thread rule, against {of(c['base_count'])} with the "
-            "benchmark's.")
+    low, high = qs
+    return (f" The temperature does move the count: Qwen4-35B-A3B has {of(low['row_count'])} answers flagged by the thread rule at "
+            f"0.3, {of(high['base_count'])} at 0.7 and {of(high['row_count'])} at 1.0 with top-p 0.95 (exploratory; runs of version 0.1.0, counted with today's detector); {d.reruns['label']} has "
+            f"{of(c['base_count'])} at 0.7 and {of(c['row_count'])} at 1.0. The ranks hold for 0.7.")
 
 
 def ladder_note(d):
@@ -219,12 +220,12 @@ def qwen4_answer(d):
 
 
 RERUN_GROUPS = [("token", "The extra start token"), ("sampling", "The sampling"), ("weights", "The weights file"),
-                ("thinking", "Thinking")]
+                ("thinking", "Thinking"), ("temperature", "For comparison, another model: Qwen4 at other temperatures")]
 NVIDIA = "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/discussions/"
 
 
 def rerun_section(d):
-    """One model measured again with one thing changed at a time (thinking.json, "reruns")."""
+    """One model measured again (thinking.json, "reruns")."""
     r = d.reruns
     folder = f"{REPO}/blob/main/results/nemotron-labs-cascade-3"
 
@@ -265,9 +266,9 @@ def rerun_section(d):
         "<p>The sampling does. The benchmark asks with temperature 0.7 and top-p 0.8, here also with top-k 20; the vLLM command in "
         f"the model card sets temperature 1.0, top-p 0.95 and no top-k. With those values {of(samp['row_count'])} answers are "
         f"flagged in place of {of(samp['base_count'])} with thinking off, and {of(samp_on['row_count'])} in place of "
-        f"{of(samp_on['base_count'])} with thinking on. No other model was asked with these values, so how much of the rise "
-        "belongs to this model is not known. The ranks of this site hold for the benchmark's sampling.</p>",
-        text_table(f"{E(r['label'])} measured again, one thing changed at a time, {n} comparisons. Share of answers flagged by the "
+        f"{of(samp_on['base_count'])} with thinking on. This is not special to the model: Qwen4 rises by a similar "
+        "amount at temperature 1.0 and top-p 0.95 (last rows of the table; there with top-k 20). The ranks of this site hold for the benchmark's sampling.</p>",
+        text_table(f"{E(r['label'])} measured again, {n} comparisons (the last two: Qwen4, runs of version 0.1.0). Share of answers flagged by the "
                    "thread rule, broken answers included; lower is better.",
                    [("What was compared", "text"), ("Before", "num"), ("After", "num"),
                     ("After minus before, points (95% range)", "num"), ("Tool controls passed", "num")], bodies),

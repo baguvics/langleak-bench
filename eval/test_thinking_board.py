@@ -33,14 +33,14 @@ def no_rank(data):
 def test_real_files():
     d = T.build(os.path.join(ROOT, "results", "thinking_rows.json"))
     rows = {r["id"]: r for r in d["rows"]}
-    want = {"nemotron-c3": (68, 158, 22), "qwen4": (69, 180, 0), "qwen36": (10, 163, 17), "gemma4-26b": (9, 178, 2),
+    want = {"nemotron-c3": (66, 158, 22), "qwen4": (69, 180, 0), "qwen36": (10, 163, 17), "gemma4-26b": (6, 178, 2),
             "ornith35": (30, 179, 1), "muse-glimmer": (3, 178, 2), "muse-g1-low": (3, 180, 0), "muse-g2-low": (3, 180, 0),
             "muse-g3-low": (3, 180, 0), "muse-g4-low": (3, 180, 0), "muse-g5-low": (4, 180, 0),
             "mistral-5-nano": (2, 180, 0), "mistral-5-nano-low": (1, 180, 0)}
     got = {i: (r["count"]["k"], r["count"]["n"], r["left_out_n"]) for i, r in rows.items()}
     assert got == want, got
-    twins = {"nemotron-c3": (84, 0.362, 180), "qwen4": (84, 0.104, 0), "qwen36": (18, 0.424, 0),
-             "gemma4-26b": (23, 0.0129, 0), "ornith35": (32, 1.0, 180)}
+    twins = {"nemotron-c3": (81, 0.473, 180), "qwen4": (84, 0.104, 0), "qwen36": (18, 0.424, 0),
+             "gemma4-26b": (19, 0.0225, 0), "ornith35": (32, 1.0, 180)}
     for i, (k, p, same) in twins.items():
         r = rows[i]
         assert (r["twin_count"]["k"], r["twin_count"]["n"]) == (k, 180), (i, r["twin_count"])
@@ -64,11 +64,12 @@ def test_real_files():
     assert (nemo["arms"]["B"]["losses"]["lost"], nemo["arms"]["C"]["losses"]["lost"], nemo["difference"]) == (168, 22, None)
     # the same model measured again: one thing changed at a time; a p only for the two tests named before their runs
     got = [(x["group"], x["thinking"], x["base_count"]["k"], x["row_count"]["k"], x["pair"]["diff_pts"]) for x in d["reruns"]["comparisons"]]
-    assert got == [("token", "off", 88, 84, -0.6), ("token", "on", 71, 68, -0.8), ("sampling", "off", 84, 123, 21.2),
-                   ("sampling", "on", 68, 96, 15.7), ("sampling", "off", 86, 123, 21.0), ("weights", "off", 83, 86, 5.6),
-                   ("weights", "off", 83, 80, 0.6), ("weights", "off", 80, 85, 1.8), ("weights", "off", 123, 123, 0.0), ("thinking", "off to on", 84, 68, -4.1),
-                   ("thinking", "off to on", 123, 96, -6.2)], got
-    assert [round(x["pair"]["p"], 3) for x in d["reruns"]["comparisons"] if "p" in x["pair"]] == [0.243, 0.736]
+    assert got == [("token", "off", 83, 81, 0.6), ("token", "on", 69, 66, -0.8), ("sampling", "off", 81, 121, 21.9),
+                   ("sampling", "on", 66, 95, 16.4), ("sampling", "off", 83, 122, 22.2), ("weights", "off", 82, 83, 4.4),
+                   ("weights", "off", 82, 77, -0.6), ("weights", "off", 77, 80, 0.6), ("weights", "off", 121, 122, 0.6),
+                   ("thinking", "off to on", 81, 66, -3.4), ("thinking", "off to on", 121, 95, -5.5),
+                   ("temperature", "off", 91, 71, -11.2), ("temperature", "off", 91, 119, 15.6)], got
+    assert [round(x["pair"]["p"], 3) for x in d["reruns"]["comparisons"] if "p" in x["pair"]] == [0.392, 1.0]
     lost = {k: [v["arms"][a]["lost"] for a in ("B", "C", "D")] for k, v in d["reruns"]["conversations"].items()}
     assert lost == {"with": [168, 22, 0], "without": [167, 26, 0]}, lost
     r = c["reading"]

@@ -2021,7 +2021,7 @@
      "row": "d2: mudler APEX I-Compact (modified weights, third party)"
     }
    ],
-   "footnote": "Rows marked \"board row\" or \"row of 2026-12-10\" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.4.0. Row d1 is built on QAT weights: its pair is the maker's plain QAT Q4_0 row, not row a. Row e ran on Basalt with --kv fp8 (the pack refuses int8; the other Basalt rows ran with int8); no test is made against a llama.cpp row and no sentence attributes a difference to the engine."
+   "footnote": "Rows marked \"board row\" or \"row of 2026-12-10\" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.6.0. Row d1 is built on QAT weights: its pair is the maker's plain QAT Q4_0 row, not row a. Row e ran on Basalt with --kv fp8 (the pack refuses int8; the other Basalt rows ran with int8); no test is made against a llama.cpp row and no sentence attributes a difference to the engine."
   },
   "wave_qwen3_8_27b": {
    "title": "Qwen3.8-27B",
@@ -2065,7 +2065,7 @@
      "row": "d2: byteshape IQ4_XS-3.84bpw (modified weights, third party)"
     }
    ],
-   "footnote": "Rows marked \"board row\" or \"row of 2026-12-10\" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.4.0. Rows d1 (23.9 tokens/s, under the floor of 25) and e (the Basalt pack needs 16 GiB of weights on a 16 GB GPU) were not run."
+   "footnote": "Rows marked \"board row\" or \"row of 2026-12-10\" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.6.0. Rows d1 (23.9 tokens/s, under the floor of 25) and e (the Basalt pack needs 16 GiB of weights on a 16 GB GPU) were not run."
   },
   "wave_qwen3_6_35b_a3b": {
    "title": "Qwen3.6-35B-A3B",
@@ -2118,7 +2118,7 @@
      "row": "d2: mudler APEX I-Compact (modified weights, third party)"
     }
    ],
-   "footnote": "Rows marked \"board row\" or \"row of 2026-12-10\" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.4.0."
+   "footnote": "Rows marked \"board row\" or \"row of 2026-12-10\" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.6.0."
   },
   "wave_qwen4_35b_a3b": {
    "title": "Qwen4-35B-A3B",
@@ -2208,7 +2208,7 @@
      "row": "nokeepai Unbound v1.3 NVFP4 Basalt pack, modified weights, third party (outside the rule)"
     }
    ],
-   "footnote": "Rows marked \"board row\" or \"row of 2026-12-10\" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.4.0. The board's UD-IQ3_S row (b) also ran with the native MTP head (draft 1); the board's UD-IQ4_XS row (a) is the one without speculative decoding. The fresh reference row ran with the wave's server and no speculative decoding. The GGUF rows of Qwen4 load a second file, and the builds do not all ship the same one (file and sha256 per row in results/wave-2026-12-14/ROWS.md; recorded on this page for the UD-IQ4_XS row, the Q8_0 table with sha256 537fac73..., the same file as ISTA ships; not recorded for the UD-IQ3_S and UD-IQ2_M rows of 2026-12-10). Each pair compares the files as shipped; no cause is separated. The ISTA GSQ-RCO build ships a Q8_0 table, as its card says, and the table that the unsloth UD-IQ3_S file ships is another file. Row e ran on Basalt: engine and format are named in the row and no sentence attributes a difference to the engine.\n\nOutside the selection rule: added because its authors say it fixes wrong-language replies, so not a neutral pick."
+   "footnote": "Rows marked \"board row\" or \"row of 2026-12-10\" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.6.0. The board's UD-IQ3_S row (b) also ran with the native MTP head (draft 1); the board's UD-IQ4_XS row (a) is the one without speculative decoding. The fresh reference row ran with the wave's server and no speculative decoding. The GGUF rows of Qwen4 load a second file, and the builds do not all ship the same one (file and sha256 per row in results/wave-2026-12-14/ROWS.md; recorded on this page for the UD-IQ4_XS row, the Q8_0 table with sha256 537fac73..., the same file as ISTA ships; not recorded for the UD-IQ3_S and UD-IQ2_M rows of 2026-12-10). Each pair compares the files as shipped; no cause is separated. The ISTA GSQ-RCO build ships a Q8_0 table, as its card says, and the table that the unsloth UD-IQ3_S file ships is another file. Row e ran on Basalt: engine and format are named in the row and no sentence attributes a difference to the engine.\n\nOutside the selection rule: added because its authors say it fixes wrong-language replies, so not a neutral pick."
   }
  }
 }

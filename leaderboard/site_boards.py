@@ -226,8 +226,8 @@ MODEL_NOTES = {
         "(results/nemotron-labs-cascade-3/selection-note-2026-12-21.md). If a file from one of those five repos appears, "
         "it is run once and becomes the reference row at the next release.",
         "The Q4_K_M row was run on release day on the only GGUF then available (Jpluethe); it is provisional and kept for "
-        "the record. It comes from another converter and is another quant type, so the pair is descriptive: 88 and 88 "
-        "flagged or broken answers of 180, 17 prompts each way, both asked with the extra start token.",
+        "the record. It comes from another converter and is another quant type, so the pair is descriptive: 83 and 85 "
+        "flagged or broken answers of 180, 12 prompts one way and 18 the other, both asked with the extra start token.",
         "The GGUF files put an extra start token in front of every prompt. On 2026-12-24 the reference file was measured again "
         "without it, at NVIDIA's request, and that run is the model's board row now; the earlier row is kept below it. What the "
         "token, the sampling of the model card and the 4-bit file each change is on the Experiments page.",

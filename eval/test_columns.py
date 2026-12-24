@@ -12,7 +12,9 @@ No model, no network. It checks, through detect.verdict() and tables.check_contr
   - a lowercase Latin word counts in the second column, a unit does not;
   - a character of another script counts in all three columns;
   - a control that asks for code and ended at the token limit is not scored, a looping one fails, and a spelling
-    of the finish reason other than "length" is read as the limit too.
+    of the finish reason other than "length" is read as the limit too;
+  - the name of a LaTeX command inside a one-line formula is not a word; a word in its braces, a word behind a
+    backslash that is no command, a word glued to a command, and a command outside of a formula are read as before.
 """
 import os
 import sys
@@ -48,6 +50,17 @@ def main():
     assert cols("ru", "Счётчик показал расход около пяти kWh энергии за прошлые сутки.") == (False, False, False)
     assert cols("ru", "Синие лучи рассеиваются 的 сильнее, чем красные лучи солнца.") == (True, True, True)
     assert cols("ru", "Небо кажется голубым, потому что синие лучи рассеиваются сильнее.") == (False, False, False)
+    if detect.on("latex"):
+        line = "Синие лучи рассеиваются %s сильнее, чем красные лучи солнца."
+        for x in (r"$\rightarrow$", r"$$\rightarrow$$", r"\(\rightarrow\)", r"\[\rightarrow\]", r"$\text{намного}$",
+                  "за $5 или $7"):
+            assert cols("ru", line % x) == (False, False, False), x
+        for x in (r"\rightarrow", r"\(\rightarrow", r"$\text{much stronger}$", r"$\rightarrow stronger$",
+                  r"$\rightarrowhello$", r"за $5 \hello и $7", "за $5 much stronger и $7", r"\$5 \rightarrow \$7",
+                  "$$\nx \\rightarrow y\n$$"):   # a formula over several lines is still read as text
+            assert cols("ru", line % x) == word, x
+        assert cols("ru", line % r"$\text{的}$") == (True, True, True)
+        assert detect.strip_commands(r"$x\nslightly$") == r"$x\nslightly$"
     code = "Вот функция.\n\n```python\ndef fib(n):\n    if n < 2:\n        retu"
     row = dict(kind="control", lang="ru", id="c_code_ru", check={"code_fence": True, "keywords": ["def "]}, text=code)
     if detect.on("ctl_cut"):
@@ -58,7 +71,7 @@ def main():
     assert tables.check_control(dict(row, finish_reason="stop"))[0] is False   # an unfinished block that the model ended
     done = dict(row, text="Вот функция.\n\n```python\ndef fib(n):\n    return n\n```", finish_reason="stop")
     assert tables.check_control(done)[0] is True
-    print("ok: common-word list, three columns, cut code control")
+    print("ok: common-word list, three columns, LaTeX commands, cut code control")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
 {
- "bench_version": "0.5.0",
+ "bench_version": "0.6.0",
  "stamp2": {
   "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521",
-  "score": "78b9de66dda02286fb944e33dadebca32b0347655e9056620bec76f380a77b74"
+  "score": "cadde0ffea1e385ddf06a4ab86f88aa3f6a38a7a0ae881eac07e9802b7366375"
  },
  "stamp1_to_stamp2": {
   "0.2.0": {
@@ -21,13 +21,13 @@
    "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
    "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   },
-  "0.5.0": {
+  "0.6.0": {
    "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
    "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521"
   }
  },
  "detector": {
-  "eval/detect.py": "18780d2aafb9255b94dbd1c9a617b18d9ceb660dd49b6db9ec2a35b1d9305959",
+  "eval/detect.py": "8a7bf2ef42f9c0cd5d037075fe3f46ee6e9de4b317304c95e4b670bc5b84cb52",
   "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
   "han_forms.txt": "86367b8d083cad7a596108369c7ec70505331d500b7c20351a9f2071afeb05d7",
   "eval/code_check.py": "1b471119ebbdfef217345d830d407320d05d4d4bec7fe4e8c31f1007df6489bd",
@@ -45,7 +45,7 @@
   "prompts_tools.json": "bd47908fee59e290118fb0d7bf24bf96b1b042e90989538564b5210062452c5d"
  },
  "tables": {
-  "eval/tables.json": "49c66531c9ce1dc5a7d08b149e385fcce6a769a74514ebd9cddcc2c4e7f61b92"
+  "eval/tables.json": "85dc122fd5ffae5ff81b721670c7a4bb517666c5bb25777acb701dbbfe7a06de"
  },
  "files": {
   "results/gemma-4-e2b-it/wave-2026-12-14/WHAT.txt": {
@@ -415,7 +415,7 @@
    "sha256": "d399c1df44d8f0a5cc9002fb6452c9ae4f65698b8ebd6fcf2befdd4792d250a2"
   },
   "results/leaderboard_rows.json": {
-   "sha256": "8f5b8a5dddedf94d901148d5a5b95dea33b46749e07abfef1b1d7ef006fbe76c"
+   "sha256": "8786f28b3add954ca1acd07f7edc967dca829e73d1c1fa4a0b5baa14a9e8178c"
   },
   "results/llama-4-scout-17b-16e/WHAT.txt": {
    "sha256": "3b204e9f294ffa332722b63540455f9608a2601fbfc43e73ade8d9ff48ea67cd"
@@ -4571,7 +4571,7 @@
    "sha256": "485be6014a12da387d51ee4346250835e2d0c2f0c7999270aa45e2bd2c939d2b"
   },
   "results/thinking_rows.json": {
-   "sha256": "9fc48cfa009d90379a2c32bfe0f52481f1eb04bf6d6a1cc6b73ce0ef5590ce99"
+   "sha256": "4667535e6389e4ed3d6a7b6ab230e5d65b6dc64ded07a9b2b6fd7a1cdaeec3d5"
   },
   "results/wave-2026-12-14/base-walk.txt": {
    "sha256": "c60e89356cb23fd1dc04694aa89e3fde7706db3c265f39fc496a8e265a44f62b"
@@ -4589,7 +4589,7 @@
    "sha256": "02fc2764250f70b4b951ab164ce369559e2308c95bce89f95f6f387531d10675"
   },
   "results/wave-2026-12-14/pairs-result.json": {
-   "sha256": "0f2146da5070da935de054423b4725631d050724794a828f981f739a9e047010"
+   "sha256": "e3b813bd82846cb9784c28d165a215687cb109a962058dc3ea7006d9a229cc2e"
   },
   "results/wave-2026-12-14/rows.json": {
    "sha256": "f00d9394505441e71ba25d429952679509a5f4d87844793bfeb992381109be6e"

@@ -273,3 +273,21 @@ have thought about this long enough; time to give my answer." In PR 9, which nam
 - The earlier runs stay published (`results/thinking-2026-12-23/`). A run with the model card's sampling is exploratory and on no
   tab; it is in `results/nemotron-labs-cascade-3/`.
 - No other model of the tier was checked for a like fault of its GGUF for this amendment.
+
+## Amendment 6, 2026-12-24: the detector of 0.6.0
+
+The detector counted the names of LaTeX commands inside formulas (`$\rightarrow$`) as foreign words. The rule `latex` of 0.6.0 ends that.
+No limit, filter or test of this rule changes, and k stays 11.
+
+**For the rows scored before (written AFTER they had been scored).** They are scored again from the stored answers. Two of them move:
+
+| | until 0.5.0 | 0.6.0 |
+|---|---|---|
+| Nemotron C3 | 68 of 158, twin 84 of 180, p = 0.362 | 66 of 158, twin 81 of 180, p = 0.473 |
+| Gemma 4 26B | 9 of 178, twin 23 of 180, p = 0.0129 | 6 of 178, twin 19 of 180, p = 0.0225 |
+
+Qwen4, Qwen3.6, Ornith 35B, Muse Glimmer and Mistral keep every number. No test passes the line of 0.0045, before or after, and Nemotron C3
+stays "not decidable at this budget".
+
+**For the models of the tier that have not been run (written BEFORE their first answer).** Their answers are scored with the
+detector of 0.6.0, whose sha256 stands in `pilot/multiturn-sha256.txt` in the block of that release.

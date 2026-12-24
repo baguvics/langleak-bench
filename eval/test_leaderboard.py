@@ -4,7 +4,7 @@
 
 eval/leaderboard.py scores through langleak_bench/summary.py and re-implements nothing; this checks it against
 counts printed elsewhere (the Qwen4, Qwen3-4B and Gemma pages, and the run blocks of the 0.3.0 runs), and checks
-the boards and the rank ranges. From 0.4.0 the counts are those of the detector of 0.4.0 (rule english_word); the
+the boards and the rank ranges. The counts are those of the detector of 0.6.0 (rules english_word and latex); the
 CHANGELOG lists the numbers of 0.3.2 next to them.
 """
 import os
@@ -25,15 +25,15 @@ RANKED = {
     "qwen4-stock-dflash3": ((48, 82, 82), (61, 62)),
     "qwen4-q8_0-a40": ((58, 87, 88), (62, 62)),
     "qwen3.6-35b-a3b": ((7, 11, 13), (58, 62)),
-    "gemma4-26b-a4b": ((9, 17, 17), (62, 62)),
-    "gemma4-31b": ((8, 24, 24), (62, 62)),
+    "gemma4-26b-a4b": ((9, 13, 13), (62, 62)),
+    "gemma4-31b": ((8, 15, 15), (62, 62)),
     "qwen4-bf16-h200": ((57, 85, 85), (62, 62)),
     "qwen4-iq3s": ((45, 67, 68), (62, 62)),
     "qwen4-iq2m": ((44, 60, 61), (62, 62)),
     "qwen4-kataguru-nocjk": ((30, 50, 52), (49, 62)),
     "qwen3.8-27b": ((9, 11, 12), (61, 62)),
     "mistral-small-4-119b": ((15, 22, 22), (56, 62)),
-    "gemma4-31b-par4": ((8, 21, 21), (62, 62)),
+    "gemma4-31b-par4": ((8, 13, 13), (62, 62)),
     "qwen4-q5km": ((60, 87, 87), (62, 62)),
     "qwen4-nomtp-030": ((64, 87, 88), (62, 62)),
     "mistral-small-3.2-24b": ((13, 26, 27), (59, 62)),
@@ -56,16 +56,16 @@ RANKED = {
     "ornith-1.5-35b-a3b-cyber-tiel-coder-ud-iq4xs": ((25, 32, 33), (59, 62)),
     "ornith-1.5-35b-a3b-tiel-coder-ud-iq4xs": ((22, 29, 30), (62, 62)),
     "gemma-4-e2b-it-iq4xs": ((13, 14, 14), (58, 62)),
-    "gemma-4-e2b-it-ud-iq3xxs": ((22, 30, 30), (60, 62)),
+    "gemma-4-e2b-it-ud-iq3xxs": ((22, 26, 26), (60, 62)),
     "gemma-4-e2b-it-ud-q2kxl": ((36, 48, 48), (61, 62)),
     "gemma-4-e2b-it-hauhaucs-aggressive-q4kp": ((17, 25, 25), (62, 62)),
-    "gemma-4-e2b-it-artemis-iq3xxs": ((14, 27, 27), (60, 62)),
-    "gemma4-26b-a4b-ud-iq3xxs": ((10, 19, 20), (62, 62)),
-    "gemma4-26b-a4b-ud-q2kxl": ((17, 22, 24), (61, 62)),
-    "gemma4-26b-a4b-qat-q4_0": ((18, 27, 27), (61, 62)),
-    "gemma4-26b-a4b-hauhaucs-qat-balanced-q4km": ((18, 28, 29), (62, 62)),
-    "gemma4-26b-a4b-apex-icompact": ((9, 17, 17), (62, 62)),
-    "gemma4-26b-a4b-basalt-nvfp4-f8": ((11, 18, 19), (62, 62)),
+    "gemma-4-e2b-it-artemis-iq3xxs": ((14, 23, 23), (60, 62)),
+    "gemma4-26b-a4b-ud-iq3xxs": ((10, 14, 15), (62, 62)),
+    "gemma4-26b-a4b-ud-q2kxl": ((17, 21, 23), (61, 62)),
+    "gemma4-26b-a4b-qat-q4_0": ((18, 25, 25), (61, 62)),
+    "gemma4-26b-a4b-hauhaucs-qat-balanced-q4km": ((18, 25, 26), (62, 62)),
+    "gemma4-26b-a4b-apex-icompact": ((9, 14, 14), (62, 62)),
+    "gemma4-26b-a4b-basalt-nvfp4-f8": ((11, 15, 16), (62, 62)),
     "qwen3.8-27b-ud-iq3xxs": ((7, 9, 9), (59, 62)),
     "qwen3.8-27b-ud-q2kxl": ((19, 21, 23), (59, 62)),
     "qwen3.8-27b-byteshape-iq4xs-3.84bpw": ((10, 12, 14), (59, 62)),
@@ -128,11 +128,11 @@ def main():
     # ordered by + foreign words; development rows come after the ranked rows, without a rank
     assert lb["order_by"] == "words"
     ranks = {b["id"]: b["rank"] for b in lb["boards"]["main"]}
-    assert ranks["qwen4-stock-standard"] == "14-15" and ranks["nemotron-c3-iq4xs-nobos"] == "14-15" and ranks["ministral-3-14b"] == "7-13" and ranks["gemma3-12b"] == "" and ranks["qwen3-4b"] == "", ranks
+    assert ranks["qwen4-stock-standard"] == "14-15" and ranks["nemotron-c3-iq4xs-nobos"] == "14-15" and ranks["ministral-3-14b"] == "8-13" and ranks["gemma3-12b"] == "" and ranks["qwen3-4b"] == "", ranks
     assert main_ids[-2:] == ["gemma3-12b", "qwen3-4b"], main_ids
     # Nemotron C3: the rerun without the extra start token is the board's row; the row before it is kept, on no board
-    assert cols(rows["nemotron-c3-iq4xs-nobos"]["ranked"]) == (63, 83, 84), cols(rows["nemotron-c3-iq4xs-nobos"]["ranked"])
-    assert rows["nemotron-c3-iq4xs"]["ranked"]["columns"]["words"]["k"] == 88
+    assert cols(rows["nemotron-c3-iq4xs-nobos"]["ranked"]) == (63, 80, 81), cols(rows["nemotron-c3-iq4xs-nobos"]["ranked"])
+    assert rows["nemotron-c3-iq4xs"]["ranked"]["columns"]["words"]["k"] == 83
     off = ("nemotron-c3-iq4xs", "nemotron-c3-iq4xs-a100", "nemotron-c3-bf16-a100", "nemotron-c3-q8-a100",
            "nemotron-c3-synthetic0x-q8-a100")
     assert not any(rows[i]["on_boards"] for i in off)

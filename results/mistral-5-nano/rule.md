@@ -78,3 +78,7 @@ not started is listed "not run", and one that was cut off "not finished", withou
   the budget, ended inside the reasoning, has a reasoning of unknown size, or a reasoning the server closed below the budget. The counts and the paired test are those of Amendment 4 of
   `eval/thinking-tier-rule.md`.
 - Known when this was written: every row of this rule is finished; at most 2 of 180 answers are left out in any of them. No leak had been counted.
+
+## Amendment 2, 2026-12-24 (AFTER all rows had been scored): the detector of 0.6.0
+- The detector counted the names of LaTeX commands inside formulas (`$\rightarrow$`) as foreign words; the rule `latex` of 0.6.0 ends that.
+- All rows of this rule were scored again from the stored answers. No count and no test moves.

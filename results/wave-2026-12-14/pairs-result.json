@@ -336,20 +336,20 @@
     "n": 178,
     "left_out_broken": 2,
     "base_leaks": 14,
-    "row_leaks": 28,
-    "prompts_fewer": 2,
-    "prompts_more": 14,
-    "p": 0.004180908203125,
+    "row_leaks": 24,
+    "prompts_fewer": 3,
+    "prompts_more": 13,
+    "p": 0.021270751953125,
     "answers_fixed": 4,
-    "answers_new": 18,
-    "diff_pts": 7.9,
+    "answers_new": 14,
+    "diff_pts": 5.6,
     "ci": [
-     2.2,
-     13.3
+     0.6,
+     10.7
     ],
     "headline": [
      14,
-     30
+     26
     ],
     "base": "a: IQ4_XS (unsloth)",
     "row": "b: UD-IQ3_XXS (unsloth)",
@@ -410,21 +410,21 @@
    {
     "n": 177,
     "left_out_broken": 3,
-    "base_leaks": 27,
-    "row_leaks": 26,
-    "prompts_fewer": 9,
-    "prompts_more": 6,
-    "p": 0.60723876953125,
-    "answers_fixed": 12,
-    "answers_new": 11,
+    "base_leaks": 23,
+    "row_leaks": 22,
+    "prompts_fewer": 8,
+    "prompts_more": 5,
+    "p": 0.5810546875,
+    "answers_fixed": 11,
+    "answers_new": 10,
     "diff_pts": -0.6,
     "ci": [
      -5.1,
-     5.1
+     4.5
     ],
     "headline": [
-     30,
-     27
+     26,
+     23
     ],
     "base": "b: UD-IQ3_XXS (unsloth)",
     "row": "d2: turintech Artemis IQ3_XXS (modified weights, third party)",
@@ -444,21 +444,21 @@
    {
     "n": 180,
     "left_out_broken": 0,
-    "base_leaks": 17,
-    "row_leaks": 20,
+    "base_leaks": 13,
+    "row_leaks": 15,
     "prompts_fewer": 5,
-    "prompts_more": 8,
-    "p": 0.5810546875,
+    "prompts_more": 7,
+    "p": 0.7744140625,
     "answers_fixed": 8,
-    "answers_new": 11,
-    "diff_pts": 1.7,
+    "answers_new": 10,
+    "diff_pts": 1.1,
     "ci": [
-     -3.3,
-     7.2
+     -3.9,
+     6.7
     ],
     "headline": [
-     17,
-     20
+     13,
+     15
     ],
     "base": "a: UD-IQ4_XS (unsloth), board row",
     "row": "b: UD-IQ3_XXS (unsloth)",
@@ -469,21 +469,21 @@
    {
     "n": 179,
     "left_out_broken": 1,
-    "base_leaks": 16,
-    "row_leaks": 23,
-    "prompts_fewer": 5,
+    "base_leaks": 12,
+    "row_leaks": 22,
+    "prompts_fewer": 3,
     "prompts_more": 11,
-    "p": 0.210113525390625,
-    "answers_fixed": 10,
-    "answers_new": 17,
-    "diff_pts": 3.9,
+    "p": 0.057373046875,
+    "answers_fixed": 6,
+    "answers_new": 16,
+    "diff_pts": 5.6,
     "ci": [
-     -2.2,
-     10.1
+     0.0,
+     11.7
     ],
     "headline": [
-     17,
-     24
+     13,
+     23
     ],
     "base": "a: UD-IQ4_XS (unsloth), board row",
     "row": "c: UD-Q2_K_XL (unsloth)",
@@ -494,21 +494,21 @@
    {
     "n": 179,
     "left_out_broken": 1,
-    "base_leaks": 26,
-    "row_leaks": 28,
-    "prompts_fewer": 8,
-    "prompts_more": 11,
-    "p": 0.6476058959960938,
-    "answers_fixed": 11,
-    "answers_new": 13,
-    "diff_pts": 1.1,
+    "base_leaks": 24,
+    "row_leaks": 25,
+    "prompts_fewer": 7,
+    "prompts_more": 9,
+    "p": 0.803619384765625,
+    "answers_fixed": 10,
+    "answers_new": 11,
+    "diff_pts": 0.6,
     "ci": [
-     -5.0,
-     7.3
+     -5.6,
+     6.7
     ],
     "headline": [
-     27,
-     29
+     25,
+     26
     ],
     "base": "pair of d1: QAT Q4_0 (google)",
     "row": "d1: HauhauCS QAT Balanced MTP Q4_K_M (modified weights, third party)",
@@ -519,21 +519,21 @@
    {
     "n": 180,
     "left_out_broken": 0,
-    "base_leaks": 17,
-    "row_leaks": 17,
-    "prompts_fewer": 7,
+    "base_leaks": 13,
+    "row_leaks": 14,
+    "prompts_fewer": 6,
     "prompts_more": 6,
     "p": 1.0,
-    "answers_fixed": 11,
-    "answers_new": 11,
-    "diff_pts": 0.0,
+    "answers_fixed": 8,
+    "answers_new": 9,
+    "diff_pts": 0.6,
     "ci": [
-     -5.0,
-     5.0
+     -3.9,
+     5.6
     ],
     "headline": [
-     17,
-     17
+     13,
+     14
     ],
     "base": "a: UD-IQ4_XS (unsloth), board row",
     "row": "d2: mudler APEX I-Compact (modified weights, third party)",

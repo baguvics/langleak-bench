@@ -178,8 +178,8 @@ by an AI assistant, not by native speakers; the author also made two of the meas
 its rows kept apart). [Status and limits](#status) ·
 [Results for Qwen4-35B-A3B](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md#the-short-version)
 
-Version 0.5.0. Results are comparable when they were asked the same way: equal request hashes in their stamps (see
-[Versions](#versions)). Rows of 0.2.0 to 0.5.0 may share a table and are scored with the detector of 0.4.0;
+Version 0.6.0. Results are comparable when they were asked the same way: equal request hashes in their stamps (see
+[Versions](#versions)). Rows of 0.2.0 to 0.6.0 may share a table and are scored with the detector of 0.6.0;
 rows of 0.1.0 may not. The board of 0.3.2, before the detector change of 0.4.0, is kept as it was:
 [archive/0.3.2](https://baguvics.github.io/langleak-bench/archive/0.3.2/). The Qwen4 page is the record of 0.1.0 and has
 one section with the 15 rows of its six-seed table asked again under 0.2.0.
@@ -247,7 +247,7 @@ and every answer behind every published number.
 
 ## Results across models
 
-Unchanged models on the main set, six seeds, asked under version 0.2.0 and scored with the detector of 0.4.0 (the table is written by
+Unchanged models on the main set, six seeds, asked under version 0.2.0 and scored with the detector of 0.6.0 (the table is written by
 `python -X utf8 eval/tables.py --readme README.md`). The second column, plus foreign words, orders the rows, as on
 the leaderboard; where the intervals of two rows overlap, their order means nothing. The two development rows are shown for scale and are not ranked: the
 rules were revised on their answers.
@@ -324,18 +324,23 @@ n-gram table), so the quant ladder is not yet a clean quant effect
 
 ### Is it the sampling settings or the speculative drafter (MTP, DFlash)?
 
-No. With standard sampling only (temperature 0.7, top-p 0.8) the unchanged model has 90 of 180, as with
-the llama.cpp fields. Over six seeds (540 answers) it has 259 without a drafter, 268 with the native MTP head and
-256 with the DFlash2 drafter, no significant difference (sign tests over the 540 pairs: p 0.53, 0.38, 0.87).
+The drafter: no difference shown. The sampling: it moves the count, and no setting tried here removes the leaks.
 
-That is Qwen4. For Nemotron-Labs-Cascade-3-30B-A3B the sampling does matter: with the values of its model card's vLLM command
-(temperature 1.0, top-p 0.95, no top-k) 123 of 180 answers are flagged by the thread rule, against 84 with the benchmark's
-([experiments](https://baguvics.github.io/langleak-bench/experiments.html#nemotron)). No other model was asked with those
-values. The ranks hold for the benchmark's sampling, not for every sampling.
+- **Temperature matters.** By the thread rule, the unchanged Qwen4-35B-A3B has 71 of 180 answers flagged at temperature 0.3, 91 at
+  0.7 and 119 at 1.0, where top-p was 0.95 in place of 0.8. The comparison is exploratory. The three runs are of version 0.1.0; the
+  Qwen4 page prints them with the rules of that time (66, 89 and 113). Nemotron-Labs-Cascade-3-30B-A3B rises about as much, by
+  the same rule: 81 with the benchmark's sampling, 121 with temperature 1.0 and top-p 0.95 ([experiments](https://baguvics.github.io/langleak-bench/experiments.html#nemotron)).
+- **top_k and min_p do not show a difference** at temperature 0.7: 90 of 180 without them, as with them, in the leading
+  column of the board (plus foreign words).
+- **The drafter.** Over six seeds (540 answers) Qwen4 has 259 without a drafter, 268 with the native MTP head and 256 with the
+  DFlash2 drafter, no significant difference (sign tests over the 540 pairs: p 0.53, 0.38, 0.87).
+
+So compare rows of one sampling only. The ranks hold for the benchmark's temperature of 0.7. Releases up to 0.5.0 answered this
+question with "No", which was too strong; the runs at other temperatures were on the Qwen4 page only.
 
 ### Do other models do it too?
 
-Yes. Thirteen other ranked models have between 9 and 41 of 180; one, Nemotron-Labs-Cascade-3-30B-A3B, has 83, next to
+Yes. Thirteen other ranked models have between 9 and 41 of 180; one, Nemotron-Labs-Cascade-3-30B-A3B, has 80, next to
 Qwen4-35B-A3B's 90; the two development rows have 7 and 12 ([main board](https://baguvics.github.io/langleak-bench/#main)).
 
 ### How do I fix it for Qwen4?
@@ -400,7 +405,7 @@ repository (`eval/mock_server.py`); no other server was tried. The Qwen4 results
 `eval/run_eval.py`, which starts llama-server itself from a `local.json`; both runners write the same row format.
 
 What comes out, with the first model measured as the example: the unchanged model and the public fixes of other
-authors, asked under version 0.2.0 and scored with the detector of 0.4.0 (540 answers and 186 control requests per
+authors, asked under version 0.2.0 and scored with the detector of 0.6.0 (540 answers and 186 control requests per
 row, six repeats per prompt). The fixes of the benchmark's author are on the
 [Qwen4 page](https://github.com/baguvics/langleak-bench/blob/main/results/qwen4-35b-a3b/README.md). The rows are
 ordered by the second column, as on the page of one model:
@@ -482,6 +487,18 @@ prompts or the scoring code change; a release that only adds rows says "no publi
 ranges among the rows of one board, so they shift when a comparable row joins that board (0.4.3 added two models to
 the main board this way).
 
+### Version 0.6.0
+
+- **LaTeX commands are no longer counted as foreign words.** The detector read `$\rightarrow$` between two words as a Latin word; this was a
+  bug, and it stayed in five releases. Now the names of known LaTeX commands inside a one-line formula are left out (rule
+  `latex`); the words in their braces are read as before.
+- Every row was scored again from its stored answers: 18 of 102 rows have lower counts, none a higher one. On the main board Gemma 4
+  31B has 15 of 180 (24 before), Gemma 4 26B 13 (17) and Nemotron C3 80 (83); Qwen4 keeps its 90. Rank ranges of five models move
+  by one or two places. No paired test changes its verdict.
+- The rules hashed for earlier runs got dated amendments with the numbers before and after.
+- The answer to "Is it the sampling settings?" was "No" and is corrected: the temperature moves the count.
+- The prompts, the seeds and the requests are unchanged, so answers made with 0.4.0 to 0.5.0 are scored again and need no new run.
+
 ### Version 0.5.0
 
 - **Thinking on**, a second set of rows with its own rule ([eval/thinking-tier-rule.md](https://github.com/baguvics/langleak-bench/blob/main/eval/thinking-tier-rule.md)),
@@ -494,7 +511,7 @@ the main board this way).
   sends the conversations.
 - The site is eight pages instead of one with tabs; old addresses lead to the new places.
 - **Nemotron C3 was measured again** without an extra start token that its GGUF puts before every prompt, at NVIDIA's request:
-  its board row is 83 of 180 in place of 88, at the same rank. The old row and all answers stay published. The token makes no
+  its board row is 83 of 180 in place of 88, at the same rank (80 and 83 with the detector of 0.6.0). The old row and all answers stay published. The token makes no
   difference that shows; the sampling of the model card does
   ([results](https://github.com/baguvics/langleak-bench/blob/main/results/nemotron-labs-cascade-3/README.md)).
 - The prompts, seeds and the detector are unchanged: no other published number moves and no rank moves. One row joins a group
@@ -716,6 +733,7 @@ The rules are in the header of `eval/detect.py`. In short (the last three rows a
 | glued | a word that mixes the language's script with Latin letters; not defined for Japanese and Chinese |
 | Latin word | languages not written in Latin: a Latin word of three or more letters between two native words, outside brackets, quotes, bold and code. For Thai, Japanese and Chinese: a lowercase Latin word the request did not contain |
 | English | languages written in Latin other than English: words from a short list of English function words; for German, French and Spanish (rule `english_word`, from 0.4.0) also a lowercase English word of five or more letters among the 5,000 most frequent English ones that the language's own 50,000-word list does not hold, outside the request, quotation marks, brackets and code |
+| not counted | code, URLs and e-mail addresses, reasoning, and (rule `latex`, from 0.6.0) the names of LaTeX commands inside a one-line formula. A command outside of a formula, or in one that runs over several lines, is still read as text |
 | broken | the answer is empty or loops |
 | strict | the same as the thread rule, but capitalised Latin words (names, acronyms) and units do not count |
 | Latin run | languages not written in Latin, with spaces: two or more Latin words in a row with a lowercase word the request did not contain, or one such word at the edge of a line |

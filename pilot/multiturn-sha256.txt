@@ -68,3 +68,12 @@ e298c33171fd32a8ae60ded5f0ffca6b3bfb281aebf4b7d009eb7cbc3d605542  eval/leaderboa
 9a19d0c7880ddae0c3e10688d396d95776c30f3e3344eb9b5279683ac1942afe  langleak_bench/submit.py
 85352bd0c97f5114bcd8114da7a4702e7976b4e6e23c7c3cc0f18d7dd38e9868  results/nemotron-labs-cascade-3/precision-rule.md
 6b25b00b00db648816d229f2ef566260416b5d5debd2ad6687d9986aadaac121  results/nemotron-labs-cascade-3/bos-rerun-note-2026-12-23.md
+
+Release 0.6.0, 2026-12-24. The detector with the rule `latex`, and the amendments that say what it moves. Written AFTER the runs
+above were scored, and BEFORE the first answer of the six models of the tier that have not been run:
+8a7bf2ef42f9c0cd5d037075fe3f46ee6e9de4b317304c95e4b670bc5b84cb52  eval/detect.py
+7313ee2392eb74140aaef7a4254a5dd4d1995201cbb6783b8af5ed80bd6421dd  eval/thinking-tier-rule.md
+9be4f2f574f543f8f4f60db13242f6fcc99737491063dc4c93d349d93be217fe  pilot/multiturn/multiturn-rule.md
+2080cc8dc286bd39841030e63e093ac71f81d0cbf1696f17187e6c638b831101  results/nemotron-labs-cascade-3/precision-rule.md
+16ba7a306f99319a931e0d6b3e0582526f1bfd305b2fbcc4b059fbc24e696144  results/mistral-5-nano/rule.md
+f2f9ab829c9fb3454c0d42c44413d97843adc0d781308f9a78f02ab2ecac2a50  results/muse-glimmer-1.5/rule.md

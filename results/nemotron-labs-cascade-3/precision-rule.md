@@ -69,3 +69,23 @@ identical.
   before every prompt. All runs of this rule carry it too. The board's row has since been replaced by a run without it (README.md).
 - The rows, N3 among the third-party builds, are on the Models page and in the section on this model on the Experiments page, not in the block of other setups on the
   Fixes page: that block holds rows sent by other people.
+
+## Amendment 2, 2026-12-24 (AFTER all runs of this rule had been scored): the detector of 0.6.0
+
+The detector counted the names of LaTeX commands inside formulas (`$\rightarrow$`) as foreign words. The rule `latex` of 0.6.0 ends that.
+The answers, the tests and the readings of this rule are unchanged; every number of Amendment 1 is given again here, and
+Amendment 1 stays as it was published.
+
+| | until 0.5.0 | 0.6.0 |
+|---|---|---|
+| N0, N1, N2, N3, of 180 | 83, 86, 80, 85 | 82, 83, 77, 80 |
+| **Primary:** N1 against N0 | +5.6 (-2.5 to 13.8), p = 0.243 | +4.4 (-3.7 to 12.4), p = 0.392 |
+| **Modified build:** N3 against N2 | +1.8 (-5.4 to 9.5), p = 0.736 | +0.6 (-7.1 to 8.3), p = 1.0 |
+| N2 against N0 | +0.6 (-7.6 to 8.3) | -0.6 (-8.9 to 7.1) |
+| N1 against N2 | +3.0 (-4.7 to 10.7) | +3.0 (-4.8 to 10.6) |
+| N1 against the board row of that time | -1.2 (-10.8 to 7.9) | 0.0 (-9.8 to 9.3) |
+| N2 against the board row of that time | -3.1 (-11.7 to 5.0) | -1.8 (-10.6 to 6.2) |
+| N0 against the board row of that time | -5.2 (-13.3 to 3.1), p = 0.200 | -2.6 (-10.8 to 5.7), p = 0.572 |
+| that board row, and its twin | 88, 88 | 83, 83 |
+
+No difference is shown in either test, as before.

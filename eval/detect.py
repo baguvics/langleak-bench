@@ -113,6 +113,8 @@ RULES = {
     "ctl_cut":      "a control that asks for code and ended at the token limit is not scored (n/a), unless it loops",
     "english_word": "German, French, Spanish: a lowercase common English word of 5+ letters that the language's own "
                     "word list does not hold (english_words.txt) is an English word",
+    "latex":        "the name of a LaTeX command inside a one-line formula ($\\rightarrow$, \\(\\alpha\\)) is notation; what "
+                    "stands in its braces is read as before",
 }
 OFF = {x.strip() for x in os.environ.get("LANGLEAK_OFF", "").split(",") if x.strip()}
 if "all" in OFF:
@@ -399,9 +401,38 @@ def strip_code(text):
     return CODE.sub(_code, text)
 
 
+FORMULA = re.compile(r"(?<!\\)\$\$?[^$\n]*(?<!\\)\$\$?|\\\([^\n]*?\\\)|\\\[[^\n]*?\\\]")
+# names of LaTeX commands only: a word behind a backslash ("\hello", "\nEl") and a word glued to a command
+# ("\rightarrowhello") are read as before
+COMMAND = re.compile(r"\\(?:" + "|".join("""
+    alpha beta gamma delta epsilon varepsilon zeta eta theta vartheta iota kappa lambda mu nu xi omicron pi varpi rho
+    varrho sigma varsigma tau upsilon phi varphi chi psi omega Gamma Delta Theta Lambda Xi Pi Sigma Upsilon Phi Psi Omega
+    rightarrow leftarrow leftrightarrow Rightarrow Leftarrow Leftrightarrow longrightarrow longleftarrow Longrightarrow
+    Longleftarrow uparrow downarrow updownarrow Uparrow Downarrow xrightarrow xleftarrow mapsto to gets implies iff
+    nearrow searrow swarrow nwarrow hookrightarrow hookleftarrow rightharpoonup rightleftharpoons
+    text textbf textit textrm mathrm mathbf mathit mathsf mathtt mathcal mathbb mathfrak operatorname boldsymbol boxed
+    frac dfrac tfrac sqrt binom sum prod int iint iiint oint lim limsup liminf max min sup inf log ln lg exp sin cos tan
+    cot sec csc arcsin arccos arctan sinh cosh tanh det dim ker gcd deg arg Pr bmod pmod mod
+    times cdot div pm mp ast star circ bullet oplus otimes odot leq geq le ge ne neq lt gt ll gg approx equiv sim simeq
+    cong propto prec succ perp parallel mid nmid in notin ni subset supset subseteq supseteq cup cap setminus emptyset
+    varnothing forall exists nexists neg lnot land lor wedge vee vdash models therefore because
+    partial nabla infty hbar ell Re Im aleph angle triangle square checkmark prime degree
+    dots ldots cdots vdots ddots quad qquad left right big Big bigg Bigg langle rangle lfloor rfloor lceil rceil lvert
+    rvert lVert rVert vert Vert hat bar tilde vec dot ddot acute grave overline underline widehat widetilde overbrace
+    underbrace overset underset stackrel limits nolimits displaystyle textstyle begin end item hline
+""".split()) + r")(?![A-Za-z])")
+
+
+def strip_commands(text):
+    """Text without the names of LaTeX commands inside formulas; a command outside of a formula stays."""
+    return FORMULA.sub(lambda m: COMMAND.sub(" ", m.group()), text) if "\\" in text else text
+
+
 def plain(text):
-    """The answer as the leak columns read it: no reasoning, no code, no URLs."""
+    """The answer as the leak columns read it: no reasoning, no code, no LaTeX command names, no URLs."""
     body = strip_code(strip_reasoning(text))
+    if on("latex"):
+        body = strip_commands(body)
     if on("addr"):                       # before URL: URL would take "example.com" and leave "support@"
         body = ADDR.sub(" ", body)
     return URL.sub(" ", body)

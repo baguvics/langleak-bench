@@ -462,7 +462,7 @@
  },
  "conversations": {
   "pilot": {
-   "result": "pilot/multiturn/result/result-multiturn.json",
+   "result": "pilot/multiturn/result-0.6.0/result-multiturn.json",
    "verdicts": "pilot/multiturn/result/reading-verdicts.json",
    "key": "pilot/multiturn/result/reading-key.json",
    "runs": "pilot/multiturn/runs",
@@ -596,6 +596,24 @@
     "after": "on",
     "base": "nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-card-think-off.jsonl",
     "row": "nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-card-think-on.jsonl"
+   },
+   {
+    "group": "temperature",
+    "label": "Qwen4-35B-A3B, temperature 0.3",
+    "thinking": "off",
+    "before": "0.7",
+    "after": "0.3",
+    "base": "qwen4-35b-a3b/main/stock.jsonl",
+    "row": "qwen4-35b-a3b/base/stock_t03.jsonl"
+   },
+   {
+    "group": "temperature",
+    "label": "Qwen4-35B-A3B, temperature 1.0, top-p 0.95",
+    "thinking": "off",
+    "before": "0.7, top-p 0.8",
+    "after": "1.0, top-p 0.95",
+    "base": "qwen4-35b-a3b/main/stock.jsonl",
+    "row": "qwen4-35b-a3b/base/stock_t10.jsonl"
    }
   ],
   "conversations": {

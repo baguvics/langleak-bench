@@ -55,8 +55,10 @@ def thinking(rows_path, build, ds):
     with open(rows_path, encoding="utf8") as f:
         reg = json.load(f)
     copy(rows_path, os.path.join(ds, "results", "thinking_rows.json"))
-    for r in reg["rows"]:
-        for name in (r["file"], r["twin"]):
+    named = [(r["file"], r["twin"]) for r in reg["rows"]]
+    named += [(c["base"], c["row"]) for c in reg.get("reruns", {}).get("comparisons", [])]
+    for pair in named:
+        for name in pair:
             if not name:
                 continue
             stem = os.path.splitext(name)[0]
