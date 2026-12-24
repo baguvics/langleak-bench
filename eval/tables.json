@@ -2181,6 +2181,11 @@
      "f: CreeJee heretic build + 0xHgageface Russian-Fix LoRA, UD-IQ4_XS, sent 2026-12-24",
      "outside-2026-12-24/swift-heretic-qwen4-35b-a3b-iq4xs-lora.jsonl",
      "CreeJee/Swift-Qwen4-35B-A3B-Heretic-Cyber-Multilingual-Fix-GGUF, UD-IQ4_XS -00001-of-00002 (+ 2 files); plus 0xHgageface/Qwen4-35B-A3B-Russian-Fix-LoRA as a GGUF LoRA, scale 1.0; asked 2026-12-24, benchmark 0.4.4, seppia v0.8.2, thinking off, 6 seeds per prompt (first_seeds 2 gives the 180-answer row)"
+    ],
+    [
+     "g: CreeJee heretic build, UD-IQ4_XS, no adapter (base of row f), sent 2026-12-24",
+     "outside-2026-12-24/swift-heretic-qwen4-35b-a3b-iq4xs-base.jsonl",
+     "CreeJee/Swift-Qwen4-35B-A3B-Heretic-Cyber-Multilingual-Fix-GGUF, UD-IQ4_XS -00001-of-00002 (+ 2 files), no adapter: the unchanged model of the setup of row f, and its base for the paired test; asked 2026-12-24, benchmark 0.4.4, seppia v0.8.2, thinking off, 6 seeds per prompt (first_seeds 2 gives the 180-answer row)"
     ]
    ],
    "pairs": [
@@ -2211,6 +2216,11 @@
     {
      "base": "e: NVFP4 Basalt pack (jesdga)",
      "row": "nokeepai Unbound v1.3 NVFP4 Basalt pack, modified weights, third party (outside the rule)"
+    },
+    {
+     "base": "g: CreeJee heretic build, UD-IQ4_XS, no adapter (base of row f), sent 2026-12-24",
+     "row": "f: CreeJee heretic build + 0xHgageface Russian-Fix LoRA, UD-IQ4_XS, sent 2026-12-24",
+     "note": "another setup than the reference llama.cpp build: seppia v0.8.2, its own GGUF engine; the unchanged model on that setup is row g, sent with the fix so the pair has its own base"
     }
    ],
    "footnote": "Rows marked \"board row\" or \"row of 2026-12-10\" were asked on 2026-12-10 with benchmark 0.3.0 (stamp 1; the board's code finds the requests the same as those of 0.4.0) in another session; their run records name the same llama.cpp build as the rows of this wave (b13015, commit db7654fe6; benchmark 0.4.0, stamp 2), and are scored again here with the detector of 0.4.0. The board's UD-IQ3_S row (b) also ran with the native MTP head (draft 1); the board's UD-IQ4_XS row (a) is the one without speculative decoding. The fresh reference row ran with the wave's server and no speculative decoding. The GGUF rows of Qwen4 load a second file, and the builds do not all ship the same one (file and sha256 per row in results/wave-2026-12-14/ROWS.md; recorded on this page for the UD-IQ4_XS row, the Q8_0 table with sha256 537fac73..., the same file as ISTA ships; not recorded for the UD-IQ3_S and UD-IQ2_M rows of 2026-12-10). Each pair compares the files as shipped; no cause is separated. The ISTA GSQ-RCO build ships a Q8_0 table, as its card says, and the table that the unsloth UD-IQ3_S file ships is another file. Row e ran on Basalt: engine and format are named in the row and no sentence attributes a difference to the engine.\n\nOutside the selection rule: added because its authors say it fixes wrong-language replies, so not a neutral pick."

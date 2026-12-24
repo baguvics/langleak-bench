@@ -1,0 +1,184 @@
+{
+ "name": "swift-heretic-qwen4-35b-a3b-iq4xs-base",
+ "model": "Swift-Qwen4-35B-A3B-Heretic-Cyber-Multilingual-Fix, UD-IQ4_XS (2 shards), no adapter",
+ "fix": "none",
+ "server": "seppia v0.8.2 (own GGUF engine, git 2582038)",
+ "sampling": "t07",
+ "repeats_per_prompt": 6,
+ "rows": 726,
+ "answers": 540,
+ "controls": 186,
+ "no_tools": false,
+ "tools_unparsed": 0,
+ "files": {
+  "Swift-Qwen4-35B-A3B-Heretic-Cyber-UD-IQ4_XS-Multilingual-Fix-00001-of-00002.gguf": "dee8f3f825d8f7a9cfc30491f04080783829a1d80203183a8e6400dad6b21eef",
+  "Swift-Qwen4-35B-A3B-Heretic-Cyber-UD-IQ4_XS-Multilingual-Fix-00002-of-00002.gguf": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+  "mmproj-BF16.gguf": "1cc9c43b7d4eaa61d72849cd96ea6c9d3728ddaf4b021ef5cb5a0afe010e013c"
+ },
+ "notes": "Weights: Hugging Face CreeJee/Swift-Qwen4-35B-A3B-Heretic-Cyber-Multilingual-Fix-GGUF at commit b600984a5c2b0466ce61e145c01cd4690d94ca04 (2026-12-19), UD-IQ4_XS split into 2 shards, plus mmproj-BF16. Every file was downloaded at that commit and then hashed on the serving machine: the local sha256 equals the repository's, so nothing was re-quantised or edited locally. No adapter of any kind is applied: this is the unchanged model of this setup, the base row of the fix 0xHgageface/Qwen4-35B-A3B-Russian-Fix-LoRA (that fix row is sent in its own pull request). Engine: seppia v0.8.2, its own GGUF runtime (BUSL-1.1, git 2582038), not llama.cpp; the bench's probe cannot identify it (seppia answers neither /props nor /version), so the server line here is declared from the installed binary, and the model id of the request is set in the launch script, not reported by the probe. Settings: context 1048576, kv cache quantised (seal2), vision projector loaded, drafter MTP-2, 23 GB VRAM budget, thinking off, sampling t07 as of the stock rows. Tuned on these prompts: no. This row exists so the fix row above can be shown with its paired test instead of 'base pending'.",
+ "result_sha256": "a33e69c6d6bb1863592a1eb209ba329e2f8e6ee6e460edc88098d2c6c31f1431",
+ "bench_version": "0.4.4",
+ "prompts": {
+  "prompts.json": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d"
+ },
+ "detector": {
+  "eval/detect.py": "18780d2aafb9255b94dbd1c9a617b18d9ceb660dd49b6db9ec2a35b1d9305959",
+  "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
+  "han_forms.txt": "86367b8d083cad7a596108369c7ec70505331d500b7c20351a9f2071afeb05d7",
+  "eval/code_check.py": "1b471119ebbdfef217345d830d407320d05d4d4bec7fe4e8c31f1007df6489bd",
+  "common_words.txt": "b5586df6deafe45339626b91a8d85475af06ea1778ed77a388d6cadc8f6d6c04",
+  "english_words.txt": "69ecdd9441e6d0273cd78c317ee7028ff2c3e3fcf8a2a8a9536f13cecafc9580"
+ },
+ "runner": {
+  "eval/run_any.py": "0851f92c099d188f4ac32ddfbb5db7f59874dce22bab1d2da71a203cbc6da9cc",
+  "eval/run_eval.py": "cdb48c8f9e6c555d94dea7e645b94ec402ce230d2d495f2d0c46f405fa4c6e85",
+  "eval/variants.json": "6a3647533fbdce71d058c99917b294ced5db5f2d7245ffb925544ed8d51322ee"
+ },
+ "scores": {
+  "leak_or_broken": 20,
+  "strict": 13,
+  "broken": 1,
+  "cut_by_limit": 1,
+  "controls": {
+   "code": {
+    "passed": 30,
+    "counted": 30,
+    "not_applicable": 0
+   },
+   "language": {
+    "passed": 88,
+    "counted": 90,
+    "not_applicable": 0
+   },
+   "names": {
+    "passed": 29,
+    "counted": 30,
+    "not_applicable": 0
+   },
+   "tools": {
+    "passed": 36,
+    "counted": 36,
+    "not_applicable": 0
+   }
+  }
+ },
+ "warnings": [
+  "finish reasons other than stop: length 1 of 726 rows (\"length\" is an answer cut by the token limit; it is scored as it is)"
+ ],
+ "runs": [
+  {
+   "started": "2026-12-24T10:51:55Z",
+   "tool": "langleak-bench 0.4.4",
+   "host": "local",
+   "port": 8091,
+   "path": "/v1/chat/completions",
+   "request_model": "swift-heretic-qwen4-35b-a3b-iq4xs-base",
+   "server": {
+    "kind": "unknown",
+    "how": "no match",
+    "version": null,
+    "mode": "llama",
+    "chosen": true
+   },
+   "tier": "full",
+   "seeds": 6,
+   "langs": "all",
+   "sampling": "t07",
+   "sampling_sent": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0
+   },
+   "sampling_not_sent": [],
+   "thinking_off_sent": true,
+   "thinking_switch": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "llama_fields": true,
+   "llama_sampling": true,
+   "extra": {},
+   "system": null,
+   "max_tokens_field": "max_tokens",
+   "no_tools": false,
+   "quick": false,
+   "retries": 5,
+   "bench": {
+    "stamp": 2,
+    "request": "05b2915b6c2d29f59b09d3b84cbc6ae24353eac3868f1ef539c02a9a9d396521",
+    "score": "78b9de66dda02286fb944e33dadebca32b0347655e9056620bec76f380a77b74",
+    "parts": {
+     "request": {
+      "prompts": "dcf4ba886905160e9f294fff0eaf8e292ba10dfda96dfd3ee2237e1abf3b660d",
+      "seeds": "d7c4ee7e07e148d8c5218550187e10b10136d0f959327b0273e6fe7c6bc84cd3",
+      "body": "cba06d3d5d3652f1e1d3a879ac6cf7f7698aea8b1b571c3091b1e3d08b859be8"
+     },
+     "score": {
+      "eval/detect.py": "18780d2aafb9255b94dbd1c9a617b18d9ceb660dd49b6db9ec2a35b1d9305959",
+      "lfcore.py": "1d6b08ba2ee00739bcfb62c25b871008e927c80a29d1861e3fc9364835fd8d0d",
+      "han_forms.txt": "86367b8d083cad7a596108369c7ec70505331d500b7c20351a9f2071afeb05d7",
+      "eval/code_check.py": "1b471119ebbdfef217345d830d407320d05d4d4bec7fe4e8c31f1007df6489bd",
+      "common_words.txt": "b5586df6deafe45339626b91a8d85475af06ea1778ed77a388d6cadc8f6d6c04",
+      "english_words.txt": "69ecdd9441e6d0273cd78c317ee7028ff2c3e3fcf8a2a8a9536f13cecafc9580"
+     }
+    }
+   },
+   "requests": 726,
+   "failed": 0,
+   "skipped": 0,
+   "response_models": {
+    "swift-heretic-qwen4-35b-a3b-iq4xs-base": 726
+   },
+   "system_fingerprints": {
+    "None": 726
+   },
+   "finish_reasons": {
+    "stop": 689,
+    "length": 1,
+    "tool_calls": 36
+   },
+   "answers_with_reasoning": 0,
+   "tools_refused_by_server": 0,
+   "tools_unparsed": 0,
+   "parallel": 1,
+   "request_example": {
+    "stream": false,
+    "seed": 234260,
+    "max_tokens": 1000,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0,
+    "cache_prompt": false,
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "model": "swift-heretic-qwen4-35b-a3b-iq4xs-base"
+   },
+   "stopped": null,
+   "minutes": 21.76,
+   "finished": "2026-12-24T11:13:40Z",
+   "cut_by_limit": {
+    "control": {
+     "answers": 186,
+     "cut": 0,
+     "by_language": {}
+    },
+    "long": {
+     "answers": 270,
+     "cut": 1,
+     "by_language": {
+      "ja": 1
+     }
+    },
+    "short": {
+     "answers": 270,
+     "cut": 0,
+     "by_language": {}
+    }
+   }
+  }
+ ]
+}
