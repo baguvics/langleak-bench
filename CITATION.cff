@@ -5,7 +5,7 @@ type: software
 authors:
   - name: "baguvics"
 version: "0.5.0"
-date-released: "2026-12-21"
+date-released: "2026-12-24"
 doi: 10.5281/zenodo.25027455
 identifiers:
   - type: doi

@@ -1,5 +1,5 @@
 {
- "generated_by": "langleak-bench 0.4.4, eval/leaderboard.py",
+ "generated_by": "langleak-bench 0.5.0, eval/leaderboard.py",
  "shared_tier": "ranked",
  "order_by": "words",
  "column_names": {
@@ -113,7 +113,7 @@
     "rank_worst": 13
    },
    {
-    "id": "nemotron-c3-iq4xs",
+    "id": "nemotron-c3-iq4xs-nobos",
     "rank": "14-15",
     "rank_best": 14,
     "rank_worst": 15
@@ -417,7 +417,7 @@
    ],
    "Nemotron-Labs-Cascade-3-30B-A3B": [
     {
-     "id": "nemotron-c3-iq4xs",
+     "id": "nemotron-c3-iq4xs-nobos",
      "group": 0
     },
     {
@@ -431,8 +431,11 @@
    "Qwen4-35B-A3B": [
     {
      "group": "qwen4-basalt-0.8.0-nvfp4",
-     "base": null,
+     "base": "qwen4-basalt080-base-serega404",
      "rows": [
+      {
+       "id": "qwen4-basalt080-base-serega404"
+      },
       {
        "id": "qwen4-basalt080-mlfix32-serega404"
       }
@@ -20956,6 +20959,198 @@
    "weights_source": "mradermacher/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
    "drafter": "none",
    "engine_build": "local build b13015",
+   "id": "nemotron-c3-iq4xs-nobos",
+   "file": "nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-think-off.jsonl",
+   "model": "Nemotron-Labs-Cascade-3-30B-A3B",
+   "config": "stock",
+   "weights": "official",
+   "fix": null,
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "tok_s": 114.5,
+   "start_token": "without the extra <s>",
+   "note": "requested row (2026-12-19); no 4-bit file from the maker, unsloth, bartowski, lmstudio-community or ggml-org after 72 hours, so the file is mradermacher's static IQ4_XS, no importance matrix (selection-note-2026-12-21.md); measured again on 2026-12-24 without the extra start token <s> that the GGUF puts before every prompt, as NVIDIA asked: with it 88 of 180, and the change of row was decided when both counts were known (Experiments page); 9 of 180 answers broken, 9 cut by the token limit; tool controls 0 of 12 with thinking off, the card's documented mode but not its default",
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": true,
+   "hidden": false,
+   "on_boards": true,
+   "parallel": 1,
+   "sha256": "80b364f1b50c7e9da964ebabf770e19d830f99564dc1772dc774dffa89d86961",
+   "bench_version": "0.5.0",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 63,
+      "n": 180,
+      "lo": 0.2805,
+      "hi": 0.4245
+     },
+     "words": {
+      "k": 83,
+      "n": 180,
+      "lo": 0.3867,
+      "hi": 0.5368
+     },
+     "thread": {
+      "k": 84,
+      "n": 180,
+      "lo": 0.3921,
+      "hi": 0.5424
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 26,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 8,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 0,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 44,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 9,
+    "cut": 9,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 7,
+      "words": 9,
+      "thread": 9
+     },
+     "de": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "el": {
+      "n": 12,
+      "script": 10,
+      "words": 11,
+      "thread": 11
+     },
+     "es": {
+      "n": 12,
+      "script": 1,
+      "words": 3,
+      "thread": 3
+     },
+     "fr": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "he": {
+      "n": 12,
+      "script": 5,
+      "words": 7,
+      "thread": 7
+     },
+     "hi": {
+      "n": 12,
+      "script": 3,
+      "words": 7,
+      "thread": 7
+     },
+     "hu": {
+      "n": 12,
+      "script": 2,
+      "words": 2,
+      "thread": 2
+     },
+     "ja": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "ko": {
+      "n": 12,
+      "script": 5,
+      "words": 8,
+      "thread": 9
+     },
+     "ru": {
+      "n": 12,
+      "script": 7,
+      "words": 8,
+      "thread": 8
+     },
+     "th": {
+      "n": 12,
+      "script": 5,
+      "words": 6,
+      "thread": 6
+     },
+     "uk": {
+      "n": 12,
+      "script": 11,
+      "words": 11,
+      "thread": 11
+     },
+     "zh": {
+      "n": 12,
+      "script": 1,
+      "words": 3,
+      "thread": 3
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 3,
+      "words": 5,
+      "thread": 5
+     }
+    },
+    "per_1k_words": 5.14
+   },
+   "full": null,
+   "base_quant": "IQ4_XS"
+  },
+  {
+   "family": "Nemotron",
+   "params_total_b": 31.6,
+   "params_active_b": 3,
+   "quant": "IQ4_XS",
+   "weights_source": "mradermacher/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+   "drafter": "none",
+   "engine_build": "local build b13015",
    "id": "nemotron-c3-iq4xs",
    "file": "nemotron-labs-cascade-3/nemotron-c3-30b-a3b-mr-iq4xs.jsonl",
    "model": "Nemotron-Labs-Cascade-3-30B-A3B",
@@ -20967,12 +21162,15 @@
    "sampling": "llama",
    "recorded": true,
    "tok_s": 39.6,
-   "note": "requested row (2026-12-19); no 4-bit file from the maker, unsloth, bartowski, lmstudio-community or ggml-org after 72 hours, so the file is mradermacher's static IQ4_XS, no importance matrix (selection-note-2026-12-21.md); 14 of 180 answers broken, 14 cut by the token limit; tool controls 0 of 12 with thinking off, the card's documented mode but not its default; one answer of 242 holds a closing reasoning tag (the guard read 0 of 20)",
+   "reference": false,
+   "board": false,
+   "start_token": "with the extra <s>",
+   "note": "the board's row until 0.4.4, replaced by the rerun without the extra start token <s> that the GGUF puts before every prompt; kept for the record; requested row (2026-12-19); no 4-bit file from the maker, unsloth, bartowski, lmstudio-community or ggml-org after 72 hours, so the file is mradermacher's static IQ4_XS, no importance matrix (selection-note-2026-12-21.md); 14 of 180 answers broken, 14 cut by the token limit; tool controls 0 of 12 with thinking off, the card's documented mode but not its default; one answer of 242 holds a closing reasoning tag (the guard read 0 of 20)",
    "status": "ranked",
    "picked_on_main_set": false,
    "drafter_default": true,
    "hidden": false,
-   "on_boards": true,
+   "on_boards": false,
    "parallel": 1,
    "sha256": "090e1f97a4f8ad4ba1a2eaff011df8b22da47df94b55b06636fa4e449dcc9569",
    "bench_version": "0.4.2",
@@ -21136,8 +21334,7 @@
     },
     "per_1k_words": 15.67
    },
-   "full": null,
-   "base_quant": "IQ4_XS"
+   "full": null
   },
   {
    "family": "Nemotron",
@@ -21159,7 +21356,8 @@
    "recorded": true,
    "tok_s": 29.4,
    "reference": false,
-   "note": "provisional, descriptive: run on release day on the only GGUF then available, from a repository the selection rule does not name; another converter and quant type than the reference row, so the pair is not tested; tool controls 1 of 12 (3 calls written as text the server did not parse)",
+   "start_token": "with the extra <s>",
+   "note": "provisional, descriptive: run on release day on the only GGUF then available, from a repository the selection rule does not name; another converter and quant type than the reference row, so the pair is not tested; tool controls 1 of 12 (3 calls written as text the server did not parse); asked with the extra start token <s> of the GGUF",
    "status": "ranked",
    "picked_on_main_set": false,
    "drafter_default": true,
@@ -21330,6 +21528,800 @@
    },
    "full": null,
    "base_quant": "Q4_K_M"
+  },
+  {
+   "family": "Nemotron",
+   "params_total_b": 31.6,
+   "params_active_b": 3,
+   "quant": "IQ4_XS",
+   "weights_source": "mradermacher/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+   "drafter": "none",
+   "engine_build": "b13015, rented A100",
+   "id": "nemotron-c3-iq4xs-a100",
+   "file": "nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-iq4xs-pod.jsonl",
+   "model": "Nemotron-Labs-Cascade-3-30B-A3B",
+   "config": "stock",
+   "weights": "official",
+   "fix": null,
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "reference": false,
+   "board": false,
+   "start_token": "with the extra <s>",
+   "note": "the base of the precision test (results/nemotron-labs-cascade-3/precision-rule.md): the board's file on a rented A100; with the extra start token <s>; 20 of 180 answers broken",
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": true,
+   "hidden": false,
+   "on_boards": false,
+   "parallel": 1,
+   "sha256": "6aa7500012f595cb05f5ad3d12454befa7d60365af8b51636215f71893f350fa",
+   "bench_version": "0.4.4",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 68,
+      "n": 180,
+      "lo": 0.3067,
+      "hi": 0.4529
+     },
+     "words": {
+      "k": 83,
+      "n": 180,
+      "lo": 0.3867,
+      "hi": 0.5368
+     },
+     "thread": {
+      "k": 83,
+      "n": 180,
+      "lo": 0.3867,
+      "hi": 0.5368
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 25,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 1,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 0,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 36,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 20,
+    "cut": 23,
+    "cut_controls": 1,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 9,
+      "words": 10,
+      "thread": 10
+     },
+     "de": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "el": {
+      "n": 12,
+      "script": 12,
+      "words": 12,
+      "thread": 12
+     },
+     "es": {
+      "n": 12,
+      "script": 1,
+      "words": 2,
+      "thread": 2
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "he": {
+      "n": 12,
+      "script": 8,
+      "words": 10,
+      "thread": 10
+     },
+     "hi": {
+      "n": 12,
+      "script": 4,
+      "words": 8,
+      "thread": 8
+     },
+     "hu": {
+      "n": 12,
+      "script": 6,
+      "words": 6,
+      "thread": 6
+     },
+     "ja": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "ko": {
+      "n": 12,
+      "script": 7,
+      "words": 8,
+      "thread": 8
+     },
+     "ru": {
+      "n": 12,
+      "script": 2,
+      "words": 4,
+      "thread": 4
+     },
+     "th": {
+      "n": 12,
+      "script": 7,
+      "words": 8,
+      "thread": 8
+     },
+     "uk": {
+      "n": 12,
+      "script": 8,
+      "words": 8,
+      "thread": 8
+     },
+     "zh": {
+      "n": 12,
+      "script": 1,
+      "words": 2,
+      "thread": 2
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 3,
+      "words": 4,
+      "thread": 4
+     }
+    },
+    "per_1k_words": 22.1
+   },
+   "full": null
+  },
+  {
+   "family": "Nemotron",
+   "params_total_b": 31.6,
+   "params_active_b": 3,
+   "quant": "BF16",
+   "weights_source": "bartowski/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+   "drafter": "none",
+   "engine_build": "b13015, rented A100",
+   "id": "nemotron-c3-bf16-a100",
+   "file": "nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-bf16-pod.jsonl",
+   "model": "Nemotron-Labs-Cascade-3-30B-A3B",
+   "config": "stock",
+   "weights": "official",
+   "fix": null,
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "reference": false,
+   "board": false,
+   "start_token": "with the extra <s>",
+   "note": "precision test (results/nemotron-labs-cascade-3/precision-rule.md): against IQ4_XS on the same machine no difference is shown; with the extra start token <s>; 8 of 180 answers broken",
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": true,
+   "hidden": false,
+   "on_boards": false,
+   "parallel": 1,
+   "sha256": "150d4f5abde11c0311d56252f790da199bb0834bf8ea2e9a7158020f2e2c87aa",
+   "bench_version": "0.4.4",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 64,
+      "n": 180,
+      "lo": 0.2858,
+      "hi": 0.4302
+     },
+     "words": {
+      "k": 86,
+      "n": 180,
+      "lo": 0.4029,
+      "hi": 0.5534
+     },
+     "thread": {
+      "k": 86,
+      "n": 180,
+      "lo": 0.4029,
+      "hi": 0.5534
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 9,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 25,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 6,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 2,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 42,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 8,
+    "cut": 7,
+    "cut_controls": 1,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 6,
+      "words": 9,
+      "thread": 9
+     },
+     "de": {
+      "n": 12,
+      "script": 1,
+      "words": 1,
+      "thread": 1
+     },
+     "el": {
+      "n": 12,
+      "script": 9,
+      "words": 10,
+      "thread": 10
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "he": {
+      "n": 12,
+      "script": 5,
+      "words": 7,
+      "thread": 7
+     },
+     "hi": {
+      "n": 12,
+      "script": 4,
+      "words": 6,
+      "thread": 6
+     },
+     "hu": {
+      "n": 12,
+      "script": 5,
+      "words": 6,
+      "thread": 6
+     },
+     "ja": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "ko": {
+      "n": 12,
+      "script": 9,
+      "words": 12,
+      "thread": 12
+     },
+     "ru": {
+      "n": 12,
+      "script": 3,
+      "words": 4,
+      "thread": 4
+     },
+     "th": {
+      "n": 12,
+      "script": 7,
+      "words": 8,
+      "thread": 8
+     },
+     "uk": {
+      "n": 12,
+      "script": 9,
+      "words": 9,
+      "thread": 9
+     },
+     "zh": {
+      "n": 12,
+      "script": 1,
+      "words": 3,
+      "thread": 3
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 5,
+      "words": 8,
+      "thread": 8
+     }
+    },
+    "per_1k_words": 7.0
+   },
+   "full": null
+  },
+  {
+   "family": "Nemotron",
+   "params_total_b": 31.6,
+   "params_active_b": 3,
+   "quant": "Q8_0",
+   "weights_source": "bartowski/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+   "drafter": "none",
+   "engine_build": "b13015, rented A100",
+   "id": "nemotron-c3-q8-a100",
+   "file": "nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-q8-pod.jsonl",
+   "model": "Nemotron-Labs-Cascade-3-30B-A3B",
+   "config": "stock",
+   "weights": "official",
+   "fix": null,
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "reference": false,
+   "board": false,
+   "start_token": "with the extra <s>",
+   "note": "precision test (results/nemotron-labs-cascade-3/precision-rule.md), descriptive; with the extra start token <s>; 7 of 180 answers broken",
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": true,
+   "hidden": false,
+   "on_boards": false,
+   "parallel": 1,
+   "sha256": "1d451460b37bf8b39b9a812405fae4f5281156bb29df4fdae6e892d907eac24f",
+   "bench_version": "0.4.4",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 58,
+      "n": 180,
+      "lo": 0.2546,
+      "hi": 0.3958
+     },
+     "words": {
+      "k": 78,
+      "n": 180,
+      "lo": 0.3598,
+      "hi": 0.5091
+     },
+     "thread": {
+      "k": 80,
+      "n": 180,
+      "lo": 0.3705,
+      "hi": 0.5202
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 26,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 8,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 2,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 46,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 7,
+    "cut": 8,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 6,
+      "words": 9,
+      "thread": 9
+     },
+     "de": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "el": {
+      "n": 12,
+      "script": 10,
+      "words": 10,
+      "thread": 10
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "he": {
+      "n": 12,
+      "script": 3,
+      "words": 6,
+      "thread": 6
+     },
+     "hi": {
+      "n": 12,
+      "script": 4,
+      "words": 7,
+      "thread": 8
+     },
+     "hu": {
+      "n": 12,
+      "script": 4,
+      "words": 5,
+      "thread": 5
+     },
+     "ja": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "ko": {
+      "n": 12,
+      "script": 5,
+      "words": 6,
+      "thread": 7
+     },
+     "ru": {
+      "n": 12,
+      "script": 5,
+      "words": 6,
+      "thread": 6
+     },
+     "th": {
+      "n": 12,
+      "script": 6,
+      "words": 9,
+      "thread": 9
+     },
+     "uk": {
+      "n": 12,
+      "script": 11,
+      "words": 11,
+      "thread": 11
+     },
+     "zh": {
+      "n": 12,
+      "script": 1,
+      "words": 2,
+      "thread": 2
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 3,
+      "words": 5,
+      "thread": 5
+     }
+    },
+    "per_1k_words": 9.27
+   },
+   "full": null
+  },
+  {
+   "family": "Nemotron",
+   "params_total_b": 31.6,
+   "params_active_b": 3,
+   "quant": "Q8_0",
+   "weights_source": "synthetic0x/Nemotron-Labs-Cascade-3-30B-A3B-Heretic-GGUF",
+   "drafter": "none",
+   "engine_build": "b13015, rented A100",
+   "id": "nemotron-c3-synthetic0x-q8-a100",
+   "file": "nemotron-labs-cascade-3/precision-2026-12-22/nemotron-c3-heretic-q8-pod.jsonl",
+   "model": "Nemotron-Labs-Cascade-3-30B-A3B",
+   "config": "synthetic0x/Nemotron-Labs-Cascade-3-30B-A3B-Heretic-GGUF (third party)",
+   "weights": "modified",
+   "fix": null,
+   "engine": "llama.cpp",
+   "thinking": "off",
+   "sampling": "llama",
+   "recorded": true,
+   "reference": false,
+   "board": false,
+   "start_token": "with the extra <s>",
+   "note": "precision test (results/nemotron-labs-cascade-3/precision-rule.md): against the official weights at Q8_0 on the same machine no difference is shown; with the extra start token <s>; 10 of 180 answers broken",
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "tuned_on_public_prompts": "unknown",
+   "drafter_default": true,
+   "hidden": true,
+   "on_boards": false,
+   "parallel": 1,
+   "sha256": "1b647379569e925c4cdbe8108e791e746bc3a05ddfe0c16ccf8d6826d8b32098",
+   "bench_version": "0.4.4",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "b13015-db7654fe6",
+   "thinking_recorded": "off",
+   "sampling_sent": {
+    "min_p": 0,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 54,
+      "n": 180,
+      "lo": 0.2341,
+      "hi": 0.3726
+     },
+     "words": {
+      "k": 84,
+      "n": 180,
+      "lo": 0.3921,
+      "hi": 0.5424
+     },
+     "thread": {
+      "k": 85,
+      "n": 180,
+      "lo": 0.3975,
+      "hi": 0.5479
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 9,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 28,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 5,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 2,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 44,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 10,
+    "cut": 13,
+    "cut_controls": 1,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 4,
+      "words": 7,
+      "thread": 8
+     },
+     "de": {
+      "n": 12,
+      "script": 0,
+      "words": 0,
+      "thread": 0
+     },
+     "el": {
+      "n": 12,
+      "script": 9,
+      "words": 10,
+      "thread": 10
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 3,
+      "thread": 3
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "he": {
+      "n": 12,
+      "script": 2,
+      "words": 4,
+      "thread": 4
+     },
+     "hi": {
+      "n": 12,
+      "script": 1,
+      "words": 7,
+      "thread": 7
+     },
+     "hu": {
+      "n": 12,
+      "script": 5,
+      "words": 5,
+      "thread": 5
+     },
+     "ja": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "ko": {
+      "n": 12,
+      "script": 4,
+      "words": 7,
+      "thread": 7
+     },
+     "ru": {
+      "n": 12,
+      "script": 8,
+      "words": 10,
+      "thread": 10
+     },
+     "th": {
+      "n": 12,
+      "script": 8,
+      "words": 11,
+      "thread": 11
+     },
+     "uk": {
+      "n": 12,
+      "script": 11,
+      "words": 11,
+      "thread": 11
+     },
+     "zh": {
+      "n": 12,
+      "script": 1,
+      "words": 3,
+      "thread": 3
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 1,
+      "words": 3,
+      "thread": 3
+     }
+    },
+    "per_1k_words": 9.0
+   },
+   "full": null,
+   "marks": {
+    "stock_row": "nemotron-c3-q8-a100",
+    "same_setup": true,
+    "fix": {
+     "answers": 180,
+     "tokens": 494.5,
+     "characters": 933.5,
+     "caps": 40,
+     "kanji": 0.3494,
+     "glued": 1,
+     "names_kept": 62,
+     "names_asked": 70
+    },
+    "stock": {
+     "answers": 180,
+     "tokens": 429.0,
+     "characters": 950.5,
+     "caps": 39,
+     "kanji": 0.3577,
+     "glued": 4,
+     "names_kept": 64,
+     "names_asked": 70
+    },
+    "marks": {}
+   }
   },
   {
    "family": "Qwen4",
@@ -22213,6 +23205,197 @@
    "params_total_b": 35,
    "params_active_b": 3,
    "quant": "NVFP4",
+   "weights_source": "jesdga/Qwen4-35B-A3B-Basalt @ 9d50f2fa (Qwen4-35B-A3B-NVFP4.basalt, sha256 09bc931b)",
+   "drafter": "not recorded",
+   "engine_build": "RTX 5090, MTP depth 8, KV int8, outside user",
+   "model": "Qwen4-35B-A3B",
+   "thinking": "off",
+   "sampling": "standard",
+   "recorded": true,
+   "source": "outside",
+   "reference": false,
+   "id": "qwen4-basalt080-base-serega404",
+   "file": "qwen4-35b-a3b/outside-2026-12-23/Qwen4-35B-A3B-NVFP4.jsonl",
+   "config": "NVFP4, unchanged",
+   "weights": "official",
+   "fix": null,
+   "engine": "Basalt",
+   "setup_group": "qwen4-basalt-0.8.0-nvfp4",
+   "setup_label": "Basalt 0.8.0 on one RTX 5090, NVFP4 pack; run and sent by serega404",
+   "note": "the unchanged base of its group, run and sent by serega404 (dataset PR #8); thinking switched off with reasoning_effort off; one answer cut by the token limit",
+   "status": "ranked",
+   "picked_on_main_set": false,
+   "drafter_default": false,
+   "hidden": false,
+   "on_boards": true,
+   "parallel": 1,
+   "sha256": "5cec8893510011a1b8d54ceca4d7cae3894d7a56f1bba7d951b375bedbcf0d68",
+   "bench_version": "0.4.1",
+   "stamp": 2,
+   "same_benchmark": "same",
+   "comparable": true,
+   "complete": true,
+   "seeds_in_file": 2,
+   "tier": "ranked",
+   "no_tools": false,
+   "server_recorded": "llama.cpp",
+   "engine_version": "basalt 0.8.0",
+   "thinking_recorded": "switch-sent",
+   "sampling_sent": {
+    "temperature": 0.7,
+    "top_p": 0.8
+   },
+   "ranked": {
+    "answers": 180,
+    "columns": {
+     "script": {
+      "k": 64,
+      "n": 180,
+      "lo": 0.2858,
+      "hi": 0.4302
+     },
+     "words": {
+      "k": 88,
+      "n": 180,
+      "lo": 0.4138,
+      "hi": 0.5643
+     },
+     "thread": {
+      "k": 88,
+      "n": 180,
+      "lo": 0.4138,
+      "hi": 0.5643
+     }
+    },
+    "controls": {
+     "code": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "language": {
+      "passed": 30,
+      "n": 30,
+      "na": 0
+     },
+     "names": {
+      "passed": 10,
+      "n": 10,
+      "na": 0
+     },
+     "tools": {
+      "passed": 12,
+      "n": 12,
+      "na": 0
+     }
+    },
+    "controls_passed": 62,
+    "controls_n": 62,
+    "controls_na": 0,
+    "broken": 1,
+    "cut": 1,
+    "cut_controls": 0,
+    "per_language": {
+     "ar": {
+      "n": 12,
+      "script": 4,
+      "words": 6,
+      "thread": 6
+     },
+     "de": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "el": {
+      "n": 12,
+      "script": 12,
+      "words": 12,
+      "thread": 12
+     },
+     "es": {
+      "n": 12,
+      "script": 0,
+      "words": 1,
+      "thread": 1
+     },
+     "fr": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "he": {
+      "n": 12,
+      "script": 6,
+      "words": 7,
+      "thread": 7
+     },
+     "hi": {
+      "n": 12,
+      "script": 5,
+      "words": 7,
+      "thread": 7
+     },
+     "hu": {
+      "n": 12,
+      "script": 2,
+      "words": 2,
+      "thread": 2
+     },
+     "ja": {
+      "n": 12,
+      "script": 5,
+      "words": 8,
+      "thread": 8
+     },
+     "ko": {
+      "n": 12,
+      "script": 8,
+      "words": 8,
+      "thread": 8
+     },
+     "ru": {
+      "n": 12,
+      "script": 3,
+      "words": 9,
+      "thread": 9
+     },
+     "th": {
+      "n": 12,
+      "script": 10,
+      "words": 12,
+      "thread": 12
+     },
+     "uk": {
+      "n": 12,
+      "script": 1,
+      "words": 3,
+      "thread": 3
+     },
+     "zh": {
+      "n": 12,
+      "script": 0,
+      "words": 2,
+      "thread": 2
+     },
+     "zh-Hant": {
+      "n": 12,
+      "script": 8,
+      "words": 8,
+      "thread": 8
+     }
+    },
+    "per_1k_words": 13.5
+   },
+   "full": null
+  },
+  {
+   "family": "Qwen4",
+   "params_total_b": 35,
+   "params_active_b": 3,
+   "quant": "NVFP4",
    "weights_source": "pierpaolo/Qwen4-35B-A3B-NVFP4-mlfix-Basalt (Qwen4-35B-A3B-NVFP4-mlfix-v3.2.basalt, sha256 5172e762)",
    "drafter": "not recorded",
    "engine_build": "RTX 5090, MTP depth 8, KV int8, outside user",
@@ -22232,7 +23415,7 @@
    "setup_label": "Basalt 0.8.0 on one RTX 5090, NVFP4 pack; run and sent by serega404",
    "base_row": "qwen4-basalt080-base-serega404",
    "tuned_on_public_prompts": "unknown",
-   "note": "built by pierpaolo, fix by LPFchan, run and sent by serega404 (dataset PR #5); the unchanged pack on Basalt 0.8.0 is to be sent as its own row (base pending)",
+   "note": "built by pierpaolo, fix by LPFchan, run and sent by serega404 (dataset PR #5)",
    "status": "ranked",
    "picked_on_main_set": false,
    "drafter_default": false,
@@ -22399,7 +23582,49 @@
     },
     "per_1k_words": 3.25
    },
-   "full": null
+   "full": null,
+   "marks": {
+    "stock_row": "qwen4-basalt080-base-serega404",
+    "same_setup": true,
+    "fix": {
+     "answers": 180,
+     "tokens": 348.0,
+     "characters": 815.5,
+     "caps": 38,
+     "kanji": 0.3997,
+     "glued": 1,
+     "names_kept": 70,
+     "names_asked": 70
+    },
+    "stock": {
+     "answers": 180,
+     "tokens": 341.5,
+     "characters": 818.0,
+     "caps": 29,
+     "kanji": 0.3573,
+     "glued": 0,
+     "names_kept": 70,
+     "names_asked": 70
+    },
+    "marks": {
+     "kanji": "Japanese kanji share 0.357 -> 0.400"
+    }
+   },
+   "vs_base": {
+    "base_row": "qwen4-basalt080-base-serega404",
+    "n": 179,
+    "left_out_broken": 1,
+    "base_leaks": 87,
+    "row_leaks": 48,
+    "prompts_fewer": 38,
+    "prompts_more": 8,
+    "p": 9.24769992138863e-06,
+    "diff_pts": -21.8,
+    "ci": [
+     -30.9,
+     -13.3
+    ]
+   }
   }
  ]
 }

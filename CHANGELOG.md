@@ -10,7 +10,7 @@ Thinking on, conversations of three turns, and a new site. The prompts, seeds, d
 start token of its GGUF, 83 of 180 for 88, the same rank (decided when both counts were known; the old row stays published). No other published number and no rank moves.
 
 Added
-- **Rows with thinking on** under `eval/thinking-tier-rule.md` (Amendments 1 to 4; hashes in `pilot/multiturn-sha256.txt`).
+- **Rows with thinking on** under `eval/thinking-tier-rule.md` (Amendments 1 to 5; hashes in `pilot/multiturn-sha256.txt`).
   Reasoning has a limit of 8192 tokens and the answer keeps its own room; answers whose reasoning reached the limit are left
   out and shown. Flagged of the answers kept, thread rule: Mistral 5 Nano Preview 2 of 180, Muse Glimmer 1.5 3 of 178,
   Gemma 4 26B 9 of 178 (its twin with thinking off 23 of 180), Qwen3.6 10 of 163 (18), Ornith 35B 30 of 179 (32), Qwen4 69

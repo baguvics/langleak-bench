@@ -21,6 +21,7 @@ are approved.
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -67,12 +68,23 @@ def thinking(rows_path, build, ds):
             if os.path.exists(readme):
                 copy(readme, os.path.join(ds, "results", os.path.dirname(name), "README.md"))
     # the folders of the models with a rule or a rerun of their own, the pilot with its rule, runs and result, and the tier's rule
-    for rel in ("results/muse-glimmer-1.5", "results/mistral-5-nano", "results/nemotron-labs-cascade-3", "pilot/multiturn"):
+    for rel in ("results/thinking-2026-12-23", "results/muse-glimmer-1.5", "results/mistral-5-nano", "results/nemotron-labs-cascade-3", "pilot/multiturn"):
         copy_tree(rel, ds)
     copy(os.path.join(ROOT, "eval", "thinking-tier-rule.md"), os.path.join(ds, "eval", "thinking-tier-rule.md"))
     path = os.path.join(build, "thinking.json")
     copy(path, os.path.join(ds, "leaderboard", "thinking.json"))
     return path
+
+
+def missing_answers(pages, ds):
+    """The files of the results dataset that a page links to and that are not in the export."""
+    link = re.compile(r"datasets/Baguvics/langleak-bench-results/blob/main/([^\"#]+)")
+    out = set()
+    for name in sorted(os.listdir(pages)):
+        if name.endswith(".html"):
+            with open(os.path.join(pages, name), encoding="utf8") as f:
+                out |= {p for p in link.findall(f.read()) if not os.path.exists(os.path.join(ds, p))}
+    return sorted(out)
 
 
 def main(argv=None):
@@ -142,6 +154,9 @@ def main(argv=None):
     subprocess.run([sys.executable, "-X", "utf8", os.path.join(HERE, "build_site.py"), "--lb",
                     os.path.join(build, "leaderboard.json"), "--charts", os.path.join(build, "charts"),
                     "--pages", a.pages, "--space", sp] + tabs, check=True)
+    gone = missing_answers(a.pages, ds)
+    if gone:
+        raise SystemExit(f"the pages link to {len(gone)} answer files that are not in the dataset export: {gone[:5]}")
     print(f"dataset: {ds} ({n} result files)")
     print(f"space:   {sp}  (static: open index.html)")
     print(f"pages:   {a.pages}")

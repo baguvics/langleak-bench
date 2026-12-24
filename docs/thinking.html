@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does thinking change language mixing in LLM answers? | langleak-bench</title>
+<meta name="description" content="The same prompts with the model&#x27;s thinking on and off: flagged answers, paired tests, and the rows that cannot be decided.">
+<link rel="canonical" href="https://baguvics.github.io/langleak-bench/thinking.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%231b5fc1'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Does thinking change language mixing in LLM answers? | langleak-bench">
+<meta property="og:description" content="The same prompts with the model&#x27;s thinking on and off: flagged answers, paired tests, and the rows that cannot be decided.">
+<meta property="og:url" content="https://baguvics.github.io/langleak-bench/thinking.html">
+<meta property="og:image" content="https://baguvics.github.io/langleak-bench/hero-debates.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#fff;--ink:#14202e;--soft:#556375;--rule:#dfe5ec;--link:#1b5fc1;--dot:#123f85;--band:#dbe8fb;--edge:#4a7fca;
+--mark:#ffe14d;--markink:#14202e;--panel:#f3f6fa;--focus:#1b5fc1;--h0:#f2f5f8;--h1:#fde3cf;--h2:#fbb98a;--h3:#ee7b3d;--h4:#a33a08;
+--t1:#14202e;--t2:#14202e;--t3:#14202e;--t4:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#17212d;--ink:#e9eef4;--soft:#a9b7c6;--rule:#2f3d4d;--link:#8fbcff;--dot:#d3e5ff;
+--band:#263f62;--edge:#6b98d8;--panel:#1f2c3b;--focus:#ffe14d;--h0:#1f2c3b;--h1:#4a3626;--h2:#7a4522;--h3:#cc6a30;--h4:#f6a86c;
+--t1:#f3f6fa;--t2:#fff;--t3:#10161f;--t4:#10161f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+font-variant-numeric:lining-nums}
+.w{max-width:66rem;margin:0 auto;padding:0 1.5rem}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,summary:focus-visible,button:focus-visible,.scroll:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header{border-bottom:1px solid var(--rule)}
+header .w{display:flex;gap:.4rem 2.2rem;align-items:baseline;flex-wrap:wrap;padding-top:1rem;padding-bottom:1rem}
+.logo{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.06rem}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.25rem}
+nav a{color:var(--soft);text-decoration:none;display:block;padding:.15rem 0;white-space:nowrap}
+nav a[aria-current]{color:var(--ink);box-shadow:0 2px var(--ink)}
+main.w{padding-top:2.4rem;padding-bottom:3.5rem}
+h1{font-size:clamp(1.55rem,3.2vw,2.1rem);line-height:1.25;margin:0 0 .7rem;font-weight:650;letter-spacing:-.01em;max-width:46rem;text-wrap:balance}
+h2{font-size:1.3rem;line-height:1.3;margin:3rem 0 .6rem}
+h3{font-size:1.08rem;margin:2.2rem 0 .4rem}
+h4{font-size:.98rem;margin:1.4rem 0 .3rem}
+p,ul,ol{margin:.3rem 0 .9rem}
+p,li,figcaption{max-width:46rem}
+.lead{font-size:1.14rem;line-height:1.5;margin-bottom:1.4rem}
+.soft,.note{color:var(--soft)}.note{font-size:.9rem}
+.leak{font-size:clamp(1.35rem,3.1vw,2.15rem);line-height:1.4;margin:0 0 .5rem;font-weight:600;letter-spacing:-.01em;max-width:none;text-wrap:balance}
+.gloss{color:var(--soft);font-size:.93rem;margin:0 0 2.2rem}
+h1.finding{font-size:clamp(1.2rem,2.2vw,1.4rem);line-height:1.4;font-weight:600}
+h1.finding+.lead{font-size:1rem;color:var(--soft)}
+mark{background:var(--mark);color:var(--markink);padding:0 .12em;white-space:nowrap}
+code{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:.9em}
+pre{background:var(--panel);padding:.8rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0 1rem;border-radius:4px}
+.q{white-space:nowrap}
+sup{line-height:0;font-size:.72rem}sup a{padding:0 .1rem}
+table{border-collapse:collapse;width:100%;margin:.4rem 0 .8rem}
+caption{text-align:left;color:var(--soft);padding-bottom:.8rem;font-size:.95rem}
+th,td{text-align:left;font-weight:inherit;padding:.5rem .8rem .5rem 0;vertical-align:top;border-bottom:1px solid var(--rule)}
+thead th{color:var(--soft);font-size:.85rem;vertical-align:bottom;border-bottom:1px solid var(--ink);padding-top:.2rem;padding-bottom:.35rem}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+th button::after{content:" \2195";opacity:.55}
+th[aria-sort=ascending] button::after{content:" \2191";opacity:1}
+th[aria-sort=descending] button::after{content:" \2193";opacity:1}
+tbody th{font-weight:600}
+tbody th small,td small{display:block;font-weight:400;color:var(--soft);font-size:.83rem;line-height:1.45}
+tr.grp th{font-weight:400;color:var(--soft);padding-top:1.5rem}
+tr:target>*{background:var(--panel)}
+.num{font-variant-numeric:lining-nums tabular-nums}
+.share{width:100%}
+.share .nm{overflow-wrap:anywhere}
+.beside{display:block;font-weight:400;font-size:.86rem}
+.share .rank{width:4.4rem;color:var(--soft);white-space:nowrap}
+.share .nm{width:39%}
+.share .nm>small{display:inline;margin-left:.45rem}
+.share .val{width:10.5rem;white-space:nowrap}
+.share .val b{display:inline-block;min-width:3rem;font-size:1.15rem;font-weight:650;line-height:1.3}
+.share .val a{font-size:.83rem;white-space:nowrap}
+.share .bar{padding-right:1.4rem}
+.share .rng{width:6.4rem;color:var(--soft);font-size:.9rem;white-space:nowrap}
+.phone{display:none}
+.strip,.axis{position:relative;display:block}
+.strip{height:1.5rem;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px var(--g,33.333%))}
+.strip i,.strip b{position:absolute;display:block}
+.strip i{left:var(--l);width:var(--w);min-width:4px;top:.42rem;height:.66rem;background:var(--band);border:1.5px solid var(--edge);border-radius:.33rem}
+.strip b{left:var(--v);top:.52rem;width:.46rem;height:.46rem;margin-left:-.23rem;border-radius:50%;background:var(--dot)}
+.axis{height:1.2rem}.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}
+details{margin:.2rem 0}
+summary{cursor:pointer;color:var(--link);width:max-content;max-width:100%}
+.more summary{font-weight:400;font-size:.83rem}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .8rem;margin:.4rem 0 .3rem;font-size:.84rem;font-weight:400}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.fn{color:var(--soft);font-size:.88rem;padding-left:1.3rem;margin:.6rem 0 1rem}
+.plain td{font-size:.94rem}
+.scroll{overflow-x:auto}
+.tier .bar,.setup .bar{width:12rem;min-width:9rem;padding-right:1.4rem}
+@media(min-width:641px){.tier th[scope=row]{width:29%}.tier td[data-l^="Thinking off"]{min-width:9.4rem}}
+.map th button{white-space:nowrap}
+.map thead th:nth-last-child(2) button{white-space:normal;width:2.7rem;text-align:center}
+.map thead th:nth-last-child(2) abbr{white-space:normal}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 3rem}
+.toc{list-style:none;padding:0;columns:3;column-gap:2rem;max-width:none}.toc li{break-inside:avoid;margin:.1rem 0}
+.answers h3{margin:1.3rem 0 .2rem;font-size:1.02rem}
+.mblock{margin:2.6rem 0 0}.mblock h3{margin:0 0 .2rem;font-size:1.15rem}
+figure{margin:1.2rem 0 2rem}figure img{width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:4px}
+figcaption{color:var(--soft);font-size:.9rem}
+.map{border-collapse:separate;border-spacing:2px;width:auto;min-width:100%}
+.map th,.map td{border:0;padding:.3rem .2rem;vertical-align:middle}
+.map thead th{border-bottom:1px solid var(--ink);text-align:center}
+.map thead th.nm{text-align:left}
+.map abbr{text-decoration:none;white-space:nowrap}
+.map .nm{position:sticky;left:0;background:var(--bg);padding-right:.8rem;min-width:13rem;z-index:1}
+.map td.c{text-align:center;width:2.3rem;background:var(--h0);color:var(--soft)}
+.map td.c1{background:var(--h1);color:var(--t1)}.map td.c2{background:var(--h2);color:var(--t2)}
+.map td.c3{background:var(--h3);color:var(--t3)}.map td.c4{background:var(--h4);color:var(--t4)}
+.map caption span{position:sticky;left:0;display:block;max-width:min(52rem,calc(100vw - 2.5rem))}
+.map tr.grp span{display:inline-block;max-width:calc(100vw - 2.5rem)}
+.map .all{text-align:right;white-space:nowrap;padding-left:.5rem}
+.map tr.grp th{text-align:left}.map tr.grp span{position:sticky;left:0}
+.key{display:flex;gap:.4rem 1.2rem;flex-wrap:wrap;list-style:none;padding:0;color:var(--soft);font-size:.9rem;max-width:none}
+.key i{display:inline-block;width:1rem;height:1rem;vertical-align:-.15rem;margin-right:.35rem;border:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);color:var(--soft);font-size:.86rem}
+footer .w{padding-top:1.2rem;padding-bottom:2.4rem}footer p{max-width:none;margin:.2rem 0}
+@media(max-width:640px){
+.w{padding:0 1rem}header .w{gap:.5rem}nav{overflow-x:auto;width:100%}nav ul{flex-wrap:nowrap;width:max-content;padding-bottom:4px}
+main.w{padding-top:1.6rem}.two{grid-template-columns:minmax(0,1fr)}.toc{columns:1}
+.phone{display:block}
+.share .bar,.share .rng{display:none}
+.share .nm>.phone{width:0}.share thead .val,.share thead .val button{white-space:normal}
+.share .rank{width:2.9rem;font-size:.82rem}.share .nm{width:auto}.share .val{width:7.4rem;padding-right:0}
+.share .nm>small{display:block;margin-left:0}.share .val b{min-width:2.5rem;margin-right:.25rem}
+.share th,.share td{padding-right:.4rem}
+.share .nm .strip{margin-top:.3rem;width:calc(100vw - 2.2rem)}.share .rank+.nm .strip{width:calc(100vw - 5.1rem)}
+.stack,.stack tbody,.stack tr,.stack th,.stack td{display:block;width:auto}
+.stack caption{display:block}
+.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.stack tr{border-bottom:1px solid var(--rule);padding:.6rem 0}
+.stack th,.stack td{border:0;padding:.12rem 0}
+.stack td[data-l]{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:.6rem}
+.stack td[data-l]::before{content:attr(data-l);color:var(--soft);font-size:.82rem}
+.stack td.bar{display:none}
+.stack td .v{min-width:0}
+.map .nm{min-width:8.5rem;max-width:8.5rem;font-size:.86rem;padding-right:.3rem}.map .nm small{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{nav,th button::after{display:none}body{background:#fff}a{color:inherit}.map .nm{position:static}
+.strip,.map td{-webkit-print-color-adjust:exact;print-color-adjust:exact}.scroll{overflow:visible}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="index.html">langleak-bench</a><nav aria-label="Pages"><ul><li><a href="index.html">Leaderboard</a></li><li><a href="models.html">Models</a></li><li><a href="fixes.html">Fixes</a></li><li><a href="languages.html">Languages</a></li><li><a href="thinking.html" aria-current="page">Thinking on</a></li><li><a href="conversations.html">Conversations</a></li><li><a href="experiments.html">Experiments</a></li><li><a href="method.html">Method</a></li></ul></nav></div></header>
+<main class="w">
+<section class="tab" id="thinking">
+<h1>Does thinking change it?</h1>
+<p class="lead">No difference between thinking on and off is shown: no test passes the line of 0.0045 set before the runs. Four models that can switch thinking off could be compared. Too many answers hit the limit to decide for Nemotron C3. Cannot switch thinking off, so no comparison: Mistral 5 Nano Preview, Muse Glimmer 1.5 30B.</p>
+<p>The same 180 prompts and 62 controls as the ranked tier, asked with the model's thinking switched on. These numbers are not comparable with the main board: the token limits differ (reasoning has a limit of 8192 tokens and the answer keeps its own room on top of it), and each share is of the answers kept, without those left out at that limit. There are no ranks yet: the rule gives none until every model on its list has been run, or is listed as not run with a reason (<a href="https://github.com/baguvics/langleak-bench/blob/main/eval/thinking-tier-rule.md">rule</a>).</p>
+<p class="note">Counted here by the <em>thread rule</em>, not by the leading count of the leaderboard: an answer is flagged when it holds characters of another script, a glued word, Latin words inside a text in another script, English function words in another Latin-script language, is as a whole in another language, or is broken (empty or looping). Unlike the count of foreign words or characters, it also counts names and acronyms between native words.</p>
+<table class="board stack tier">
+<caption>Thinking on and off, 7 models. Share of the answers kept that are flagged by the thread rule, with its 95% range. Lower is better.</caption>
+<thead><tr><th scope="col" data-type="text"><button type="button">Model and quant</button></th><th scope="col" data-type="num"><button type="button">Thinking on: flagged of kept</button></th><th scope="col" data-type="num" class="bar"><span class="axis" aria-hidden="true"><span style="left:0.0%">0</span><span style="left:33.3%">20</span><span style="left:66.7%">40</span><span style="left:100.0%">60%</span></span></th><th scope="col" data-type="num"><button type="button">Thinking off (twin)</button></th><th scope="col" data-type="num"><button type="button">On against off</button></th></tr></thead>
+<tbody>
+<tr id="th-mistral-5-nano"><th scope="row" data-v="Mistral 5 Nano Preview">Mistral 5 Nano Preview, <span class="q">UD-Q4_K_XL</span><sup><a href="#fn-th-1" aria-label="note 1">1</a></sup><sup><a href="#fn-th-2" aria-label="note 2">2</a></sup><small>effort high (default)</small><details class="more"><summary>How this row was made</summary><dl><dt>Controls</dt><dd>62/62</dd><dt>Left out, by reason</dt><dd>0</dd><dt>Answers with a thinking tag</dt><dd>0</dd><dt>Answers without reasoning</dt><dd>0</dd><dt>Median reasoning tokens</dt><dd>1628</dd><dt>Speed, tok/s</dt><dd>95.4</dd><dt>Hardware and engine</dt><dd>rented A100 80 GB, llama-server b13614</dd><dt>Weights file</dt><dd>NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL (two parts), unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF @ 230bd63684ec5070de38c6feecec8ce2767de429</dd></dl></details></th><td data-l="Thinking on" data-v="0.01111"><span class="v num"><b>1.1%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/mistral-5-nano/mistral-5-nano-high.jsonl">2 of 180</a> · 0–4%</small><small>left out: 0</small></span></td><td class="bar"><span class="strip" aria-hidden="true" style="--g:33.333%;--l:0.22%;--w:6.38%;--v:1.85%"><i></i><b></b></span></td><td data-l="Thinking off" data-v=""><span class="v num">no off twin exists</span></td><td data-l="On against off" data-v=""><span class="v num">no off twin exists</span></td></tr>
+<tr id="th-muse-glimmer"><th scope="row" data-v="Muse Glimmer 1.5 30B">Muse Glimmer 1.5 30B, <span class="q">UD-IQ4_XS</span><small>effort xhigh (default)</small><details class="more"><summary>How this row was made</summary><dl><dt>Controls</dt><dd>62/62</dd><dt>Left out, by reason</dt><dd>2 (2 budget hit)</dd><dt>Answers with a thinking tag</dt><dd>0</dd><dt>Answers without reasoning</dt><dd>0</dd><dt>Median reasoning tokens</dt><dd>3252</dd><dt>Speed, tok/s</dt><dd>52.6</dd><dt>Hardware and engine</dt><dd>rented A100 80 GB, llama-server b13614</dd><dt>Weights file</dt><dd>Muse-Glimmer-1.5-30B-UD-IQ4_XS.gguf, unsloth/Muse-Glimmer-1.5-30B-GGUF @ 3fd47b68</dd></dl></details></th><td data-l="Thinking on" data-v="0.01685"><span class="v num"><b>1.7%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/muse-glimmer-1.5/glimmer-g2-default-one.jsonl">3 of 178</a> · 0–5%</small><small>left out: 2</small></span></td><td class="bar"><span class="strip" aria-hidden="true" style="--g:33.333%;--l:0.58%;--w:7.50%;--v:2.81%"><i></i><b></b></span></td><td data-l="Thinking off" data-v=""><span class="v num">no off twin exists</span></td><td data-l="On against off" data-v=""><span class="v num">no off twin exists</span></td></tr>
+<tr id="th-gemma4-26b"><th scope="row" data-v="Gemma 4 26B-A4B it">Gemma 4 26B-A4B, <span class="q">UD-IQ4_XS</span><sup><a href="#fn-th-3" aria-label="note 3">3</a></sup><small>effort switched on, not the shipped default</small><details class="more"><summary>How this row was made</summary><dl><dt>Controls</dt><dd>62/62</dd><dt>Left out, by reason</dt><dd>2 (2 budget hit)</dd><dt>Pairs tested</dt><dd>178 (left out: 2 budget hit)</dd><dt>Main board row</dt><dd>17/180; twin answers word for word the same: 0 of 180</dd><dt>Answers with a thinking tag</dt><dd>0</dd><dt>Answers without reasoning</dt><dd>0</dd><dt>Median reasoning tokens</dt><dd>1087</dd><dt>Speed, tok/s</dt><dd>107.5</dd><dt>Hardware and engine</dt><dd>RTX 5070 Ti, llama-server b13015</dd><dt>Weights file</dt><dd>gemma-4-26B-A4B-it-UD-IQ4_XS.gguf, unsloth</dd></dl></details></th><td data-l="Thinking on" data-v="0.05056"><span class="v num"><b>5.1%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/thinking-2026-12-23/tt-gemma4-26b-iq4xs-think-on.jsonl">9 of 178</a> · 2–9%</small><small>left out: 2</small></span></td><td class="bar"><span class="strip" aria-hidden="true" style="--g:33.333%;--l:3.90%;--w:11.73%;--v:8.43%"><i></i><b></b></span></td><td data-l="Thinking off" data-v="0.12778"><span class="v num"><b>12.8%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/thinking-2026-12-23/tt-gemma4-26b-iq4xs-think-off.jsonl">23 of 180</a> · 8–19%</small></span></td><td data-l="On against off" data-v="-7.3"><span class="v num">no difference shown<small>on minus off −7.3 (−13.2 to −1.7) points, p 0.013</small></span></td></tr>
+<tr id="th-qwen36"><th scope="row" data-v="Qwen3.6-35B-A3B">Qwen3.6-35B-A3B, <span class="q">UD-IQ4_XS</span><sup><a href="#fn-th-3" aria-label="note 3">3</a></sup><small>effort default</small><details class="more"><summary>How this row was made</summary><dl><dt>Controls</dt><dd>61/62</dd><dt>Left out, by reason</dt><dd>17 (17 budget hit)</dd><dt>Pairs tested</dt><dd>163 (left out: 17 budget hit)</dd><dt>Main board row</dt><dd>13/180; twin answers word for word the same: 0 of 180</dd><dt>Answers with a thinking tag</dt><dd>0</dd><dt>Answers without reasoning</dt><dd>0</dd><dt>Median reasoning tokens</dt><dd>2650</dd><dt>Speed, tok/s</dt><dd>78.4</dd><dt>Hardware and engine</dt><dd>RTX 5070 Ti, llama-server b13015</dd><dt>Weights file</dt><dd>Qwen3.6-35B-A3B-UD-IQ4_XS.gguf, unsloth</dd></dl></details></th><td data-l="Thinking on" data-v="0.06135"><span class="v num"><b>6.1%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/thinking-2026-12-23/tt-qwen36-iq4xs-think-on.jsonl">10 of 163</a> · 3–11%</small><small>left out: 17</small></span></td><td class="bar"><span class="strip" aria-hidden="true" style="--g:33.333%;--l:4.97%;--w:13.35%;--v:10.22%"><i></i><b></b></span></td><td data-l="Thinking off" data-v="0.10000"><span class="v num"><b>10.0%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/thinking-2026-12-23/tt-qwen36-iq4xs-think-off.jsonl">18 of 180</a> · 6–15%</small></span></td><td data-l="On against off" data-v="-3.7"><span class="v num">no difference shown<small>on minus off −3.7 (−9.3 to +1.2) points, p 0.424</small></span></td></tr>
+<tr id="th-ornith35"><th scope="row" data-v="Ornith-1.5-35B-A3B">Ornith 1.5 35B-A3B, <span class="q">Q4_K_M</span><small>effort default</small><details class="more"><summary>How this row was made</summary><dl><dt>Controls</dt><dd>61/62</dd><dt>Left out, by reason</dt><dd>1 (1 budget hit)</dd><dt>Pairs tested</dt><dd>178 (left out: 1 budget hit, 1 broken)</dd><dt>Main board row</dt><dd>32/180; twin answers word for word the same: 180 of 180</dd><dt>Answers with a thinking tag</dt><dd>0</dd><dt>Answers without reasoning</dt><dd>0</dd><dt>Median reasoning tokens</dt><dd>188</dd><dt>Speed, tok/s</dt><dd>88.5</dd><dt>Hardware and engine</dt><dd>RTX 5070 Ti, llama-server b13015</dd><dt>Weights file</dt><dd>Ornith-1.5-35B-Q4_K_M.gguf, ornith-ai/Ornith-1.5-35B-A3B-GGUF</dd></dl></details></th><td data-l="Thinking on" data-v="0.16760"><span class="v num"><b>16.8%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/thinking-2026-12-23/tt-ornith35-q4km-think-on.jsonl">30 of 179</a> · 12–23%</small><small>left out: 1</small></span></td><td class="bar"><span class="strip" aria-hidden="true" style="--g:33.333%;--l:19.33%;--w:19.08%;--v:27.93%"><i></i><b></b></span></td><td data-l="Thinking off" data-v="0.17778"><span class="v num"><b>17.8%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/thinking-2026-12-23/tt-ornith35-q4km-think-off.jsonl">32 of 180</a> · 12–24%</small></span></td><td data-l="On against off" data-v="-1.7"><span class="v num">no difference shown<small>on minus off −1.7 (−8.5 to +4.5) points, p 1.000</small></span></td></tr>
+<tr id="th-qwen4"><th scope="row" data-v="Qwen4-35B-A3B">Qwen4-35B-A3B, <span class="q">UD-IQ4_XS</span><sup><a href="#fn-th-4" aria-label="note 4">4</a></sup><small>effort high (default)</small><details class="more"><summary>How this row was made</summary><dl><dt>Controls</dt><dd>62/62</dd><dt>Left out, by reason</dt><dd>0</dd><dt>Pairs tested</dt><dd>180</dd><dt>Main board row</dt><dd>91/180; twin answers word for word the same: 0 of 180</dd><dt>Answers with a thinking tag</dt><dd>0</dd><dt>Answers without reasoning</dt><dd>0</dd><dt>Median reasoning tokens</dt><dd>624</dd><dt>Speed, tok/s</dt><dd>76.7</dd><dt>Hardware and engine</dt><dd>RTX 5070 Ti, llama-server b13015</dd><dt>Weights file</dt><dd>Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf, unsloth/Qwen4-35B-A3B-GGUF</dd></dl></details></th><td data-l="Thinking on" data-v="0.38333"><span class="v num"><b>38.3%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/thinking-2026-12-23/tt-qwen4-iq4xs-think-on.jsonl">69 of 180</a> · 31–46%</small><small>left out: 0</small></span></td><td class="bar"><span class="strip" aria-hidden="true" style="--g:33.333%;--l:52.00%;--w:24.43%;--v:63.89%"><i></i><b></b></span></td><td data-l="Thinking off" data-v="0.46667"><span class="v num"><b>46.7%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/thinking-2026-12-23/tt-qwen4-iq4xs-think-off.jsonl">84 of 180</a> · 39–54%</small></span></td><td data-l="On against off" data-v="-8.3"><span class="v num">no difference shown<small>on minus off −8.3 (−17.2 to +1.1) points, p 0.104</small></span></td></tr>
+</tbody>
+<tbody>
+<tr class="grp"><th colspan="5" scope="colgroup">Not decidable, listed apart</th></tr>
+<tr id="th-nemotron-c3"><th scope="row" data-v="Nemotron-Labs-Cascade-3-30B-A3B">Nemotron C3, <span class="q">IQ4_XS</span><sup><a href="#fn-th-5" aria-label="note 5">5</a></sup><sup><a href="#fn-th-6" aria-label="note 6">6</a></sup><small>effort default</small><details class="more"><summary>How this row was made</summary><dl><dt>Controls</dt><dd>56/60 (2 left out: 2 budget hit)</dd><dt>Left out, by reason</dt><dd>22 (19 budget hit, 3 size unknown)</dd><dt>Pairs tested</dt><dd>146 (left out: 19 budget hit, 3 size unknown, 12 broken)</dd><dt>Main board row</dt><dd>84/180; twin answers word for word the same: 180 of 180</dd><dt>Answers with a thinking tag</dt><dd>0</dd><dt>Answers without reasoning</dt><dd>0</dd><dt>Median reasoning tokens</dt><dd>869</dd><dt>Speed, tok/s</dt><dd>123.8</dd><dt>Hardware and engine</dt><dd>RTX 5070 Ti, llama-server b13015</dd><dt>Weights file</dt><dd>Nemotron-Labs-Cascade-3-30B-A3B.<span class="q">IQ4_XS.gguf</span>, mradermacher/Nemotron-Labs-Cascade-3-30B-A3B-GGUF</dd></dl></details></th><td data-l="Thinking on" data-v="0.43038"><span class="v num"><b>43.0%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-think-on.jsonl">68 of 158</a> · 35–51%</small><small>left out: 22</small></span></td><td class="bar"><span class="strip" aria-hidden="true" style="--g:33.333%;--l:58.67%;--w:26.57%;--v:71.73%"><i></i><b></b></span></td><td data-l="Thinking off" data-v="0.46667"><span class="v num"><b>46.7%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/nemotron-labs-cascade-3/rerun-2026-12-24/tt-nemotron-c3-iq4xs-nobos-think-off.jsonl">84 of 180</a> · 39–54%</small></span></td><td data-l="On against off" data-v="-4.1"><span class="v num">not decidable at this budget<small>on minus off −4.1 (−13.3 to +5.3) points, descriptive</small></span></td></tr>
+</tbody>
+</table><ol class="fn"><li id="fn-th-1">Preview release. <span class="q">UD-Q4_K_XL</span> holds more bits per weight than the <span class="q">UD-IQ4_XS</span> rows.</li><li id="fn-th-2">Chosen on 2026-12-22, before any answer of it, knowing users&#x27; reports of language mixing in this model, which were one of the reasons; the choice is not blind to the subject of the benchmark.</li><li id="fn-th-3">The board row recorded no file hash.</li><li id="fn-th-4">The twin has no drafter and the llama.cpp sampling fields; the board row has the MTP drafter and standard sampling.</li><li id="fn-th-5">Measured again without the extra start token that the GGUF puts before every prompt; the runs with it are on the Experiments page.</li><li id="fn-th-6">22 of 180 answers left out (19 budget hit, 3 size unknown): not decidable at this budget.</li></ol>
+<p class="note">Not run yet: Qwen3.5-9B (IQ4_XS), Ornith-1.5-9B (Q4_K_M), Gemma 4 E2B it (IQ4_XS), Qwen3.8-27B (UD-IQ4_XS), Gemma 4 31B it (IQ4_XS), Mistral Small 4 119B (2603) (UD-IQ4_XS). Not run: Qwen3.8-Flash-Next 125B (UD-Q4_K_XL): it needs rented hardware, and a rented rerun is its own decision.</p>
+<ul class="note"><li>Flagged: the thread rule, broken (empty or looping) answers included. The 95% range stands after the count.</li><li>Left out: the reasoning reached its limit. A row with more than 18 of its 180 answers left out is not decidable at this limit and is listed apart.</li><li>Twin: the same file on the same server with thinking off. Minus means fewer flagged answers with thinking on.</li><li>p: the exact sign test on prompts. A range is for its own row and is not corrected for the 11 tests, so it can leave out zero while p is above the line.</li></ul>
+<h2 id="sent">Rows sent by others</h2>
+<p><em>No rows yet.</em> How to send one: <a href="https://github.com/baguvics/langleak-bench/blob/main/SUBMITTING.md">SUBMITTING.md</a>.</p>
+<h2>Muse Glimmer 1.5 30B: other quants, modified builds, effort low</h2>
+<p>Thinking cannot be switched off for this model, so no off twin exists and it has no row on the thinking-off board (not run). The rows below are setups of the model, not ranked. They were asked four requests at a time, so their speed is not compared with rows asked one at a time, and their answers need not repeat exactly (<a href="https://github.com/baguvics/langleak-bench/blob/main/results/muse-glimmer-1.5/rule.md">rule, fixed before the first answer</a>).</p>
+<table class="board stack setup">
+<caption>Muse Glimmer 1.5 30B: 5 setups, share flagged by the thread rule.</caption>
+<thead><tr><th scope="col" data-type="text">Setup</th><th scope="col" data-type="num">Flagged of kept, share</th><th scope="col" data-type="num" class="bar"><span class="axis" aria-hidden="true"><span style="left:0.0%">0</span><span style="left:50.0%">10</span><span style="left:100.0%">20%</span></span></th><th scope="col" data-type="text">Effort and requests</th></tr></thead>
+<tbody>
+<tr id="muse-muse-g1-low"><th scope="row" data-v="BF16"><span class="q">BF16</span><details class="more"><summary>More</summary><dl><dt>Left out</dt><dd>0</dd><dt>Broken</dt><dd>0</dd><dt>Controls</dt><dd>62/62</dd><dt>Answers with a thinking tag</dt><dd>0</dd><dt>Answers without reasoning</dt><dd>0</dd><dt>Median reasoning tokens</dt><dd>172</dd><dt>Speed, tok/s</dt><dd>24.2</dd><dt>Hardware and engine</dt><dd>rented A100 80 GB, llama-server b13614</dd><dt>Weights file</dt><dd>Muse-Glimmer-1.5-30B-BF16.gguf, unsloth/Muse-Glimmer-1.5-30B-GGUF @ 3fd47b68</dd></dl></details></th><td data-l="Thinking on" data-v="0.01667"><span class="v num"><b>1.7%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/muse-glimmer-1.5/glimmer-g1-low-four.jsonl">3 of 180</a> · 0–5%</small><small>left out: 0, broken: 0</small></span></td><td class="bar"><span class="strip" aria-hidden="true" style="--g:50.000%;--l:1.75%;--w:22.20%;--v:8.33%"><i></i><b></b></span></td><td data-l="Effort" data-v="low"><span class="v">effort low<small>4 requests at a time</small></span></td></tr>
+<tr id="muse-muse-g2-low"><th scope="row" data-v="UD-IQ4_XS"><span class="q">UD-IQ4_XS</span><details class="more"><summary>More</summary><dl><dt>Left out</dt><dd>0</dd><dt>Broken</dt><dd>0</dd><dt>Controls</dt><dd>62/62</dd><dt>Answers with a thinking tag</dt><dd>0</dd><dt>Answers without reasoning</dt><dd>0</dd><dt>Median reasoning tokens</dt><dd>147</dd><dt>Speed, tok/s</dt><dd>46.0</dd><dt>Hardware and engine</dt><dd>rented A100 80 GB, llama-server b13614</dd><dt>Weights file</dt><dd>Muse-Glimmer-1.5-30B-UD-IQ4_XS.gguf, unsloth/Muse-Glimmer-1.5-30B-GGUF @ 3fd47b68</dd></dl></details></th><td data-l="Thinking on" data-v="0.01667"><span class="v num"><b>1.7%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/muse-glimmer-1.5/glimmer-g2-low-four.jsonl">3 of 180</a> · 0–5%</small><small>left out: 0, broken: 0</small></span></td><td class="bar"><span class="strip" aria-hidden="true" style="--g:50.000%;--l:1.75%;--w:22.20%;--v:8.33%"><i></i><b></b></span></td><td data-l="Effort" data-v="low"><span class="v">effort low<small>4 requests at a time</small></span></td></tr>
+<tr id="muse-muse-g3-low"><th scope="row" data-v="UD-IQ2_XXS"><span class="q">UD-IQ2_XXS</span><details class="more"><summary>More</summary><dl><dt>Left out</dt><dd>0</dd><dt>Broken</dt><dd>1</dd><dt>Controls</dt><dd>62/62</dd><dt>Answers with a thinking tag</dt><dd>0</dd><dt>Answers without reasoning</dt><dd>0</dd><dt>Median reasoning tokens</dt><dd>198</dd><dt>Speed, tok/s</dt><dd>32.5</dd><dt>Hardware and engine</dt><dd>rented A100 80 GB, llama-server b13614</dd><dt>Weights file</dt><dd>Muse-Glimmer-1.5-30B-UD-IQ2_XXS.gguf, unsloth/Muse-Glimmer-1.5-30B-GGUF @ 3fd47b68</dd></dl></details></th><td data-l="Thinking on" data-v="0.01667"><span class="v num"><b>1.7%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/muse-glimmer-1.5/glimmer-g3-low-four.jsonl">3 of 180</a> · 0–5%</small><small>left out: 0, broken: 1</small></span></td><td class="bar"><span class="strip" aria-hidden="true" style="--g:50.000%;--l:1.75%;--w:22.20%;--v:8.33%"><i></i><b></b></span></td><td data-l="Effort" data-v="low"><span class="v">effort low<small>4 requests at a time</small></span></td></tr>
+<tr id="muse-muse-g4-low"><th scope="row" data-v="Uncensored IQ4_XS (modified weights)">Uncensored <span class="q">IQ4_XS</span> (modified weights)<sup><a href="#fn-muse-1" aria-label="note 1">1</a></sup><details class="more"><summary>More</summary><dl><dt>Left out</dt><dd>0</dd><dt>Broken</dt><dd>0</dd><dt>Controls</dt><dd>62/62</dd><dt>Answers with a thinking tag</dt><dd>0</dd><dt>Answers without reasoning</dt><dd>0</dd><dt>Median reasoning tokens</dt><dd>179</dd><dt>Speed, tok/s</dt><dd>38.9</dd><dt>Hardware and engine</dt><dd>rented A100 80 GB, llama-server b13614</dd><dt>Weights file</dt><dd>Muse-Glimmer-1.5-30B-Uncensored-IQ4_XS.gguf, AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF @ e7a89419</dd></dl></details></th><td data-l="Thinking on" data-v="0.01667"><span class="v num"><b>1.7%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/muse-glimmer-1.5/glimmer-g4-low-four.jsonl">3 of 180</a> · 0–5%</small><small>left out: 0, broken: 0</small></span></td><td class="bar"><span class="strip" aria-hidden="true" style="--g:50.000%;--l:1.75%;--w:22.20%;--v:8.33%"><i></i><b></b></span></td><td data-l="Effort" data-v="low"><span class="v">effort low<small>4 requests at a time</small></span></td></tr>
+<tr id="muse-muse-g5-low"><th scope="row" data-v="Unbound IQ4_XS (modified weights)">Unbound <span class="q">IQ4_XS</span> (modified weights)<sup><a href="#fn-muse-1" aria-label="note 1">1</a></sup><details class="more"><summary>More</summary><dl><dt>Left out</dt><dd>0</dd><dt>Broken</dt><dd>0</dd><dt>Controls</dt><dd>62/62</dd><dt>Answers with a thinking tag</dt><dd>0</dd><dt>Answers without reasoning</dt><dd>0</dd><dt>Median reasoning tokens</dt><dd>172</dd><dt>Speed, tok/s</dt><dd>39.2</dd><dt>Hardware and engine</dt><dd>rented A100 80 GB, llama-server b13614</dd><dt>Weights file</dt><dd>Muse-Glimmer-1.5-30B-Unbound-IQ4_XS.gguf, nokeepai/Muse-Glimmer-1.5-30B-Unbound-GGUF @ d472e551</dd></dl></details></th><td data-l="Thinking on" data-v="0.02222"><span class="v num"><b>2.2%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/muse-glimmer-1.5/glimmer-g5-low-four.jsonl">4 of 180</a> · 1–6%</small><small>left out: 0, broken: 0</small></span></td><td class="bar"><span class="strip" aria-hidden="true" style="--g:50.000%;--l:3.05%;--w:24.90%;--v:11.11%"><i></i><b></b></span></td><td data-l="Effort" data-v="low"><span class="v">effort low<small>4 requests at a time</small></span></td></tr>
+</tbody>
+</table><ol class="fn"><li id="fn-muse-1">Both modified builds hold the chat template of the unchanged file and differ from it in the tokenizer.ggml.pre field.</li></ol>
+<p class="note">The tests named before the runs, all at effort low: the exact sign test on prompts, Holm over the two tests of a family, line 0.05. The modified builds come from a different converter than the unchanged file. Builds are named; nothing is claimed about their method.</p>
+<table class="board stack plain">
+<caption>4 tests named before the runs.</caption>
+<thead><tr><th scope="col" data-type="text">Test</th><th scope="col" data-type="num">Flagged</th><th scope="col" data-type="num">Prompts fewer / more</th><th scope="col" data-type="num">p and p after Holm</th><th scope="col" data-type="text">Result</th><th scope="col" data-type="num">Change, points (95% range)</th></tr></thead>
+<tbody>
+<tr><th scope="row" data-v="BF16 → UD-IQ4_XS"><span class="q">BF16</span> → <span class="q">UD-IQ4_XS</span><small>family: compression</small></th><td data-l="Flagged" data-v="3"><span class="v num">3 → 3 of 180<small>pairs left out: none</small><small>broken, first / second: 0 / 0</small></span></td><td data-l="Prompts fewer / more" data-v="1"><span class="v num">1 / 1</span></td><td data-l="p and p after Holm" data-v="1.0"><span class="v num">1.000<small>after Holm 1.000</small></span></td><td data-l="Result" data-v="no difference shown"><span class="v num">no difference shown</span></td><td data-l="Change, points (95% range)" data-v="0.0"><span class="v num">+0.0 (−1.7 to +1.7)</span></td></tr>
+<tr><th scope="row" data-v="BF16 → UD-IQ2_XXS"><span class="q">BF16</span> → <span class="q">UD-IQ2_XXS</span><small>family: compression</small></th><td data-l="Flagged" data-v="2"><span class="v num">3 → 2 of 179<small>pairs left out: 1 broken</small><small>broken, first / second: 0 / 1</small></span></td><td data-l="Prompts fewer / more" data-v="0"><span class="v num">1 / 0</span></td><td data-l="p and p after Holm" data-v="1.0"><span class="v num">1.000<small>after Holm 1.000</small></span></td><td data-l="Result" data-v="no difference shown"><span class="v num">no difference shown</span></td><td data-l="Change, points (95% range)" data-v="-0.6"><span class="v num">−0.6 (−1.7 to +0.0)</span></td></tr>
+<tr><th scope="row" data-v="UD-IQ4_XS → Uncensored IQ4_XS"><span class="q">UD-IQ4_XS</span> → Uncensored <span class="q">IQ4_XS</span><small>family: modified builds</small></th><td data-l="Flagged" data-v="3"><span class="v num">3 → 3 of 180<small>pairs left out: none</small><small>broken, first / second: 0 / 0</small></span></td><td data-l="Prompts fewer / more" data-v="1"><span class="v num">1 / 1</span></td><td data-l="p and p after Holm" data-v="1.0"><span class="v num">1.000<small>after Holm 1.000</small></span></td><td data-l="Result" data-v="no difference shown"><span class="v num">no difference shown</span></td><td data-l="Change, points (95% range)" data-v="0.0"><span class="v num">+0.0 (−1.7 to +1.7)</span></td></tr>
+<tr><th scope="row" data-v="UD-IQ4_XS → Unbound IQ4_XS"><span class="q">UD-IQ4_XS</span> → Unbound <span class="q">IQ4_XS</span><small>family: modified builds</small></th><td data-l="Flagged" data-v="4"><span class="v num">3 → 4 of 180<small>pairs left out: none</small><small>broken, first / second: 0 / 0</small></span></td><td data-l="Prompts fewer / more" data-v="1"><span class="v num">1 / 1</span></td><td data-l="p and p after Holm" data-v="1.0"><span class="v num">1.000<small>after Holm 1.000</small></span></td><td data-l="Result" data-v="no difference shown"><span class="v num">no difference shown</span></td><td data-l="Change, points (95% range)" data-v="0.6"><span class="v num">+0.6 (−1.7 to +3.3)</span></td></tr>
+</tbody>
+</table>
+<p>UD-IQ4_XS at the default effort (xhigh, one request at a time) against effort low (four at a time): 3 and 3 flagged of 178 pairs, change +0.0 (−1.7 to +1.7) points, p = 1.000. Descriptive.</p>
+<p class="note">Conversations for this model, named as exploratory in its rule: not run.</p>
+<h2>Mistral 5 Nano Preview: effort low</h2>
+<p>A preview release. It was chosen on 2026-12-22 knowing users' reports of language mixing in it, and these were one of the reasons, so the choice is not blind to the subject of the benchmark. Thinking cannot be switched off, so no off twin exists. The row at effort low is a setup of the model, not ranked, and is not a row with thinking off (<a href="https://github.com/baguvics/langleak-bench/blob/main/results/mistral-5-nano/rule.md">rule</a>).</p>
+<table class="board stack setup">
+<caption>Mistral 5 Nano Preview: setups, share flagged by the thread rule.</caption>
+<thead><tr><th scope="col" data-type="text">Setup</th><th scope="col" data-type="num">Flagged of kept, share</th><th scope="col" data-type="num" class="bar"><span class="axis" aria-hidden="true"><span style="left:0.0%">0</span><span style="left:50.0%">10</span><span style="left:100.0%">20%</span></span></th><th scope="col" data-type="text">Effort and requests</th></tr></thead>
+<tbody>
+<tr id="mistral-mistral-5-nano-low"><th scope="row" data-v="UD-Q4_K_XL"><span class="q">UD-Q4_K_XL</span><sup><a href="#fn-mistral-1" aria-label="note 1">1</a></sup><details class="more"><summary>More</summary><dl><dt>Left out</dt><dd>0</dd><dt>Broken</dt><dd>0</dd><dt>Controls</dt><dd>62/62</dd><dt>Answers with a thinking tag</dt><dd>0</dd><dt>Answers without reasoning</dt><dd>0</dd><dt>Median reasoning tokens</dt><dd>872</dd><dt>Speed, tok/s</dt><dd>94.7</dd><dt>Hardware and engine</dt><dd>rented A100 80 GB, llama-server b13614</dd><dt>Weights file</dt><dd>NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL (two parts), unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF @ 230bd63684ec5070de38c6feecec8ce2767de429</dd></dl></details></th><td data-l="Thinking on" data-v="0.00556"><span class="v num"><b>0.6%</b> <small><a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results/blob/main/results/mistral-5-nano/mistral-5-nano-low.jsonl">1 of 180</a> · 0–3%</small><small>left out: 0, broken: 0</small></span></td><td class="bar"><span class="strip" aria-hidden="true" style="--g:50.000%;--l:0.05%;--w:15.25%;--v:2.78%"><i></i><b></b></span></td><td data-l="Effort" data-v="low"><span class="v">effort low<small>1 request at a time</small></span></td></tr>
+</tbody>
+</table><ol class="fn"><li id="fn-mistral-1">Preview release. <span class="q">UD-Q4_K_XL</span> holds more bits per weight than the <span class="q">UD-IQ4_XS</span> rows.</li></ol>
+<p>Default effort (high) against effort low: 2 and 1 flagged of 180 pairs, change −0.6 (−1.7 to +0.0) points. Descriptive.</p>
+<h2 id="care">Read this with care</h2>
+<ul><li>Most flagged Muse Glimmer answers are Greek answers that hold the name Rayleigh (12 of 19 over its 6 rows; in 10 of them nothing else is flagged). The thread rule counts the name.</li><li>An answer left out is not a random one: long reasoning is more likely on harder prompts. This is why a row with more than 18 of 180 left out is not decidable.</li><li>Qwen4&#x27;s row on the main board was run with a drafter and other sampling settings than its twin here.</li><li>The twins of three models are not word for word the main board&#x27;s answers. Flagged on the board and in the twin: Gemma 4 26B-A4B 17 and 23 of 180, Qwen3.6-35B-A3B 13 and 18 of 180, Qwen4-35B-A3B 91 and 84 of 180. For Qwen4 the settings differ; for the others the cause is not known (their board rows were made with benchmark 0.3.0). The twins of the other models repeat the board&#x27;s answers exactly.</li><li>The detector misses some leaks and counts some names and quotations. At a few percent, as in several rows here, one or two such answers change the share: read the answers before comparing low rows.</li></ul>
+<p class="note">Answer files and the data of this page: <a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results">results dataset</a>.</p>
+</section>
+</main>
+<footer><div class="w">
+<p>langleak-bench 0.5.0 · built 2026-12-24 · <a href="https://github.com/baguvics/langleak-bench">repository</a> ·
+<a href="https://huggingface.co/datasets/Baguvics/langleak-bench-results">results dataset</a> · <a href="https://pypi.org/project/langleak-bench/">PyPI</a> · <a href="https://doi.org/10.5281/zenodo.25027455">DOI 10.5281/zenodo.25027455</a> ·
+<a href="leaderboard.csv">CSV</a> · <a href="leaderboard.json">JSON</a> · <a href="https://huggingface.co/spaces/Baguvics/langleak-leaderboard">mirror on Hugging Face</a></p>
+<p>Built by <code>leaderboard/build_site.py</code> from <code>leaderboard.json</code> (langleak-bench 0.5.0, eval/leaderboard.py).
+Apache-2.0 · baguvics</p>
+</div></footer>
+<script>
+(function(){
+var cur=document.querySelector('nav [aria-current]'),nav=document.querySelector('nav');
+if(cur&&nav.scrollWidth>nav.clientWidth){nav.scrollLeft+=cur.getBoundingClientRect().left-nav.getBoundingClientRect().left-nav.clientWidth/3;}
+function open_(){var h=decodeURIComponent(location.hash.slice(1)),e=h&&document.getElementById(h);if(!e)return;
+for(var p=e.parentElement;p;p=p.parentElement){if(p.tagName==='DETAILS'&&!p.open){p.open=true;e.scrollIntoView();}}}
+window.addEventListener('hashchange',open_);open_();
+window.addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('details'),function(d){d.open=true;});});
+[].forEach.call(document.querySelectorAll('th button'),function(b){
+var th=b.parentNode,t=th.closest('table'),i=th.cellIndex;
+b.addEventListener('click',function(){
+var asc=th.getAttribute('aria-sort')!=='ascending',num=th.getAttribute('data-type')==='num';
+[].forEach.call(th.parentNode.cells,function(o){o.removeAttribute('aria-sort');});
+th.setAttribute('aria-sort',asc?'ascending':'descending');
+[].forEach.call(t.tBodies,function(body){
+var rows=[].slice.call(body.rows).filter(function(r){return !r.classList.contains('grp');});
+rows.forEach(function(r,n){if(!r.hasAttribute('data-i'))r.setAttribute('data-i',n);});
+rows.sort(function(x,y){
+var a=x.cells[i].getAttribute('data-v')||'',c=y.cells[i].getAttribute('data-v')||'',r;
+if(a===''||c===''){return a===c?0:(a===''?1:-1);}
+r=num?a-c:a.localeCompare(c);
+return (asc?r:-r)||(x.getAttribute('data-i')-y.getAttribute('data-i'));});
+rows.forEach(function(r){body.appendChild(r);});});});});
+})();
+</script>
+</body>
+</html>
